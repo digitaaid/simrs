@@ -23,7 +23,12 @@ class PasienExport extends DefaultValueBinder  implements FromCollection, WithHe
     }
     public function collection()
     {
-        return Pasien::all();
+        return Pasien::all()->map(function ($p) {
+            $arr = $p->toArray();
+            $arr['created_at'] = $p->created_at ? $p->created_at->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') : null;
+            $arr['updated_at'] = $p->updated_at ? $p->updated_at->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') : null;
+            return $arr;
+        });
     }
     public function headings(): array
     {
