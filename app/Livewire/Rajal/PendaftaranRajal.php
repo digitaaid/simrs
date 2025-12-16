@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Rajal;
 
+use App\Exports\LaporanKunjungan;
 use App\Models\Antrian;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PendaftaranRajal extends Component
 {
@@ -22,6 +24,22 @@ class PendaftaranRajal extends Component
             'tanggalperiksa' => 'required|date',
         ]);
     }
+
+    public function laporanpendaftaran($tanggal)
+    {
+        try {
+            // Pastikan tanggal terisi
+            if (! $this->tanggalperiksa) {
+                $this->dispatchBrowserEvent('swal', ['title' => 'Tanggal belum lengkap', 'text' => 'Pilih tanggal awal dan akhir dulu', 'icon' => 'warning']);
+                return;
+            }
+            $filename = 'laporan-kunjungan-' . str_replace(['/', ' '], '-', $tanggal) . '.xlsx';
+            return Excel::download(new LaporanKunjungan($tanggal), $filename);
+        } catch (\Throwable $th) {
+            flash('Mohon maaf ' . $th->getMessage(), 'danger');
+        }
+    }
+
 
     public function render()
     {
@@ -52,4 +70,3 @@ class PendaftaranRajal extends Component
         return view('livewire.rajal.pendaftaran-rajal')->title('Pendaftaran Rawat Jalan');
     }
 }
-

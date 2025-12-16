@@ -58,8 +58,8 @@
                         <x-adminlte-button class="btn btn-sm" theme="success" label="Daftar Rajal"
                             icon="fas fa-user-plus" />
                     </a>
-                    <x-adminlte-button class="btn btn-sm" theme="success" label="Export Laporan"
-                        icon="fas fa-download" />
+                    <x-adminlte-button wire:click="laporanpendaftaran('{{ $tanggalperiksa }}')" class="btn btn-sm"
+                        theme="success" label="Export Laporan" icon="fas fa-download" />
                 </div>
                 <div class="col-md-2">
                 </div>
