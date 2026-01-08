@@ -181,6 +181,271 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="custom-control custom-checkbox">
+                            <input class="custom-control-input" type="checkbox" wire:model.live='kategoriprb'
+                                id="kategoriprb" value="1">
+                            <label for="kategoriprb" class="custom-control-label">Pasien Kategori PRB</label>
+                        </div>
+                    </div>
+                    @if ($kategoriprb)
+                        <x-adminlte-select fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                            igroup-size="sm" name="kdStatusPRB" wire:model.live='kdStatusPRB'
+                            wire:click='cariDokter' label="Kategori PRB">
+                            <option value=null disabled>Pilih Kategori PRB</option>
+                            <option value="01">Diabetes Melitus</option>
+                            <option value="02">Hipertensi</option>
+                            <option value="03">Asma</option>
+                            <option value="04">Penyakit Jantung</option>
+                            <option value="05">PPOK</option>
+                            <option value="06">Skizofrenia</option>
+                            <option value="07">Stroke</option>
+                            <option value="08">Epilepsi</option>
+                            <option value="09">SLE</option>
+                        </x-adminlte-select>
+                        @if ($kdStatusPRB == '01')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="0.1" min="0.1" max="15"
+                                wire:model='HBA1C' name="HBA1C" label="HBA1C" />
+                        @endif
+
+                        @if ($kdStatusPRB == '01' || $kdStatusPRB == '07')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="10" max="500"
+                                wire:model='GDP' name="GDP" label="GDP" />
+                        @endif
+
+                        @if ($kdStatusPRB == '01')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="10" max="500"
+                                wire:model='GD2JPP' name="GD2JPP" label="GD2JPP" />
+                        @endif
+
+                        @if ($kdStatusPRB == '01' || $kdStatusPRB == '02')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="5" max="150"
+                                wire:model='eGFR' name="eGFR" label="eGFR" />
+                        @endif
+
+                        @if ($kdStatusPRB == '01' || $kdStatusPRB == '07')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-4"
+                                igroup-size="sm" type="number" step="1" min="20" max="200"
+                                wire:model='TD_Sistolik' name="TD_Sistolik" label="TD Sistolik" />
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-5"
+                                igroup-size="sm" type="number" step="1" min="20" max="200"
+                                wire:model='TD_Diastolik' name="TD_Diastolik" label="TD Diastolik" />
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="20" max="500"
+                                wire:model='LDL' name="LDL" label="LDL" />
+                        @endif
+
+                        @if ($kdStatusPRB == '02' || $kdStatusPRB == '04')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="20" max="200"
+                                wire:model='Rata_TD_Sistolik' name="Rata_TD_Sistolik" label="Rata TD Sistolik" />
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="20" max="200"
+                                wire:model='Rata_TD_Diastolik' name="Rata_TD_Diastolik" label="Rata TD Diastolik" />
+                        @endif
+
+                        @if ($kdStatusPRB == '02')
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='JantungKoroner'
+                                        id="JantungKoroner" value="1">
+                                    <label for="JantungKoroner" class="custom-control-label">Jantung Koroner</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='Stroke'
+                                        id="Stroke" value="1">
+                                    <label for="Stroke" class="custom-control-label">Stroke</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='VaskularPerifer'
+                                        id="VaskularPerifer" value="1">
+                                    <label for="VaskularPerifer" class="custom-control-label">Vaskular Perifer</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='AtrialFibrilasi'
+                                        id="AtrialFibrilasi" value="1">
+                                    <label for="AtrialFibrilasi" class="custom-control-label">Atrial Fibrilasi</label>
+                                </div>
+                            </div>
+                        @endif
+
+                        @if ($kdStatusPRB == '02' || $kdStatusPRB == '04')
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='Aritmia'
+                                        id="Aritmia" value="1">
+                                    <label for="Aritmia" class="custom-control-label">Aritmia</label>
+                                </div>
+                            </div>
+                        @endif
+
+                        @if ($kdStatusPRB == '04')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="20" max="200"
+                                wire:model='NadiIstirahat' name="NadiIstirahat" label="Nadi Istirahat" />
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='SesakNapas3Bulan'
+                                        id="SesakNapas3Bulan" value="1">
+                                    <label for="SesakNapas3Bulan" class="custom-control-label">Sesak Napas 3
+                                        Bulan</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='NyeriDada3Bulan'
+                                        id="NyeriDada3Bulan" value="1">
+                                    <label for="NyeriDada3Bulan" class="custom-control-label">Nyeri Dada 3
+                                        Bulan</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox"
+                                        wire:model='SesakNapasAktivitas' id="SesakNapasAktivitas" value="1">
+                                    <label for="SesakNapasAktivitas" class="custom-control-label">Sesak Napas
+                                        Aktivitas</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox"
+                                        wire:model='NyeriDadaAktivitas' id="NyeriDadaAktivitas" value="1">
+                                    <label for="NyeriDadaAktivitas" class="custom-control-label">Nyeri Dada
+                                        Aktivitas</label>
+                                </div>
+                            </div>
+                        @endif
+
+                        @if ($kdStatusPRB == '03')
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='Terkontrol'
+                                        id="Terkontrol" value="1">
+                                    <label for="Terkontrol" class="custom-control-label">Terkontrol</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='Gejala2xMinggu'
+                                        id="Gejala2xMinggu" value="1">
+                                    <label for="Gejala2xMinggu" class="custom-control-label">Gejala 2x Minggu</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='BangunMalam'
+                                        id="BangunMalam" value="1">
+                                    <label for="BangunMalam" class="custom-control-label">Bangun Malam</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox"
+                                        wire:model='KeterbatasanFisik' id="KeterbatasanFisik" value="1">
+                                    <label for="KeterbatasanFisik" class="custom-control-label">Keterbatasan
+                                        Fisik</label>
+                                </div>
+                            </div>
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="0" max="100"
+                                wire:model='FungsiParu' name="FungsiParu" label="Fungsi Paru" />
+                        @endif
+
+                        @if ($kdStatusPRB == '05')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="0" max="40"
+                                wire:model='SkorMMRC' name="SkorMMRC" label="Skor MMRC" />
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox"
+                                        wire:model='Eksaserbasi1Tahun' id="Eksaserbasi1Tahun" value="1">
+                                    <label for="Eksaserbasi1Tahun" class="custom-control-label">Eksaserbasi 1
+                                        Tahun</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='MampuAktivitas'
+                                        id="MampuAktivitas" value="1">
+                                    <label for="MampuAktivitas" class="custom-control-label">Mampu Aktivitas</label>
+                                </div>
+                            </div>
+                        @endif
+
+                        @if ($kdStatusPRB == '08')
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='Epileptik6Bulan'
+                                        id="Epileptik6Bulan" value="1">
+                                    <label for="Epileptik6Bulan" class="custom-control-label">Epileptik 6
+                                        Bulan</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='EfekSampingOAB'
+                                        id="EfekSampingOAB" value="1">
+                                    <label for="EfekSampingOAB" class="custom-control-label">Efek Samping OAB</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='HamilMenyusui'
+                                        id="HamilMenyusui" value="1">
+                                    <label for="HamilMenyusui" class="custom-control-label">Hamil / Menyusui</label>
+                                </div>
+                            </div>
+                        @endif
+
+                        @if ($kdStatusPRB == '06')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="0" max="100"
+                                wire:model='Remisi' name="Remisi" label="Remisi" />
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='TerapiRumatan'
+                                        id="TerapiRumatan" value="1">
+                                    <label for="TerapiRumatan" class="custom-control-label">Terapi Rutin /
+                                        Terumatan</label>
+                                </div>
+                            </div>
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="1" max="100"
+                                wire:model='Usia' name="Usia" label="Usia" />
+                        @endif
+
+                        @if ($kdStatusPRB == '07')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="0.1" min="0.1" max="20"
+                                wire:model='AsamUrat' name="AsamUrat" label="Asam Urat" />
+                        @endif
+
+                        @if ($kdStatusPRB == '09')
+                            <x-adminlte-input fgroup-class="row" label-class="text-left col-3" igroup-class="col-9"
+                                igroup-size="sm" type="number" step="1" min="0" max="100"
+                                wire:model='RemisiSLE' name="RemisiSLE" label="Remisi SLE" />
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" wire:model='Hamil'
+                                        id="Hamil" value="1">
+                                    <label for="Hamil" class="custom-control-label">Hamil</label>
+                                </div>
+                            </div>
+                        @endif
+                    @endif
+                </div>
             </div>
             <x-slot name="footerSlot">
                 <x-adminlte-button theme="success" icon="fas fa-save" class="btn-sm" label="Simpan"

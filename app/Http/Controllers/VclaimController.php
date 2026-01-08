@@ -385,6 +385,7 @@ class VclaimController extends ApiController
                 "poliKontrol" => $request->poliKontrol,
                 "kodeDokter" => $request->kodeDokter,
                 "user" =>  $request->user,
+                "formPRB" => $request->formPRB ?? null,
             ]
         ];
         $response = Http::withHeaders($signature)->post($url, $data);
@@ -414,6 +415,7 @@ class VclaimController extends ApiController
                 "poliKontrol" => $request->poliKontrol,
                 "tglRencanaKontrol" => $request->tglRencanaKontrol,
                 "user" =>  $request->user,
+                "formPRB" => $request->formPRB ?? null,
             ]
         ];
         $response = Http::withHeaders($signature)->put($url, $data);

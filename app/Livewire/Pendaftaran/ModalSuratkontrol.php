@@ -22,6 +22,14 @@ class ModalSuratkontrol extends Component
     public $noSPRI;
     public $seps = [], $polis = [], $dokters = [], $dokterss, $units, $suratkontrols = [];
     public $formSuratKontrol = false, $formSpri = false;
+    public $kategoriprb = false;
+    public $kdStatusPRB, $HBA1C, $GDP, $GD2JPP, $eGFR, $TD_Sistolik, $TD_Diastolik, $LDL, $Rata_TD_Sistolik, $Rata_TD_Diastolik,
+        $JantungKoroner, $Stroke, $VaskularPerifer, $Aritmia, $AtrialFibrilasi, $NadiIstirahat,
+        $SesakNapas3Bulan, $NyeriDada3Bulan, $SesakNapasAktivitas, $NyeriDadaAktivitas,
+        $Terkontrol, $Gejala2xMinggu, $BangunMalam, $KeterbatasanFisik, $FungsiParu, $SkorMMRC,
+        $Eksaserbasi1Tahun, $MampuAktivitas, $Epileptik6Bulan, $EfekSampingOAB, $HamilMenyusui,
+        $Remisi, $TerapiRumatan, $Usia, $AsamUrat, $RemisiSLE, $Hamil;
+
     public function render()
     {
         return view('livewire.pendaftaran.modal-suratkontrol');
@@ -35,6 +43,34 @@ class ModalSuratkontrol extends Component
         $this->dokterss = Dokter::where('status', 1)->where('kodejkn', '!=', null)->pluck('nama', 'kodejkn');
         $this->units = Unit::where('status', 1)->where('jenis', 'Pelayanan Rawat Jalan')->where('kodejkn', '!=', null)->pluck('nama', 'kodejkn');
     }
+
+    public function updatedKategoriprb($value)
+    {
+        // Reset all PRB data when checkbox changes (either checked or unchecked)
+        $this->reset([
+            'kdStatusPRB', 'HBA1C', 'GDP', 'GD2JPP', 'eGFR', 'TD_Sistolik', 'TD_Diastolik', 'LDL',
+            'Rata_TD_Sistolik', 'Rata_TD_Diastolik', 'JantungKoroner', 'Stroke', 'VaskularPerifer',
+            'Aritmia', 'AtrialFibrilasi', 'NadiIstirahat', 'SesakNapas3Bulan', 'NyeriDada3Bulan',
+            'SesakNapasAktivitas', 'NyeriDadaAktivitas', 'Terkontrol', 'Gejala2xMinggu', 'BangunMalam',
+            'KeterbatasanFisik', 'FungsiParu', 'SkorMMRC', 'Eksaserbasi1Tahun', 'MampuAktivitas',
+            'Epileptik6Bulan', 'EfekSampingOAB', 'HamilMenyusui', 'Remisi', 'TerapiRumatan', 'Usia',
+            'AsamUrat', 'RemisiSLE', 'Hamil'
+        ]);
+    }
+
+    public function updatedKdStatusPRB($value)
+    {
+        $this->reset([
+            'HBA1C', 'GDP', 'GD2JPP', 'eGFR', 'TD_Sistolik', 'TD_Diastolik', 'LDL',
+            'Rata_TD_Sistolik', 'Rata_TD_Diastolik', 'JantungKoroner', 'Stroke', 'VaskularPerifer',
+            'Aritmia', 'AtrialFibrilasi', 'NadiIstirahat', 'SesakNapas3Bulan', 'NyeriDada3Bulan',
+            'SesakNapasAktivitas', 'NyeriDadaAktivitas', 'Terkontrol', 'Gejala2xMinggu', 'BangunMalam',
+            'KeterbatasanFisik', 'FungsiParu', 'SkorMMRC', 'Eksaserbasi1Tahun', 'MampuAktivitas',
+            'Epileptik6Bulan', 'EfekSampingOAB', 'HamilMenyusui', 'Remisi', 'TerapiRumatan', 'Usia',
+            'AsamUrat', 'RemisiSLE', 'Hamil'
+        ]);
+    }
+
     public function buatSuratKontrol()
     {
         $this->reset(['noSEP', 'seps', 'tglRencanaKontrol', 'poliKontrol', 'kodeDokter', 'noSuratKontrol']);
@@ -76,6 +112,48 @@ class ModalSuratkontrol extends Component
                 'poliKontrol' => $this->poliKontrol,
                 'tglRencanaKontrol' => $this->tglRencanaKontrol,
                 'user' => auth()->user()->name,
+                'formPRB' => [
+                    'kdStatusPRB' => $this->kdStatusPRB ?? null,
+                    'data' => [
+                        'HBA1C' => $this->HBA1C ?? null,
+                        'GDP' => $this->GDP ?? null,
+                        'GD2JPP' => $this->GD2JPP ?? null,
+                        'eGFR' => $this->eGFR ?? null,
+                        'TD_Sistolik' => $this->TD_Sistolik ?? null,
+                        'TD_Diastolik' => $this->TD_Diastolik ?? null,
+                        'LDL' => $this->LDL ?? null,
+                        'Rata_TD_Sistolik' => $this->Rata_TD_Sistolik ?? null,
+                        'Rata_TD_Diastolik' => $this->Rata_TD_Diastolik ?? null,
+                        'JantungKoroner' => $this->JantungKoroner ?? null,
+                        'Stroke' => $this->Stroke ?? null,
+                        'VaskularPerifer' => $this->VaskularPerifer ?? null,
+                        'Aritmia' => $this->Aritmia ?? null,
+                        'AtrialFibrilasi' => $this->AtrialFibrilasi ?? null,
+                        'NadiIstirahat' => $this->NadiIstirahat ?? null,
+                        'SesakNapas3Bulan' => $this->SesakNapas3Bulan ?? null,
+                        'NyeriDada3Bulan' => $this->NyeriDada3Bulan ?? null,
+                        'SesakNapasAktivitas' => $this->SesakNapasAktivitas ?? null,
+                        'NyeriDadaAktivitas' => $this->NyeriDadaAktivitas ?? null,
+                        'Terkontrol' => $this->Terkontrol ?? null,
+                        'Gejala2xMinggu' => $this->Gejala2xMinggu ?? null,
+                        'BangunMalam' => $this->BangunMalam ?? null,
+                        'KeterbatasanFisik' => $this->KeterbatasanFisik ?? null,
+                        'FungsiParu' => $this->FungsiParu ?? null,
+                        'SkorMMRC' => $this->SkorMMRC ?? null,
+                        'Eksaserbasi1Tahun' => $this->Eksaserbasi1Tahun ?? null,
+                        'MampuAktivitas' => $this->MampuAktivitas ?? null,
+                        'Epileptik6Bulan' => $this->Epileptik6Bulan ?? null,
+                        'EfekSampingOAB' => $this->EfekSampingOAB ?? null,
+                        'HamilMenyusui' => $this->HamilMenyusui ?? null,
+                        'Remisi' => $this->Remisi ?? null,
+                        'TerapiRumatan' => $this->TerapiRumatan ?? null,
+                        'Usia' => $this->Usia ?? null,
+                        'AsamUrat' => $this->AsamUrat ?? null,
+                        'RemisiSLE' => $this->RemisiSLE ?? null,
+                        'Hamil' => $this->Hamil ?? null,
+                    ],
+                ],
+
             ]);
             $res = $api->suratkontrol_update($request);
         } else {
@@ -85,6 +163,47 @@ class ModalSuratkontrol extends Component
                 'poliKontrol' => $this->poliKontrol,
                 'tglRencanaKontrol' => $this->tglRencanaKontrol,
                 'kodeDokter' => $this->kodeDokter,
+                'formPRB' => [
+                    'kdStatusPRB' => $this->kdStatusPRB ?? null,
+                    'data' => [
+                        'HBA1C' => $this->HBA1C ?? null,
+                        'GDP' => $this->GDP ?? null,
+                        'GD2JPP' => $this->GD2JPP ?? null,
+                        'eGFR' => $this->eGFR ?? null,
+                        'TD_Sistolik' => $this->TD_Sistolik ?? null,
+                        'TD_Diastolik' => $this->TD_Diastolik ?? null,
+                        'LDL' => $this->LDL ?? null,
+                        'Rata_TD_Sistolik' => $this->Rata_TD_Sistolik ?? null,
+                        'Rata_TD_Diastolik' => $this->Rata_TD_Diastolik ?? null,
+                        'JantungKoroner' => $this->JantungKoroner ?? null,
+                        'Stroke' => $this->Stroke ?? null,
+                        'VaskularPerifer' => $this->VaskularPerifer ?? null,
+                        'Aritmia' => $this->Aritmia ?? null,
+                        'AtrialFibrilasi' => $this->AtrialFibrilasi ?? null,
+                        'NadiIstirahat' => $this->NadiIstirahat ?? null,
+                        'SesakNapas3Bulan' => $this->SesakNapas3Bulan ?? null,
+                        'NyeriDada3Bulan' => $this->NyeriDada3Bulan ?? null,
+                        'SesakNapasAktivitas' => $this->SesakNapasAktivitas ?? null,
+                        'NyeriDadaAktivitas' => $this->NyeriDadaAktivitas ?? null,
+                        'Terkontrol' => $this->Terkontrol ?? null,
+                        'Gejala2xMinggu' => $this->Gejala2xMinggu ?? null,
+                        'BangunMalam' => $this->BangunMalam ?? null,
+                        'KeterbatasanFisik' => $this->KeterbatasanFisik ?? null,
+                        'FungsiParu' => $this->FungsiParu ?? null,
+                        'SkorMMRC' => $this->SkorMMRC ?? null,
+                        'Eksaserbasi1Tahun' => $this->Eksaserbasi1Tahun ?? null,
+                        'MampuAktivitas' => $this->MampuAktivitas ?? null,
+                        'Epileptik6Bulan' => $this->Epileptik6Bulan ?? null,
+                        'EfekSampingOAB' => $this->EfekSampingOAB ?? null,
+                        'HamilMenyusui' => $this->HamilMenyusui ?? null,
+                        'Remisi' => $this->Remisi ?? null,
+                        'TerapiRumatan' => $this->TerapiRumatan ?? null,
+                        'Usia' => $this->Usia ?? null,
+                        'AsamUrat' => $this->AsamUrat ?? null,
+                        'RemisiSLE' => $this->RemisiSLE ?? null,
+                        'Hamil' => $this->Hamil ?? null,
+                    ],
+                ],
             ]);
             $res = $api->suratkontrol_insert($request);
         }
