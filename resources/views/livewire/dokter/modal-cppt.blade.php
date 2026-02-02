@@ -21,8 +21,8 @@
                         @foreach ($kunjungans as $kunjungan)
                             <tr>
                                 <td>
-                                    {{ $kunjungan->units->nama }} <br>
-                                    {{ $kunjungan->dokters->nama }} <br>
+                                    {{ $kunjungan->units->nama ?? '-' }} <br>
+                                    {{ $kunjungan->dokters->nama ?? '-' }} <br>
                                     Masuk : {{ \Carbon\Carbon::parse($kunjungan->tgl_masuk)->format('d/m/Y h:i') }} <br>
                                     Kunjungan : {{ $kunjungan->kode }}
                                     @switch($kunjungan->status)
