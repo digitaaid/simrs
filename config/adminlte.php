@@ -800,6 +800,29 @@ return [
 
             ],
         ],
+        // APLICARE BPJS
+        [
+            'text'    => 'Aplcare BPJS',
+            'icon'    => 'fas fa-project-diagram',
+            'can' => 'bpjs-antrian',
+            'submenu' => [
+                [
+                    'text' => 'Referensi Kelas',
+                    'icon'    => 'fas fa-clinic-medical',
+                    'url'  => 'bpjs/aplicare/refkelas',
+                    'shift'   => 'ml-2',
+                    'can' => 'bpjs-antrian',
+                ],
+                [
+                    'text' => 'Ketersediaan Kamar',
+                    'icon'    => 'fas fa-clinic-medical',
+                    'url'  => 'bpjs/aplicare/ketersediaankamar',
+                    'shift'   => 'ml-2',
+                    'can' => 'bpjs-antrian',
+                ],
+
+            ],
+        ],
         // ANTRIAN BPJS
         [
             'text'    => 'Antrian BPJS',

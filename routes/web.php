@@ -38,6 +38,8 @@ use App\Livewire\Bpjs\Antrian\RefJadwalDokter;
 use App\Livewire\Bpjs\Antrian\RefPesertaFingerprint;
 use App\Livewire\Bpjs\Antrian\RefPoliklinik;
 use App\Livewire\Bpjs\Antrian\RefPoliklinikFingerprint;
+use App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex;
+use App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex;
 use App\Livewire\Bpjs\Vclaim\MonitoringDataKlaim;
 use App\Livewire\Bpjs\Vclaim\MonitoringDataKunjungan;
 use App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja;
@@ -246,6 +248,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('satusehat/encounter/{idencounter}', EncounterEdit::class)->name('satusehat.encounter.edit');
         // Route::get('satusehat/conditition', CondititionIndex::class)->name('satusehat.conditition');
     });
+    // Route::middleware(['can:bpjs-aplicare'])->group(function () {
+    Route::get('bpjs/aplicare/refkelas', ReferensiKamarIndex::class)->name('aplicare.refkelas');
+    Route::get('bpjs/aplicare/ketersediaankamar', KetersediaanKamarIndex::class)->name('aplicare.ketersediaankamar');
+    // });
     Route::middleware(['can:bpjs-antrian'])->group(function () {
         Route::get('bpjs/antrian/pengaturan', PengaturanAntrianIndex::class)->name('pengaturan.antrian.index');
         Route::get('bpjs/antrian/refpoliklinik', RefPoliklinik::class)->name('antrian.refpoliklinik');
