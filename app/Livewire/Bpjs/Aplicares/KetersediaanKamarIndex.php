@@ -30,7 +30,7 @@ class KetersediaanKamarIndex extends Component
         foreach ($kamars as $key => $kamar) {
             $tersedia = $kamar->beds->where('status', 1)->count();
             $data = [
-                "kodekelas" => 'KL' . $kamar->kodekelas,
+                "kodekelas" =>  $kamar->kodekelas,
                 "koderuang" =>  $kamar->koderuang,
                 "namaruang" => 'RUANG ' . $kamar->namaruang,
                 "kapasitas" => $kamar->kapasitastotal,
@@ -47,6 +47,7 @@ class KetersediaanKamarIndex extends Component
             if ($res->metadata->code == 1) {
                 flash('Ketersediaan kamar berhasil diupdate', 'success');
             } else {
+                dd($res, $data);
                 flash($res->metadata->message, 'danger');
             }
         }

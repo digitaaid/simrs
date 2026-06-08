@@ -29,10 +29,24 @@
             <x-adminlte-select wire:model='kodekelas' igroup-size="sm" fgroup-class="row" label-class="text-right col-4"
                 igroup-class="col-8" name="kodekelas" label="Kelas">
                 <option value=null disabled selected>--Pilih Kelas--</option>
-                <option value="1">Kelas I</option>
-                <option value="2">Kelas II</option>
-                <option value="3">Kelas III</option>
-                <option value="4">Kelas VIP</option>
+                <option value="-">NON</option>
+                <option value="VVP">VVIP</option>
+                <option value="VIP">VIP</option>
+                <option value="UTM">UTAMA</option>
+                <option value="KL1">Kelas I</option>
+                <option value="KL2">Kelas II</option>
+                <option value="KL3">Kelas III</option>
+                <option value="ICU">ICU</option>
+                <option value="ICCU">ICCU</option>
+                <option value="NICU">NICU</option>
+                <option value="PICU">PICU</option>
+                <option value="IGD">IGD</option>
+                <option value="UGD">UGD</option>
+                <option value="SAL">Ruang Bersalin</option>
+                <option value="HCU">HCU</option>
+                <option value="ISO">Ruang Isolasi</option>
+
+
             </x-adminlte-select>
             <x-adminlte-input wire:model="kapasitastotal" fgroup-class="row" label-class="text-right col-4"
                 igroup-class="col-8" igroup-size="sm" name="kapasitastotal" label="Kapasitas Total" />
@@ -92,23 +106,7 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $item->namaruang }}</td>
-                        <td>
-                            @switch($item->kodekelas)
-                                @case(1)
-                                    Kelas I
-                                @break
-
-                                @case(2)
-                                    Kelas II
-                                @break
-
-                                @case(3)
-                                    Kelas III
-                                @break
-
-                                @default
-                            @endswitch
-                        </td>
+                        <td>{{ $item->kodekelas }}</td>
                         <td>{{ $item->kapasitastotal }}</td>
                         <td>{{ $item->kapasitaspria }}</td>
                         <td>{{ $item->kapasitaswanita }}</td>
