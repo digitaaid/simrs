@@ -3,9 +3,11 @@
 namespace App\Livewire\Kamarbed;
 
 use App\Exports\BedExport;
+use App\Http\Controllers\AplicaresController;
 use App\Imports\BedImport;
 use App\Models\Bed;
 use App\Models\Kamar;
+use Illuminate\Http\Request;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Maatwebsite\Excel\Facades\Excel;
@@ -56,11 +58,34 @@ class BedIndex extends Component
     }
     public function terisi(Bed $bed)
     {
-        $bed->update([
-            'status' => $bed->status == 1 ? 0 : 1,
+        $kamar = Kamar::find($bed->kamar_id);
+        $tersedia = $kamar->beds->where('status', 1)->count();
+        $data = [
+            "kodekelas" =>  $kamar->kodekelas,
+            "koderuang" =>  $kamar->koderuang,
+            "namaruang" => 'RUANG ' . $kamar->namaruang,
+            "kapasitas" => $kamar->kapasitastotal,
+            "tersedia" =>    $tersedia,
+            "tersediapria" => $kamar->kapasitaspria,
+            "tersediawanita" => $kamar->kapasitaswanita,
+            "tersediapriawanita" => $kamar->kapasitaspriawanita
+        ];
+        $request = new Request([
+            "data" => $data
         ]);
-        $message = $bed->status == 1 ? 'Berhasil ubah status bed menjadi terisi' : 'Berhasil ubah status bed menjadi kosong';
-        flash($message, 'success');
+        $api = new AplicaresController();
+        $res  = $api->update_ketersediaan_kamar($request);
+        if ($res->metadata->code == 1) {
+            $bed->update([
+                'status' => $bed->status == 1 ? 0 : 1,
+            ]);
+            $message = $bed->status == 1 ? 'Berhasil ubah status bed menjadi terisi' : 'Berhasil ubah status bed menjadi kosong';
+            flash($message, 'success');
+            // flash('Ketersediaan kamar berhasil diupdate', 'success');
+        } else {
+            dd($res, $data);
+            flash($res->metadata->message, 'danger');
+        }
     }
     public function hapus(Bed $bed)
     {

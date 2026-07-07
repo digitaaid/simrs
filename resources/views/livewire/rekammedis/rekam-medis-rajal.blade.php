@@ -75,7 +75,6 @@
                     'Unit',
                     'PIC',
                     'Dokter',
-
                     'Method',
                     'Status',
                 ];
