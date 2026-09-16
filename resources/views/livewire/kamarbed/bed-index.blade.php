@@ -68,6 +68,8 @@
                     <th>Wanita</th>
                     <th>Status</th>
                     <th>Action</th>
+                    <th>Updated</th>
+                    <th>PIC</th>
                 </tr>
             </thead>
             <tbody>
@@ -94,6 +96,8 @@
                                 wire:confirm='Apakah anda yakin akan menghapus data tersebut ?' class="btn-xs"
                                 theme="danger" icon="fas fa-trash" />
                         </td>
+                        <td>{{ $item->updated_at }}</td>
+                        <td>{{ $item->pic }}</td>
                     </tr>
                 @endforeach
             </tbody>

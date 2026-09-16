@@ -78,6 +78,8 @@ class BedIndex extends Component
         if ($res->metadata->code == 1) {
             $bed->update([
                 'status' => $bed->status == 1 ? 0 : 1,
+                'user' => auth()->user()->id,
+                'pic' => auth()->user()->name,
             ]);
             $message = $bed->status == 1 ? 'Berhasil ubah status bed menjadi terisi' : 'Berhasil ubah status bed menjadi kosong';
             flash($message, 'success');
