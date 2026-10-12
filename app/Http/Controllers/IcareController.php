@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Integration;
+use App\Models\PengaturanVclaim;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
@@ -11,11 +12,11 @@ class IcareController extends ApiController
 {
     public function api()
     {
-        $api = Integration::where('name', 'Vclaim BPJS')->first();
-        $data['base_url'] =  $api->base_url;
-        $data['user_id'] = $api->user_id;
-        $data['user_key'] = $api->user_key;
-        $data['secret_key'] = $api->secret_key;
+        $api = PengaturanVclaim::first();
+        $data['base_url'] =  $api->baseUrl ?? null;
+        $data['user_id'] = $api->kode ?? null;
+        $data['user_key'] = $api->userKey ?? null;
+        $data['secret_key'] = $api->secretKey ?? null;
         return json_decode(json_encode($data));
     }
     public function signature()
