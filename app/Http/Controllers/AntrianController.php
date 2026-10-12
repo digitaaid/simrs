@@ -621,7 +621,7 @@ class AntrianController extends ApiController
         }
         $request['kodebooking'] = strtoupper(uniqid());
         $jadwal = JadwalDokter::find($request->jadwal_id);
-        $antiranhari = Antrian::where('tanggalperiksa', $request->tanggalperiksa)->count();
+        $antiranhari = Antrian::where('tanggalperiksa', $request->tanggalperiksa)->where('jadwal_id', $jadwal->id)->where('taskid', '<=', 5)->count();
         $antrianpoli = Antrian::where('tanggalperiksa', $request->tanggalperiksa)->where('jadwal_id', $jadwal->id)->count();
         $request['nomorantrean'] = $jadwal->huruf . $antrianpoli + 1;
         $request['angkaantrean'] =  $antiranhari + 1;
