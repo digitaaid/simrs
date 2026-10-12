@@ -73,6 +73,6 @@ class KetersediaanKamarIndex extends Component
         } else {
             flash($res->metadata->message, 'danger');
         }
-        return view('livewire.bpjs.aplicares.ketersediaan-kamar-index');
+        return view('livewire.bpjs.aplicares.ketersediaan-kamar-index')->title('Ketersediaan Kamar');
     }
 }

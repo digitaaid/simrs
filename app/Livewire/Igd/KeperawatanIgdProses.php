@@ -15,6 +15,6 @@ class KeperawatanIgdProses extends Component
     }
     public function render()
     {
-        return view('livewire.igd.keperawatan-igd-proses');
+        return view('livewire.igd.keperawatan-igd-proses')->title('Keperawatan IGD Proses');
     }
 }

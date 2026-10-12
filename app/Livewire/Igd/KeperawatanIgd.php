@@ -34,6 +34,6 @@ class KeperawatanIgd extends Component
             $query->orWhere('status', 1)->where('jeniskunjungan', 5);
         }
         $this->kunjungans = $query->get();
-        return view('livewire.igd.keperawatan-igd');
+        return view('livewire.igd.keperawatan-igd')->title('Keperawatan IGD');
     }
 }

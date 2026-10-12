@@ -20,6 +20,6 @@ class ReferensiKamarIndex extends Component
     }
     public function render()
     {
-        return view('livewire.bpjs.aplicares.referensi-kamar-index');
+        return view('livewire.bpjs.aplicares.referensi-kamar-index')->title('Referensi Kelas');
     }
 }
