@@ -366,7 +366,7 @@ class FarmasiRajal extends Component
         $search = '%' . $this->search . '%';
         if ($this->tanggalperiksa) {
             $this->resepobats = ResepObat::whereDate('waktu', $this->tanggalperiksa)
-                ->with('kunjungan', 'resepfarmasidetails','kunjungan.layanans', 'kunjungan.units','kunjungan.jaminans')
+                ->with('kunjungan', 'resepobatdetails', 'resepfarmasidetails', 'kunjungan.layanans', 'kunjungan.units', 'kunjungan.jaminans')
                 ->where(function ($query) use ($search) {
                     $query->where('nama', 'like', "%{$search}%")
                         ->orWhere('norm', 'like', "%{$search}%");
