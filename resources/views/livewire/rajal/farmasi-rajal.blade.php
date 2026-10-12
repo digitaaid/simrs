@@ -169,7 +169,7 @@
         @endif
     </div>
     <div class="col-md-12">
-        <div wire:poll.4000ms="refreshComponent">
+        <div wire:poll.10000ms="refreshComponent">
             @if ($antrianresep)
                 <x-adminlte-alert theme="warning" title="Perhatian !" dismissable>
                     Terdapat resep obat atas nama pasien {{ $antrianresep->nama }} belum diproses oleh
