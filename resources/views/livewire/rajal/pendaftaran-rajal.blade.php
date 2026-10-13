@@ -166,7 +166,7 @@
                             <td>{{ $item->nomorkartu }}</td>
                             <td>{{ $item->nik }} </td>
                             <td>{{ $item->method }} </td>
-                            <td>{{ \Carbon\Carbon::createFromTimestamp($item->estimasidilayani, 'UTC')->setTimezone('Asia/Jakarta') }}
+                            <td>{{ \Carbon\Carbon::createFromTimestamp($item->estimasidilayani) }}
                             </td>
                             <td>
                                 @switch($item->kunjungan?->status)

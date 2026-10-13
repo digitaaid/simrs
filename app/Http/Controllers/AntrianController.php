@@ -621,12 +621,12 @@ class AntrianController extends ApiController
         }
         $request['kodebooking'] = strtoupper(uniqid());
         $jadwal = JadwalDokter::find($request->jadwal_id);
-        $antiranhari = Antrian::where('tanggalperiksa', $request->tanggalperiksa)->where('jadwal_id', $jadwal->id)->where('taskid', '<=', 5)->count();
-        $antrianpoli = Antrian::where('tanggalperiksa', $request->tanggalperiksa)->where('jadwal_id', $jadwal->id)->count();
+        $antiranhari = Antrian::where('tanggalperiksa', $request->tanggalperiksa)->count();
+        $antrianpoli = Antrian::where('tanggalperiksa', $request->tanggalperiksa)->where('jadwal_id', $jadwal->id)->where('taskid', '<=', 5)->count();
         $request['nomorantrean'] = $jadwal->huruf . $antrianpoli + 1;
         $request['angkaantrean'] =  $antiranhari + 1;
         $timestamp = $request->tanggalperiksa . ' ' . explode('-', $request->jampraktek)[0] . ':00';
-        $jadwal_estimasi = Carbon::createFromFormat('Y-m-d H:i:s', $timestamp, 'Asia/Jakarta')->addMinutes(3 * ($antiranhari + 1));
+        $jadwal_estimasi = Carbon::createFromFormat('Y-m-d H:i:s', $timestamp, 'Asia/Jakarta')->addMinutes(3 * ($antrianpoli + 1));
         $request['estimasidilayani'] = $jadwal_estimasi->timestamp * 1000;
         $request['jenispasien'] =  $request->nomorreferensi  ? "JKN" : "NON-JKN";
         $request['nomorreferensi'] =  $request->nomorreferensi;
