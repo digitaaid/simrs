@@ -92,6 +92,7 @@
                     'Kartu BPJS',
                     'NIK',
                     'Method',
+                    'Estimasi',
                     'Status',
                 ];
             @endphp
@@ -165,6 +166,7 @@
                             <td>{{ $item->nomorkartu }}</td>
                             <td>{{ $item->nik }} </td>
                             <td>{{ $item->method }} </td>
+                            <td>{{ $item->estimasidilayani }}</td>
                             <td>
                                 @switch($item->kunjungan?->status)
                                     @case(1)
