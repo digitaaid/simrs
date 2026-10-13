@@ -166,7 +166,7 @@
                             <td>{{ $item->nomorkartu }}</td>
                             <td>{{ $item->nik }} </td>
                             <td>{{ $item->method }} </td>
-                            <td>{{ \Carbon\Carbon::createFromTimestamp($item->estimasidilayani) }}
+                            <td>{{ \Carbon\Carbon::createFromTimestamp($item->estimasidilayani * 1000) }}
                             </td>
                             <td>
                                 @switch($item->kunjungan?->status)
