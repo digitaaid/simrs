@@ -41,6 +41,7 @@ class ModalSep extends Component
     }
     public function buatSEP()
     {
+        date_default_timezone_set('Asia/Jakarta');
         $this->validate([
             "tglSep" => "required",
             "noKartu" => "required",

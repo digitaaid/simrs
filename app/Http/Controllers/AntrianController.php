@@ -477,6 +477,10 @@ class AntrianController extends ApiController
     // WS BPJS
     public function token(Request $request)
     {
+        ActivityLog::createLog(
+            'Get Token Antrean',
+            'Get Token Antrean'
+        );
         if (Auth::attempt(['username' => $request->header('x-username'), 'password' => $request->header('x-password')])) {
             $user = Auth::user();
             $data['token'] =  $user->createToken('MyApp')->plainTextToken;
@@ -487,6 +491,10 @@ class AntrianController extends ApiController
     }
     public function status_antrian(Request $request)
     {
+        ActivityLog::createLog(
+            'Status Antrean',
+            'Status Antrean'
+        );
         // validator
         $validator = Validator::make($request->all(), [
             "kodepoli" => "required",
@@ -571,6 +579,10 @@ class AntrianController extends ApiController
     }
     public function ambil_antrian(Request $request)
     {
+        ActivityLog::createLog(
+            'Ambil Antrean Antrean',
+            'Ambil Antrean Antrean'
+        );
         $validator = Validator::make($request->all(), [
             "nomorkartu" => "required|numeric|digits:13",
             "nik" => "required|numeric|digits:16",
@@ -675,6 +687,10 @@ class AntrianController extends ApiController
     }
     public function ambil_antrian_mjkn(Request $request)
     {
+        ActivityLog::createLog(
+            'Ambil Antrean Antrean MJKN',
+            'Ambil Antrean Antrean MJKN'
+        );
         $validator = Validator::make($request->all(), [
             "nomorkartu" => "required|numeric|digits:13",
             "nik" => "required|numeric|digits:16",
@@ -779,6 +795,10 @@ class AntrianController extends ApiController
     }
     public function sisa_antrian(Request $request)
     {
+        ActivityLog::createLog(
+            'Sisa Antrean',
+            'Sisa Antrean'
+        );
         $validator = Validator::make($request->all(), [
             "kodebooking" => "required",
         ]);
@@ -805,6 +825,10 @@ class AntrianController extends ApiController
     }
     public function batal_antrian(Request $request)
     {
+        ActivityLog::createLog(
+            'Batal Antrian',
+            'Batal Antrian'
+        );
         $validator = Validator::make($request->all(), [
             "kodebooking" => "required",
             "keterangan" => "required",
@@ -867,6 +891,10 @@ class AntrianController extends ApiController
     public $assesmentPel;
     public function checkin_antrian(Request $request)
     {
+        ActivityLog::createLog(
+            'Checkin Antrian',
+            'Checkin Antrian'
+        );
         $validator = Validator::make($request->all(), [
             "kodebooking" => "required",
             "waktu" => "required",
@@ -1042,6 +1070,10 @@ class AntrianController extends ApiController
     }
     public function info_pasien_baru(Request $request)
     {
+        ActivityLog::createLog(
+            'Info Pasien Baru Antrian',
+            'Info Pasien Baru Antrian'
+        );
         // return $this->sendError("Anda belum memiliki No RM (Pasien Baru). Silahkan daftar secara langsung ditempat.", 400);
         $validator = Validator::make($request->all(), [
             'nomorkartu' => 'required|numeric|digits:13',
@@ -1102,6 +1134,10 @@ class AntrianController extends ApiController
     }
     public function ambil_antrian_farmasi(Request $request)
     {
+        ActivityLog::createLog(
+            'Ambil Farmasi Antrian',
+            'Ambil Farmasi Antrian'
+        );
         $validator = Validator::make($request->all(), [
             "kodebooking" => "required",
         ]);
@@ -1125,6 +1161,10 @@ class AntrianController extends ApiController
     }
     public function status_antrian_farmasi(Request $request)
     {
+        ActivityLog::createLog(
+            'Status Farmasi Antrian',
+            'Status Farmasi Antrian'
+        );
         $validator = Validator::make($request->all(), [
             "kodebooking" => "required",
         ]);

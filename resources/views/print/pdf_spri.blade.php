@@ -21,11 +21,11 @@
     </table>
     <table class="table table-sm" style="font-size: 11px">
         <tr>
+            <td colspan="3">Permohonan Pemeriksaan dan Penanganan Lebih Lanjut : </td>
+        </tr>
+        <tr>
             <td width="50%">
-                <table class="table-borderless table" >
-                    <tr>
-                        <td colspan="3">Permohonan Pemeriksaan dan Penanganan Lebih Lanjut : </td>
-                    </tr>
+                <table class="table table-borderless  table-responsive">
                     <tr>
                         <td>No Kartu</td>
                         <td>:</td>
@@ -78,7 +78,7 @@
                 <b> Mengetahui DPJP,</b>
                 <br><br><br>
                 <b><u>{{ $suratkontrol->namaDokter }}</u></b><br>
-                Sp./Sub. {{ $suratkontrol->namaPoliTujuan}}
+                Sp./Sub. {{ $suratkontrol->namaPoliTujuan }}
             </td>
         </tr>
     </table>
