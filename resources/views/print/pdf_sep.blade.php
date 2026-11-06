@@ -62,12 +62,20 @@
                     <tr>
                         <td>Dokter</td>
                         <td>:</td>
-                        <td><b>{{ $sep->dpjp->nmDPJP }}</b></td>
+                        <td>
+                            <b>
+                                @if ($sep->jnsPelayanan == 'Rawat Inap')
+                                    {{ $sep->kontrol->nmDokter }}
+                                @else
+                                    {{ $sep->dpjp->nmDPJP }}
+                                @endif
+                            </b>
+                        </td>
                     </tr>
                     <tr>
                         <td>Faskes Perujuk</td>
                         <td>:</td>
-                        <td><b>{{ $peserta->provUmum->nmProvider }}</b></td>
+                        <td><b>KLINIK UTAMA KITA SEHAT</b></td>
                     </tr>
                     <tr>
                         <td>Diagnosa Awal</td>
