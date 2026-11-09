@@ -770,7 +770,6 @@ class VclaimController extends ApiController
             ]
         ];
         $response = Http::withHeaders($signature)->post($url, $data);
-        dd($data, $response->body());
         return $this->response_decrypt($response, $signature);
     }
     public function sep_delete(Request $request)
