@@ -1,76 +1,75 @@
 <div class="row">
-    @if (flash()->message)
-        <div class="col-md-12">
-            <x-adminlte-alert theme="{{ flash()->class }}" title="{{ flash()->class }} !" dismissable>
-                {{ flash()->message }}
-            </x-adminlte-alert>
-        </div>
-    @endif
+    <x-flash-message />
     <div class="col-md-12">
         <div class="card card-primary card-tabs">
             <div class="card-header p-0 pt-1">
-                <ul class="nav nav-tabs" id="custom-tabs-two-tab" role="tablist">
+                <ul class="nav nav-tabs" role="tablist">
                     <li class="pt-2 px-3">
-                        <h3 class="card-title">Pengaturan</h3>
+                        <h3 class="card-title">Pengaturan Antrian BPJS</h3>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" data-toggle="pill" href="#tabs-akun">Briding</a>
+                        <a href="#" wire:click.prevent="$set('activeTab', 'bridging')"
+                            class="nav-link {{ $activeTab === 'bridging' ? 'active' : '' }}">
+                            <i class="fas fa-plug mr-1"></i> Bridging
+                        </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" data-toggle="pill" href="#tabs-identitas">Koneksi</a>
+                        <a href="#" wire:click.prevent="$set('activeTab', 'koneksi')"
+                            class="nav-link {{ $activeTab === 'koneksi' ? 'active' : '' }}">
+                            <i class="fas fa-network-wired mr-1"></i> Test Koneksi
+                        </a>
                     </li>
                 </ul>
             </div>
             <div class="card-body">
-                <div class="tab-content">
-                    <div class="tab-pane fade show active" id="tabs-akun">
-                        <form>
-                            <x-adminlte-input wire:model="nama" fgroup-class="row" label-class="text-left col-3"
-                                igroup-class="col-9" igroup-size="sm" name="nama" label="Nama Faskes" />
-                            <x-adminlte-input wire:model="kode" fgroup-class="row" label-class="text-left col-3"
-                                igroup-class="col-9" igroup-size="sm" name="kode" label="Kode Faskes" />
-                            <x-adminlte-input wire:model="baseUrl" fgroup-class="row" label-class="text-left col-3"
-                                igroup-class="col-9" igroup-size="sm" name="baseUrl" label="Base Url" />
-                            <x-adminlte-input wire:model="authUrl" fgroup-class="row" label-class="text-left col-3"
-                                igroup-class="col-9" igroup-size="sm" name="authUrl" label="Auth Url" />
-                            <x-adminlte-input wire:model="userKey" fgroup-class="row" label-class="text-left col-3"
-                                igroup-class="col-9" igroup-size="sm" name="userKey" label="User Key" />
-                            <x-adminlte-input wire:model="secretKey" fgroup-class="row" label-class="text-left col-3"
-                                igroup-class="col-9" igroup-size="sm" name="secretKey" label="Secret Key" />
-                            <x-adminlte-input-switch name="syncron_antrian" wire:model="syncron_antrian"
-                                wire:change="syncAntrian" label="Syncron Antrian BPJS" />
-                        </form>
-                        <x-adminlte-button label="Simpan" wire:click="save"
-                            wire:confirm="Apakah anda ingin menyimpan data ?" form="formUpdate" theme="warning"
+                @if ($activeTab === 'bridging')
+                    <form wire:submit="save">
+                        <x-adminlte-input wire:model="nama" fgroup-class="row" label-class="text-left col-3"
+                            igroup-class="col-9" igroup-size="sm" name="nama" label="Nama Faskes" />
+                        <x-adminlte-input wire:model="kode" fgroup-class="row" label-class="text-left col-3"
+                            igroup-class="col-9" igroup-size="sm" name="kode" label="Cons ID / Kode Faskes" />
+                        <x-adminlte-input wire:model="baseUrl" fgroup-class="row" label-class="text-left col-3"
+                            igroup-class="col-9" igroup-size="sm" name="baseUrl" label="Base Url"
+                            placeholder="https://apijkn.bpjs-kesehatan.go.id/antreanrs/" />
+                        <x-adminlte-input wire:model="authUrl" fgroup-class="row" label-class="text-left col-3"
+                            igroup-class="col-9" igroup-size="sm" name="authUrl" label="Auth Url (Opsional)" />
+                        <x-adminlte-input wire:model="userKey" fgroup-class="row" label-class="text-left col-3"
+                            igroup-class="col-9" igroup-size="sm" name="userKey" label="User Key" />
+                        <x-adminlte-input wire:model="secretKey" fgroup-class="row" label-class="text-left col-3"
+                            igroup-class="col-9" igroup-size="sm" name="secretKey" label="Secret Key" />
+                        <x-adminlte-input-switch name="syncron_antrian" wire:model="syncron_antrian"
+                            wire:change="syncAntrian" label="Syncron Antrian BPJS" />
+
+                        <x-adminlte-button type="submit" label="Simpan" wire:loading.attr="disabled" wire:target="save"
+                            wire:confirm="Apakah anda ingin menyimpan pengaturan Antrian BPJS?" theme="warning"
                             icon="fas fa-save" />
+                    </form>
+                @else
+                    <div class="mb-3">
+                        <p class="text-muted mb-2">
+                            Uji koneksi ke server Antrian / Antrean RS BPJS menggunakan konfigurasi yang tersimpan (endpoint Referensi Poliklinik).
+                        </p>
+                        <x-adminlte-button wire:click="testKoneksi" wire:loading.attr="disabled" wire:target="testKoneksi"
+                            theme="primary" icon="fas fa-sync-alt" label="Uji Koneksi Sekarang" />
                     </div>
-                    <div class="tab-pane fade" id="tabs-kepegawaian">
-                        Mauris tincidunt mi at erat gravida, eget tristique urna bibendum. Mauris pharetra purus ut
-                        ligula tempor, et vulputate metus facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing
-                        elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae;
-                        Maecenas sollicitudin, nisi a luctus interdum, nisl ligula placerat mi, quis posuere purus
-                        ligula eu lectus. Donec nunc tellus, elementum sit amet ultricies at, posuere nec nunc. Nunc
-                        euismod pellentesque diam.
+
+                    <div wire:loading wire:target="testKoneksi" class="mb-2">
+                        @include('components.placeholder.placeholder-text')
                     </div>
-                    <div class="tab-pane fade" id="tabs-identitas">
-                        Pellentesque vestibulum commodo nibh nec blandit. Maecenas neque magna, iaculis tempus turpis
-                        ac, ornare sodales tellus. Mauris eget blandit dolor. Quisque tincidunt venenatis vulputate.
-                        Morbi euismod molestie tristique. Vestibulum consectetur dolor a vestibulum pharetra. Donec
-                        interdum placerat urna nec pharetra. Etiam eget dapibus orci, eget aliquet urna. Nunc at
-                        consequat diam. Nunc et felis ut nisl commodo dignissim. In hac habitasse platea dictumst.
-                        Praesent imperdiet accumsan ex sit amet facilisis.
-                    </div>
-                    <div class="tab-pane fade" id="tabs-dokumen">
-                        Morbi turpis dolor, vulputate vitae felis non, tincidunt congue mauris. Phasellus volutpat augue
-                        id mi placerat mollis. Vivamus faucibus eu massa eget condimentum. Fusce nec hendrerit sem, ac
-                        tristique nulla. Integer vestibulum orci odio. Cras nec augue ipsum. Suspendisse ut velit
-                        condimentum, mattis urna a, malesuada nunc. Curabitur eleifend facilisis velit finibus
-                        tristique. Nam vulputate, eros non luctus efficitur, ipsum odio volutpat massa, sit amet
-                        sollicitudin est libero sed ipsum. Nulla lacinia, ex vitae gravida fermentum, lectus ipsum
-                        gravida arcu, id fermentum metus arcu vel metus. Curabitur eget sem eu risus tincidunt eleifend
-                        ac ornare magna.
-                    </div>
-                </div>
+
+                    @if ($testResult)
+                        <div class="alert alert-{{ $testResult['ok'] ? 'success' : 'danger' }} mb-0">
+                            <h6 class="mb-1">
+                                <i class="fas fa-{{ $testResult['ok'] ? 'check-circle' : 'exclamation-triangle' }}"></i>
+                                Status: {{ $testResult['ok'] ? 'Terhubung' : 'Gagal Terhubung' }} (Code: {{ $testResult['code'] }})
+                            </h6>
+                            <div>Pesan: {{ $testResult['message'] }}</div>
+                            <small class="d-block mt-1">
+                                Latency: {{ $testResult['latency_ms'] }} ms | Diperiksa pada: {{ $testResult['checked_at'] }}
+                            </small>
+                        </div>
+                    @endif
+                @endif
             </div>
         </div>
     </div>
