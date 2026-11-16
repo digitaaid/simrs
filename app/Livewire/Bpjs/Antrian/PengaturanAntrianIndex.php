@@ -11,7 +11,7 @@ class PengaturanAntrianIndex extends Component
 {
     public $pengaturan;
     public $id, $nama, $kode, $baseUrl, $authUrl, $userKey, $secretKey;
-    public $syncron_antrian = false; // Tambahkan ini
+    public $syncron_antrian = false;
 
     public function syncAntrian()
     {
@@ -23,18 +23,25 @@ class PengaturanAntrianIndex extends Component
         }
         flash('Status syncron antrian diubah!', 'success');
     }
+
     public function render()
     {
         return view('livewire.bpjs.antrian.pengaturan-antrian-index')
             ->title('Pengaturan Antrian BPJS');
     }
+
     public function save()
     {
+        $this->validate([
+            'nama' => 'required',
+            'kode' => 'required',
+            'baseUrl' => 'required|url',
+            'userKey' => 'required',
+            'secretKey' => 'required',
+        ]);
+
         $user = Auth::user();
-        $pengaturan = PengaturanAntrian::first();
-        if (!$pengaturan) {
-            $pengaturan = new PengaturanAntrian();
-        }
+        $pengaturan = PengaturanAntrian::first() ?? new PengaturanAntrian();
         $pengaturan->nama = $this->nama;
         $pengaturan->kode = $this->kode;
         $pengaturan->baseUrl = $this->baseUrl;
@@ -42,13 +49,15 @@ class PengaturanAntrianIndex extends Component
         $pengaturan->userKey = $this->userKey;
         $pengaturan->secretKey = $this->secretKey;
         $pengaturan->save();
+
         ActivityLog::create([
             'user_id' => $user->id,
-            'activity' => 'Update Pengaturan Vclaim',
-            'description' => 'User ' . $user->name . ' telah memperbaharui pengaturan vclaim',
+            'activity' => 'Update Pengaturan Antrian BPJS',
+            'description' => 'User ' . $user->name . ' telah memperbaharui pengaturan Antrian BPJS',
         ]);
         flash('Pengaturan Antrian updated successfully!', 'success');
     }
+
     public function mount()
     {
         $pengaturan = PengaturanAntrian::first();
@@ -60,7 +69,7 @@ class PengaturanAntrianIndex extends Component
             $this->authUrl = $pengaturan->authUrl;
             $this->userKey = $pengaturan->userKey;
             $this->secretKey = $pengaturan->secretKey;
-            $this->syncron_antrian = $pengaturan->syncron_antrian ?? false; // Ambil dari DB jika ada
+            $this->syncron_antrian = $pengaturan->syncron_antrian ?? false;
         }
     }
 }

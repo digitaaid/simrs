@@ -121,14 +121,13 @@ class AntrianController extends ApiController
     }
     public function signature()
     {
-        $cons_id =  $this->api()->user_id;
+        $cons_id = $this->api()->user_id;
         $secretKey = $this->api()->secret_key;
         $userkey = $this->api()->user_key;
-        date_default_timezone_set('UTC');
-        $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
+        $tStamp = strval(time());
         $signature = hash_hmac('sha256', $cons_id . "&" . $tStamp, $secretKey, true);
         $encodedSignature = base64_encode($signature);
-        $data['user_key'] =  $userkey;
+        $data['user_key'] = $userkey;
         $data['x-cons-id'] = $cons_id;
         $data['x-timestamp'] = $tStamp;
         $data['x-signature'] = $encodedSignature;
@@ -146,39 +145,51 @@ class AntrianController extends ApiController
     }
     public function response_decrypt($response, $signature)
     {
-        $code = json_decode($response->body())->metadata->code;
-        $message = json_decode($response->body())->metadata->message;
-        if ($code == 200 || $code == 1) {
-            $response = json_decode($response->body())->response ?? null;
-            $decrypt = $this->stringDecrypt($signature['decrypt_key'], $response);
-            $data = json_decode($decrypt);
-            if ($code == 1)
-                $code = 200;
-            return $this->sendResponse($data, $code);
-        } else {
-            $response = json_decode($response);
-            return json_decode(json_encode($response));
+        $decoded = json_decode($response->body());
+        if (!$decoded || !isset($decoded->metadata)) {
+            return $this->sendError('Respons server BPJS tidak valid atau gagal terhubung (HTTP ' . $response->status() . ').', 500);
         }
+        $code = $decoded->metadata->code ?? 500;
+        if ($code == 200 || $code == 1) {
+            $encrypted = $decoded->response ?? null;
+            $data = $encrypted ? json_decode($this->stringDecrypt($signature['decrypt_key'], $encrypted)) : null;
+            if ($code == 1) {
+                $code = 200;
+            }
+            return $this->sendResponse($data, $code);
+        }
+        return $decoded;
     }
     public function response_no_decrypt($response)
     {
-        $response = json_decode($response);
-        return json_decode(json_encode($response));
+        $decoded = json_decode($response->body());
+        if (!$decoded || !isset($decoded->metadata)) {
+            return $this->sendError('Respons server BPJS tidak valid atau gagal terhubung (HTTP ' . $response->status() . ').', 500);
+        }
+        return $decoded;
     }
     // API BPJS
     public function ref_poli()
     {
-        $url = $this->api()->base_url . "ref/poli";
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "ref/poli";
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function ref_dokter()
     {
-        $url = $this->api()->base_url . "ref/dokter";
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "ref/dokter";
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function ref_jadwal_dokter(Request $request)
     {
@@ -192,7 +203,7 @@ class AntrianController extends ApiController
             }
             $url = $this->api()->base_url . "jadwaldokter/kodepoli/" . $request->kodepoli . "/tanggal/" . $request->tanggal;
             $signature = $this->signature();
-            $response = Http::withHeaders($signature)->get($url);
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
             return $this->response_decrypt($response, $signature);
         } catch (\Throwable $th) {
             return $this->sendError($th->getMessage(), 500);
@@ -200,10 +211,14 @@ class AntrianController extends ApiController
     }
     public function ref_poli_fingerprint()
     {
-        $url = $this->api()->base_url . "ref/poli/fp";
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "ref/poli/fp";
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function update_jadwal_dokter(Request $request)
     {
@@ -235,12 +250,16 @@ class AntrianController extends ApiController
             "noidentitas" =>  "required",
         ]);
         if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(),  400);
+            return $this->sendError($validator->errors()->first(), 400);
         }
-        $url = $this->api()->base_url . "ref/pasien/fp/identitas/" . $request->identitas . "/noidentitas/" . $request->noidentitas;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "ref/pasien/fp/identitas/" . $request->identitas . "/noidentitas/" . $request->noidentitas;
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function tambah_antrean(Request $request)
     {
@@ -386,15 +405,19 @@ class AntrianController extends ApiController
         if ($validator->fails()) {
             return $this->sendError($validator->errors()->first(), 400);
         }
-        $url = $this->api()->base_url . "antrean/getlisttask";
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->post(
-            $url,
-            [
-                "kodebooking" => $request->kodebooking,
-            ]
-        );
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "antrean/getlisttask";
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->post(
+                $url,
+                [
+                    "kodebooking" => $request->kodebooking,
+                ]
+            );
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function dashboard_tanggal(Request $request)
     {
@@ -405,10 +428,14 @@ class AntrianController extends ApiController
         if ($validator->fails()) {
             return $this->sendError($validator->errors()->first(), 400);
         }
-        $url = $this->api()->base_url . "dashboard/waktutunggu/tanggal/" . $request->tanggal . "/waktu/" . $request->waktu;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_no_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "dashboard/waktutunggu/tanggal/" . $request->tanggal . "/waktu/" . $request->waktu;
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_no_decrypt($response);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function dashboard_bulan(Request $request)
     {
@@ -420,10 +447,14 @@ class AntrianController extends ApiController
         if ($validator->fails()) {
             return $this->sendError($validator->errors()->first(), 400);
         }
-        $url = $this->api()->base_url . "dashboard/waktutunggu/bulan/" . $request->bulan . "/tahun/" . $request->tahun . "/waktu/" . $request->waktu;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_no_decrypt($response);
+        try {
+            $url = $this->api()->base_url . "dashboard/waktutunggu/bulan/" . $request->bulan . "/tahun/" . $request->tahun . "/waktu/" . $request->waktu;
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_no_decrypt($response);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function antrian_tanggal(Request $request)
     {
@@ -431,12 +462,16 @@ class AntrianController extends ApiController
             "tanggal" =>  "required|date",
         ]);
         if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(),  201);
+            return $this->sendError($validator->errors()->first(), 400);
         }
-        $url = $this->api()->base_url . "antrean/pendaftaran/tanggal/" . $request->tanggal;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "antrean/pendaftaran/tanggal/" . $request->tanggal;
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function antrian_kodebooking(Request $request)
     {
@@ -444,19 +479,27 @@ class AntrianController extends ApiController
             "kodebooking" =>  "required",
         ]);
         if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(),  201);
+            return $this->sendError($validator->errors()->first(), 400);
         }
-        $url = $this->api()->base_url . "antrean/pendaftaran/kodebooking/" . $request->kodebooking;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "antrean/pendaftaran/kodebooking/" . $request->kodebooking;
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function antrian_belum_dilayani(Request $request)
     {
-        $url = $this->api()->base_url . "antrean/pendaftaran/aktif";
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "antrean/pendaftaran/aktif";
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function antrian_poliklinik(Request $request)
     {
@@ -467,12 +510,16 @@ class AntrianController extends ApiController
             "jampraktek" =>  "required",
         ]);
         if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(),  201);
+            return $this->sendError($validator->errors()->first(), 400);
         }
-        $url = $this->api()->base_url . "antrean/pendaftaran/kodepoli/" . $request->kodepoli . "/kodedokter/" . $request->kodedokter . "/hari/" . $request->hari . "/jampraktek/" . $request->jampraktek;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "antrean/pendaftaran/kodepoli/" . $request->kodepoli . "/kodedokter/" . $request->kodedokter . "/hari/" . $request->hari . "/jampraktek/" . $request->jampraktek;
+            $signature = $this->signature();
+            $response = Http::timeout(15)->withHeaders($signature)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     // WS BPJS
     public function token(Request $request)
@@ -659,16 +706,16 @@ class AntrianController extends ApiController
             'activity' => 'Ambil Antrian BPJS',
             'description' =>  'Berhasil ambil antrian atas nama pasien ' . $antrian->nama . ' dengan kodebooking ' . $antrian->kodebooking . ' untuk tanggal ' . $antrian->tanggalperiksa . ' dan nomorantrean ' . $antrian->nomorantrean,
         ]);
-        try {
-            $wa = new WhatsappController();
-            $request['message'] = "Antrian berhasil melalui *" . $antrian->method . "*\nNama : *" . $antrian->nama . "* \nNo HP : " . $antrian->nohp . "\nNo BPJS : " . $antrian->nomorkartu . "\nKodebooking : " . $antrian->kodebooking . "\nNomor Antrian : " . $antrian->nomorantrean . "\nTanggal : " . $antrian->tanggalperiksa . "\nDokter : " . $antrian->namadokter . "\nJam Praktek : " . $antrian->jampraktek;
-            $request['number'] = $antrian->nohp;
-            $wa->send_message($request);
-            $request['number'] = "120363344588087064@g.us";
-            $wa->send_message_group($request);
-        } catch (\Throwable $th) {
-            //throw $th;
-        }
+        // try {
+        //     $wa = new WhatsappController();
+        //     $request['message'] = "Antrian berhasil melalui *" . $antrian->method . "*\nNama : *" . $antrian->nama . "* \nNo HP : " . $antrian->nohp . "\nNo BPJS : " . $antrian->nomorkartu . "\nKodebooking : " . $antrian->kodebooking . "\nNomor Antrian : " . $antrian->nomorantrean . "\nTanggal : " . $antrian->tanggalperiksa . "\nDokter : " . $antrian->namadokter . "\nJam Praktek : " . $antrian->jampraktek;
+        //     $request['number'] = $antrian->nohp;
+        //     $wa->send_message($request);
+        //     $request['number'] = "120363344588087064@g.us";
+        //     $wa->send_message_group($request);
+        // } catch (\Throwable $th) {
+        //     //throw $th;
+        // }
         $data = [
             'nomorantrean' => $request->nomorantrean,
             'angkaantrean' => $request->angkaantrean,
@@ -767,16 +814,16 @@ class AntrianController extends ApiController
             'activity' => 'Ambil Antrian BPJS',
             'description' =>  'Berhasil ambil antrian atas nama pasien ' . $antrian->nama . ' dengan kodebooking ' . $antrian->kodebooking . ' untuk tanggal ' . $antrian->tanggalperiksa . ' dan nomorantrean ' . $antrian->nomorantrean,
         ]);
-        try {
-            $wa = new WhatsappController();
-            $request['message'] = "Antrian berhasil melalui *" . $antrian->method . "*\nNama : *" . $antrian->nama . "* \nNo HP : " . $antrian->nohp . "\nNo BPJS : " . $antrian->nomorkartu . "\nKodebooking : " . $antrian->kodebooking . "\nNomor Antrian : " . $antrian->nomorantrean . "\nTanggal : " . $antrian->tanggalperiksa . "\nDokter : " . $antrian->namadokter . "\nJam Praktek : " . $antrian->jampraktek;
-            $request['number'] = $antrian->nohp;
-            $wa->send_message($request);
-            $request['number'] = "120363344588087064@g.us";
-            $wa->send_message_group($request);
-        } catch (\Throwable $th) {
-            //throw $th;
-        }
+        // try {
+        //     $wa = new WhatsappController();
+        //     $request['message'] = "Antrian berhasil melalui *" . $antrian->method . "*\nNama : *" . $antrian->nama . "* \nNo HP : " . $antrian->nohp . "\nNo BPJS : " . $antrian->nomorkartu . "\nKodebooking : " . $antrian->kodebooking . "\nNomor Antrian : " . $antrian->nomorantrean . "\nTanggal : " . $antrian->tanggalperiksa . "\nDokter : " . $antrian->namadokter . "\nJam Praktek : " . $antrian->jampraktek;
+        //     $request['number'] = $antrian->nohp;
+        //     $wa->send_message($request);
+        //     $request['number'] = "120363344588087064@g.us";
+        //     $wa->send_message_group($request);
+        // } catch (\Throwable $th) {
+        //     //throw $th;
+        // }
         $data = [
             'nomorantrean' => $request->nomorantrean,
             'angkaantrean' => $request->angkaantrean,
@@ -860,16 +907,16 @@ class AntrianController extends ApiController
                     'activity' => 'Batal Antrian BPJS',
                     'description' =>  'Berhasil batal antrian atas nama pasien ' . $antrian->nama . ' dengan kodebooking ' . $antrian->kodebooking . ' untuk tanggal ' . $antrian->tanggalperiksa . ' dan nomorantrean ' . $antrian->nomorantrean . ' dengan keterangan ' . $request->keterangan,
                 ]);
-                try {
-                    $wa = new WhatsappController();
-                    $request['number'] = $antrian->nohp;
-                    $request['message'] = "Antrian atas nama pasien " . $antrian->nama . " dengan kode booking " . $antrian->kodebooking . " telah dibatalkan dengan keterangan " . $request->keterangan . ". Terimakasih.";
-                    $wa->send_message($request);
-                    $request['number'] = "120363344588087064@g.us";
-                    $wa->send_message_group($request);
-                } catch (\Throwable $th) {
-                    //throw $th;
-                }
+                // try {
+                //     $wa = new WhatsappController();
+                //     $request['number'] = $antrian->nohp;
+                //     $request['message'] = "Antrian atas nama pasien " . $antrian->nama . " dengan kode booking " . $antrian->kodebooking . " telah dibatalkan dengan keterangan " . $request->keterangan . ". Terimakasih.";
+                //     $wa->send_message($request);
+                //     $request['number'] = "120363344588087064@g.us";
+                //     $wa->send_message_group($request);
+                // } catch (\Throwable $th) {
+                //     //throw $th;
+                // }
             }
             return $this->sendError($response->metadata->message, 200);
         } else {

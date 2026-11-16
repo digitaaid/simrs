@@ -10,22 +10,47 @@ class AntreanDokter extends Component
 {
     public $antrians = [];
     public $kodepoli, $kodedokter, $hari, $jampraktek;
-    public function render()
+
+    public function mount()
     {
+        $this->kodepoli = request('kodepoli');
+        $this->kodedokter = request('kodedokter');
+        $this->hari = request('hari');
+        $this->jampraktek = request('jampraktek');
+
+        if ($this->kodepoli && $this->kodedokter && $this->hari && $this->jampraktek) {
+            $this->cari();
+        }
+    }
+
+    public function cari()
+    {
+        $this->validate([
+            'kodepoli' => 'required',
+            'kodedokter' => 'required',
+            'hari' => 'required',
+            'jampraktek' => 'required',
+        ]);
+
         $api = new AntrianController();
         $request = new Request([
-            'kodepoli' => request('kodepoli'),
-            'kodedokter' => request('kodedokter'),
-            'hari' => request('hari'),
-            'jampraktek' => request('jampraktek'),
+            'kodepoli' => $this->kodepoli,
+            'kodedokter' => $this->kodedokter,
+            'hari' => $this->hari,
+            'jampraktek' => $this->jampraktek,
         ]);
-        $res  = $api->antrian_poliklinik($request);
-        if ($res->metadata->code == 200) {
-            $this->antrians = $res->response;
-            flash($res->metadata->message, 'success');
+        $this->antrians = [];
+        $res = $api->antrian_poliklinik($request);
+        if (($res->metadata->code ?? null) == 200) {
+            $this->antrians = $res->response ?? [];
+            flash($res->metadata->message ?? 'Data antrean ditemukan.', 'success');
         } else {
-            flash($res->metadata->message, 'danger');
+            flash($res->metadata->message ?? 'Antrean dokter tidak ditemukan.', 'danger');
         }
+    }
+
+    public function render()
+    {
         return view('livewire.bpjs.antrian.antrean-dokter')->title('Antrean Dokter Poliklinik');
     }
 }

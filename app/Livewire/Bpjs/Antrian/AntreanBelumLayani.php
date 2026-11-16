@@ -8,7 +8,7 @@ use Livewire\Component;
 
 class AntreanBelumLayani extends Component
 {
-    public $antrians = [], $taskid = [], $antrian = [];
+    public $antrians = [], $taskid = [], $antrian = null;
     public $formAntrian = false;
 
     public function lihat($kodebooking)
@@ -16,36 +16,49 @@ class AntreanBelumLayani extends Component
         $request = new Request([
             'kodebooking' => $kodebooking,
         ]);
+        $this->antrian = null;
+        $this->taskid = [];
         $this->formAntrian = true;
         $api = new AntrianController();
-        $res  = $api->antrian_kodebooking($request);
-        if ($res->metadata->code == 200) {
+
+        $res = $api->antrian_kodebooking($request);
+        if (($res->metadata->code ?? null) == 200 && !empty($res->response)) {
             $this->antrian = $res->response[0];
         } else {
-            return flash($res->metadata->message, 'danger');
+            flash($res->metadata->message ?? 'Detail antrian tidak ditemukan.', 'danger');
+            return;
         }
-        $res  = $api->taskid_antrean($request);
-        if ($res->metadata->code == 200) {
-            $this->taskid = $res->response;
+
+        $resTask = $api->taskid_antrean($request);
+        if (($resTask->metadata->code ?? null) == 200) {
+            $this->taskid = $resTask->response ?? [];
         } else {
-            return flash($res->metadata->message, 'danger');
+            flash($resTask->metadata->message ?? 'Task ID tidak ditemukan.', 'danger');
         }
     }
+
     public function form()
     {
-        $this->formAntrian = $this->formAntrian ? false : true;
+        $this->formAntrian = !$this->formAntrian;
     }
-    public function mount()
+
+    public function loadData()
     {
         $api = new AntrianController();
-        $request = new Request();
-        $res  = $api->antrian_belum_dilayani($request);
-        if ($res->metadata->code == 200) {
-            $this->antrians = $res->response;
+        $res = $api->antrian_belum_dilayani(new Request());
+        if (($res->metadata->code ?? null) == 200) {
+            $this->antrians = $res->response ?? [];
         } else {
-            flash($res->metadata->message, 'danger');
+            $this->antrians = [];
+            flash($res->metadata->message ?? 'Gagal memuat antrean belum dilayani.', 'danger');
         }
     }
+
+    public function mount()
+    {
+        $this->loadData();
+    }
+
     public function render()
     {
         return view('livewire.bpjs.antrian.antrean-belum-layani')->title('Antrean Belum Layani');

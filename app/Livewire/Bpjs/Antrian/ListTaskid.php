@@ -9,6 +9,7 @@ use Livewire\Component;
 class ListTaskid extends Component
 {
     public $kodebooking, $taskid = [];
+
     public function cari()
     {
         $this->validate([
@@ -19,13 +20,14 @@ class ListTaskid extends Component
         ]);
         $this->taskid = [];
         $api = new AntrianController();
-        $res  = $api->taskid_antrean($request);
-        if ($res->metadata->code == 200) {
-            $this->taskid = $res->response;
+        $res = $api->taskid_antrean($request);
+        if (($res->metadata->code ?? null) == 200) {
+            $this->taskid = $res->response ?? [];
         } else {
-            flash($res->metadata->message, 'danger');
+            flash($res->metadata->message ?? 'Data Task ID tidak ditemukan.', 'danger');
         }
     }
+
     public function render()
     {
         return view('livewire.bpjs.antrian.list-taskid')->title('List Taskid');
