@@ -30,6 +30,8 @@ class LoginController extends Controller
      * @var string
      */
     protected $redirectTo = '/home';
+    protected $maxAttempts = 3;
+    protected $decayMinutes = 1;
 
     /**
      * Create a new controller instance.
@@ -39,7 +41,6 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
-        $this->middleware('throttle:5,1')->only('login');
     }
 
     public function login(Request $request)
@@ -53,6 +54,11 @@ class LoginController extends Controller
             'captcha.required' => 'Harap masukkan kode CAPTCHA.',
             'captcha.captcha' => 'Kode CAPTCHA tidak valid atau salah.',
         ]);
+
+        if (method_exists($this, 'hasTooManyLoginAttempts') && $this->hasTooManyLoginAttempts($request)) {
+            $this->fireLockoutEvent($request);
+            return $this->sendLockoutResponse($request);
+        }
 
         $ip = $request->ip();
         $agent = new Agent();
@@ -71,6 +77,7 @@ class LoginController extends Controller
         ], (bool) ($credentials['remember'] ?? false));
 
         if ($attempted) {
+            $this->clearLoginAttempts($request);
             $request->session()->regenerate();
 
             // Log aktivitas login berhasil
@@ -98,6 +105,12 @@ class LoginController extends Controller
             'browser' => $browser . ' ' . $browser_version,
             'platform' => $platform . ' ' . $platform_version,
         ]);
+
+        $this->incrementLoginAttempts($request);
+        if ($this->hasTooManyLoginAttempts($request)) {
+            $this->fireLockoutEvent($request);
+            return $this->sendLockoutResponse($request);
+        }
 
         return back()->withErrors([
             'email' => 'Username/Email atau password salah.',
