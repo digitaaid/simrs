@@ -1,200 +1,153 @@
 <div class="row">
-    @if (flash()->message)
-        <div class="col-md-12">
-            <x-adminlte-alert theme="{{ flash()->class }}" title="{{ flash()->class }} !" dismissable>
-                {{ flash()->message }}
-            </x-adminlte-alert>
-        </div>
-    @endif
+    <x-flash-message />
     <div class="col-md-12">
-        <x-adminlte-card title="List Taskid" theme="secondary">
+        <x-adminlte-card title="Pencarian Data Peserta BPJS" theme="secondary">
             <div class="row">
                 <div class="col-md-5">
                     <x-adminlte-input wire:model="tanggal" type="date" name="tanggal" fgroup-class="row"
-                        label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" label="Tanggal">
-                    </x-adminlte-input>
-                    <x-adminlte-input wire:model='nik' name="nik" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" label="nik" igroup-size="sm">
+                        label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" label="Tanggal SEP" />
+                    <x-adminlte-input wire:model="nik" wire:keydown.enter="cariNIK" name="nik" fgroup-class="row"
+                        label-class="text-left col-4" igroup-class="col-8" label="NIK" igroup-size="sm"
+                        placeholder="16 digit NIK">
                         <x-slot name="appendSlot">
-                            <x-adminlte-button wire:click='cariNIK' theme="primary" label="Cari" />
+                            <x-adminlte-button wire:click="cariNIK" wire:loading.attr="disabled"
+                                wire:target="cariNIK,cariNomorKartu" theme="primary" label="Cari" />
                         </x-slot>
                     </x-adminlte-input>
-                    <x-adminlte-input wire:model='nomorkartu' name="nomorkartu" fgroup-class="row"
-                        label-class="text-left col-4" igroup-class="col-8" label="nomorkartu" igroup-size="sm">
+                    <x-adminlte-input wire:model="nomorkartu" wire:keydown.enter="cariNomorKartu" name="nomorkartu"
+                        fgroup-class="row" label-class="text-left col-4" igroup-class="col-8" label="No Kartu"
+                        igroup-size="sm" placeholder="13 digit Nomor Kartu BPJS">
                         <x-slot name="appendSlot">
-                            <x-adminlte-button wire:click='cariNomorKartu' theme="primary" label="Cari" />
+                            <x-adminlte-button wire:click="cariNomorKartu" wire:loading.attr="disabled"
+                                wire:target="cariNIK,cariNomorKartu" theme="primary" label="Cari" />
                         </x-slot>
                     </x-adminlte-input>
                 </div>
                 <div class="col-md-7">
-                    <div wire:loading class="col-md-12">
-                        <div class="row">
-                            <p class="card-text placeholder-glow col-6"></p>
-                            <p class="card-text placeholder-glow col-7"></p>
-                            <p class="card-text placeholder-glow col-4"></p>
-                            <p class="card-text placeholder-glow col-4"></p>
-                            <p class="card-text placeholder-glow col-6"></p>
-                            <p class="card-text placeholder-glow col-8"></p>
-                            <br>
-                        </div>
-                        <style>
-                            .placeholder {
-                                display: inline-block;
-                                width: 100%;
-                                height: 1em;
-                                background-color: #e9ecef;
-                                border-radius: 0.2rem;
-                            }
-
-                            .placeholder-glow::before {
-                                content: "\00a0";
-                                display: inline-block;
-                                width: 100%;
-                                height: 100%;
-                                background-color: #e9ecef;
-                                border-radius: inherit;
-                                animation: glow 1.5s infinite linear;
-                            }
-
-                            @keyframes glow {
-                                0% {
-                                    opacity: 1;
-                                }
-
-                                50% {
-                                    opacity: 0.4;
-                                }
-
-                                100% {
-                                    opacity: 1;
-                                }
-                            }
-                        </style>
+                    <div wire:loading wire:target="cariNIK,cariNomorKartu" class="col-md-12">
+                        @include('components.placeholder.placeholder-text')
                     </div>
-                    <div wire:loading.remove>
+                    <div wire:loading.remove wire:target="cariNIK,cariNomorKartu">
                         @if ($peserta)
+                            @php
+                                $statusKet = data_get($peserta, 'statusPeserta.keterangan', '-');
+                                $statusKode = data_get($peserta, 'statusPeserta.kode');
+                            @endphp
                             <table class="table table-sm table-hover table-bordered">
                                 <tr>
-                                    <td>No Kartu</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->noKartu }}</td>
+                                    <td width="35%">No Kartu</td>
+                                    <td width="5%">:</td>
+                                    <td>{{ data_get($peserta, 'noKartu', '-') }}</td>
                                 </tr>
                                 <tr>
-                                    <td>nik</td>
+                                    <td>NIK</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->nik }}</td>
+                                    <td>{{ data_get($peserta, 'nik', '-') }}</td>
                                 </tr>
                                 <tr>
                                     <td>Nama</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->nama }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Pisa</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->pisa }}</td>
-                                </tr>
-                                <tr>
-                                    <td>No MR</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->mr->noMR }}</td>
-                                </tr>
-                                <tr>
-                                    <td>No Telepon</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->mr->noTelepon }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Tanggal Lahir</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->tglLahir }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Tanggal Cetak Kartu</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->tglCetakKartu }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Tanggal TAT</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->tglTAT }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Tanggal TMT</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->tglTMT }}</td>
+                                    <td><strong>{{ data_get($peserta, 'nama', '-') }}</strong></td>
                                 </tr>
                                 <tr>
                                     <td>Status Peserta</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->statusPeserta->keterangan }}</td>
+                                    <td>
+                                        <span class="badge badge-{{ $statusKode == '0' ? 'success' : 'danger' }}">
+                                            {{ $statusKet }}
+                                        </span>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td>Provinsi Umum</td>
+                                    <td>Jenis Kelamin / PISA</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->provUmum->nmProvider }}</td>
+                                    <td>{{ data_get($peserta, 'sex', '-') }} / {{ data_get($peserta, 'pisa', '-') }}</td>
                                 </tr>
                                 <tr>
-                                    <td>Jenis Peserta</td>
+                                    <td>No MR</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->jenisPeserta->keterangan }}</td>
+                                    <td>{{ data_get($peserta, 'mr.noMR', '-') }}</td>
                                 </tr>
                                 <tr>
-                                    <td>Hak Kelas</td>
+                                    <td>No Telepon</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->hakKelas->keterangan }}</td>
+                                    <td>{{ data_get($peserta, 'mr.noTelepon', '-') }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Tanggal Lahir</td>
+                                    <td>:</td>
+                                    <td>{{ data_get($peserta, 'tglLahir', '-') }}</td>
                                 </tr>
                                 <tr>
                                     <td>Umur Sekarang</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->umur->umurSekarang }}</td>
+                                    <td>{{ data_get($peserta, 'umur.umurSekarang', '-') }}</td>
                                 </tr>
                                 <tr>
                                     <td>Umur Saat Pelayanan</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->umur->umurSaatPelayanan }}</td>
+                                    <td>{{ data_get($peserta, 'umur.umurSaatPelayanan', '-') }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Tanggal Cetak Kartu</td>
+                                    <td>:</td>
+                                    <td>{{ data_get($peserta, 'tglCetakKartu', '-') }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Tanggal TMT / TAT</td>
+                                    <td>:</td>
+                                    <td>{{ data_get($peserta, 'tglTMT', '-') }} s/d {{ data_get($peserta, 'tglTAT', '-') }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Faskes Tk. 1 (Prov Umum)</td>
+                                    <td>:</td>
+                                    <td>{{ data_get($peserta, 'provUmum.kdProvider', '-') }} - {{ data_get($peserta, 'provUmum.nmProvider', '-') }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Jenis Peserta</td>
+                                    <td>:</td>
+                                    <td>{{ data_get($peserta, 'jenisPeserta.keterangan', '-') }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Hak Kelas</td>
+                                    <td>:</td>
+                                    <td>{{ data_get($peserta, 'hakKelas.keterangan', '-') }}</td>
                                 </tr>
                                 <tr>
                                     <td>Informasi Dinsos</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->informasi->dinsos }}</td>
+                                    <td>{{ data_get($peserta, 'informasi.dinsos', '-') }}</td>
                                 </tr>
                                 <tr>
                                     <td>Informasi Prolanis PRB</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->informasi->prolanisPRB }}</td>
+                                    <td>{{ data_get($peserta, 'informasi.prolanisPRB', '-') }}</td>
                                 </tr>
                                 <tr>
                                     <td>Informasi No SKTM</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->informasi->noSKTM }}</td>
+                                    <td>{{ data_get($peserta, 'informasi.noSKTM', '-') }}</td>
                                 </tr>
                                 <tr>
                                     <td>Informasi eSEP</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->informasi->eSEP }}</td>
+                                    <td>{{ data_get($peserta, 'informasi.eSEP', '-') }}</td>
                                 </tr>
                                 <tr>
-                                    <td>COB No Asuransi</td>
+                                    <td>COB</td>
                                     <td>:</td>
-                                    <td>{{ $peserta->cob->noAsuransi }}</td>
-                                </tr>
-                                <tr>
-                                    <td>COB Nama Asuransi</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->cob->nmAsuransi }}</td>
-                                </tr>
-                                <tr>
-                                    <td>COB Tanggal TMT</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->cob->tglTMT }}</td>
-                                </tr>
-                                <tr>
-                                    <td>COB Tanggal TAT</td>
-                                    <td>:</td>
-                                    <td>{{ $peserta->cob->tglTAT }}</td>
+                                    <td>
+                                        {{ data_get($peserta, 'cob.nmAsuransi', '-') }}
+                                        @if (data_get($peserta, 'cob.noAsuransi'))
+                                            ({{ data_get($peserta, 'cob.noAsuransi') }}, {{ data_get($peserta, 'cob.tglTMT', '-') }} - {{ data_get($peserta, 'cob.tglTAT', '-') }})
+                                        @endif
+                                    </td>
                                 </tr>
                             </table>
+                        @else
+                            <div class="alert alert-light border text-muted text-center">
+                                Silakan masukkan NIK atau Nomor Kartu BPJS untuk melihat detail kepesertaan.
+                            </div>
                         @endif
                     </div>
                 </div>

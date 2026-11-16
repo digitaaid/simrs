@@ -2,214 +2,301 @@
 
 namespace App\Livewire\Bpjs\Vclaim;
 
-use App\Http\Controllers\VclaimController;
-use Illuminate\Http\Request;
+use App\Livewire\Bpjs\Vclaim\Concerns\InteractsWithVclaim;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 
+#[Title('Surat Kontrol & SPRI')]
 class SuratKontrol extends Component
 {
-    public $formatfilter, $tanggalAwal, $tanggalAkhir;
-    public $nomorkartu, $noSEP, $tglRencanaKontrol, $poliKontrol, $kodeDokter, $noSuratKontrol;
-    public $suratkontrols = [];
-    public $seps = [], $polis = [], $dokters = [];
-    public $openmodalSK = false;
-    public $openmodalSPRI = false;
+    use InteractsWithVclaim;
 
-    public function modalSPRI()
+    public string $formatfilter = '2';
+    public string $tanggalAwal = '';
+    public string $tanggalAkhir = '';
+
+    // Form Surat Kontrol
+    public string $nomorkartu = '';
+    public string $noSEP = '';
+    public string $tglRencanaKontrol = '';
+    public string $poliKontrol = '';
+    public string $kodeDokter = '';
+    public string $noSuratKontrol = '';
+
+    // Form SPRI
+    public string $noSPRI = '';
+    public string $spriNoKartu = '';
+    public string $spriTglRencanaKontrol = '';
+    public string $spriPoliKontrol = '';
+    public string $spriKodeDokter = '';
+
+    public array $suratkontrols = [];
+    public array $seps = [];
+    public array $polis = [];
+    public array $dokters = [];
+
+    public bool $openmodalSK = false;
+    public bool $openmodalSPRI = false;
+
+    public function mount(): void
     {
-        $this->openmodalSPRI = $this->openmodalSPRI ? false : true;
+        $this->tanggalAwal = now()->startOfMonth()->format('Y-m-d');
+        $this->tanggalAkhir = now()->format('Y-m-d');
+        $this->tglRencanaKontrol = now()->format('Y-m-d');
+        $this->spriTglRencanaKontrol = now()->format('Y-m-d');
     }
-    public function modalSK()
+
+    public function modalSK(): void
     {
-        $this->reset(['nomorkartu', 'noSEP', 'tglRencanaKontrol', 'poliKontrol', 'kodeDokter', 'noSuratKontrol']);
-        $this->openmodalSK = $this->openmodalSK ? false : true;
+        if ($this->openmodalSK) {
+            $this->openmodalSK = false;
+            return;
+        }
+        $this->reset(['nomorkartu', 'noSEP', 'poliKontrol', 'kodeDokter', 'noSuratKontrol', 'seps', 'polis', 'dokters']);
+        $this->tglRencanaKontrol = now()->format('Y-m-d');
+        $this->openmodalSPRI = false;
+        $this->openmodalSK = true;
     }
-    public function editSurat($noSurat)
+
+    public function modalSPRI(): void
     {
-        $api = new VclaimController();
-        $request = new Request([
-            'noSuratKontrol' => $noSurat
-        ]);
-        $res = $api->suratkontrol_nomor($request);
-        if ($res->metadata->code == 200) {
-            $this->noSuratKontrol = $res->response->noSuratKontrol;
-            $this->nomorkartu = $res->response->sep->peserta->noKartu;
-            $this->nomorkartu = $res->response->sep->peserta->noKartu;
-            $this->noSEP = $res->response->sep->noSep;
-            $this->tglRencanaKontrol = $res->response->tglRencanaKontrol;
-            $this->poliKontrol = $res->response->poliTujuan;
-            $this->kodeDokter = $res->response->kodeDokter;
+        if ($this->openmodalSPRI) {
+            $this->openmodalSPRI = false;
+            return;
+        }
+        $this->reset(['noSPRI', 'spriNoKartu', 'spriPoliKontrol', 'spriKodeDokter', 'polis', 'dokters']);
+        $this->spriTglRencanaKontrol = now()->format('Y-m-d');
+        $this->openmodalSK = false;
+        $this->openmodalSPRI = true;
+    }
+
+    public function editSurat(string $noSurat): void
+    {
+        $res = $this->callVclaim('suratkontrol_nomor', ['noSuratKontrol' => $noSurat]);
+        if (data_get($res, 'metadata.code') != 200) {
+            return;
+        }
+
+        $data = data_get($res, 'response');
+        $jnsKontrol = (string) data_get($data, 'jnsKontrol', '2');
+
+        if ($jnsKontrol === '1') {
+            $this->noSPRI = (string) data_get($data, 'noSuratKontrol', '');
+            $this->spriNoKartu = (string) data_get($data, 'sep.peserta.noKartu', '');
+            $this->spriTglRencanaKontrol = (string) data_get($data, 'tglRencanaKontrol', '');
+            $this->spriPoliKontrol = (string) data_get($data, 'poliTujuan', '');
+            $this->spriKodeDokter = (string) data_get($data, 'kodeDokter', '');
+            $this->openmodalSK = false;
+            $this->openmodalSPRI = true;
+        } else {
+            $this->noSuratKontrol = (string) data_get($data, 'noSuratKontrol', '');
+            $this->nomorkartu = (string) data_get($data, 'sep.peserta.noKartu', '');
+            $this->noSEP = (string) data_get($data, 'sep.noSep', '');
+            $this->tglRencanaKontrol = (string) data_get($data, 'tglRencanaKontrol', '');
+            $this->poliKontrol = (string) data_get($data, 'poliTujuan', '');
+            $this->kodeDokter = (string) data_get($data, 'kodeDokter', '');
+            $this->openmodalSPRI = false;
             $this->openmodalSK = true;
-            flash($res->metadata->message . ' Surat telah dihapus', 'success');
-            return redirect(route('vclaim.suratkontrol_print') . "?noSuratKontrol=" .  $this->noSuratKontrol)->with('new_tab', true);
-        } else {
-            return flash($res->metadata->message, 'danger');
         }
     }
-    public function hapusSurat($noSurat)
+
+    public function hapusSurat(string $noSurat): void
     {
-        $api = new VclaimController();
-        $request = new Request([
-            'user' => auth()->user()->name,
-            'noSuratKontrol' => $noSurat
+        $res = $this->callVclaim('suratkontrol_delete', [
+            'user' => auth()->user()->name ?? 'admin',
+            'noSuratKontrol' => $noSurat,
         ]);
-        $res = $api->suratkontrol_delete($request);
-        if ($res->metadata->code == 200) {
-            $this->dispatch('refreshSuratKontrol');
-            return flash($res->metadata->message . ' Surat telah dihapus', 'success');
-        } else {
-            return flash($res->metadata->message, 'danger');
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $this->suratkontrols = array_values(array_filter(
+                $this->suratkontrols,
+                fn ($item) => ($item['noSuratKontrol'] ?? '') !== $noSurat
+            ));
+            flash(data_get($res, 'metadata.message', 'Berhasil') . ' - Surat telah dihapus', 'success');
         }
     }
-    public function buatSuratKontrol()
+
+    public function buatSuratKontrol(): void
     {
         $this->validate([
-            'nomorkartu' => 'required',
             'noSEP' => 'required',
-            'tglRencanaKontrol' => 'required',
+            'tglRencanaKontrol' => 'required|date',
             'poliKontrol' => 'required',
             'kodeDokter' => 'required',
         ]);
-        $api = new VclaimController();
-        if ($this->noSuratKontrol) {
-            $request = new Request([
+
+        $user = auth()->user()->name ?? 'admin';
+        if ($this->noSuratKontrol !== '') {
+            $res = $this->callVclaim('suratkontrol_update', [
                 'noSuratKontrol' => $this->noSuratKontrol,
-                'user' => auth()->user()->name,
+                'user' => $user,
                 'noSEP' => $this->noSEP,
                 'poliKontrol' => $this->poliKontrol,
                 'tglRencanaKontrol' => $this->tglRencanaKontrol,
                 'kodeDokter' => $this->kodeDokter,
-            ]);
-            $res = $api->suratkontrol_update($request);
-            if ($res->metadata->code == 200) {
-                $this->modalSK();
-                return flash($res->metadata->message, 'success');
-            } else {
-                return flash($res->metadata->message, 'danger');
-            }
+            ], flashSuccess: true);
         } else {
-            $request = new Request([
-                'user' => auth()->user()->name,
+            $res = $this->callVclaim('suratkontrol_insert', [
+                'user' => $user,
                 'noSEP' => $this->noSEP,
                 'poliKontrol' => $this->poliKontrol,
                 'tglRencanaKontrol' => $this->tglRencanaKontrol,
                 'kodeDokter' => $this->kodeDokter,
-            ]);
-            $res = $api->suratkontrol_insert($request);
-            if ($res->metadata->code == 200) {
-                $this->modalSK();
-                return flash($res->metadata->message, 'success');
-            } else {
-                return flash($res->metadata->message, 'danger');
-            }
+            ], flashSuccess: true);
+        }
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $this->openmodalSK = false;
+            $this->cariDataSuratKontrol(silent: true);
         }
     }
-    public function cariDokter()
+
+    public function buatSPRI(): void
     {
         $this->validate([
-            'poliKontrol' => 'required',
-            'tglRencanaKontrol' => 'required',
+            'spriNoKartu' => 'required',
+            'spriTglRencanaKontrol' => 'required|date',
+            'spriPoliKontrol' => 'required',
+            'spriKodeDokter' => 'required',
         ]);
-        $api = new VclaimController();
-        $request = new Request([
-            'kodePoli' => $this->poliKontrol,
-            'tglRencanaKontrol' => $this->tglRencanaKontrol
-        ]);
-        $res = $api->suratkontrol_dokter($request);
-        if ($res->metadata->code == 200) {
-            $this->dokters = [];
-            foreach ($res->response->list as $key => $value) {
-                $this->dokters[] = [
-                    'no' => $key + 1,
-                    'kodeDokter' => $value->kodeDokter,
-                    'namaDokter' => $value->namaDokter,
-                    'jadwalPraktek' => $value->jadwalPraktek,
-                ];
-            }
-            return flash($res->metadata->message, 'success');
+
+        $user = auth()->user()->name ?? 'admin';
+        if ($this->noSPRI !== '') {
+            $res = $this->callVclaim('spri_update', [
+                'noSPRI' => $this->noSPRI,
+                'kodeDokter' => $this->spriKodeDokter,
+                'poliKontrol' => $this->spriPoliKontrol,
+                'tglRencanaKontrol' => $this->spriTglRencanaKontrol,
+                'user' => $user,
+            ], flashSuccess: true);
         } else {
-            return flash($res->metadata->message, 'danger');
+            $res = $this->callVclaim('spri_insert', [
+                'noKartu' => $this->spriNoKartu,
+                'kodeDokter' => $this->spriKodeDokter,
+                'poliKontrol' => $this->spriPoliKontrol,
+                'tglRencanaKontrol' => $this->spriTglRencanaKontrol,
+                'user' => $user,
+            ], flashSuccess: true);
+        }
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $this->openmodalSPRI = false;
+            $this->cariDataSuratKontrol(silent: true);
         }
     }
-    public function cariPoli()
+
+    public function cariSEP(): void
     {
-        $this->validate([
-            'noSEP' => 'required',
-            'tglRencanaKontrol' => 'required',
-        ]);
-        $api = new VclaimController();
-        $request = new Request([
-            'nomor' => $this->noSEP,
-            'jenisKontrol' => 2,
-            'tglRencanaKontrol' => $this->tglRencanaKontrol
-        ]);
-        $res = $api->suratkontrol_poli($request);
-        if ($res->metadata->code == 200) {
-            $this->polis = [];
-            foreach ($res->response->list as $key => $value) {
-                $this->polis[] = [
-                    'no' => $key + 1,
-                    'kodePoli' => $value->kodePoli,
-                    'namaPoli' => $value->namaPoli,
-                    'persentase' => $value->persentase,
-                ];
-            }
-            return flash($res->metadata->message, 'success');
-        } else {
-            return flash($res->metadata->message, 'danger');
-        }
-    }
-    public function cariSEP()
-    {
-        $this->validate([
-            'nomorkartu' => 'required',
-        ]);
-        $api = new VclaimController();
-        $request = new Request([
-            'nomorkartu' => $this->nomorkartu,
+        $this->validate(['nomorkartu' => 'required']);
+        $this->seps = [];
+        $res = $this->callVclaim('monitoring_pelayanan_peserta', [
+            'nomorkartu' => trim($this->nomorkartu),
             'tanggalMulai' => now()->subDays(90)->format('Y-m-d'),
             'tanggalAkhir' => now()->format('Y-m-d'),
-        ]);
-        $res = $api->monitoring_pelayanan_peserta($request);
-        if ($res->metadata->code == 200) {
-            $this->seps = [];
-            foreach ($res->response->histori as $key => $value) {
-                $this->seps[] = [
-                    'no' => $key + 1,
-                    'noSep' => $value->noSep,
-                    'tglSep' => $value->tglSep,
-                    'poli' => $value->poli,
-                    'ppkPelayanan' => $value->ppkPelayanan,
-                ];
-            }
-            return flash($res->metadata->message, 'success');
-        } else {
-            return flash($res->metadata->message, 'danger');
+        ], flashSuccess: true);
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $this->seps = collect(data_get($res, 'response.histori', []))->map(fn ($item, $key) => [
+                'no' => $key + 1,
+                'noSep' => data_get($item, 'noSep', ''),
+                'tglSep' => data_get($item, 'tglSep', ''),
+                'poli' => data_get($item, 'poli', ''),
+                'ppkPelayanan' => data_get($item, 'ppkPelayanan', ''),
+            ])->toArray();
         }
     }
-    public function cariDataSuratKontrol()
+
+    public function cariPoli(int $jenisKontrol = 2): void
+    {
+        if ($jenisKontrol === 1) {
+            $this->validate([
+                'spriNoKartu' => 'required',
+                'spriTglRencanaKontrol' => 'required|date',
+            ]);
+            $nomor = $this->spriNoKartu;
+            $tgl = $this->spriTglRencanaKontrol;
+        } else {
+            $this->validate([
+                'noSEP' => 'required',
+                'tglRencanaKontrol' => 'required|date',
+            ]);
+            $nomor = $this->noSEP;
+            $tgl = $this->tglRencanaKontrol;
+        }
+
+        $this->polis = [];
+        $res = $this->callVclaim('suratkontrol_poli', [
+            'nomor' => $nomor,
+            'jenisKontrol' => $jenisKontrol,
+            'tglRencanaKontrol' => $tgl,
+        ], flashSuccess: true);
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $this->polis = collect(data_get($res, 'response.list', []))->map(fn ($item, $key) => [
+                'no' => $key + 1,
+                'kodePoli' => data_get($item, 'kodePoli', ''),
+                'namaPoli' => data_get($item, 'namaPoli', ''),
+                'persentase' => data_get($item, 'persentase', ''),
+            ])->toArray();
+        }
+    }
+
+    public function cariDokter(int $jenisKontrol = 2): void
+    {
+        if ($jenisKontrol === 1) {
+            $this->validate([
+                'spriPoliKontrol' => 'required',
+                'spriTglRencanaKontrol' => 'required|date',
+            ]);
+            $kodePoli = $this->spriPoliKontrol;
+            $tgl = $this->spriTglRencanaKontrol;
+        } else {
+            $this->validate([
+                'poliKontrol' => 'required',
+                'tglRencanaKontrol' => 'required|date',
+            ]);
+            $kodePoli = $this->poliKontrol;
+            $tgl = $this->tglRencanaKontrol;
+        }
+
+        $this->dokters = [];
+        $res = $this->callVclaim('suratkontrol_dokter', [
+            'kodePoli' => $kodePoli,
+            'tglRencanaKontrol' => $tgl,
+        ], flashSuccess: true);
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $this->dokters = collect(data_get($res, 'response.list', []))->map(fn ($item, $key) => [
+                'no' => $key + 1,
+                'kodeDokter' => data_get($item, 'kodeDokter', ''),
+                'namaDokter' => data_get($item, 'namaDokter', ''),
+                'jadwalPraktek' => data_get($item, 'jadwalPraktek', ''),
+            ])->toArray();
+        }
+    }
+
+    public function cariDataSuratKontrol(bool $silent = false): void
     {
         $this->validate([
-            'formatfilter' => 'required',
-            'tanggalAwal' => 'required',
-            'tanggalAkhir' => 'required',
+            'formatfilter' => 'required|in:1,2',
+            'tanggalAwal' => 'required|date',
+            'tanggalAkhir' => 'required|date|after_or_equal:tanggalAwal',
         ]);
-        $request = new Request([
+
+        $this->suratkontrols = [];
+        $res = $this->callVclaim('suratkontrol_tanggal', [
             'formatfilter' => $this->formatfilter,
             'tglawal' => $this->tanggalAwal,
             'tglakhir' => $this->tanggalAkhir,
-        ]);
-        $api = new VclaimController();
-        $res  = $api->suratkontrol_tanggal($request);
-        if ($res->metadata->code == 200) {
-            $this->suratkontrols = $res->response->list;
-            flash($res->metadata->message, 'success');
-        } else {
-            flash($res->metadata->message, 'danger');
+        ], flashSuccess: !$silent, flashError: !$silent);
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $this->suratkontrols = $this->toArrayList(data_get($res, 'response.list', []));
         }
     }
+
     public function render()
     {
-        return view('livewire.bpjs.vclaim.surat-kontrol')->title('Surat Kontrol');
+        return view('livewire.bpjs.vclaim.surat-kontrol');
     }
 }

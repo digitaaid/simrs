@@ -40,6 +40,7 @@ use App\Livewire\Bpjs\Antrian\RefPoliklinik;
 use App\Livewire\Bpjs\Antrian\RefPoliklinikFingerprint;
 use App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex;
 use App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex;
+use App\Livewire\Bpjs\Vclaim\LembarPengajuanKlaim;
 use App\Livewire\Bpjs\Vclaim\MonitoringDataKlaim;
 use App\Livewire\Bpjs\Vclaim\MonitoringDataKunjungan;
 use App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja;
@@ -268,6 +269,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('bpjs/antrian/antreandokter', AntreanDokter::class)->name('antrian.antreandokter');
     });
     Route::middleware(['can:bpjs-vclaim'])->group(function () {
+        Route::get('lpk', LembarPengajuanKlaim::class)->name('vclaim.lpk');
         Route::get('bpjs/vclaim/pengaturan', PengaturanVclaimIndex::class)->name('pengaturan.vclaim.index');
         Route::get('bpjs/vclaim/monitoring-data-kunjungan', MonitoringDataKunjungan::class)->name('vclaim.monitoring.datakunjungan');
         Route::get('bpjs/vclaim/monitoring-data-klaim', MonitoringDataKlaim::class)->name('vclaim.monitoring.dataklaim');
