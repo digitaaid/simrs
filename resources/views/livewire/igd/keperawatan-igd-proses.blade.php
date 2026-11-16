@@ -8,9 +8,9 @@
                     <a href="#identitas" class="nav-link">
                         <i class="fas fa-user-injured"></i> Identitas Pasien
                     </a>
-                    <a href="#generalconsent" class="nav-link">
+                    {{-- <a href="#generalconsent" class="nav-link">
                         <i class="fas fa-file"></i> General Consent
-                    </a>
+                    </a> --}}
                     <a href="#triaseigd" class="nav-link">
                         <i class="fas fa-ambulance"></i> Triase Gawat Darurat
                     </a>
@@ -59,9 +59,9 @@
         <div id="identitas">
             @livewire('igd.modal-identitas-pasien', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
-        <div id="generalconsent">
+        {{-- <div id="generalconsent">
             @livewire('igd.modal-general-consent', ['lazy' => true, 'kunjungan' => $kunjungan])
-        </div>
+        </div> --}}
         <div id="triaseigd">
             @livewire('igd.modal-triase-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
