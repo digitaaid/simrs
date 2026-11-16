@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Antrian;
 use App\Models\Kunjungan;
 use App\Models\AsesmenIgd;
+use App\Models\AsesmenKeperawatanIgd;
 use App\Models\TriaseIgd;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -155,5 +156,27 @@ class RekamMedisController extends Controller
         ))->setPaper('a4', 'portrait');
 
         return $pdf->stream('Asesmen-Awal-Medis-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_asesmen_keperawatan_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'asesmenkeperawatanigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $asesmen = $kunjungan->asesmenkeperawatanigd;
+        $masalahOptions = AsesmenKeperawatanIgd::masalahKeperawatanOptions();
+        $implementasiOptions = AsesmenKeperawatanIgd::implementasiOptions();
+        $tindakanOptions = AsesmenKeperawatanIgd::tindakanKolaborasiOptions();
+
+        $pdf = Pdf::loadView('print.pdf_asesmen_keperawatan_igd', compact(
+            'kunjungan',
+            'asesmen',
+            'masalahOptions',
+            'implementasiOptions',
+            'tindakanOptions'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Asesmen-Keperawatan-IGD-' . $kunjungan->kode . '.pdf');
     }
 }

@@ -14,6 +14,9 @@
                 <a href="#asesmenigd" class="nav-link">
                     <i class="fas fa-file-medical"></i> Asesmen Awal IGD
                 </a>
+                <a href="#asesmenkeperawatanigd" class="nav-link">
+                    <i class="fas fa-user-nurse"></i> Asesmen Keperawatan IGD
+                </a>
                 <a href="#riwayatobat" class="nav-link">
                     <i class="fas fa-pills"></i> Riwayat Pengunaan Obat
                 </a>

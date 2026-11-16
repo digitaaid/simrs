@@ -16,6 +16,9 @@
         <div id="asesmenigd">
             @livewire('igd.modal-asesmen-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
+        <div id="asesmenkeperawatanigd">
+            @livewire('igd.modal-asesmen-keperawatan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
         <div id="riwayatobat">
             @livewire('igd.modal-riwayat-obat', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>

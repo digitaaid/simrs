@@ -62,34 +62,44 @@
 
     {{-- HALAMAN 1 --}}
     <div class="rm-badge">RM3- IGD</div>
-    <table class="form-table">
+    <table class="table table-sm table-bordered" style="font-size: 8.5px; margin-bottom: 4px;">
         <tr>
-            <td style="width: 50%; vertical-align: middle;">
-                <div style="font-size: 12px; font-weight: bold; color: #0b6e4f;">KLINIK UTAMA KitaSehat</div>
-                <div style="font-size: 8px;">Jl. Merdeka Utara Desa Ciledug Kulon Kec Ciledug</div>
-                <div style="font-size: 8px;">Email : klinikutamakitasehat@gmail.com / 0231 - 8844992</div>
+            <td width="8%" class="text-center" style="vertical-align: middle;">
+                <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 36px;">
             </td>
-            <td style="width: 50%;">
-                <table class="no-border" style="width: 100%;">
+            <td width="47%" style="vertical-align: middle;">
+                <b style="font-size: 10px;">{{ strtoupper(env('APP_NAME_LONG', 'KLINIK UTAMA KITA SEHAT')) }}</b><br>
+                Jl. Raya Merdeka Utama Ciledug Desa Ciledug Kulon,<br>
+                Kec. Ciledug, Kabupaten Cirebon, Jawa Barat 45682<br>
+                www.klinikkitasehat.com - 0812-2087-7566 (Whatsapp)
+            </td>
+            <td width="45%" style="vertical-align: top;">
+                <table class="table-borderless" style="width: 100%; font-size: 8px;">
                     <tr>
-                        <td style="width: 65px;">No. RM</td>
-                        <td>: {{ $kunjungan->norm ?? ($kunjungan->pasien?->norm ?? '-') }}</td>
+                        <td width="18%">No. RM</td>
+                        <td width="3%">:</td>
+                        <td><b>{{ $kunjungan->norm ?? ($kunjungan->pasien?->norm ?? '-') }}</b></td>
                     </tr>
                     <tr>
                         <td>Nama</td>
-                        <td>: {{ $kunjungan->nama ?? ($kunjungan->pasien?->nama ?? '-') }}</td>
+                        <td>:</td>
+                        <td><b>{{ $kunjungan->nama ?? ($kunjungan->pasien?->nama ?? '-') }}</b></td>
                     </tr>
                     <tr>
                         <td>NIK</td>
-                        <td>: {{ $kunjungan->nik ?? ($kunjungan->pasien?->nik ?? '-') }}</td>
+                        <td>:</td>
+                        <td><b>{{ $kunjungan->nik ?? ($kunjungan->pasien?->nik ?? '-') }}</b></td>
                     </tr>
                     <tr>
                         <td>Alamat</td>
-                        <td>: {{ $kunjungan->pasien?->alamat ?? '-' }}</td>
+                        <td>:</td>
+                        <td><b>{{ $kunjungan->pasien?->alamat ?? '-' }}</b></td>
                     </tr>
                 </table>
             </td>
         </tr>
+    </table>
+    <table class="form-table">
         <tr>
             <td colspan="2" class="section-title">Asesmen Awal Medis Pasien Gawat Darurat</td>
         </tr>

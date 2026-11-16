@@ -17,6 +17,9 @@
                     <a href="#asesmenigd" class="nav-link">
                         <i class="fas fa-file-medical"></i> Asesmen Awal Medis IGD
                     </a>
+                    <a href="#asesmenkeperawatanigd" class="nav-link">
+                        <i class="fas fa-user-nurse"></i> Asesmen Keperawatan IGD
+                    </a>
                     <a href="#riwayatobat" class="nav-link">
                         <i class="fas fa-pills"></i> Riwayat Pengunaan Obat
                     </a>
@@ -60,6 +63,9 @@
         </div>
         <div id="asesmenigd">
             @livewire('igd.modal-asesmen-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="asesmenkeperawatanigd">
+            @livewire('igd.modal-asesmen-keperawatan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
         <div id="riwayatobat">
             @livewire('igd.modal-riwayat-obat', ['lazy' => true, 'kunjungan' => $kunjungan])
