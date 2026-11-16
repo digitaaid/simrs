@@ -47,6 +47,7 @@ use App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja;
 use App\Livewire\Bpjs\Vclaim\MonitoringPelayananPeserta;
 use App\Livewire\Bpjs\Vclaim\PengaturanVclaimIndex;
 use App\Livewire\Bpjs\Vclaim\Peserta;
+use App\Livewire\Bpjs\Vclaim\PrbIndex;
 use App\Livewire\Bpjs\Vclaim\Referensi;
 use App\Livewire\Bpjs\Vclaim\Rujukan;
 use App\Livewire\Bpjs\Vclaim\Sep;
@@ -270,6 +271,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
     Route::middleware(['can:bpjs-vclaim'])->group(function () {
         Route::get('lpk', LembarPengajuanKlaim::class)->name('vclaim.lpk');
+        Route::get('vclaim/prb', PrbIndex::class)->name('vclaim.prb');
         Route::get('bpjs/vclaim/pengaturan', PengaturanVclaimIndex::class)->name('pengaturan.vclaim.index');
         Route::get('bpjs/vclaim/monitoring-data-kunjungan', MonitoringDataKunjungan::class)->name('vclaim.monitoring.datakunjungan');
         Route::get('bpjs/vclaim/monitoring-data-klaim', MonitoringDataKlaim::class)->name('vclaim.monitoring.dataklaim');
