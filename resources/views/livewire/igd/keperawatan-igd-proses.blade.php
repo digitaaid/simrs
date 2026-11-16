@@ -20,27 +20,25 @@
                     <a href="#asesmenkeperawatanigd" class="nav-link">
                         <i class="fas fa-user-nurse"></i> Asesmen Keperawatan IGD
                     </a>
-                    <a href="#riwayatobat" class="nav-link">
-                        <i class="fas fa-pills"></i> Riwayat Pengunaan Obat
-                    </a>
-                    <a href="#sbartbak" class="nav-link">
-                        <i class="fas fa-comment-medical"></i> SBAR TBAK
-                    </a>
-                    <a href="#soap" class="nav-link">
-                        <i class="fas fa-notes-medical"></i> SOAP
-                    </a>
-                    <a href="#layanan" class="nav-link">
-                        <i class="fas fa-hand-holding-medical"></i> Layanan & Tindakan
-                    </a>
-                    <a href="#resepobat" class="nav-link">
-                        <i class="fas fa-prescription-bottle-alt"></i> Resep Obat
-                    </a>
                     <a href="#dischargeplanning" class="nav-link">
                         <i class="fas fa-clipboard-check"></i> Discharge Planning
                     </a>
                     <a href="#resumemedisigd" class="nav-link">
                         <i class="fas fa-file-medical-alt"></i> Resume Medis IGD
                     </a>
+                    {{-- <a href="#sbartbak" class="nav-link">
+                        <i class="fas fa-comment-medical"></i> SBAR TBAK
+                    </a>
+                    <a href="#soap" class="nav-link">
+                        <i class="fas fa-notes-medical"></i> SOAP
+                    </a> --}}
+                    <a href="#layanan" class="nav-link">
+                        <i class="fas fa-hand-holding-medical"></i> Layanan & Tindakan
+                    </a>
+                    <a href="#resepobat" class="nav-link">
+                        <i class="fas fa-prescription-bottle-alt"></i> Resep Obat
+                    </a>
+
                 </li>
             </ul>
             <x-slot name="footerSlot">
@@ -73,23 +71,17 @@
         <div id="asesmenkeperawatanigd">
             @livewire('igd.modal-asesmen-keperawatan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
-        <div id="riwayatobat">
-            @livewire('igd.modal-riwayat-obat', ['lazy' => true, 'kunjungan' => $kunjungan])
+        <div id="dischargeplanning">
+            @livewire('igd.modal-discharge-planning-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
-        <div id="soap">
-            @livewire('igd.modal-soap', ['lazy' => true, 'kunjungan' => $kunjungan])
+        <div id="resumemedisigd">
+            @livewire('igd.modal-resume-medis-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
         <div id="layanan">
             @livewire('igd.modal-layanan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
         <div id="resepobat">
             @livewire('igd.modal-resep-dokter-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
-        </div>
-        <div id="dischargeplanning">
-            @livewire('igd.modal-discharge-planning-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
-        </div>
-        <div id="resumemedisigd">
-            @livewire('igd.modal-resume-medis-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
     </div>
 </div>
