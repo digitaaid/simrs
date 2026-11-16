@@ -802,7 +802,7 @@ return [
         ],
         // APLICARE BPJS
         [
-            'text'    => 'Aplcare BPJS',
+            'text'    => 'Aplicares BPJS',
             'icon'    => 'fas fa-project-diagram',
             'can' => 'bpjs-antrian',
             'submenu' => [
