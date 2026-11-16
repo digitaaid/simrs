@@ -42,6 +42,7 @@
             <div id="pemulanganpasien">
                 @livewire('igd.modal-pemulangan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
             </div>
+            @include('livewire.igd.modal-berkas-igd')
         @endif
     </div>
 </div>

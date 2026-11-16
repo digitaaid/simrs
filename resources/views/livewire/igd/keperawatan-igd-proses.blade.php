@@ -34,9 +34,25 @@
                     </a> --}}
                     <a href="#layanan" class="nav-link">
                         <i class="fas fa-hand-holding-medical"></i> Layanan & Tindakan
+                        @if ($kunjungan?->layanans)
+                            <span
+                                class="badge bg-success float-right">{{ money($kunjungan->layanans->sum('subtotal'), 'IDR') }}
+                            </span>
+                        @else
+                            <span class="badge bg-success float-right">{{ money(0, 'IDR') }}
+                            </span>
+                        @endif
                     </a>
                     <a href="#resepobat" class="nav-link">
-                        <i class="fas fa-prescription-bottle-alt"></i> Resep Obat
+                        <i class="fas fa-prescription-bottle-alt"></i> Resep Obat Dokter
+                        @if ($kunjungan?->resepfarmasidetails)
+                            <span
+                                class="badge bg-success float-right">{{ money($kunjungan->resepfarmasidetails->sum('subtotal'), 'IDR') }}
+                            </span>
+                        @else
+                            <span class="badge bg-success float-right">{{ money(0, 'IDR') }}
+                            </span>
+                        @endif
                     </a>
                     <a href="#berkasigd" class="nav-link">
                         <i class="fas fa-folder-open"></i> Berkas IGD
@@ -86,43 +102,6 @@
         <div id="resepobat">
             @livewire('igd.modal-resep-dokter-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
-        <div id="berkasigd">
-            <x-adminlte-card theme="dark" title="Berkas IGD (Gabungan PDF)" icon="fas fa-folder-open">
-                <p class="text-sm text-muted mb-3">
-                    Gabungan seluruh dokumen Rekam Medis IGD: <strong>Triase (RM2-IGD)</strong>, <strong>Asesmen Awal Medis (RM3-IGD)</strong>,
-                    <strong>Asesmen Keperawatan IGD</strong>, <strong>Discharge Planning (RM7-IGD)</strong>, dan <strong>Resume Medis (RM8-IGD)</strong>.
-                </p>
-                @if ($kunjungan?->kode)
-                    <div class="mb-3">
-                        <a href="{{ route('print.berkas.igd', $kunjungan->kode) }}" target="_blank"
-                            class="btn btn-danger btn-sm">
-                            <i class="fas fa-file-pdf"></i> Print Gabungan Semua Berkas IGD (PDF)
-                        </a>
-                    </div>
-                    <div class="d-flex flex-wrap">
-                        <a href="{{ route('print.triase.igd', $kunjungan->kode) }}" target="_blank"
-                            class="btn btn-outline-primary btn-xs mr-2 mb-2">
-                            <i class="fas fa-print"></i> 1. Triase (RM2-IGD)
-                        </a>
-                        <a href="{{ route('print.asesmen.igd', $kunjungan->kode) }}" target="_blank"
-                            class="btn btn-outline-primary btn-xs mr-2 mb-2">
-                            <i class="fas fa-print"></i> 2. Asesmen Awal Medis (RM3-IGD)
-                        </a>
-                        <a href="{{ route('print.asesmen.keperawatan.igd', $kunjungan->kode) }}" target="_blank"
-                            class="btn btn-outline-primary btn-xs mr-2 mb-2">
-                            <i class="fas fa-print"></i> 3. Asesmen Keperawatan IGD
-                        </a>
-                        <a href="{{ route('print.discharge.planning.igd', $kunjungan->kode) }}" target="_blank"
-                            class="btn btn-outline-primary btn-xs mr-2 mb-2">
-                            <i class="fas fa-print"></i> 4. Discharge Planning (RM7-IGD)
-                        </a>
-                        <a href="{{ route('print.resume.medis.igd', $kunjungan->kode) }}" target="_blank"
-                            class="btn btn-outline-primary btn-xs mr-2 mb-2">
-                            <i class="fas fa-print"></i> 5. Resume Medis (RM8-IGD)
-                        </a>
-                    </div>
-                @endif
-            </x-adminlte-card>
-        </div>
+        @include('livewire.igd.modal-berkas-igd')
     </div>
 </div>

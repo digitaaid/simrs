@@ -86,6 +86,9 @@
                             <span class="badge bg-warning float-right">Belum Pulang</span>
                         @endif
                     </a>
+                    <a href="#berkasigd" class="nav-link">
+                        <i class="fas fa-folder-open"></i> Berkas IGD
+                    </a>
 
                 @endif
             </li>

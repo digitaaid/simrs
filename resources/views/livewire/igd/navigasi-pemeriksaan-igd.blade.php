@@ -31,9 +31,28 @@
                 </a> --}}
                 <a href="#layanan" class="nav-link">
                     <i class="fas fa-hand-holding-medical"></i> Layanan & Tindakan
+                    @if ($kunjungan?->layanans)
+                        <span
+                            class="badge bg-success float-right">{{ money($kunjungan->layanans->sum('subtotal'), 'IDR') }}
+                        </span>
+                    @else
+                        <span class="badge bg-success float-right">{{ money(0, 'IDR') }}
+                        </span>
+                    @endif
                 </a>
                 <a href="#resepobat" class="nav-link">
-                    <i class="fas fa-prescription-bottle-alt"></i> Resep Obat
+                    <i class="fas fa-prescription-bottle-alt"></i> Resep Obat Dokter
+                    @if ($kunjungan?->resepfarmasidetails)
+                        <span
+                            class="badge bg-success float-right">{{ money($kunjungan->resepfarmasidetails->sum('subtotal'), 'IDR') }}
+                        </span>
+                    @else
+                        <span class="badge bg-success float-right">{{ money(0, 'IDR') }}
+                        </span>
+                    @endif
+                </a>
+                <a href="#berkasigd" class="nav-link">
+                    <i class="fas fa-folder-open"></i> Berkas IGD
                 </a>
             </li>
         </ul>

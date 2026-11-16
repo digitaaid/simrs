@@ -31,5 +31,6 @@
         <div id="resepobat">
             @livewire('igd.modal-resep-dokter-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
+        @include('livewire.igd.modal-berkas-igd')
     </div>
 </div>
