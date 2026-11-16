@@ -38,6 +38,9 @@
                     <a href="#dischargeplanning" class="nav-link">
                         <i class="fas fa-clipboard-check"></i> Discharge Planning
                     </a>
+                    <a href="#resumemedisigd" class="nav-link">
+                        <i class="fas fa-file-medical-alt"></i> Resume Medis IGD
+                    </a>
                 </li>
             </ul>
             <x-slot name="footerSlot">
@@ -84,6 +87,9 @@
         </div>
         <div id="dischargeplanning">
             @livewire('igd.modal-discharge-planning-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="resumemedisigd">
+            @livewire('igd.modal-resume-medis-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
     </div>
 </div>

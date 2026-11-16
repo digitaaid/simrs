@@ -34,5 +34,8 @@
         <div id="dischargeplanning">
             @livewire('igd.modal-discharge-planning-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
+        <div id="resumemedisigd">
+            @livewire('igd.modal-resume-medis-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
     </div>
 </div>

@@ -7,6 +7,7 @@ use App\Models\Kunjungan;
 use App\Models\AsesmenIgd;
 use App\Models\AsesmenKeperawatanIgd;
 use App\Models\DischargePlanningIgd;
+use App\Models\ResumeMedisIgd;
 use App\Models\TriaseIgd;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -197,5 +198,19 @@ class RekamMedisController extends Controller
         ))->setPaper('a4', 'portrait');
 
         return $pdf->stream('Discharge-Planning-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_resume_medis_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'resumemedisigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $resume = $kunjungan->resumemedisigd;
+
+        $pdf = Pdf::loadView('print.pdf_resume_medis_igd', compact('kunjungan', 'resume'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Resume-Medis-IGD-' . $kunjungan->kode . '.pdf');
     }
 }

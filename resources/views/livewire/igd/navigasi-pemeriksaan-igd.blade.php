@@ -32,6 +32,9 @@
                 <a href="#dischargeplanning" class="nav-link">
                     <i class="fas fa-clipboard-check"></i> Discharge Planning
                 </a>
+                <a href="#resumemedisigd" class="nav-link">
+                    <i class="fas fa-file-medical-alt"></i> Resume Medis IGD
+                </a>
             </li>
         </ul>
         <x-slot name="footerSlot">
