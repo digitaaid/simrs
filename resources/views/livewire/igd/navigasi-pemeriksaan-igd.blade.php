@@ -29,6 +29,9 @@
                 <a href="#resepobat" class="nav-link">
                     <i class="fas fa-prescription-bottle-alt"></i> Resep Obat
                 </a>
+                <a href="#dischargeplanning" class="nav-link">
+                    <i class="fas fa-clipboard-check"></i> Discharge Planning
+                </a>
             </li>
         </ul>
         <x-slot name="footerSlot">

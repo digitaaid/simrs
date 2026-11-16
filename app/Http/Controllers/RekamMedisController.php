@@ -6,6 +6,7 @@ use App\Models\Antrian;
 use App\Models\Kunjungan;
 use App\Models\AsesmenIgd;
 use App\Models\AsesmenKeperawatanIgd;
+use App\Models\DischargePlanningIgd;
 use App\Models\TriaseIgd;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -178,5 +179,23 @@ class RekamMedisController extends Controller
         ))->setPaper('a4', 'portrait');
 
         return $pdf->stream('Asesmen-Keperawatan-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_discharge_planning_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'dischargeplanningigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $discharge = $kunjungan->dischargeplanningigd;
+        $keadaanPulangOptions = DischargePlanningIgd::keadaanPulangOptions();
+
+        $pdf = Pdf::loadView('print.pdf_discharge_planning_igd', compact(
+            'kunjungan',
+            'discharge',
+            'keadaanPulangOptions'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Discharge-Planning-IGD-' . $kunjungan->kode . '.pdf');
     }
 }

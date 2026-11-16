@@ -304,3 +304,4 @@ Route::get('kasir/print_notarajalf/{kodebooking}', [KasirController::class, 'pri
 Route::get('igd/triase/print/{kodebooking}', [RekamMedisController::class, 'print_triase_igd'])->name('print.triase.igd');
 Route::get('igd/asesmen/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_igd'])->name('print.asesmen.igd');
 Route::get('igd/asesmen-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_keperawatan_igd'])->name('print.asesmen.keperawatan.igd');
+Route::get('igd/discharge-planning/print/{kodebooking}', [RekamMedisController::class, 'print_discharge_planning_igd'])->name('print.discharge.planning.igd');
