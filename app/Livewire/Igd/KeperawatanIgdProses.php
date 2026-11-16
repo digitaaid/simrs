@@ -11,7 +11,20 @@ class KeperawatanIgdProses extends Component
     protected $listeners = ['refreshPage' => '$refresh'];
     public function mount($kodebooking)
     {
-        $this->kunjungan = Kunjungan::where('kode', $kodebooking)->first();
+        $this->kunjungan = Kunjungan::with([
+            'pasien',
+            'jaminans',
+            'units',
+            'dokters',
+            'pic1',
+            'pic2',
+            'pic3',
+            'asesmenigd',
+            'riwayatobat',
+            'riwayatobatdetails',
+            'layanans',
+            'resepfarmasidetails',
+        ])->where('kode', $kodebooking)->first();
     }
     public function render()
     {

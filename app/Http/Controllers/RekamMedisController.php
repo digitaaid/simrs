@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Antrian;
 use App\Models\Kunjungan;
+use App\Models\TriaseIgd;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -116,5 +117,20 @@ class RekamMedisController extends Controller
         // return view('print.pdf_resumeranap',  compact('kunjungan', 'resume', 'url'));
         $pdf = Pdf::loadView('print.pdf_resumeranap', compact('kunjungan', 'resume', 'url'));
         return $pdf->stream('pdf_resumeranap.pdf');
+    }
+    public function print_triase_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'triaseigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $triase = $kunjungan->triaseigd;
+        $atsMatrix = TriaseIgd::atsMatrix();
+        $levelMeta = TriaseIgd::levelMeta();
+
+        $pdf = Pdf::loadView('print.pdf_triase_igd', compact('kunjungan', 'triase', 'atsMatrix', 'levelMeta'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream('Triase-IGD-' . $kunjungan->kode . '.pdf');
     }
 }

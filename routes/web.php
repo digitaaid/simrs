@@ -301,3 +301,4 @@ Route::get('rekammedis/rajal_print/{kodebooking}',  [RekamMedisController::class
 Route::get('rekammedis/rajal_printf/{kodebooking}',  [RekamMedisController::class, 'rajal_printf'])->name('rekammedis.rajal.printf');
 Route::get('kasir/print_notarajal/{kodebooking}', [KasirController::class, 'print_notarajal'])->name('print.notarajal');
 Route::get('kasir/print_notarajalf/{kodebooking}', [KasirController::class, 'print_notarajalf'])->name('print.notarajalf');
+Route::get('igd/triase/print/{kodebooking}', [RekamMedisController::class, 'print_triase_igd'])->name('print.triase.igd');

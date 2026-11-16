@@ -53,6 +53,10 @@ class Kunjungan extends Model
     {
         return $this->hasOne(AsesmenIgd::class);
     }
+    public function triaseigd()
+    {
+        return $this->hasOne(TriaseIgd::class);
+    }
     public function resepobat()
     {
         return $this->hasOne(ResepObat::class);

@@ -4,7 +4,7 @@
         <div class="row">
             <div class="col-lg-3 col-6">
                 <x-adminlte-small-box
-                    title="{{ count($kunjungans) ? $kunjungans->where('jeniskunjungan', '5')->count() : '-' }}"
+                    title="{{ count($kunjungans) ? $kunjungans->count() : '-' }}"
                     text="Pasien IGD" theme="success" icon="fas fa-user-injured" />
             </div>
         </div>
@@ -93,11 +93,11 @@
                                 IGD
                             @endif
                         </td>
-                        <td>{{ $item->units->nama }}</td>
-                        <td>{{ $item->dokters->nama }}</td>
-                        <td>{{ $item->nomorkartu }}</td>
-                        <td>{{ $item->nik }} </td>
-                        <td>{{ $item->pic1->name }}</td>
+                        <td>{{ $item->units->nama ?? '-' }}</td>
+                        <td>{{ $item->dokters->nama ?? '-' }}</td>
+                        <td>{{ $item->nomorkartu ?? '-' }}</td>
+                        <td>{{ $item->nik ?? '-' }}</td>
+                        <td>{{ $item->pic1->name ?? '-' }}</td>
                     </tr>
                 @endforeach
             </x-adminlte-datatable>
