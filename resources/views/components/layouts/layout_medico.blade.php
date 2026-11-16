@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
     <!-- Template Main CSS File -->
     <link href="{{ asset('medicio/assets/css/style.css') }}" rel="stylesheet">
+    @livewireStyles
     @yield('css')
 </head>
 
@@ -50,6 +51,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
     {{-- <script src="{{ asset('loading-overlay/loadingoverlay.min.js') }}"></script> --}}
+    @livewireScripts
     @yield('js')
 </body>
 

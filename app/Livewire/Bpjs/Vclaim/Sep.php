@@ -11,6 +11,8 @@ class Sep extends Component
     public $tanggal, $jenispelayanan;
     public $kunjungans = [];
     public $openmodalSEP = false;
+    public $noSuratKontrol, $nomorkartu, $noSEP, $tglRencanaKontrol, $poliKontrol, $kodeDokter;
+    public $seps = [], $polis = [], $dokters = [];
 
     public function modalSEP()
     {

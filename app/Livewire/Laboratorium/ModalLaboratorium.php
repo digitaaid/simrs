@@ -106,14 +106,16 @@ class ModalLaboratorium extends Component
     public function mount(Antrian $antrian)
     {
         $this->pasien = $antrian->pasien;
-        $this->norm = $antrian->pasien->norm;
-        $this->nik = $antrian->pasien->nik;
-        $this->nomorkartu = $antrian->pasien->nomorkartu;
-        $this->nama = $antrian->pasien->nama;
+        if ($antrian->pasien) {
+            $this->norm = $antrian->pasien->norm;
+            $this->nik = $antrian->pasien->nik;
+            $this->nomorkartu = $antrian->pasien->nomorkartu;
+            $this->nama = $antrian->pasien->nama;
+        }
     }
     public function render()
     {
-        $lab = null;
+        $labs = collect();
         if ($this->pasien) {
             $labs = HasilLaboratorium::where('norm', $this->pasien->norm)
                 ->paginate(10);

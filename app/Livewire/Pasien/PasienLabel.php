@@ -10,7 +10,7 @@ use Livewire\Component;
 class PasienLabel extends Component
 {
     public $nik, $nomorkartu, $norm, $pasien;
-    public $noidentitas;
+    public $identitas = 'norm', $noidentitas;
 
 
     public function print_label(Request $request)

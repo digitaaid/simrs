@@ -106,7 +106,9 @@
                 @endforeach
             </tbody>
         </table>
-        {{ $rads->links() }}
+        @if ($rads instanceof \Illuminate\Pagination\LengthAwarePaginator)
+            {{ $rads->links() }}
+        @endif
         <x-slot name="footerSlot">
             <div wire:loading>
                 <div class="spinner-border spinner-border-sm text-primary" role="status">

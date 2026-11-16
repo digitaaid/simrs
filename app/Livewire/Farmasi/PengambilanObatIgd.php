@@ -15,6 +15,7 @@ class PengambilanObatIgd extends Component
 
     public $tanggal, $reseps, $resepantri;
     public $resep;
+    public $search = '';
     public $playAudio = true;
     public $formedit = 0;
     public $obats = [], $frekuensiObats = [], $waktuObats = [];

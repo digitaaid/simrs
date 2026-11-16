@@ -15,7 +15,7 @@ class TindakanIndex extends Component
     use WithPagination;
     use WithFileUploads;
     public $tindakan;
-    public $nama, $klasifikasi, $jenispasien, $jasa_pelayanan, $jasa_rs, $harga;
+    public $id, $nama, $klasifikasi, $jenispasien, $jasa_pelayanan, $jasa_rs, $harga;
     public $search = '';
     public $form = false;
     public $formImport = false;

@@ -11,6 +11,7 @@ use Livewire\Component;
 class LaporanAbsensi extends Component
 {
     public $absensis;
+    public $search = '';
     public function  mount()
     {
         $id = auth()->user()->id;

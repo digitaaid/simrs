@@ -16,7 +16,7 @@ class IntegrationIndex extends Component
 {
     use WithFileUploads;
 
-    public $integrations, $integrationId, $name, $slug, $description, $base_url, $auth_url, $user_id, $user_key, $secret_key;
+    public $id, $integrations, $integrationId, $name, $slug, $description, $base_url, $auth_url, $user_id, $user_key, $secret_key;
     public $isFormVisible = false;
     public $formImport = false;
     public $fileImport;

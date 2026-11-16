@@ -17,6 +17,7 @@ class BedIndex extends Component
     use WithFileUploads;
     public $form = 0, $formimport = 0, $fileimport;
     public $kamars, $beds;
+    public $search = '';
     public $bed, $id, $kamar_id, $nomorbed, $bedpria, $bedwanita, $status;
     public function render()
     {

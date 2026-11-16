@@ -104,18 +104,20 @@ class ModalRadiologi extends Component
     public function mount(Antrian $antrian)
     {
         $this->pasien = $antrian->pasien;
-        $this->norm = $antrian->pasien->norm;
-        $this->nik = $antrian->pasien->nik;
-        $this->nomorkartu = $antrian->pasien->nomorkartu;
-        $this->nama = $antrian->pasien->nama;
+        if ($antrian->pasien) {
+            $this->norm = $antrian->pasien->norm;
+            $this->nik = $antrian->pasien->nik;
+            $this->nomorkartu = $antrian->pasien->nomorkartu;
+            $this->nama = $antrian->pasien->nama;
+        }
     }
     public function render()
     {
-        $rad = null;
+        $rads = collect();
         if ($this->pasien) {
             $rads = HasilRadiologi::where('norm', $this->pasien->norm)
                 ->paginate(10);
         }
-        return view('livewire.radiologi.modal-radiologi',compact('rads'));
+        return view('livewire.radiologi.modal-radiologi', compact('rads'));
     }
 }

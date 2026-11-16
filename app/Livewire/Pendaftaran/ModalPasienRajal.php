@@ -18,6 +18,7 @@ class ModalPasienRajal extends Component
     public $search = '';
     public $form = false;
     public $id, $norm, $nama, $nomorkartu, $nik, $idpatient, $nohp, $gender, $tempat_lahir, $tgl_lahir, $hakkelas, $jenispeserta, $fktp, $desa_id, $kecamatan_id, $kabupaten_id, $provinsi_id, $alamat, $status = 1, $keterangan;
+    public $nama_ibu, $bahasa, $status_nikah;
     public $kabupatens = [], $provinsis = [], $kecamatans = [], $desas = [];
     public function render()
     {

@@ -30,7 +30,7 @@ class PendaftaranRajal extends Component
         try {
             // Pastikan tanggal terisi
             if (! $this->tanggalperiksa) {
-                $this->dispatchBrowserEvent('swal', ['title' => 'Tanggal belum lengkap', 'text' => 'Pilih tanggal awal dan akhir dulu', 'icon' => 'warning']);
+                $this->dispatch('swal', title: 'Tanggal belum lengkap', text: 'Pilih tanggal awal dan akhir dulu', icon: 'warning');
                 return;
             }
             $filename = 'laporan-kunjungan-' . str_replace(['/', ' '], '-', $tanggal) . '.xlsx';

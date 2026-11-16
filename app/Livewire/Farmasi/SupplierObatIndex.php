@@ -15,6 +15,7 @@ class SupplierObatIndex extends Component
 {
     use WithFileUploads;
     public $suppliers, $nama, $alamat, $distributor, $kontak, $email, $nohp, $supplier_id;
+    public $search = '';
     public $form = false;
     public $formImport = false;
     public $fileImport;

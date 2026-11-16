@@ -17,7 +17,7 @@
         "laravel/tinker": "^2.8",
         "laravel/ui": "^4.5",
         "laravolt/indonesia": "^0.34.0",
-        "livewire/livewire": "^3.4",
+        "livewire/livewire": "4.0",
         "maatwebsite/excel": "^3.1",
         "mews/captcha": "^3.4",
         "nullpunkt/lz-string-php": "^1.3",
