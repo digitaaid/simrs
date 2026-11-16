@@ -108,11 +108,16 @@ class ModalPasienRajal extends Component
             $pasien->pic = auth()->user()->name;
             $pasien->updated_at = now();
             $pasien->save();
+            $this->dispatch('pilihPasien', norm: $pasien->norm);
             flash('Pasien ' . $pasien->nama . ' saved successfully', 'success');
             $this->form = false;
         } catch (\Throwable $th) {
             flash($th->getMessage(), 'danger');
         }
+    }
+    public function pilihPasien($norm)
+    {
+        $this->dispatch('pilihPasien', norm: $norm);
     }
     public function tambahPasien()
     {

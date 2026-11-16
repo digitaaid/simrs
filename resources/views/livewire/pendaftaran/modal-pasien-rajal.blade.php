@@ -167,6 +167,8 @@
                             <td>{{ $item->nomorkartu }}</td>
                             <td>{{ $item->nik }}</td>
                             <td>
+                                <x-adminlte-button wire:click="pilihPasien('{{ $item->norm }}')" theme="success"
+                                    class="btn-xs" icon="fas fa-check" title="Pilih Pasien" />
                                 <a href="#editPasien">
                                     <x-adminlte-button wire:click='editPasien({{ $item }})' theme="warning"
                                         class="btn-xs" icon="fas fa-edit" />
