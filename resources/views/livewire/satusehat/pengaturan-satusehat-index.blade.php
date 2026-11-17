@@ -1,4 +1,5 @@
 <div class="row">
+    <x-loading-overlay />
     @if (flash()->message)
         <div class="col-md-12">
             <x-adminlte-alert theme="{{ flash()->class }}" title="{{ strtoupper(flash()->class) }} !" dismissable>

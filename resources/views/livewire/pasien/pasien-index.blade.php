@@ -1,4 +1,5 @@
 <div class="row">
+    <x-loading-overlay />
     <x-flash-message />
     <div class="col-md-12">
         {{-- Modal Import Data --}}
@@ -118,14 +119,23 @@
                             <option value="L">Laki-laki</option>
                             <option value="P">Perempuan</option>
                         </x-adminlte-select>
-                        <x-adminlte-input wire:model.live="tempat_lahir" list="tempat_lahir_list" fgroup-class="row"
-                            label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="tempat_lahir"
-                            label="Tempat Lahir *" />
-                        <datalist id="tempat_lahir_list">
-                            @foreach ($tempatLahirList as $code => $name)
-                                <option value="{{ $name }}"></option>
-                            @endforeach
-                        </datalist>
+                        <div class="form-group row">
+                            <label class="text-left col-4 col-form-label col-form-label-sm">Tempat Lahir *</label>
+                            <div class="col-8">
+                                <select id="select2_tempat_lahir" data-field="tempat_lahir"
+                                    class="form-control form-control-sm select2-wilayah" style="width: 100%;">
+                                    <option value="">-- Pilih Tempat Lahir --</option>
+                                    @if ($tempat_lahir && !in_array($tempat_lahir, $tempatLahirList) && !array_key_exists($tempat_lahir, $tempatLahirList))
+                                        <option value="{{ $tempat_lahir }}" selected>{{ $tempat_lahir }}</option>
+                                    @endif
+                                    @foreach ($tempatLahirList as $code => $name)
+                                        <option value="{{ $name }}" @selected($tempat_lahir == $name || $tempat_lahir == $code)>
+                                            {{ $name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
                         <x-adminlte-input wire:model="tgl_lahir" fgroup-class="row" label-class="text-left col-4"
                             igroup-class="col-8" igroup-size="sm" name="tgl_lahir" label="Tgl Lahir *" type="date" />
                         <x-adminlte-input wire:model="multiple_birth" fgroup-class="row" label-class="text-left col-4"

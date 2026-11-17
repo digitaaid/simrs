@@ -106,7 +106,7 @@ class SatuSehatController extends ApiController
                 'POST' => $http->post($url, $payload ?? []),
                 'PUT' => $http->put($url, $payload ?? []),
                 'DELETE' => $http->delete($url, is_array($payload) ? $payload : []),
-                default => $http->get($url, is_array($payload) ? $payload : []),
+                default => is_array($payload) && !empty($payload) ? $http->get($url, $payload) : $http->get($url),
             };
         };
 

@@ -55,11 +55,9 @@ class PatientController extends SatuSehatController
      */
     public function patient_by_nik(Request $request)
     {
-        $response = $this->sendSatuSehatRequest(
-            'GET',
-            '/Patient?identifier=https://fhir.kemkes.go.id/id/nik|' . $request->nik
-        );
-
+        $api = PengaturanSatuSehat::firstOrFail();
+        $url = rtrim($api->baseUrl, '/') . '/Patient?identifier=https://fhir.kemkes.go.id/id/nik|' . trim($request->nik);
+        $response = $this->sendSatuSehatRequest('GET', $url);
         return $this->formatSatuSehatResponse($response);
     }
 
@@ -68,7 +66,9 @@ class PatientController extends SatuSehatController
      */
     public function patient_by_id(Request $request)
     {
-        $response = $this->sendSatuSehatRequest('GET', '/Patient/' . $request->idpatient);
+        $api = PengaturanSatuSehat::firstOrFail();
+        $url = rtrim($api->baseUrl, '/') . '/Patient/' . trim($request->idpatient);
+        $response = $this->sendSatuSehatRequest('GET', $url);
 
         return $this->formatSatuSehatResponse($response);
     }
@@ -171,7 +171,7 @@ class PatientController extends SatuSehatController
                     'postalCode' => (string) ($request->postal_code ?? ''),
                     'country' => 'ID',
                     'extension' => $adminExt,
-                ], fn ($v) => $v !== null && $v !== ''),
+                ], fn($v) => $v !== null && $v !== ''),
             ],
             'maritalStatus' => $marital,
             'multipleBirthInteger' => (int) ($request->multiple_birth ?? 0),
@@ -223,7 +223,9 @@ class PatientController extends SatuSehatController
             $payload['contact'] = [$contact];
         }
 
-        $response = $this->sendSatuSehatRequest('POST', '/Patient', $payload);
+        $api = PengaturanSatuSehat::firstOrFail();
+        $url = rtrim($api->baseUrl, '/') . '/Patient';
+        $response = $this->sendSatuSehatRequest('POST', $url, $payload);
 
         $res = $this->formatSatuSehatResponse($response);
 
@@ -353,14 +355,16 @@ class PatientController extends SatuSehatController
                         'postalCode' => (string) ($request->postal_code ?? ''),
                         'country' => 'ID',
                         'extension' => $adminExt,
-                    ], fn ($v) => $v !== null && $v !== ''),
+                    ], fn($v) => $v !== null && $v !== ''),
                 ],
             ],
         ];
 
+        $api = PengaturanSatuSehat::firstOrFail();
+        $url = rtrim($api->baseUrl, '/') . '/Patient/' . trim($request->idpatient);
         $response = $this->sendSatuSehatRequest(
             'PATCH',
-            '/Patient/' . $request->idpatient,
+            $url,
             $patchOps,
             ['Content-Type' => 'application/json-patch+json']
         );

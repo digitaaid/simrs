@@ -77,6 +77,7 @@ class PasienIndex extends Component
     {
         $this->resetForm();
         $this->provinsis = Provinsi::orderBy('name')->pluck('name', 'code')->toArray();
+        $this->tempatLahirList = Kabupaten::orderBy('name')->pluck('name', 'code')->toArray();
         $this->formModal = true;
         $this->dispatch('wilayah-updated');
     }
@@ -132,6 +133,7 @@ class PasienIndex extends Component
     private function loadWilayahOptions()
     {
         $this->provinsis = Provinsi::orderBy('name')->pluck('name', 'code')->toArray();
+        $this->tempatLahirList = Kabupaten::orderBy('name')->pluck('name', 'code')->toArray();
 
         $provinsi = $this->provinsi_id
             ? Provinsi::where('name', $this->provinsi_id)->orWhere('code', $this->provinsi_id)->first()
@@ -283,7 +285,7 @@ class PasienIndex extends Component
 
     public function updatedTempatLahir()
     {
-        $this->tempatLahirList = Kabupaten::where('name', 'like', '%' . $this->tempat_lahir . '%')->limit(20)->pluck('name', 'code')->toArray();
+        $this->dispatch('wilayah-updated');
     }
 
     public function updatedProvinsiId($value)
