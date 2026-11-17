@@ -1,168 +1,151 @@
 <div>
+    @php
+        $pasien = $kunjungan?->pasien;
+    @endphp
     <x-adminlte-card theme="primary" title="Identitas Pasien" icon="fas fa-user-injured">
         <div class="row">
             <div class="col-md-4 mb-2">
                 <h6>Identitas Pasien</h6>
-                <table>
+                <table class="table table-sm table-borderless mb-0">
                     <tr>
-                        <td>Nama Lengkap</td>
+                        <td class="pl-0" style="width: 42%;">Nama Lengkap</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->nama }}</td>
+                        <td><strong>{{ $pasien?->nama ?? $kunjungan?->nama ?? '-' }}</strong></td>
                     </tr>
                     <tr>
-                        <td>No RM</td>
+                        <td class="pl-0">No RM</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->norm }}</td>
+                        <td>{{ $pasien?->norm ?? $kunjungan?->norm ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td>NIK</td>
-                        <td>:</td>
-                        <td>{{ $kunjungan->pasien->nik }}</td>
-                    </tr>
-                    <tr>
-                        <td>Kartu BPJS</td>
-                        <td>:</td>
-                        <td>{{ $kunjungan->pasien->nomorkartu }}</td>
-                    </tr>
-                    <tr>
-                        <td>Kelamin</td>
+                        <td class="pl-0">ID SatuSehat</td>
                         <td>:</td>
                         <td>
-                            @if ($kunjungan->pasien->gender == 'L')
-                                Laki-laki
+                            @if ($pasien?->idpatient)
+                                <span class="badge badge-success">{{ $pasien->idpatient }}</span>
                             @else
-                                Perempuan
+                                <span class="badge badge-secondary">Belum Sync</span>
                             @endif
                         </td>
                     </tr>
                     <tr>
-                        <td>Tempat Lahir</td>
+                        <td class="pl-0">Identitas ({{ $pasien?->jenis_identitas ?? 'NIK' }})</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->tempat_lahir }}</td>
+                        <td>{{ $pasien?->jenis_identitas === 'PASPOR' ? ($pasien?->no_paspor ?? '-') : ($pasien?->nik ?? $kunjungan?->nik ?? '-') }}</td>
+                    </tr>
+                    @if ($pasien?->nik_ibu)
+                        <tr>
+                            <td class="pl-0">NIK Ibu (Bayi)</td>
+                            <td>:</td>
+                            <td>{{ $pasien->nik_ibu }}</td>
+                        </tr>
+                    @endif
+                    <tr>
+                        <td class="pl-0">Kartu BPJS</td>
+                        <td>:</td>
+                        <td>{{ $pasien?->nomorkartu ?? $kunjungan?->nomorkartu ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td>Tanggal Lahir</td>
+                        <td class="pl-0">Kelamin</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->tgl_lahir }}</td>
+                        <td>{{ ($pasien?->gender ?? $kunjungan?->gender) == 'L' ? 'Laki-laki' : 'Perempuan' }}</td>
                     </tr>
-
+                    <tr>
+                        <td class="pl-0">Tempat, Tgl Lahir</td>
+                        <td>:</td>
+                        <td>
+                            {{ $pasien?->tempat_lahir ?? '-' }},
+                            {{ $pasien?->tgl_lahir ? \Carbon\Carbon::parse($pasien->tgl_lahir)->format('d-m-Y') : '-' }}
+                            @if ($pasien?->jam_lahir)
+                                ({{ $pasien->jam_lahir }})
+                            @endif
+                        </td>
+                    </tr>
                 </table>
             </div>
             <div class="col-md-4 mb-2">
                 <h6>Alamat & Kontak</h6>
-                <table>
+                <table class="table table-sm table-borderless mb-0">
                     <tr>
-                        <td>Alamat</td>
+                        <td class="pl-0" style="width: 38%;">Alamat</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->alamat ?? '-' }}</td>
+                        <td>{{ $pasien?->alamat ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td>No HP</td>
+                        <td class="pl-0">RT / RW / Kode Pos</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->nohp ?? '-' }}</td>
+                        <td>{{ $pasien?->rt ?? '-' }} / {{ $pasien?->rw ?? '-' }} ({{ $pasien?->kode_pos ?? '-' }})</td>
                     </tr>
                     <tr>
-                        <td>Email</td>
+                        <td class="pl-0">No HP</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->nohp ?? '-' }}</td>
-                    </tr>
-
-                </table>
-            </div>
-            <div class="col-md-4 mb-2">
-                <h6>Soscial & Ekonomi</h6>
-                <table>
-                    <tr>
-                        <td>Agama</td>
-                        <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $pasien?->nohp ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td>Suku</td>
+                        <td class="pl-0">Telp Rumah</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $pasien?->no_telp_rumah ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td>Bahasa</td>
+                        <td class="pl-0">Email</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $pasien?->email ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td>Pendidikan</td>
+                        <td class="pl-0">Bahasa / Negara</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $pasien?->bahasa ?? 'id-ID' }} / {{ $pasien?->negara ?? 'ID' }}</td>
                     </tr>
                     <tr>
-                        <td>Pekerjaan</td>
+                        <td class="pl-0">Status Nikah</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
-                    </tr>
-                    <tr>
-                        <td>Status Pernikahan</td>
-                        <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $pasien?->status_pernikahan ?? '-' }}</td>
                     </tr>
                 </table>
             </div>
             <div class="col-md-4 mb-2">
-                <h6>Keluarga / Wali</h6>
-                <table>
+                <h6>Keluarga, Wali & Penjamin</h6>
+                <table class="table table-sm table-borderless mb-0">
                     <tr>
-                        <td>Nama Ayah</td>
+                        <td class="pl-0" style="width: 42%;">Nama Ibu Kandung</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $pasien?->nama_ibu_kandung ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td>Nama Ibu</td>
+                        <td class="pl-0">Kontak Darurat</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $pasien?->nama_kontak ?? '-' }} ({{ $pasien?->hubungan_kontak ?? '-' }})</td>
                     </tr>
                     <tr>
-                        <td>Nama Pengantar</td>
+                        <td class="pl-0">No HP Kontak</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $pasien?->no_hp_kontak ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td>Penanggung Jawab</td>
+                        <td class="pl-0">Penjamin / Kelas</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
-                    </tr>
-                </table>
-            </div>
-            <div class="col-md-4 mb-2">
-                <h6>Kepesertaan BPJS</h6>
-                <table>
-                    <tr>
-                        <td>Nomor Kartu</td>
-                        <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>{{ $kunjungan?->jaminans?->nama ?? $kunjungan?->penjamin ?? '-' }} (Kelas {{ $kunjungan?->kelas ?? $pasien?->hakkelas ?? '-' }})</td>
                     </tr>
                     <tr>
-                        <td>Status</td>
+                        <td class="pl-0">ID Encounter</td>
                         <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
-                    </tr>
-                </table>
-            </div>
-            <div class="col-md-4 mb-2">
-                <h6>Pembayaran</h6>
-                <table>
-                    <tr>
-                        <td>Penjamin</td>
-                        <td>:</td>
-                        <td>{{ $kunjungan->pasien->agama ?? '-' }}</td>
+                        <td>
+                            @if ($kunjungan?->idencounter)
+                                <span class="badge badge-success">{{ $kunjungan->idencounter }}</span>
+                            @else
+                                <span class="badge badge-secondary">Belum Sync</span>
+                            @endif
+                        </td>
                     </tr>
                 </table>
             </div>
         </div>
-        <x-slot name="footerSlot">
-            <x-adminlte-button theme="success" icon="fas fa-print" class="btn-sm" label="Print" wire:click="editKunjungan"
-                wire:confirm='Apakah anda yakin akan print data ?' />
-            <div wire:loading>
-                <div class="spinner-border spinner-border-sm text-primary">
-                </div>
-                Loading ...
-            </div>
-        </x-slot>
+        @if ($kunjungan?->kode)
+            <x-slot name="footerSlot">
+                <a href="{{ route('print.berkas.igd', $kunjungan->kode) }}" target="_blank" class="btn btn-success btn-sm">
+                    <i class="fas fa-print"></i> Cetak Berkas IGD
+                </a>
+            </x-slot>
+        @endif
     </x-adminlte-card>
 </div>

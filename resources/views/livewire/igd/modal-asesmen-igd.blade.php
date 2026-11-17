@@ -51,9 +51,34 @@
             </div>
         </div>
 
-        {{-- Keluhan Utama --}}
-        <x-adminlte-textarea igroup-size="sm" rows="3" label="Keluhan Utama" name="keluhan_utama"
-            wire:model="keluhan_utama" placeholder="Tuliskan keluhan utama pasien saat masuk IGD..." />
+        {{-- Keluhan Utama & Anamnesis Terstruktur (SatuSehat) --}}
+        <div class="row">
+            <div class="col-md-6">
+                <x-adminlte-textarea igroup-size="sm" rows="2" label="Keluhan Utama" name="keluhan_utama"
+                    wire:model="keluhan_utama" placeholder="Tuliskan keluhan utama pasien saat masuk IGD..." />
+            </div>
+            <div class="col-md-6">
+                <x-adminlte-textarea igroup-size="sm" rows="2" label="Keluhan Penyerta" name="keluhan_penyerta"
+                    wire:model="keluhan_penyerta" placeholder="Keluhan penyerta (jika ada)..." />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <x-adminlte-textarea igroup-size="sm" rows="2" label="Riwayat Penyakit Sekarang"
+                    name="riwayat_penyakit_sekarang" wire:model="riwayat_penyakit_sekarang"
+                    placeholder="Riwayat penyakit pribadi sekarang..." />
+            </div>
+            <div class="col-md-4">
+                <x-adminlte-textarea igroup-size="sm" rows="2" label="Riwayat Penyakit Terdahulu"
+                    name="riwayat_penyakit_terdahulu" wire:model="riwayat_penyakit_terdahulu"
+                    placeholder="Riwayat penyakit pribadi terdahulu..." />
+            </div>
+            <div class="col-md-4">
+                <x-adminlte-textarea igroup-size="sm" rows="2" label="Riwayat Penyakit Keluarga"
+                    name="riwayat_penyakit_keluarga" wire:model="riwayat_penyakit_keluarga"
+                    placeholder="Riwayat penyakit keluarga..." />
+            </div>
+        </div>
 
         {{-- Tanda-tanda Vital --}}
         <hr>
@@ -160,6 +185,19 @@
                         </div>
                     </div>
                     @if ($status_alergi === 'Ya')
+                        <div class="row mt-1">
+                            <div class="col-md-5 mb-1">
+                                <select class="form-control form-control-sm" wire:model="alergi_kategori">
+                                    <option value="medication">Alergi Obat</option>
+                                    <option value="food">Alergi Makanan</option>
+                                    <option value="environment">Alergi Lingkungan</option>
+                                </select>
+                            </div>
+                            <div class="col-md-7 mb-1">
+                                <input type="text" class="form-control form-control-sm" wire:model="alergi_kode"
+                                    placeholder="Kode KFA / SNOMED (opsional)">
+                            </div>
+                        </div>
                         <input type="text" class="form-control form-control-sm" wire:model="alergi_keterangan"
                             placeholder="Sebutkan alergi obat / makanan / lainnya...">
                     @endif
@@ -410,16 +448,82 @@
         </div>
 
         <div class="card card-outline card-secondary mb-3">
-            <div class="card-header py-1">
-                <h6 class="card-title text-sm font-weight-bold mb-0">Diagnosis</h6>
+            <div class="card-header py-1 d-flex justify-content-between align-items-center">
+                <h6 class="card-title text-sm font-weight-bold mb-0">Diagnosis &amp; Kode ICD-10 (SatuSehat)</h6>
+                <button type="button" class="btn btn-xs btn-primary" wire:click="tambahDiagnosa">
+                    <i class="fas fa-plus"></i> Tambah Diagnosis
+                </button>
             </div>
             <div class="card-body py-2">
                 <x-adminlte-input wire:model="diagnosa_kerja" fgroup-class="row mb-2" label-class="text-left col-md-2"
                     igroup-class="col-md-10" igroup-size="sm" name="diagnosa_kerja" label="Diagnosa Kerja"
                     placeholder="Diagnosa kerja utama..." />
-                <x-adminlte-input wire:model="diagnosa_banding" fgroup-class="row mb-0" label-class="text-left col-md-2"
+                <x-adminlte-input wire:model="diagnosa_banding" fgroup-class="row mb-2" label-class="text-left col-md-2"
                     igroup-class="col-md-10" igroup-size="sm" name="diagnosa_banding" label="Diagnosa Banding"
                     placeholder="Diagnosa banding..." />
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm mb-0 text-sm">
+                        <thead class="bg-light">
+                            <tr>
+                                <th style="width: 16%;">Jenis</th>
+                                <th style="width: 18%;">Kode ICD-10</th>
+                                <th>Nama Diagnosis (ICD-10)</th>
+                                <th style="width: 18%;">Status Verifikasi</th>
+                                <th style="width: 40px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($diagnosa_list as $idx => $diag)
+                                <tr>
+                                    <td>
+                                        <select class="form-control form-control-sm" wire:model="diagnosa_list.{{ $idx }}.jenis">
+                                            <option value="awal">Awal / Masuk</option>
+                                            <option value="kerja">Kerja</option>
+                                            <option value="banding">Banding</option>
+                                            <option value="sekunder">Sekunder</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm"
+                                            wire:model="diagnosa_list.{{ $idx }}.kode_icd10" placeholder="cth: A09">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm"
+                                            wire:model="diagnosa_list.{{ $idx }}.nama_icd10" placeholder="Nama diagnosis...">
+                                    </td>
+                                    <td>
+                                        <select class="form-control form-control-sm" wire:model="diagnosa_list.{{ $idx }}.verification_status">
+                                            <option value="confirmed">Confirmed</option>
+                                            <option value="provisional">Provisional</option>
+                                            <option value="differential">Differential</option>
+                                        </select>
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-xs btn-danger" wire:click="hapusDiagnosa({{ $idx }})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <x-adminlte-textarea igroup-size="sm" rows="2" label="Rasional Klinis :" name="rasional_klinis"
+                    wire:model="rasional_klinis" placeholder="Rasional klinis (ClinicalImpression)..." />
+            </div>
+            <div class="col-md-4">
+                <x-adminlte-textarea igroup-size="sm" rows="2" label="Riwayat Perjalanan Penyakit :"
+                    name="riwayat_perjalanan_penyakit" wire:model="riwayat_perjalanan_penyakit"
+                    placeholder="Perjalanan penyakit..." />
+            </div>
+            <div class="col-md-4">
+                <x-adminlte-textarea igroup-size="sm" rows="2" label="Penilaian Risiko :" name="penilaian_risiko"
+                    wire:model="penilaian_risiko" placeholder="Penilaian risiko klinis (RiskAssessment)..." />
             </div>
         </div>
 
@@ -483,11 +587,15 @@
                 </div>
                 @if (in_array('Rujuk', $tindak_lanjut ?? []))
                     <div class="row ml-3 mb-2">
-                        <div class="col-md-5">
+                        <div class="col-md-4">
                             <input type="text" class="form-control form-control-sm" wire:model="rujuk_ke"
                                 placeholder="Rujuk Ke...">
                         </div>
-                        <div class="col-md-7">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control form-control-sm" wire:model="sarana_transportasi_rujuk"
+                                placeholder="Sarana Transportasi Rujuk (Ambulans/dll)...">
+                        </div>
+                        <div class="col-md-4">
                             <input type="text" class="form-control form-control-sm" wire:model="alasan_rujuk"
                                 placeholder="Alasan Rujuk...">
                         </div>

@@ -39,6 +39,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property \Illuminate\Support\Carbon|null $waktu_asesmen
  * @property string|null $pic
  * @property string|null $user
+ * @property string|null $id_composition
+ * @property string|null $id_procedure_triase
+ * @property string|null $id_observation_triase
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at

@@ -19,7 +19,8 @@ class ModalDischargePlanningIgd extends Component
     public $tgl_masuk, $tgl_keluar;
     public $diagnosa_masuk, $diagnosa_keluar;
     public $keadaan_pulang;
-    public $kontrol_tanggal, $kontrol_waktu;
+    public $kriteria_pemulangan;
+    public $kontrol_tanggal, $kontrol_waktu, $kontrol_unit, $kontak_darurat_instruksi;
     public $lanjutan_perawatan, $aturan_diet;
     public $obat_pulang = [];
     public $hasil_lab, $lain_lain;
@@ -40,8 +41,11 @@ class ModalDischargePlanningIgd extends Component
             $this->diagnosa_masuk = $this->discharge->diagnosa_masuk;
             $this->diagnosa_keluar = $this->discharge->diagnosa_keluar;
             $this->keadaan_pulang = $this->discharge->keadaan_pulang;
+            $this->kriteria_pemulangan = $this->discharge->kriteria_pemulangan;
             $this->kontrol_tanggal = $this->discharge->kontrol_tanggal?->format('Y-m-d');
             $this->kontrol_waktu = $this->discharge->kontrol_waktu;
+            $this->kontrol_unit = $this->discharge->kontrol_unit;
+            $this->kontak_darurat_instruksi = $this->discharge->kontak_darurat_instruksi;
             $this->lanjutan_perawatan = $this->discharge->lanjutan_perawatan;
             $this->aturan_diet = $this->discharge->aturan_diet;
             $this->obat_pulang = $this->discharge->obat_pulang ?? [];
@@ -117,8 +121,11 @@ class ModalDischargePlanningIgd extends Component
                 'diagnosa_masuk' => $this->diagnosa_masuk,
                 'diagnosa_keluar' => $this->diagnosa_keluar,
                 'keadaan_pulang' => $this->keadaan_pulang,
+                'kriteria_pemulangan' => $this->kriteria_pemulangan,
                 'kontrol_tanggal' => $this->kontrol_tanggal ?: null,
                 'kontrol_waktu' => $this->kontrol_waktu,
+                'kontrol_unit' => $this->kontrol_unit,
+                'kontak_darurat_instruksi' => $this->kontak_darurat_instruksi,
                 'lanjutan_perawatan' => $this->lanjutan_perawatan,
                 'aturan_diet' => $this->aturan_diet,
                 'obat_pulang' => $obatFiltered,
@@ -133,6 +140,7 @@ class ModalDischargePlanningIgd extends Component
             ]
         );
 
+        $this->dispatch('refreshPage');
         return flash('Data Lembar Discharge Planning (RM7-IGD) berhasil disimpan.', 'success');
     }
 

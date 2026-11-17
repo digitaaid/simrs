@@ -8,11 +8,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
+ * @property int|null $parent_id
  * @property string $nama
  * @property string $kode
  * @property string|null $kodejkn
  * @property string|null $idorganization
  * @property string|null $idlocation
+ * @property string|null $satusehat_location_type
  * @property string|null $jenis
  * @property string|null $lokasi
  * @property string $status

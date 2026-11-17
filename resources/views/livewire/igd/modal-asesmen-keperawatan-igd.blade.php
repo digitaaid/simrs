@@ -767,6 +767,66 @@
                             <input type="text" class="form-control" wire:model="skrining_gizi.hasil"
                                 placeholder="Jika salah satu jawaban 'Ya' konsultasi Gizi">
                         </div>
+                        <div class="input-group input-group-sm mt-2">
+                            <div class="input-group-prepend"><span class="input-group-text">BSA Anak (Mosteller)</span></div>
+                            <input type="text" class="form-control" wire:model="bsa_anak" placeholder="m²">
+                            <div class="input-group-append"><span class="input-group-text">m²</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- 4B. SKRINING BATUK & RISIKO LUKA DECUBITUS (SATUSEHAT) --}}
+        <div class="row mb-3">
+            <div class="col-md-8">
+                <div class="card card-outline card-info h-100 mb-0">
+                    <div class="card-header py-1">
+                        <h6 class="card-title text-sm font-weight-bold mb-0">Skrining Batuk / TB (SatuSehat)</h6>
+                    </div>
+                    <div class="card-body py-2 text-sm">
+                        @foreach ([
+                            'demam' => 'Riwayat Demam',
+                            'keringat_malam' => 'Berkeringat pada Malam Hari Tanpa Aktivitas',
+                            'daerah_wabah' => 'Riwayat Bepergian dari Daerah Wabah',
+                            'obat_jangka_panjang' => 'Riwayat Pemakaian Obat Jangka Panjang',
+                            'bb_turun' => 'Riwayat BB Turun Tanpa Sebab yang Diketahui',
+                        ] as $key => $label)
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span>{{ $label }}</span>
+                                <div class="text-nowrap ml-2">
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input class="custom-control-input" type="radio" id="sb_{{ $key }}_ya"
+                                            value="Ya" wire:model="skrining_batuk.{{ $key }}">
+                                        <label for="sb_{{ $key }}_ya" class="custom-control-label font-weight-normal">Ya</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input class="custom-control-input" type="radio" id="sb_{{ $key }}_tidak"
+                                            value="Tidak" wire:model="skrining_batuk.{{ $key }}">
+                                        <label for="sb_{{ $key }}_tidak" class="custom-control-label font-weight-normal">Tidak</label>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-outline card-info h-100 mb-0">
+                    <div class="card-header py-1">
+                        <h6 class="card-title text-sm font-weight-bold mb-0">Risiko Luka Decubitus</h6>
+                    </div>
+                    <div class="card-body py-2 text-sm">
+                        <div class="custom-control custom-radio mb-2">
+                            <input class="custom-control-input" type="radio" id="decubitus_tidak" value="0"
+                                wire:model="risiko_decubitus">
+                            <label for="decubitus_tidak" class="custom-control-label font-weight-normal">Tidak Berisiko</label>
+                        </div>
+                        <div class="custom-control custom-radio">
+                            <input class="custom-control-input" type="radio" id="decubitus_ya" value="1"
+                                wire:model="risiko_decubitus">
+                            <label for="decubitus_ya" class="custom-control-label font-weight-normal">Ya, Berisiko Luka Decubitus</label>
+                        </div>
                     </div>
                 </div>
             </div>

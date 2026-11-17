@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $id
  * @property string $nama
  * @property string $klasifikasi
+ * @property string|null $kode_icd9
+ * @property string|null $nama_icd9
+ * @property string|null $kode_snomed
  * @property string $jenispasien
  * @property string $jasa_pelayanan
  * @property string $jasa_rs

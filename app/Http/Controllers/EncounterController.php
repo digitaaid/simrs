@@ -3,6 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Integration;
+use App\Models\Kunjungan;
+use App\Models\Pengaturan;
+use App\Models\SatusehatLog;
+use App\Models\Unit;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -70,13 +75,17 @@ class EncounterController extends SatuSehatController
         if ($validator->fails()) {
             return $this->sendError('Data Belum Lengkap ' . $validator->errors()->first(), 400);
         }
+        $classCode = $request->input('class_code', 'AMB');
+        $classDisplay = $request->input('class_display', $classCode === 'EMER' ? 'emergency' : 'ambulatory');
+        $status = $request->input('status', 'arrived');
+
         $data = [
             "resourceType" => "Encounter",
-            "status" => "arrived",
+            "status" => $status,
             "class" => [
                 "system" => "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-                "code" => "AMB",
-                "display" => "ambulatory"
+                "code" => $classCode,
+                "display" => $classDisplay
             ],
             "subject" => [
                 "reference" => "Patient/" . $request->patient_id,
@@ -133,5 +142,179 @@ class EncounterController extends SatuSehatController
         $response = $this->sendSatuSehatRequest('POST', '/Encounter', $data);
         $res = $response->json();
         return $this->responseSatuSehat($res);
+    }
+
+    /**
+     * Sinkronisasi Encounter IGD (POST saat belum punya idencounter, PUT saat update status/lokasi).
+     */
+    public function syncEncounterIgd(Kunjungan $kunjungan, string $status = 'arrived', ?string $dischargeDisposition = null): array
+    {
+        $kunjungan->loadMissing(['pasien', 'dokters', 'units', 'lokasiHistories', 'diagnosas']);
+        $pengaturan = Pengaturan::first();
+        $orgId = $pengaturan?->idorganization;
+        $patientId = $kunjungan->pasien?->idpatient;
+        $practitionerId = $kunjungan->dokters?->idpractitioner;
+        $unit = $kunjungan->units;
+        $locationId = $unit?->idlocation;
+
+        if (!$orgId || !$patientId || !$practitionerId || !$locationId) {
+            return [
+                'ok' => false,
+                'message' => 'Data ID SatuSehat belum lengkap (Organization / Patient / Practitioner / Location).',
+            ];
+        }
+
+        $startIso = Carbon::parse($kunjungan->tgl_masuk)->toIso8601String();
+        $histories = $kunjungan->lokasiHistories;
+
+        $locations = [];
+        $statusHistory = [];
+        if ($histories->isNotEmpty()) {
+            foreach ($histories as $hist) {
+                if ($hist->id_location) {
+                    $locItem = [
+                        'location' => [
+                            'reference' => 'Location/' . $hist->id_location,
+                            'display' => $hist->nama_lokasi,
+                        ],
+                        'period' => [
+                            'start' => Carbon::parse($hist->waktu_mulai)->toIso8601String(),
+                        ],
+                    ];
+                    if ($hist->waktu_selesai) {
+                        $locItem['period']['end'] = Carbon::parse($hist->waktu_selesai)->toIso8601String();
+                    }
+                    $locations[] = $locItem;
+                }
+
+                $stItem = [
+                    'status' => $hist->status_encounter,
+                    'period' => [
+                        'start' => Carbon::parse($hist->waktu_mulai)->toIso8601String(),
+                    ],
+                ];
+                if ($hist->waktu_selesai) {
+                    $stItem['period']['end'] = Carbon::parse($hist->waktu_selesai)->toIso8601String();
+                }
+                $statusHistory[] = $stItem;
+            }
+        }
+
+        if (empty($locations)) {
+            $locations[] = [
+                'location' => [
+                    'reference' => 'Location/' . $locationId,
+                    'display' => $unit?->nama ?? 'Instalasi Gawat Darurat',
+                ],
+                'period' => ['start' => $startIso],
+            ];
+        }
+
+        if (empty($statusHistory)) {
+            $statusHistory[] = [
+                'status' => $status,
+                'period' => ['start' => $startIso],
+            ];
+        }
+
+        $payload = [
+            'resourceType' => 'Encounter',
+            'identifier' => [
+                [
+                    'system' => 'http://sys-ids.kemkes.go.id/encounter/' . $orgId,
+                    'value' => $kunjungan->kode,
+                ],
+            ],
+            'status' => $status,
+            'class' => [
+                'system' => 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
+                'code' => 'EMER',
+                'display' => 'emergency',
+            ],
+            'subject' => [
+                'reference' => 'Patient/' . $patientId,
+                'display' => $kunjungan->nama,
+            ],
+            'participant' => [
+                [
+                    'type' => [
+                        [
+                            'coding' => [
+                                [
+                                    'system' => 'http://terminology.hl7.org/CodeSystem/v3-ParticipationType',
+                                    'code' => 'ATND',
+                                    'display' => 'attender',
+                                ],
+                            ],
+                        ],
+                    ],
+                    'individual' => [
+                        'reference' => 'Practitioner/' . $practitionerId,
+                        'display' => $kunjungan->dokters?->nama,
+                    ],
+                ],
+            ],
+            'period' => array_filter([
+                'start' => $startIso,
+                'end' => $kunjungan->tgl_pulang ? Carbon::parse($kunjungan->tgl_pulang)->toIso8601String() : null,
+            ]),
+            'location' => $locations,
+            'statusHistory' => $statusHistory,
+            'serviceProvider' => [
+                'reference' => 'Organization/' . $orgId,
+            ],
+        ];
+
+        if ($status === 'finished' && $dischargeDisposition) {
+            $payload['hospitalization'] = [
+                'dischargeDisposition' => [
+                    'coding' => [
+                        [
+                            'system' => 'http://terminology.hl7.org/CodeSystem/discharge-disposition',
+                            'code' => $dischargeDisposition,
+                        ],
+                    ],
+                ],
+            ];
+        }
+
+        $isUpdate = !empty($kunjungan->idencounter);
+        $method = $isUpdate ? 'PUT' : 'POST';
+        $endpoint = $isUpdate ? '/Encounter/' . $kunjungan->idencounter : '/Encounter';
+        if ($isUpdate) {
+            $payload['id'] = $kunjungan->idencounter;
+        }
+
+        $response = $this->sendSatuSehatRequest($method, $endpoint, $payload);
+        $res = $response->json();
+        $satusehatId = $res['id'] ?? $kunjungan->idencounter;
+        $success = $response->successful() && !empty($satusehatId);
+
+        SatusehatLog::create([
+            'kunjungan_id' => $kunjungan->id,
+            'kodekunjungan' => $kunjungan->kode,
+            'resource_type' => 'Encounter',
+            'local_table' => 'kunjungans',
+            'local_id' => $kunjungan->id,
+            'satusehat_id' => $satusehatId,
+            'method' => $method,
+            'status' => $success ? 'success' : 'failed',
+            'request_payload' => json_encode($payload),
+            'response_payload' => json_encode($res),
+            'error_message' => $success ? null : ($res['issue'][0]['diagnostics'] ?? $response->body()),
+            'synced_at' => $success ? now() : null,
+        ]);
+
+        if ($success && empty($kunjungan->idencounter)) {
+            $kunjungan->update(['idencounter' => $satusehatId]);
+        }
+
+        return [
+            'ok' => $success,
+            'id' => $satusehatId,
+            'message' => $success
+                ? 'Encounter berhasil disinkronkan (' . $satusehatId . ').'
+                : ($res['issue'][0]['diagnostics'] ?? 'Gagal sinkronisasi Encounter ke SatuSehat.'),
+        ];
     }
 }

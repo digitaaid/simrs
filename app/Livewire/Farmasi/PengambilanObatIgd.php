@@ -134,6 +134,8 @@ class PengambilanObatIgd extends Component
                     'keterangan' => $this->resepObat[$key]['keterangan'],
                     // harga
                     'obat_id' => $obat->id,
+                    'kode_kfa' => $obat->kode_kfa,
+                    'rute_kode' => $obat->rute_kode,
                     'harga' => $obat->harga_jual,
                     'subtotal' => $obat->harga_jual * $this->resepObat[$key]['jumlahobat'],
                     'klasifikasi' => $obat->jenisobat,

@@ -6,6 +6,7 @@ use App\Http\Controllers\VclaimController;
 use App\Models\Dokter;
 use App\Models\Jaminan;
 use App\Models\Kunjungan;
+use App\Models\KunjunganLokasiHistory;
 use App\Models\Pasien;
 use App\Models\Unit;
 use Carbon\Carbon;
@@ -95,6 +96,21 @@ class ModalKunjunganIgd extends Component
             'status' => 1,
             'user1' => auth()->user()->id,
         ]);
+
+        if (!KunjunganLokasiHistory::where('kunjungan_id', $kunjungan->id)->exists()) {
+            $unitModel = Unit::where('kode', $this->unit)->first();
+            KunjunganLokasiHistory::create([
+                'kunjungan_id' => $kunjungan->id,
+                'kodekunjungan' => $kunjungan->kode,
+                'unit_id' => $unitModel?->id,
+                'id_location' => $unitModel?->idlocation,
+                'nama_lokasi' => $unitModel?->nama ?? 'Instalasi Gawat Darurat',
+                'status_encounter' => 'arrived',
+                'waktu_mulai' => Carbon::parse($this->tgl_masuk),
+                'user_id' => auth()->id(),
+            ]);
+        }
+
         Alert::success('Success', 'Kunjungan berhasil disimpan');
         $url = route('pendaftaran.igd.proses', $kunjungan->kode);
         return redirect()->to($url);

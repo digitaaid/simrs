@@ -65,6 +65,14 @@
                 <x-adminlte-input wire:model="noLPManual" fgroup-class="row" label-class="text-left col-4"
                     igroup-class="col-8" igroup-size="sm" name="noLPManual" label="No LP Kecelakaan"
                     placeholder="Jika Kasus Kecelakaan" />
+                <x-adminlte-select wire:model="kondisi_keluar_rs" fgroup-class="row" label-class="text-left col-4"
+                    igroup-class="col-8" igroup-size="sm" name="kondisi_keluar_rs" label="Kondisi Keluar RS">
+                    <option value="">-- Pilih Kondisi (SatuSehat) --</option>
+                    <option value="Stabil">Stabil</option>
+                    <option value="Perbaikan">Perbaikan</option>
+                    <option value="Tidak Stabil">Tidak Stabil</option>
+                    <option value="Meninggal">Meninggal</option>
+                </x-adminlte-select>
                 <x-adminlte-textarea wire:model="catatan" fgroup-class="row" label-class="text-left col-4"
                     igroup-class="col-8" igroup-size="sm" name="catatan" label="Catatan Pulang" rows="2"
                     placeholder="Kondisi akhir / instruksi pulang" />

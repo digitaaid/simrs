@@ -23,6 +23,9 @@ class ModalAsesmenKeperawatanIgd extends Component
     public $pengkajian_fisik = [];
     public $doa = [];
     public $skrining_gizi = [];
+    public $skrining_batuk = [];
+    public $risiko_decubitus;
+    public $bsa_anak;
     public $asesmen_nyeri = [];
     public $risiko_jatuh = [];
     public $asesmen_anak = [];
@@ -57,6 +60,9 @@ class ModalAsesmenKeperawatanIgd extends Component
             $this->pengkajian_fisik = $this->asesmen->pengkajian_fisik ?? [];
             $this->doa = $this->asesmen->doa ?? [];
             $this->skrining_gizi = $this->asesmen->skrining_gizi ?? [];
+            $this->skrining_batuk = $this->asesmen->skrining_batuk ?? [];
+            $this->risiko_decubitus = $this->asesmen->risiko_decubitus === null ? '' : ($this->asesmen->risiko_decubitus ? '1' : '0');
+            $this->bsa_anak = $this->asesmen->bsa_anak;
             $this->asesmen_nyeri = $this->asesmen->asesmen_nyeri ?? [];
             $this->risiko_jatuh = $this->asesmen->risiko_jatuh ?? [];
             $this->asesmen_anak = $this->asesmen->asesmen_anak ?? [];
@@ -141,6 +147,14 @@ class ModalAsesmenKeperawatanIgd extends Component
             'bak' => [],
         ];
         $this->doa = ['tanda_kehidupan' => []];
+        $this->skrining_batuk = [
+            'demam' => 'Tidak',
+            'keringat_malam' => 'Tidak',
+            'daerah_wabah' => 'Tidak',
+            'obat_jangka_panjang' => 'Tidak',
+            'bb_turun' => 'Tidak',
+        ];
+        $this->risiko_decubitus = '';
         $this->asesmen_nyeri = [
             'nyeri' => 'Tidak',
             'provokasi' => [],
@@ -190,6 +204,7 @@ class ModalAsesmenKeperawatanIgd extends Component
         if ($bb > 0 && $tbCm > 0) {
             $tbM = $tbCm / 100;
             $this->skrining_gizi['imt'] = number_format($bb / ($tbM * $tbM), 2, '.', '');
+            $this->bsa_anak = number_format(sqrt(($tbCm * $bb) / 3600), 2, '.', '');
         }
     }
 
@@ -271,6 +286,9 @@ class ModalAsesmenKeperawatanIgd extends Component
                 'pengkajian_fisik' => $this->pengkajian_fisik,
                 'doa' => $this->doa,
                 'skrining_gizi' => $this->skrining_gizi,
+                'skrining_batuk' => $this->skrining_batuk,
+                'risiko_decubitus' => $this->risiko_decubitus === '' || $this->risiko_decubitus === null ? null : (bool) $this->risiko_decubitus,
+                'bsa_anak' => $this->bsa_anak,
                 'asesmen_nyeri' => $this->asesmen_nyeri,
                 'risiko_jatuh' => $this->risiko_jatuh,
                 'asesmen_anak' => $this->asesmen_anak,
@@ -288,6 +306,7 @@ class ModalAsesmenKeperawatanIgd extends Component
             ]
         );
 
+        $this->dispatch('refreshPage');
         return flash('Data Asesmen Keperawatan IGD berhasil disimpan.', 'success');
     }
 

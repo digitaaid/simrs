@@ -87,6 +87,53 @@
                                     name="barcode" label="barcode" />
                             </div>
                         </div>
+                        <hr>
+                        <h6 class="font-weight-bold text-primary mb-2"><i class="fas fa-capsules"></i> Mapping SatuSehat (KFA)</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <x-adminlte-input wire:model="kode_kfa" fgroup-class="row" label-class="text-left col-4"
+                                    igroup-class="col-8" igroup-size="sm" name="kode_kfa" label="Kode KFA Produk"
+                                    placeholder="cth: 93012760" />
+                                <x-adminlte-input wire:model="nama_kfa" fgroup-class="row" label-class="text-left col-4"
+                                    igroup-class="col-8" igroup-size="sm" name="nama_kfa" label="Nama KFA Produk"
+                                    placeholder="Nama produk sesuai kamus KFA" />
+                                <x-adminlte-input wire:model="kode_kfa_zat_aktif" fgroup-class="row" label-class="text-left col-4"
+                                    igroup-class="col-8" igroup-size="sm" name="kode_kfa_zat_aktif" label="Kode KFA Zat Aktif"
+                                    placeholder="cth: 91000595" />
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group row">
+                                    <label class="text-left col-4 col-form-label col-form-label-sm">Bentuk Sediaan</label>
+                                    <div class="col-8">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" wire:model="bentuk_sediaan_kode" placeholder="Kode (BS034)">
+                                            <input type="text" class="form-control" wire:model="bentuk_sediaan_nama" placeholder="Nama (Larutan Injeksi)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="text-left col-4 col-form-label col-form-label-sm">Rute Pemberian</label>
+                                    <div class="col-8">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" wire:model="rute_kode" placeholder="Kode (O / IV)">
+                                            <input type="text" class="form-control" wire:model="rute_nama" placeholder="Nama (Oral / Intravena)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="text-left col-4 col-form-label col-form-label-sm">Strength (UCUM)</label>
+                                    <div class="col-8">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" wire:model="dosis_numerator_nilai" placeholder="10">
+                                            <input type="text" class="form-control" wire:model="dosis_numerator_satuan" placeholder="mg / [IU]">
+                                            <div class="input-group-prepend"><span class="input-group-text">/</span></div>
+                                            <input type="text" class="form-control" wire:model="dosis_denominator_nilai" placeholder="1">
+                                            <input type="text" class="form-control" wire:model="dosis_denominator_satuan" placeholder="mL / TAB">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </form>
                     <x-slot name="footerSlot">
                         <x-adminlte-button label="Simpan" class="btn-sm" icon="fas fa-save" wire:click="store"
@@ -149,6 +196,7 @@
                             <tr>
                                 <th>#</th>
                                 <th>Nama</th>
+                                <th>Kode KFA</th>
                                 <th>Stok</th>
                                 <th>Min Stok</th>
                                 <th>Harga/Kemasan</th>
@@ -171,6 +219,13 @@
                                 <tr wire:key="{{ $item->id }}">
                                     <td>{{ $loop->index + $obats->firstItem() }}</td>
                                     <td>{{ $item->nama }}</td>
+                                    <td>
+                                        @if ($item->kode_kfa)
+                                            <span class="badge badge-info">{{ $item->kode_kfa }}</span>
+                                        @else
+                                            <span class="text-muted">-</span>
+                                        @endif
+                                    </td>
                                     <td>{{ $item->real_stok }}</td>
                                     <td>{{ $item->stok_minimum }}</td>
                                     <td class="text-right">
@@ -222,6 +277,7 @@
                             <tr>
                                 <th>#</th>
                                 <th>Nama</th>
+                                <th>Kode KFA</th>
                                 <th>Stok</th>
                                 <th>Min Stok</th>
                                 <th>Harga/Kemasan</th>
@@ -244,6 +300,13 @@
                                 <tr wire:key="{{ $item->id }}">
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->nama }}</td>
+                                    <td>
+                                        @if ($item->kode_kfa)
+                                            <span class="badge badge-info">{{ $item->kode_kfa }}</span>
+                                        @else
+                                            <span class="text-muted">-</span>
+                                        @endif
+                                    </td>
                                     <td>{{ $item->real_stok }}</td>
                                     <td>{{ $item->stok_minimum }}</td>
                                     <td class="text-right">

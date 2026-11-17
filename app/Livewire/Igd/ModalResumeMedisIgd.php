@@ -349,6 +349,7 @@ class ModalResumeMedisIgd extends Component
             ]
         );
 
+        $this->dispatch('refreshPage');
         return flash('Data Resume Medis IGD (RM8-IGD) berhasil disimpan.', 'success');
     }
 

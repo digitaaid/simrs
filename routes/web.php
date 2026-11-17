@@ -94,6 +94,8 @@ use App\Livewire\User\ProfilIndex;
 use App\Livewire\Ranap\DisplayRanap;
 use App\Livewire\Ranap\PendaftaranRanap;
 use App\Livewire\Ranap\PendaftaranRanapProses;
+use App\Livewire\Rekammedis\RekamMedisIgd;
+use App\Livewire\Rekammedis\RekamMedisIgdDetail;
 use App\Livewire\Rekammedis\RekamMedisRajal;
 use App\Livewire\Rekammedis\RekamMedisRajalEdit;
 use App\Livewire\Satusehat\CondititionIndex;
@@ -241,6 +243,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:farmasi'])->get('stokobat', StokObatIndex::class)->name('stokobat.index');
     Route::middleware(['can:farmasi'])->get('farmasi/stok-opname', PemesananObatIndex::class)->name('stok.opname');
     // rekam medis
+    Route::get('rekam-medis/igd', RekamMedisIgd::class)->name('rekammedis.igd');
+    Route::get('rekam-medis/igd/{kodebooking}', RekamMedisIgdDetail::class)->name('rekammedis.igd.detail');
     Route::get('rekam-medis/rajal', RekamMedisRajal::class)->name('rekammedis.rajal');
     Route::get('rekam-medis/rajal/edit/{kodebooking}', RekamMedisRajalEdit::class)->name('rekammedis.rajal.edit');
     Route::middleware(['can:ranap-pendaftaran'])->get('kamar-bed', KamarBedIndex::class)->name('kamar.bed.index');

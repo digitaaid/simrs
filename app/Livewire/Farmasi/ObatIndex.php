@@ -17,7 +17,8 @@ class ObatIndex extends Component
     use WithPagination;
     use WithFileUploads;
     public $obat, $stokminus, $obataktif, $stokterbatas, $filter, $paginate = 1, $satuans;
-    public $id, $nama, $zat_aktif, $kekuatan, $kemasan, $konversi_satuan, $satuan, $stok_minimum, $jenisobat, $tipeobat, $harga_beli, $diskon_beli, $harga_jual, $harga_klinik, $harga_bpjs, $merk, $distributor, $bpom, $barcode;
+    public $id, $nama, $zat_aktif, $kode_kfa_zat_aktif, $kekuatan, $dosis_numerator_nilai, $dosis_numerator_satuan, $dosis_denominator_nilai, $dosis_denominator_satuan, $kemasan, $konversi_satuan, $satuan, $stok_minimum, $jenisobat, $tipeobat, $harga_beli, $diskon_beli, $harga_jual, $harga_klinik, $harga_bpjs, $merk, $distributor, $bpom, $barcode;
+    public $kode_kfa, $nama_kfa, $bentuk_sediaan_kode, $bentuk_sediaan_nama, $rute_kode, $rute_nama;
     public $search = '';
     public $form = false;
     public $formImport = false;
@@ -57,14 +58,31 @@ class ObatIndex extends Component
         $obat->bpom = $this->bpom;
         $obat->barcode = $this->barcode;
         $obat->zat_aktif = $this->zat_aktif;
+        $obat->kode_kfa_zat_aktif = $this->kode_kfa_zat_aktif;
         $obat->kekuatan = $this->kekuatan;
+        $obat->dosis_numerator_nilai = $this->dosis_numerator_nilai;
+        $obat->dosis_numerator_satuan = $this->dosis_numerator_satuan;
+        $obat->dosis_denominator_nilai = $this->dosis_denominator_nilai;
+        $obat->dosis_denominator_satuan = $this->dosis_denominator_satuan;
+        $obat->kode_kfa = $this->kode_kfa;
+        $obat->nama_kfa = $this->nama_kfa;
+        $obat->bentuk_sediaan_kode = $this->bentuk_sediaan_kode;
+        $obat->bentuk_sediaan_nama = $this->bentuk_sediaan_nama;
+        $obat->rute_kode = $this->rute_kode;
+        $obat->rute_nama = $this->rute_nama;
         $obat->status =  1;
         $obat->user = auth()->user()->id;
         $obat->pic = auth()->user()->name;
         $obat->save();
         SatuanKemasan::updateOrCreate(['nama' => $this->satuan]);
         SatuanKemasan::updateOrCreate(['nama' => $this->kemasan]);
-        $this->reset(['nama', 'kemasan', 'konversi_satuan', 'satuan', 'stok_minimum', 'jenisobat', 'tipeobat', 'harga_beli', 'diskon_beli', 'harga_jual', 'harga_klinik', 'harga_bpjs', 'merk', 'distributor', 'bpom', 'barcode']);
+        $this->reset([
+            'nama', 'kemasan', 'konversi_satuan', 'satuan', 'stok_minimum', 'jenisobat', 'tipeobat',
+            'harga_beli', 'diskon_beli', 'harga_jual', 'harga_klinik', 'harga_bpjs', 'merk', 'distributor',
+            'bpom', 'barcode', 'zat_aktif', 'kode_kfa_zat_aktif', 'kekuatan',
+            'dosis_numerator_nilai', 'dosis_numerator_satuan', 'dosis_denominator_nilai', 'dosis_denominator_satuan',
+            'kode_kfa', 'nama_kfa', 'bentuk_sediaan_kode', 'bentuk_sediaan_nama', 'rute_kode', 'rute_nama',
+        ]);
         $this->openForm();
         flash('Obat ' . $obat->nama . ' saved successfully', 'success');
     }
@@ -85,7 +103,18 @@ class ObatIndex extends Component
         $this->satuan = $obat->satuan;
         $this->stok_minimum = $obat->stok_minimum;
         $this->zat_aktif = $obat->zat_aktif;
+        $this->kode_kfa_zat_aktif = $obat->kode_kfa_zat_aktif;
         $this->kekuatan = $obat->kekuatan;
+        $this->dosis_numerator_nilai = $obat->dosis_numerator_nilai;
+        $this->dosis_numerator_satuan = $obat->dosis_numerator_satuan;
+        $this->dosis_denominator_nilai = $obat->dosis_denominator_nilai;
+        $this->dosis_denominator_satuan = $obat->dosis_denominator_satuan;
+        $this->kode_kfa = $obat->kode_kfa;
+        $this->nama_kfa = $obat->nama_kfa;
+        $this->bentuk_sediaan_kode = $obat->bentuk_sediaan_kode;
+        $this->bentuk_sediaan_nama = $obat->bentuk_sediaan_nama;
+        $this->rute_kode = $obat->rute_kode;
+        $this->rute_nama = $obat->rute_nama;
         $this->jenisobat = $obat->jenisobat;
         $this->tipeobat = $obat->tipeobat;
         $this->harga_beli = $obat->harga_beli;
@@ -137,7 +166,13 @@ class ObatIndex extends Component
     }
     public function openForm()
     {
-        $fields = ['nama', 'kemasan', 'konversi_satuan', 'satuan', 'stok_minimum', 'jenisobat', 'tipeobat', 'harga_beli', 'diskon_beli', 'harga_jual', 'harga_klinik', 'harga_bpjs', 'merk', 'distributor', 'bpom', 'barcode'];
+        $fields = [
+            'nama', 'kemasan', 'konversi_satuan', 'satuan', 'stok_minimum', 'jenisobat', 'tipeobat',
+            'harga_beli', 'diskon_beli', 'harga_jual', 'harga_klinik', 'harga_bpjs', 'merk', 'distributor',
+            'bpom', 'barcode', 'zat_aktif', 'kode_kfa_zat_aktif', 'kekuatan',
+            'dosis_numerator_nilai', 'dosis_numerator_satuan', 'dosis_denominator_nilai', 'dosis_denominator_satuan',
+            'kode_kfa', 'nama_kfa', 'bentuk_sediaan_kode', 'bentuk_sediaan_nama', 'rute_kode', 'rute_nama',
+        ];
         $this->reset($fields);
         $this->form = $this->form ? false : true;
         $this->satuans = SatuanKemasan::pluck('nama');

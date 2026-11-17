@@ -43,6 +43,12 @@
             font-size: 8px;
             margin-right: 3px;
             font-weight: bold;
+            vertical-align: middle;
+            background: #fff;
+        }
+        .chk.checked {
+            background: #000;
+            color: #fff;
         }
         .page-break {
             page-break-before: always;
@@ -119,7 +125,8 @@
             <td style="width: 78%;">
                 @foreach ($jenisKasusOptions as $key => $label)
                     <span style="margin-right: 10px; display: inline-block;">
-                        <span class="chk">{!! in_array($key, $jk) ? '&#10003;' : '&nbsp;' !!}</span>{{ $label }}
+                        @php $isJk = in_array($key, $jk); @endphp
+                        <span class="chk {{ $isJk ? 'checked' : '' }}">{{ $isJk ? 'v' : '' }}</span>{{ $label }}
                     </span>
                 @endforeach
                 @if (in_array('Lainnya', $jk) && $asesmen?->jenis_kasus_lainnya)
@@ -168,9 +175,11 @@
         <tr>
             <td style="font-weight: bold;">Status Alergi</td>
             <td>
-                <span class="chk">{!! ($asesmen?->status_alergi ?? 'Tidak') === 'Tidak' ? '&#10003;' : '&nbsp;' !!}</span> Tidak
+                @php $isAlergiTidak = ($asesmen?->status_alergi ?? 'Tidak') === 'Tidak'; @endphp
+                @php $isAlergiYa = ($asesmen?->status_alergi ?? '') === 'Ya'; @endphp
+                <span class="chk {{ $isAlergiTidak ? 'checked' : '' }}">{{ $isAlergiTidak ? 'v' : '' }}</span> Tidak
                 &nbsp;&nbsp;&nbsp;
-                <span class="chk">{!! ($asesmen?->status_alergi ?? '') === 'Ya' ? '&#10003;' : '&nbsp;' !!}</span> Ya, Sebutkan :
+                <span class="chk {{ $isAlergiYa ? 'checked' : '' }}">{{ $isAlergiYa ? 'v' : '' }}</span> Ya, Sebutkan :
                 {{ $asesmen?->status_alergi === 'Ya' ? ($asesmen?->alergi_keterangan ?? '-') : '-' }}
             </td>
         </tr>
@@ -178,8 +187,9 @@
             <td style="font-weight: bold;">Gangguan Perilaku</td>
             <td>
                 @foreach ($gangguanPerilakuOptions as $key => $label)
+                    @php $isGp = in_array($key, $gp); @endphp
                     <span style="display: inline-block; width: 48%; margin-bottom: 2px;">
-                        <span class="chk">{!! in_array($key, $gp) ? '&#10003;' : '&nbsp;' !!}</span>{{ $label }}
+                        <span class="chk {{ $isGp ? 'checked' : '' }}">{{ $isGp ? 'v' : '' }}</span>{{ $label }}
                     </span>
                 @endforeach
                 <div style="font-style: italic; font-weight: bold; margin-top: 2px;">
@@ -275,9 +285,11 @@
                 </div>
                 <div style="margin-top: 4px;">
                     <strong>Pulang :</strong>
-                    <span class="chk">{!! $asesmen?->status_pulang === 'Ijin Dokter' ? '&#10003;' : '&nbsp;' !!}</span> Ijin Dokter
+                    @php $isIjin = $asesmen?->status_pulang === 'Ijin Dokter'; @endphp
+                    @php $isAps = $asesmen?->status_pulang === 'Permintaan Sendiri'; @endphp
+                    <span class="chk {{ $isIjin ? 'checked' : '' }}">{{ $isIjin ? 'v' : '' }}</span> Ijin Dokter
                     &nbsp;&nbsp;&nbsp;
-                    <span class="chk">{!! $asesmen?->status_pulang === 'Permintaan Sendiri' ? '&#10003;' : '&nbsp;' !!}</span> Permintaan Sendiri
+                    <span class="chk {{ $isAps ? 'checked' : '' }}">{{ $isAps ? 'v' : '' }}</span> Permintaan Sendiri
                 </div>
                 <div style="margin-top: 4px;">
                     <strong>Terapi Pulang :</strong> {!! nl2br(e($asesmen?->terapi_pulang ?? '-')) !!}
@@ -290,18 +302,21 @@
                     <tr>
                         <td style="width: 65%; vertical-align: top;">
                             <div style="font-weight: bold; margin-bottom: 3px;">Tindak Lanjut :</div>
+                            @php $isKontrol = in_array('Kontrol Ke Poli / Puskesmas', $tl); @endphp
+                            @php $isRujuk = in_array('Rujuk', $tl); @endphp
+                            @php $isEdukasi = in_array('Edukasi', $tl); @endphp
                             <div>
-                                <span class="chk">{!! in_array('Kontrol Ke Poli / Puskesmas', $tl) ? '&#10003;' : '&nbsp;' !!}</span>
+                                <span class="chk {{ $isKontrol ? 'checked' : '' }}">{{ $isKontrol ? 'v' : '' }}</span>
                                 Kontrol Ke Poli / Puskesmas
                             </div>
                             <div style="margin-top: 2px;">
-                                <span class="chk">{!! in_array('Rujuk', $tl) ? '&#10003;' : '&nbsp;' !!}</span>
+                                <span class="chk {{ $isRujuk ? 'checked' : '' }}">{{ $isRujuk ? 'v' : '' }}</span>
                                 Rujuk Ke : {{ $asesmen?->rujuk_ke ?? '..................' }}
                                 &nbsp;&nbsp;
                                 Alasan Rujuk : {{ $asesmen?->alasan_rujuk ?? '..................' }}
                             </div>
                             <div style="margin-top: 2px;">
-                                <span class="chk">{!! in_array('Edukasi', $tl) ? '&#10003;' : '&nbsp;' !!}</span>
+                                <span class="chk {{ $isEdukasi ? 'checked' : '' }}">{{ $isEdukasi ? 'v' : '' }}</span>
                                 Edukasi : {{ $asesmen?->edukasi_tindak_lanjut ?? '-' }}
                             </div>
                         </td>

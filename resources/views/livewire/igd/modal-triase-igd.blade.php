@@ -1,5 +1,39 @@
 <div>
     <x-adminlte-card theme="primary" title="ATS (Australian Triage Scale) - RM2-IGD" icon="fas fa-ambulance">
+        <div class="row mb-2">
+            <div class="col-md-4">
+                <x-adminlte-select wire:model="transportasi" igroup-size="sm" name="transportasi"
+                    label="Sarana Transportasi Kedatangan">
+                    <option value="">-- Pilih Transportasi --</option>
+                    <option value="Ambulans">Ambulans</option>
+                    <option value="Kendaraan Pribadi">Kendaraan Pribadi</option>
+                    <option value="Kendaraan Umum">Kendaraan Umum</option>
+                    <option value="Jalan Kaki">Jalan Kaki</option>
+                    <option value="Lainnya">Lainnya</option>
+                </x-adminlte-select>
+            </div>
+            <div class="col-md-4">
+                <x-adminlte-select wire:model="rujukan_igd" igroup-size="sm" name="rujukan_igd"
+                    label="Surat Pengantar Rujukan">
+                    <option value="">-- Pilih --</option>
+                    <option value="Ya">Ya (Ada Rujukan)</option>
+                    <option value="Tidak">Tidak (Datang Sendiri)</option>
+                </x-adminlte-select>
+            </div>
+            <div class="col-md-4">
+                <x-adminlte-select wire:model="kondisi_datang" igroup-size="sm" name="kondisi_datang"
+                    label="Kondisi Pasien Tiba">
+                    <option value="">-- Pilih Kondisi Tiba --</option>
+                    <option value="Sadar Penuh">Sadar Penuh</option>
+                    <option value="Tampak Sakit Ringan">Tampak Sakit Ringan</option>
+                    <option value="Tampak Sakit Sedang">Tampak Sakit Sedang</option>
+                    <option value="Tampak Sakit Berat">Tampak Sakit Berat</option>
+                    <option value="Tidak Sadar / Koma">Tidak Sadar / Koma</option>
+                    <option value="Meninggal / DOA">Meninggal / DOA</option>
+                </x-adminlte-select>
+            </div>
+        </div>
+
         <div class="row">
             <div class="col-md-8">
                 <x-adminlte-textarea igroup-size="sm" rows="3" label="Keluhan Utama" name="keluhan_utama"

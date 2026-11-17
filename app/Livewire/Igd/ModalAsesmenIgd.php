@@ -4,7 +4,10 @@ namespace App\Livewire\Igd;
 
 use App\Models\AsesmenIgd;
 use App\Models\Dokter;
+use App\Models\KunjunganDiagnosa;
+use App\Models\KunjunganLokasiHistory;
 use App\Models\TriaseIgd;
+use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
@@ -22,6 +25,8 @@ class ModalAsesmenIgd extends Component
     public $jenis_kasus = [];
     public $jenis_kasus_lainnya;
     public $keluhan_utama;
+    public $keluhan_penyerta;
+    public $riwayat_penyakit_sekarang, $riwayat_penyakit_terdahulu, $riwayat_penyakit_keluarga;
 
     // Halaman 1: Tanda-tanda Vital
     public $gcs_e, $gcs_v, $gcs_m;
@@ -34,6 +39,8 @@ class ModalAsesmenIgd extends Component
     // Halaman 1: Status Alergi & Gangguan Perilaku
     public $status_alergi = 'Tidak';
     public $alergi_keterangan;
+    public $alergi_kategori = 'medication';
+    public $alergi_kode;
     public $gangguan_perilaku = [];
     public $pengkajian_restrain;
 
@@ -46,12 +53,14 @@ class ModalAsesmenIgd extends Component
     public $subjektif, $objektif;
     public $penunjang_ekg, $penunjang_radiologi, $penunjang_laboratorium;
     public $diagnosa_kerja, $diagnosa_banding;
+    public $diagnosa_list = [];
+    public $rasional_klinis, $riwayat_perjalanan_penyakit, $penilaian_risiko;
     public $sasaran, $rencana_asuhan, $instruksi;
     public $konsul_spesialis, $jam_konsul;
     public $status_pulang;
     public $terapi_pulang;
     public $tindak_lanjut = [];
-    public $rujuk_ke, $alasan_rujuk, $edukasi_tindak_lanjut;
+    public $rujuk_ke, $sarana_transportasi_rujuk, $alasan_rujuk, $edukasi_tindak_lanjut;
     public $dokter_jaga;
 
     public function mount($kunjungan)
@@ -73,6 +82,10 @@ class ModalAsesmenIgd extends Component
             $this->jenis_kasus = $this->asesmen->jenis_kasus ?? [];
             $this->jenis_kasus_lainnya = $this->asesmen->jenis_kasus_lainnya;
             $this->keluhan_utama = $this->asesmen->keluhan_utama;
+            $this->keluhan_penyerta = $this->asesmen->keluhan_penyerta;
+            $this->riwayat_penyakit_sekarang = $this->asesmen->riwayat_penyakit_sekarang;
+            $this->riwayat_penyakit_terdahulu = $this->asesmen->riwayat_penyakit_terdahulu;
+            $this->riwayat_penyakit_keluarga = $this->asesmen->riwayat_penyakit_keluarga;
 
             $this->gcs_e = $this->asesmen->gcs_e;
             $this->gcs_v = $this->asesmen->gcs_v;
@@ -96,6 +109,8 @@ class ModalAsesmenIgd extends Component
 
             $this->status_alergi = $this->asesmen->status_alergi ?: 'Tidak';
             $this->alergi_keterangan = $this->asesmen->alergi_keterangan;
+            $this->alergi_kategori = $this->asesmen->alergi_kategori ?: 'medication';
+            $this->alergi_kode = $this->asesmen->alergi_kode;
             $this->gangguan_perilaku = $this->asesmen->gangguan_perilaku ?? [];
             $this->pengkajian_restrain = $this->asesmen->pengkajian_restrain;
 
@@ -109,6 +124,9 @@ class ModalAsesmenIgd extends Component
             $this->penunjang_laboratorium = $this->asesmen->penunjang_laboratorium;
             $this->diagnosa_kerja = $this->asesmen->diagnosa_kerja;
             $this->diagnosa_banding = $this->asesmen->diagnosa_banding;
+            $this->rasional_klinis = $this->asesmen->rasional_klinis;
+            $this->riwayat_perjalanan_penyakit = $this->asesmen->riwayat_perjalanan_penyakit;
+            $this->penilaian_risiko = $this->asesmen->penilaian_risiko;
             $this->sasaran = $this->asesmen->sasaran;
             $this->rencana_asuhan = $this->asesmen->rencana_asuhan;
             $this->instruksi = $this->asesmen->instruksi;
@@ -118,6 +136,7 @@ class ModalAsesmenIgd extends Component
             $this->terapi_pulang = $this->asesmen->terapi_pulang;
             $this->tindak_lanjut = $this->asesmen->tindak_lanjut ?? [];
             $this->rujuk_ke = $this->asesmen->rujuk_ke;
+            $this->sarana_transportasi_rujuk = $this->asesmen->sarana_transportasi_rujuk;
             $this->alasan_rujuk = $this->asesmen->alasan_rujuk;
             $this->edukasi_tindak_lanjut = $this->asesmen->edukasi_tindak_lanjut;
             $this->dokter_jaga = $this->asesmen->dokter_jaga ?: $kunjungan->dokters?->nama;
@@ -161,6 +180,41 @@ class ModalAsesmenIgd extends Component
                     $this->alergi_keterangan = implode('; ', $alergiParts);
                 }
             }
+        }
+
+        if (Schema::hasTable('kunjungan_diagnosas')) {
+            $existingDiag = KunjunganDiagnosa::where('kunjungan_id', $kunjungan->id)->get();
+            if ($existingDiag->isNotEmpty()) {
+                $this->diagnosa_list = $existingDiag->map(fn ($d) => [
+                    'jenis' => $d->jenis,
+                    'kode_icd10' => $d->kode_icd10,
+                    'nama_icd10' => $d->nama_icd10,
+                    'verification_status' => $d->verification_status,
+                ])->toArray();
+            }
+        }
+        if (empty($this->diagnosa_list)) {
+            $this->diagnosa_list = [
+                ['jenis' => 'kerja', 'kode_icd10' => '', 'nama_icd10' => $this->diagnosa_kerja ?? '', 'verification_status' => 'confirmed'],
+            ];
+        }
+    }
+
+    public function tambahDiagnosa()
+    {
+        $this->diagnosa_list[] = [
+            'jenis' => 'kerja',
+            'kode_icd10' => '',
+            'nama_icd10' => '',
+            'verification_status' => 'confirmed',
+        ];
+    }
+
+    public function hapusDiagnosa(int $index)
+    {
+        if (isset($this->diagnosa_list[$index])) {
+            unset($this->diagnosa_list[$index]);
+            $this->diagnosa_list = array_values($this->diagnosa_list);
         }
     }
 
@@ -234,6 +288,10 @@ class ModalAsesmenIgd extends Component
                 'jenis_kasus' => array_values($this->jenis_kasus ?? []),
                 'jenis_kasus_lainnya' => in_array('Lainnya', $this->jenis_kasus ?? [], true) ? $this->jenis_kasus_lainnya : null,
                 'keluhan_utama' => $this->keluhan_utama,
+                'keluhan_penyerta' => $this->keluhan_penyerta,
+                'riwayat_penyakit_sekarang' => $this->riwayat_penyakit_sekarang,
+                'riwayat_penyakit_terdahulu' => $this->riwayat_penyakit_terdahulu,
+                'riwayat_penyakit_keluarga' => $this->riwayat_penyakit_keluarga,
                 'gcs_e' => $this->gcs_e,
                 'gcs_v' => $this->gcs_v,
                 'gcs_m' => $this->gcs_m,
@@ -252,6 +310,8 @@ class ModalAsesmenIgd extends Component
                 'akral' => $this->akral,
                 'status_alergi' => $this->status_alergi,
                 'alergi_keterangan' => $this->status_alergi === 'Ya' ? $this->alergi_keterangan : null,
+                'alergi_kategori' => $this->status_alergi === 'Ya' ? $this->alergi_kategori : null,
+                'alergi_kode' => $this->status_alergi === 'Ya' ? $this->alergi_kode : null,
                 'riwayat_alergi' => $this->status_alergi === 'Ya' ? $this->alergi_keterangan : 'Tidak',
                 'gangguan_perilaku' => array_values($this->gangguan_perilaku ?? []),
                 'pengkajian_restrain' => $this->perluPengkajianRestrain ? $this->pengkajian_restrain : null,
@@ -264,6 +324,9 @@ class ModalAsesmenIgd extends Component
                 'penunjang_laboratorium' => $this->penunjang_laboratorium,
                 'diagnosa_kerja' => $this->diagnosa_kerja,
                 'diagnosa_banding' => $this->diagnosa_banding,
+                'rasional_klinis' => $this->rasional_klinis,
+                'riwayat_perjalanan_penyakit' => $this->riwayat_perjalanan_penyakit,
+                'penilaian_risiko' => $this->penilaian_risiko,
                 'sasaran' => $this->sasaran,
                 'rencana_asuhan' => $this->rencana_asuhan,
                 'instruksi' => $this->instruksi,
@@ -273,6 +336,7 @@ class ModalAsesmenIgd extends Component
                 'terapi_pulang' => $this->terapi_pulang,
                 'tindak_lanjut' => array_values($this->tindak_lanjut ?? []),
                 'rujuk_ke' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->rujuk_ke : null,
+                'sarana_transportasi_rujuk' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->sarana_transportasi_rujuk : null,
                 'alasan_rujuk' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->alasan_rujuk : null,
                 'edukasi_tindak_lanjut' => in_array('Edukasi', $this->tindak_lanjut ?? [], true) ? $this->edukasi_tindak_lanjut : null,
                 'dokter_jaga' => $this->dokter_jaga,
@@ -281,6 +345,46 @@ class ModalAsesmenIgd extends Component
             ]
         );
 
+        if (Schema::hasTable('kunjungan_diagnosas')) {
+            KunjunganDiagnosa::where('kunjungan_id', $this->kunjungan->id)->delete();
+            foreach ($this->diagnosa_list ?? [] as $row) {
+                if (!empty($row['kode_icd10']) || !empty($row['nama_icd10'])) {
+                    KunjunganDiagnosa::create([
+                        'kunjungan_id' => $this->kunjungan->id,
+                        'kodekunjungan' => $this->kunjungan->kode,
+                        'jenis' => $row['jenis'] ?? 'kerja',
+                        'kode_icd10' => strtoupper(trim($row['kode_icd10'] ?? '')),
+                        'nama_icd10' => trim($row['nama_icd10'] ?? ''),
+                        'verification_status' => $row['verification_status'] ?? 'confirmed',
+                        'user_id' => Auth::id(),
+                    ]);
+                }
+            }
+        }
+
+        if (Schema::hasTable('kunjungan_lokasi_histories')) {
+            $waktuAsesmen = $this->jam_asesmen ? Carbon::parse($this->jam_asesmen) : now();
+            KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)
+                ->whereIn('status_encounter', ['arrived', 'triaged'])
+                ->whereNull('waktu_selesai')
+                ->update(['waktu_selesai' => $waktuAsesmen]);
+
+            if (!KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)->where('status_encounter', 'in-progress')->exists()) {
+                $unit = $this->kunjungan->units;
+                KunjunganLokasiHistory::create([
+                    'kunjungan_id' => $this->kunjungan->id,
+                    'kodekunjungan' => $this->kunjungan->kode,
+                    'unit_id' => $unit?->id,
+                    'id_location' => $unit?->idlocation,
+                    'nama_lokasi' => $unit?->nama ?? 'Ruang Pemeriksaan IGD',
+                    'status_encounter' => 'in-progress',
+                    'waktu_mulai' => $waktuAsesmen,
+                    'user_id' => Auth::id(),
+                ]);
+            }
+        }
+
+        $this->dispatch('refreshPage');
         return flash('Data Asesmen Awal Medis IGD (RM3-IGD) berhasil disimpan.', 'success');
     }
 

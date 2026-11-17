@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $status_pernikahan
  * @property string|null $tempat_lahir
  * @property \Illuminate\Support\Carbon|null $tgl_lahir
+ * @property string|null $jam_lahir
  * @property int $multiple_birth
  * @property string|null $hakkelas
  * @property string|null $jenispeserta

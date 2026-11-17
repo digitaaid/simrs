@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $user_triaseigd
  * @property \Illuminate\Support\Carbon|null $time_triaseigd
  * @property string|null $keluhan_utama
+ * @property string|null $keluhan_penyerta
  * @property string|null $gcs_e
  * @property string|null $gcs_v
  * @property string|null $gcs_m
@@ -41,9 +42,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $pupil_kiri
  * @property string|null $akral
  * @property string|null $riwayat_penyakit
+ * @property string|null $riwayat_penyakit_sekarang
+ * @property string|null $riwayat_penyakit_terdahulu
+ * @property string|null $riwayat_penyakit_keluarga
  * @property string|null $riwayat_alergi
  * @property string|null $status_alergi
  * @property string|null $alergi_keterangan
+ * @property string|null $alergi_kategori
+ * @property string|null $alergi_kode
  * @property array|null $gangguan_perilaku
  * @property string|null $pengkajian_restrain
  * @property array|null $pemeriksaan_fisik_gambar
@@ -55,20 +61,28 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $penunjang_laboratorium
  * @property string|null $diagnosa_kerja
  * @property string|null $diagnosa_banding
+ * @property string|null $rasional_klinis
+ * @property string|null $riwayat_perjalanan_penyakit
+ * @property string|null $penilaian_risiko
  * @property string|null $sasaran
  * @property string|null $rencana_asuhan
  * @property string|null $instruksi
  * @property string|null $konsul_spesialis
  * @property string|null $jam_konsul
  * @property string|null $status_pulang
+ * @property string|null $kondisi_keluar_rs
  * @property string|null $terapi_pulang
  * @property array|null $tindak_lanjut
  * @property string|null $rujuk_ke
+ * @property string|null $sarana_transportasi_rujuk
  * @property string|null $alasan_rujuk
  * @property string|null $edukasi_tindak_lanjut
  * @property string|null $dokter_jaga
  * @property string|null $pic
  * @property int|null $user
+ * @property string|null $id_clinical_impression
+ * @property string|null $id_careplan
+ * @property string|null $id_goal
  * @property string|null $riwayat_pengobatan
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at

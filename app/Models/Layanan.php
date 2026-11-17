@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $antrian_id
  * @property string|null $nama
  * @property string|null $tarif_id
+ * @property string|null $kode_icd9
+ * @property string|null $kode_snomed
  * @property float $harga
  * @property int $jumlah
  * @property int $diskon
@@ -20,10 +22,14 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $klasifikasi
  * @property string $jaminan
  * @property string $status
+ * @property string|null $id_procedure
  * @property string $pic
  * @property string $user
+ * @property string|null $pelaksana
  * @property string|null $keterangan
  * @property \Illuminate\Support\Carbon|null $tgl_input
+ * @property \Illuminate\Support\Carbon|null $waktu_mulai
+ * @property \Illuminate\Support\Carbon|null $waktu_selesai
  * @property \Illuminate\Support\Carbon|null $tgl_transaksi
  * @property \Illuminate\Support\Carbon|null $tgl_verifikasi
  * @property \Illuminate\Support\Carbon|null $created_at

@@ -643,6 +643,13 @@ return [
             'icon'    => 'fas fa-file-medical',
             'submenu' => [
                 [
+                    'text' => 'RM IGD',
+                    'url' => 'rekam-medis/igd',
+                    'active' => ['rekam-medis/igd', 'rekam-medis/igd/*'],
+                    'icon' => 'fas fa-ambulance',
+                    'shift'   => 'ml-2',
+                ],
+                [
                     'text' => 'Rekam Medis Rawat Jalan',
                     'url' => 'rekam-medis/rajal',
                     'active' => ['rekam-medis/rajal', 'rekam-medis/rajal/edit/*'],

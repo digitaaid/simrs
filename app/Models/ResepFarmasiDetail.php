@@ -17,12 +17,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $jumlah
  * @property string|null $frekuensi
  * @property string|null $waktu
+ * @property string|null $rute_kode
+ * @property string|null $dosis_nilai
+ * @property string|null $dosis_unit
  * @property string|null $keterangan
  * @property string|null $obat_id
+ * @property string|null $kode_kfa
  * @property float|null $harga
  * @property float $diskon
  * @property float|null $subtotal
  * @property string|null $klasifikasi
+ * @property string|null $id_medication
+ * @property string|null $id_medication_request
+ * @property string|null $id_medication_dispense
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at

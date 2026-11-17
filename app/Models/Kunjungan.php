@@ -116,6 +116,22 @@ class Kunjungan extends Model
     {
         return $this->hasOne(ResumeMedisIgd::class);
     }
+    public function diagnosas()
+    {
+        return $this->hasMany(KunjunganDiagnosa::class);
+    }
+    public function lokasiHistories()
+    {
+        return $this->hasMany(KunjunganLokasiHistory::class)->orderBy('waktu_mulai');
+    }
+    public function penunjangOrders()
+    {
+        return $this->hasMany(PenunjangOrder::class);
+    }
+    public function satusehatLogs()
+    {
+        return $this->hasMany(SatusehatLog::class);
+    }
     public function resepobat()
     {
         return $this->hasOne(ResepObat::class);

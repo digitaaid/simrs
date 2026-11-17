@@ -29,6 +29,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $user
  * @property string|null $pic
  * @property string $status
+ * @property array|null $pengkajian_resep
+ * @property string|null $id_questionnaire_response
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at
@@ -37,6 +39,9 @@ class ResepFarmasi extends Model
 {
     use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
+    protected $casts = [
+        'pengkajian_resep' => 'array',
+    ];
     public function antrian()
     {
         return $this->belongsTo(Antrian::class, 'kodebooking', 'kodebooking');

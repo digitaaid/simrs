@@ -3,15 +3,18 @@
 namespace App\Livewire\Igd;
 
 use App\Http\Controllers\VclaimController;
+use App\Models\AsesmenIgd;
 use App\Models\Bed;
 use App\Models\Dokter;
 use App\Models\Jaminan;
 use App\Models\Kamar;
 use App\Models\Kunjungan;
+use App\Models\KunjunganLokasiHistory;
 use App\Models\Pasien;
 use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -19,7 +22,7 @@ class ModalPemulanganIgd extends Component
 {
     public $form;
     public $status_pulang, $noSep, $tgl_masuk, $tgl_pulang, $noLPManual, $tgl_meninggal, $noSuratMeninggal;
-    public $alasan_pulang, $catatan, $cara_masuk_igd;
+    public $alasan_pulang, $catatan, $cara_masuk_igd, $kondisi_keluar_rs;
     public $kunjungan, $kunjunganranap;
     public $jaminans, $units, $dokters, $beds = [];
     public $bed, $norm, $nohp, $nomorkartu, $nama, $nik, $tgl_lahir, $jenispeserta, $fktp, $hakkelas, $gender;
@@ -217,15 +220,22 @@ class ModalPemulanganIgd extends Component
         ]);
 
         // Tandai kunjungan IGD selesai karena alih rawat ke Rawat Inap (status_pulang = 6)
+        $waktuSelesai = Carbon::parse($this->tgl_transfer);
         $kunjunganigd->update([
             'kode_transfer' => $kodetf,
-            'tgl_pulang' => Carbon::parse($this->tgl_transfer),
+            'tgl_pulang' => $waktuSelesai,
             'status_pulang' => '6',
             'alasan_pulang' => 'Transfer Rawat Inap ke ' . ($unit->nama ?? $this->unit),
             'status' => 2,
             'keterangan' => 'Pasien ditransfer ke Rawat Inap pada ' . now(),
             'user1' => auth()->user()->id,
         ]);
+
+        if (Schema::hasTable('kunjungan_lokasi_histories')) {
+            KunjunganLokasiHistory::where('kunjungan_id', $kunjunganigd->id)
+                ->whereNull('waktu_selesai')
+                ->update(['waktu_selesai' => $waktuSelesai]);
+        }
 
         Alert::success('Success', 'Kunjungan IGD berhasil ditransfer ke Rawat Inap');
         flash('Kunjungan IGD berhasil ditransfer ke Rawat Inap', 'success');
@@ -337,9 +347,10 @@ class ModalPemulanganIgd extends Component
             }
         }
 
+        $waktuPulang = Carbon::parse($this->tgl_pulang);
         $this->kunjungan->update([
             'tgl_masuk' => Carbon::parse($this->tgl_masuk),
-            'tgl_pulang' => Carbon::parse($this->tgl_pulang),
+            'tgl_pulang' => $waktuPulang,
             'status_pulang' => $this->status_pulang,
             'cara_masuk' => $this->cara_masuk_igd,
             'alasan_pulang' => $this->alasan_pulang,
@@ -351,6 +362,37 @@ class ModalPemulanganIgd extends Component
             'status' => 2,
             'keterangan' => 'Pasien sudah dipulangkan pada ' . $now,
         ]);
+
+        if (Schema::hasTable('asesmen_igds') && $this->kondisi_keluar_rs) {
+            AsesmenIgd::updateOrCreate(
+                ['kunjungan_id' => $this->kunjungan->id],
+                [
+                    'kodekunjungan' => $this->kunjungan->kode,
+                    'kondisi_keluar_rs' => $this->kondisi_keluar_rs,
+                ]
+            );
+        }
+
+        if (Schema::hasTable('kunjungan_lokasi_histories')) {
+            KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)
+                ->whereNull('waktu_selesai')
+                ->update(['waktu_selesai' => $waktuPulang]);
+
+            if (!KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)->where('status_encounter', 'finished')->exists()) {
+                $unit = $this->kunjungan->units;
+                KunjunganLokasiHistory::create([
+                    'kunjungan_id' => $this->kunjungan->id,
+                    'kodekunjungan' => $this->kunjungan->kode,
+                    'unit_id' => $unit?->id,
+                    'id_location' => $unit?->idlocation,
+                    'nama_lokasi' => $unit?->nama ?? 'Instalasi Gawat Darurat',
+                    'status_encounter' => 'finished',
+                    'waktu_mulai' => $waktuPulang,
+                    'waktu_selesai' => $waktuPulang,
+                    'user_id' => auth()->id(),
+                ]);
+            }
+        }
 
         Alert::success('Success', 'Pemulangan pasien IGD berhasil disimpan');
         flash('Berhasil Pemulangan Pasien IGD', 'success');
@@ -375,6 +417,9 @@ class ModalPemulanganIgd extends Component
         $this->noLPManual = $kunjungan->noLPManual;
         $this->tgl_meninggal = $kunjungan->tgl_meninggal;
         $this->noSuratMeninggal = $kunjungan->noSuratMeninggal;
+        $this->kondisi_keluar_rs = Schema::hasTable('asesmen_igds')
+            ? AsesmenIgd::where('kunjungan_id', $kunjungan->id)->value('kondisi_keluar_rs')
+            : null;
     }
 
     public function render()

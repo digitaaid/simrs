@@ -17,6 +17,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property array|null $pengkajian_fisik
  * @property array|null $doa
  * @property array|null $skrining_gizi
+ * @property array|null $skrining_batuk
+ * @property bool|null $risiko_decubitus
+ * @property string|null $bsa_anak
  * @property array|null $asesmen_nyeri
  * @property array|null $risiko_jatuh
  * @property array|null $asesmen_anak
@@ -49,6 +52,8 @@ class AsesmenKeperawatanIgd extends Model
         'pengkajian_fisik' => 'array',
         'doa' => 'array',
         'skrining_gizi' => 'array',
+        'skrining_batuk' => 'array',
+        'risiko_decubitus' => 'boolean',
         'asesmen_nyeri' => 'array',
         'risiko_jatuh' => 'array',
         'asesmen_anak' => 'array',

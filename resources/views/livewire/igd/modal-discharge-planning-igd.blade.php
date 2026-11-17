@@ -43,13 +43,27 @@
             </div>
             <div class="card-body py-2">
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <x-adminlte-input wire:model="kontrol_tanggal" type="date" igroup-size="sm" name="dp_kontrol_tgl"
                             label="a. Tanggal" />
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <x-adminlte-input wire:model="kontrol_waktu" type="time" igroup-size="sm" name="dp_kontrol_waktu"
                             label="b. Waktu" />
+                    </div>
+                    <div class="col-md-4">
+                        <x-adminlte-input wire:model="kontrol_unit" igroup-size="sm" name="dp_kontrol_unit"
+                            label="c. Kontrol Ke (Poli/Faskes)" placeholder="cth: Poli Penyakit Dalam" />
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-md-6">
+                        <x-adminlte-input wire:model="kriteria_pemulangan" igroup-size="sm" name="dp_kriteria"
+                            label="Kriteria Rencana Pemulangan (SatuSehat)" placeholder="cth: Pasien stabil / perlu pemantauan" />
+                    </div>
+                    <div class="col-md-6">
+                        <x-adminlte-input wire:model="kontak_darurat_instruksi" igroup-size="sm" name="dp_kontak_darurat"
+                            label="Dalam Keadaan Darurat Menghubungi" placeholder="cth: IGD RS / 119 jika sesak memberat" />
                     </div>
                 </div>
             </div>

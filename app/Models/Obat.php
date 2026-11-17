@@ -15,7 +15,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $stok_minimum
  * @property string|null $stok_buffer
  * @property string|null $zat_aktif
+ * @property string|null $kode_kfa_zat_aktif
  * @property string|null $kekuatan
+ * @property string|null $dosis_numerator_nilai
+ * @property string|null $dosis_numerator_satuan
+ * @property string|null $dosis_denominator_nilai
+ * @property string|null $dosis_denominator_satuan
  * @property string $jenisobat
  * @property string|null $tipeobat
  * @property float $harga_beli
@@ -27,6 +32,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $distributor
  * @property string|null $bpom
  * @property string|null $barcode
+ * @property string|null $kode_kfa
+ * @property string|null $nama_kfa
+ * @property string|null $bentuk_sediaan_kode
+ * @property string|null $bentuk_sediaan_nama
+ * @property string|null $rute_kode
+ * @property string|null $rute_nama
  * @property string $user
  * @property string $pic
  * @property string $status

@@ -11,7 +11,20 @@ class PemeriksaanIgdProses extends Component
     protected $listeners = ['refreshPage' => '$refresh'];
     public function mount($kodebooking)
     {
-        $this->kunjungan = Kunjungan::where('kode', $kodebooking)->first();
+        $this->kunjungan = Kunjungan::with([
+            'pasien',
+            'jaminans',
+            'units',
+            'dokters',
+            'triaseigd',
+            'asesmenigd',
+            'asesmenkeperawatanigd',
+            'dischargeplanningigd',
+            'resumemedisigd',
+            'penunjangOrders',
+            'layanans',
+            'resepfarmasidetails',
+        ])->where('kode', $kodebooking)->first();
     }
     public function render()
     {

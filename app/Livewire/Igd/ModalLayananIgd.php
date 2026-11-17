@@ -122,13 +122,18 @@ class ModalLayananIgd extends Component
             $layanan->nama = $tarif->nama;
             $layanan->klasifikasi = $tarif->klasifikasi;
             $layanan->tarif_id = $tarif->id;
+            $layanan->kode_icd9 = $tarif->kode_icd9 ?? null;
+            $layanan->kode_snomed = $tarif->kode_snomed ?? null;
             $layanan->harga = $tarif->harga ?? 0;
             $layanan->jumlah = 1;
             $layanan->diskon = 0;
             $layanan->subtotal = $tarif->harga ?? 0;
+            $layanan->pelaksana = auth()->user()->name;
             $layanan->pic = auth()->user()->name;
             $layanan->user = auth()->user()->id;
             $layanan->tgl_input = now();
+            $layanan->waktu_mulai = $layanan->waktu_mulai ?? now();
+            $layanan->waktu_selesai = now();
             $layanan->save();
             flash('Tindakan atau layanan berhasil ditambahkan.', 'success');
         } else {
@@ -164,9 +169,11 @@ class ModalLayananIgd extends Component
             'subtotal' => 0,
             'klasifikasi' => 'IGD',
             'jaminan' => $this->kunjungan->jaminan,
+            'pelaksana' => auth()->user()->name,
             'pic' => auth()->user()->name,
             'user' => auth()->user()->id,
             'tgl_input' => now(),
+            'waktu_mulai' => now(),
         ]);
         $this->get_layanans();
     }

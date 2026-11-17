@@ -10,18 +10,43 @@
                 </a> --}}
                 <a href="#triaseigd" class="nav-link">
                     <i class="fas fa-ambulance"></i> Triase Gawat Darurat
+                    @if ($kunjungan?->triaseigd)
+                        <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                    @else
+                        <span class="badge bg-secondary float-right">Belum</span>
+                    @endif
                 </a>
                 <a href="#asesmenigd" class="nav-link">
                     <i class="fas fa-file-medical"></i> Asesmen Awal Medis IGD
+                    @if ($kunjungan?->asesmenigd?->jam_asesmen || $kunjungan?->asesmenigd?->keluhan_utama)
+                        <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                    @else
+                        <span class="badge bg-secondary float-right">Belum</span>
+                    @endif
                 </a>
                 <a href="#asesmenkeperawatanigd" class="nav-link">
                     <i class="fas fa-user-nurse"></i> Asesmen Keperawatan IGD
+                    @if ($kunjungan?->asesmenkeperawatanigd)
+                        <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                    @else
+                        <span class="badge bg-secondary float-right">Belum</span>
+                    @endif
                 </a>
                 <a href="#dischargeplanning" class="nav-link">
                     <i class="fas fa-clipboard-check"></i> Discharge Planning
+                    @if ($kunjungan?->dischargeplanningigd)
+                        <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                    @else
+                        <span class="badge bg-secondary float-right">Belum</span>
+                    @endif
                 </a>
                 <a href="#resumemedisigd" class="nav-link">
                     <i class="fas fa-file-medical-alt"></i> Resume Medis IGD
+                    @if ($kunjungan?->resumemedisigd)
+                        <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                    @else
+                        <span class="badge bg-secondary float-right">Belum</span>
+                    @endif
                 </a>
                 {{-- <a href="#sbartbak" class="nav-link">
                     <i class="fas fa-comment-medical"></i> SBAR TBAK
@@ -39,6 +64,9 @@
                         <span class="badge bg-success float-right">{{ money(0, 'IDR') }}
                         </span>
                     @endif
+                </a>
+                <a href="#penunjang" class="nav-link">
+                    <i class="fas fa-x-ray"></i> Penunjang (Lab / Rad)
                 </a>
                 <a href="#resepobat" class="nav-link">
                     <i class="fas fa-prescription-bottle-alt"></i> Resep Obat Dokter

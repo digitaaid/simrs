@@ -2,8 +2,12 @@
 
 namespace App\Livewire\Igd;
 
+use App\Models\AsesmenIgd;
 use App\Models\Dokter;
+use App\Models\KunjunganLokasiHistory;
 use App\Models\TriaseIgd;
+use App\Models\Unit;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 use Livewire\Component;
@@ -27,6 +31,9 @@ class ModalTriaseIgd extends Component
     public $alergi_obat, $alergi_makanan, $alergi_lainnya;
     public $golongan_darah, $rhesus;
 
+    // Data Kedatangan SatuSehat IGD
+    public $transportasi, $rujukan_igd, $kondisi_datang;
+
     // Petugas & Waktu Asesmen
     public $dokter_igd, $perawat_igd, $waktu_asesmen;
     public $dokters = [];
@@ -35,6 +42,13 @@ class ModalTriaseIgd extends Component
     {
         $this->kunjungan = $kunjungan;
         $this->dokters = Dokter::orderBy('nama')->pluck('nama', 'nama')->toArray();
+
+        $asesmen = Schema::hasTable('asesmen_igds')
+            ? AsesmenIgd::where('kunjungan_id', $kunjungan->id)->first()
+            : null;
+        $this->transportasi = $asesmen?->transportasi;
+        $this->rujukan_igd = $asesmen?->rujukan_igd;
+        $this->kondisi_datang = $asesmen?->kondisi_datang;
 
         $this->triase = Schema::hasTable('triase_igds')
             ? TriaseIgd::where('kunjungan_id', $kunjungan->id)->first()
@@ -163,6 +177,45 @@ class ModalTriaseIgd extends Component
 
         $this->level_triase = $level;
 
+        if (Schema::hasTable('asesmen_igds')) {
+            AsesmenIgd::updateOrCreate(
+                ['kunjungan_id' => $this->kunjungan->id],
+                array_filter([
+                    'kodekunjungan' => $this->kunjungan->kode,
+                    'transportasi' => $this->transportasi,
+                    'rujukan_igd' => $this->rujukan_igd,
+                    'kondisi_datang' => $this->kondisi_datang,
+                    'triaseigd' => $level ? (string) $level : null,
+                    'user_triaseigd' => Auth::user()?->name,
+                    'time_triaseigd' => $this->waktu_asesmen ?: now(),
+                ], fn ($v) => $v !== null)
+            );
+        }
+
+        if (Schema::hasTable('kunjungan_lokasi_histories')) {
+            $waktuTriase = $this->waktu_asesmen ? Carbon::parse($this->waktu_asesmen) : now();
+            KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)
+                ->where('status_encounter', 'arrived')
+                ->whereNull('waktu_selesai')
+                ->update(['waktu_selesai' => $waktuTriase]);
+
+            if (!KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)->where('status_encounter', 'triaged')->exists()) {
+                $triaseUnit = Unit::where('satusehat_location_type', 'TRIASE')->first()
+                    ?? $this->kunjungan->units;
+                KunjunganLokasiHistory::create([
+                    'kunjungan_id' => $this->kunjungan->id,
+                    'kodekunjungan' => $this->kunjungan->kode,
+                    'unit_id' => $triaseUnit?->id,
+                    'id_location' => $triaseUnit?->idlocation,
+                    'nama_lokasi' => $triaseUnit?->nama ?? 'Ruangan Triase IGD',
+                    'status_encounter' => 'triaged',
+                    'waktu_mulai' => $waktuTriase,
+                    'user_id' => Auth::id(),
+                ]);
+            }
+        }
+
+        $this->dispatch('refreshPage');
         return flash('Data triase IGD berhasil disimpan.', 'success');
     }
 
