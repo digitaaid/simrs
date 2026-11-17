@@ -1,0 +1,1119 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Spesifikasi Web Service Antrean RS BPJS Kesehatan (Trust Mark)",
+  "source": [
+    "Web Service Antrean - BPJS (Diakses oleh sistem RS).html",
+    "Web Service Antrean - RS (Diakses oleh Mobile JKN).html"
+  ],
+  "overview": {
+    "description": "Dokumentasi API integrasi Antrean Rumah Sakit dengan BPJS Kesehatan (Mobile JKN). Terdiri dari dua arah komunikasi: (1) WS BPJS: endpoint milik BPJS yang dipanggil oleh sistem RS (SIMRS), dan (2) WS RS: endpoint milik RS yang dipanggil oleh sistem BPJS / Mobile JKN.",
+    "conventions": {
+      "timestamps": "Semua field timestamp (estimasidilayani, waktu, createdtime, insertdate, lastupdate) menggunakan format Unix timestamp dalam milisecond (ms), kecuali waktu_task1..6 pada Dashboard dan waktutunggu pada Sisa Antrean yang menggunakan satuan detik.",
+      "kodepoli": "Pada mayoritas endpoint pendaftaran/antrean/operasi, kodepoli menggunakan kode subspesialis BPJS (kecuali Referensi Jadwal Dokter yang memakai kodepoli BPJS).",
+      "hari_mapping": {
+        "1": "Senin",
+        "2": "Selasa",
+        "3": "Rabu",
+        "4": "Kamis",
+        "5": "Jumat",
+        "6": "Sabtu",
+        "7": "Minggu",
+        "8": "Hari Libur Nasional"
+      },
+      "jeniskunjungan_mapping": {
+        "1": "Rujukan FKTP",
+        "2": "Rujukan Internal",
+        "3": "Kontrol",
+        "4": "Rujukan Antar RS"
+      },
+      "taskid_mapping": {
+        "1": "Mulai waktu tunggu admisi",
+        "2": "Akhir waktu tunggu admisi / mulai waktu layan admisi",
+        "3": "Akhir waktu layan admisi / mulai waktu tunggu poli",
+        "4": "Akhir waktu tunggu poli / mulai waktu layan poli",
+        "5": "Akhir waktu layan poli / mulai waktu tunggu farmasi",
+        "6": "Akhir waktu tunggu farmasi / mulai waktu layan farmasi membuat obat",
+        "7": "Akhir waktu obat selesai dibuat",
+        "99": "Tidak hadir / batal"
+      },
+      "taskid_flow": {
+        "pasien_baru": [1, 2, 3, 4, 5, 6, 7],
+        "pasien_lama": [3, 4, 5, 6, 7],
+        "notes": [
+          "Angka 6-7 opsional, hanya jika pasien mendapat obat/farmasi.",
+          "Sisa antrean berkurang pada task 5.",
+          "Pemanggilan antrean poli pasien muncul pada task 4.",
+          "Check-in / mulai waktu tunggu pasien baru mulai pada task 1, pasien lama mulai pada task 3.",
+          "Sistem RS harus memvalidasi agar pengiriman Task ID berurutan dan timestamp task lebih kecil mendahului task lebih besar."
+        ]
+      }
+    }
+  },
+  "ws_bpjs": {
+    "description": "Web Service Antrean BPJS - Endpoint milik BPJS Kesehatan yang diakses oleh sistem RS (SIMRS).",
+    "default_headers": {
+      "x-cons-id": "{cons id akses}",
+      "x-timestamp": "{timestamp akses}",
+      "x-signature": "{signature akses}",
+      "user_key": "{userkey akses}"
+    },
+    "endpoints": [
+      {
+        "id": "ref_poli",
+        "name": "Referensi Poli",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/ref/poli",
+        "function": "Melihat referensi poli yang ada pada Aplikasi HFIS",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": true,
+        "request": null,
+        "response_example": {
+          "metadata": {
+            "code": 1,
+            "message": "OK"
+          },
+          "response": {
+            "list": [
+              {
+                "nmpoli": "AKUPUNTUR MEDIK",
+                "nmsubspesialis": "AKUPUNTUR MEDIK",
+                "kdsubspesialis": "AKP",
+                "kdpoli": "AKP"
+              },
+              {
+                "nmpoli": "ANAK",
+                "nmsubspesialis": "ANAK ALERGI IMUNOLOGI",
+                "kdsubspesialis": "027",
+                "kdpoli": "ANA"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ref_dokter",
+        "name": "Referensi Dokter",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/ref/dokter",
+        "function": "Melihat referensi dokter yang ada pada Aplikasi HFIS",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": true,
+        "request": null,
+        "response_example": {
+          "metadata": {
+            "code": 1,
+            "message": "OK"
+          },
+          "response": {
+            "list": [
+              {
+                "namadokter": "drg. Kusumawati Sukadi, Sp.BM",
+                "kodedokter": 700
+              },
+              {
+                "namadokter": "Dr. Dr. Noer Rachma, Sp.KFR",
+                "kodedokter": 854
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ref_jadwal_dokter",
+        "name": "Referensi Jadwal Dokter",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/jadwaldokter/kodepoli/{Parameter1}/tanggal/{Parameter2}",
+        "function": "Melihat referensi jadwal dokter yang ada pada Aplikasi HFIS",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "path_parameters": {
+          "Parameter1": "Kode poli BPJS (contoh: ANA)",
+          "Parameter2": "Tanggal format YYYY-MM-DD (contoh: 2021-08-07)"
+        },
+        "requires_client_decryption": true,
+        "request": null,
+        "response_example": {
+          "response": {
+            "list": [
+              {
+                "kodesubspesialis": "ANA",
+                "hari": 4,
+                "kapasitaspasien": 54,
+                "libur": 0,
+                "namahari": "KAMIS",
+                "jadwal": "08:00 - 12:00",
+                "namasubspesialis": "ANAK",
+                "namadokter": "DR. OKTORA WAHYU WIJAYANTO, SP.A",
+                "kodepoli": "ANA",
+                "namapoli": "Anak",
+                "kodedokter": 33690
+              }
+            ]
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        },
+        "notes": [
+          "hari = 1 (senin), 2 (selasa), 3 (rabu), 4 (kamis), 5 (jumat), 6 (sabtu), 7 (minggu), 8 (hari libur nasional)."
+        ]
+      },
+      {
+        "id": "ref_poli_fp",
+        "name": "Referensi Poli Finger Print",
+        "badge": "New",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/ref/poli/fp",
+        "function": "Melihat referensi poli finger print",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": true,
+        "request": null,
+        "response_example": {
+          "response": {
+            "list": [
+              {
+                "kodesubspesialis": "027",
+                "namasubspesialis": "Anak Alergi Imunologi",
+                "kodepoli": "ANA",
+                "namapoli": "ANAK"
+              }
+            ]
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 1
+          }
+        }
+      },
+      {
+        "id": "ref_pasien_fp",
+        "name": "Referensi Pasien Finger Print",
+        "badge": "New",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/ref/pasien/fp/identitas/{nik/noka}/noidentitas/{noidentitas}",
+        "function": "Melihat referensi pasien finger print",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "path_parameters": {
+          "nik/noka": "Jenis identitas: 'nik' atau 'noka'",
+          "noidentitas": "Nomor NIK atau Nomor Kartu BPJS"
+        },
+        "requires_client_decryption": true,
+        "request": null,
+        "response_example": {
+          "response": {
+            "nomorkartu": "0000000000031",
+            "nik": "6748373747440003",
+            "tgllahir": "2000-04-02",
+            "daftarfp": 1
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 1
+          }
+        }
+      },
+      {
+        "id": "update_jadwal_dokter",
+        "name": "Update Jadwal Dokter",
+        "method": "POST",
+        "path": "{BASE URL}/{Service Name}/jadwaldokter/updatejadwaldokter",
+        "function": "Update jadwal dokter yang ada pada Aplikasi HFIS",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": false,
+        "request": {
+          "example": {
+            "kodepoli": "ANA",
+            "kodesubspesialis": "ANA",
+            "kodedokter": 12346,
+            "jadwal": [
+              {
+                "hari": "1",
+                "buka": "08:00",
+                "tutup": "10:00"
+              },
+              {
+                "hari": "2",
+                "buka": "15:00",
+                "tutup": "17:00"
+              }
+            ]
+          },
+          "fields": {
+            "kodepoli": "string - kode poli BPJS",
+            "kodesubspesialis": "string - kode subspesialis BPJS",
+            "kodedokter": "integer - kode dokter BPJS",
+            "jadwal": "array of {hari (1-8), buka (HH:mm), tutup (HH:mm)}"
+          }
+        },
+        "response_example": {
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        },
+        "notes": [
+          "Data yang berhasil disimpan menunggu approval dari BPJS atau otomatis approve oleh sistem.",
+          "Pengajuan perubahan jadwal oleh RS antara jam 00.00 - 20.00, alokasi approve manual oleh BPJS/cabang di jam 20.01 - 00.00.",
+          "Jika pukul 00.00 belum dilakukan approval oleh kantor cabang, maka otomatis approve by sistem dilaksanakan setelah jam 00.00 dan perubahannya berlaku esoknya (H+1)."
+        ]
+      },
+      {
+        "id": "tambah_antrean",
+        "name": "Tambah Antrean",
+        "method": "POST",
+        "path": "{BASE URL}/{Service Name}/antrean/add",
+        "function": "Menambah Antrean RS",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "headers_note": "Tidak dicantumkan eksplisit di panel HTML endpoint ini, namun standar WS BPJS memakai 4 header autentikasi tersebut.",
+        "requires_client_decryption": false,
+        "request": {
+          "example": {
+            "kodebooking": "16032021A001",
+            "jenispasien": "JKN",
+            "nomorkartu": "00012345678",
+            "nik": "3212345678987654",
+            "nohp": "085635228888",
+            "kodepoli": "ANA",
+            "namapoli": "Anak",
+            "pasienbaru": 0,
+            "norm": "123345",
+            "tanggalperiksa": "2021-01-28",
+            "kodedokter": 12345,
+            "namadokter": "Dr. Hendra",
+            "jampraktek": "08:00-16:00",
+            "jeniskunjungan": 1,
+            "nomorreferensi": "0001R0040116A000001",
+            "nomorantrean": "A-12",
+            "angkaantrean": 12,
+            "estimasidilayani": 1615869169000,
+            "sisakuotajkn": 5,
+            "kuotajkn": 30,
+            "sisakuotanonjkn": 5,
+            "kuotanonjkn": 30,
+            "keterangan": "Peserta harap 30 menit lebih awal guna pencatatan administrasi."
+          },
+          "fields": {
+            "kodebooking": "string - kode booking unik yang dibuat RS",
+            "jenispasien": "string - 'JKN' atau 'NON JKN'",
+            "nomorkartu": "string - nomor kartu BPJS (diisi kosong '' jika NON JKN)",
+            "nik": "string - NIK pasien",
+            "nohp": "string - No HP pasien",
+            "kodepoli": "string - memakai kode subspesialis BPJS",
+            "namapoli": "string - nama poli",
+            "pasienbaru": "integer - 1 (Ya), 0 (Tidak)",
+            "norm": "string - nomor rekam medis pasien",
+            "tanggalperiksa": "string - tanggal periksa (YYYY-MM-DD)",
+            "kodedokter": "integer - kode dokter BPJS",
+            "namadokter": "string - nama dokter",
+            "jampraktek": "string - jam praktek dokter",
+            "jeniskunjungan": "integer - 1 (Rujukan FKTP), 2 (Rujukan Internal), 3 (Kontrol), 4 (Rujukan Antar RS)",
+            "nomorreferensi": "string - nomor rujukan/kontrol pasien JKN (diisi kosong '' jika NON JKN)",
+            "nomorantrean": "string - nomor antrean pasien",
+            "angkaantrean": "integer - angka antrean",
+            "estimasidilayani": "integer/long - waktu estimasi dilayani dalam miliseconds",
+            "sisakuotajkn": "integer - sisa kuota JKN",
+            "kuotajkn": "integer - kuota JKN",
+            "sisakuotanonjkn": "integer - sisa kuota non JKN",
+            "kuotanonjkn": "integer - kuota non JKN",
+            "keterangan": "string - informasi untuk pasien"
+          }
+        },
+        "response_example": {
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        }
+      },
+      {
+        "id": "tambah_antrean_farmasi",
+        "name": "Tambah Antrean Farmasi",
+        "badge": "New",
+        "method": "POST",
+        "path": "{BASE URL}/{Service Name}/antrean/farmasi/add",
+        "function": "Menambah Antrean Farmasi RS",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": false,
+        "request": {
+          "example": {
+            "kodebooking": "16032021A001",
+            "jenisresep": "racikan",
+            "nomorantrean": 1,
+            "keterangan": ""
+          },
+          "fields": {
+            "kodebooking": "string - kode booking antrean",
+            "jenisresep": "string - 'racikan' atau 'non racikan'",
+            "nomorantrean": "integer - nomor antrean farmasi",
+            "keterangan": "string - keterangan tambahan"
+          }
+        },
+        "response_example": {
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        }
+      },
+      {
+        "id": "update_waktu_antrean",
+        "name": "Update Waktu Antrean",
+        "badge": "Update",
+        "method": "POST",
+        "path": "{BASE URL}/{Service Name}/antrean/updatewaktu",
+        "function": "Mengirimkan waktu tunggu/waktu layan",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": false,
+        "request": {
+          "example": {
+            "kodebooking": "16032021A001",
+            "taskid": 1,
+            "waktu": 1616559330000,
+            "jenisresep": "Tidak ada"
+          },
+          "fields": {
+            "kodebooking": "string - kodebooking dari servis tambah antrean",
+            "taskid": "integer - 1..7 atau 99 (lihat taskid_mapping)",
+            "waktu": "integer/long - waktu dalam timestamp milisecond",
+            "jenisresep": "string (opsional) - 'Tidak ada' / 'Racikan' / 'Non racikan', khusus RS yang sudah implementasi antrean farmasi (dapat dihilangkan jika belum)"
+          }
+        },
+        "response_example": {
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        },
+        "notes": [
+          "Alur Task Id Pasien Baru: 1-2-3-4-5 (apabila ada obat tambah 6-7).",
+          "Alur Task Id Pasien Lama: 3-4-5 (apabila ada obat tambah 6-7).",
+          "Sisa antrean berkurang pada task 5.",
+          "Pemanggilan antrean poli pasien muncul pada task 4.",
+          "Cek in/mulai waktu tunggu untuk pasien baru mulai pada task 1, pasien lama mulai pada task 3.",
+          "Wajib ada validasi pada sistem RS agar alur pengiriman Task Id berurutan dari awal, dan waktu Task Id kecil lebih dulu daripada Task Id besar."
+        ]
+      },
+      {
+        "id": "batal_antrean_bpjs",
+        "name": "Batal Antrean",
+        "method": "POST",
+        "path": "{BASE URL}/{Service Name}/antrean/batal",
+        "function": "Membatalkan antrean pasien",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": false,
+        "request": {
+          "example": {
+            "kodebooking": "16032021A001",
+            "keterangan": "Terjadi perubahan jadwal dokter, silahkan daftar kembali"
+          },
+          "fields": {
+            "kodebooking": "string - kodebooking dari servis tambah antrean",
+            "keterangan": "string - alasan pembatalan"
+          }
+        },
+        "response_example": {
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        }
+      },
+      {
+        "id": "list_waktu_task_id",
+        "name": "List Waktu Task Id",
+        "method": "POST",
+        "path": "{BASE URL}/{Service Name}/antrean/getlisttask",
+        "function": "Melihat waktu task id yang telah dikirim ke BPJS",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": true,
+        "request": {
+          "example": {
+            "kodebooking": "Y03-20#1617068533"
+          },
+          "fields": {
+            "kodebooking": "string - kodebooking dari servis tambah antrean"
+          }
+        },
+        "response_example": {
+          "response": {
+            "list": [
+              {
+                "wakturs": "16-03-2021 11:32:49 WIB",
+                "waktu": "24-03-2021 12:55:23 WIB",
+                "taskname": "mulai waktu tunggu admisi",
+                "taskid": 1,
+                "kodebooking": "Y03-20#1617068533"
+              }
+            ]
+          },
+          "metadata": {
+            "code": 200,
+            "message": "OK"
+          }
+        }
+      },
+      {
+        "id": "dashboard_per_tanggal",
+        "name": "Dashboard Per Tanggal",
+        "method": "GET",
+        "path": "{Base URL}/{Service Name}/dashboard/waktutunggu/tanggal/{Parameter1}/waktu/{Parameter2}",
+        "function": "Dashboard waktu per tanggal",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "path_parameters": {
+          "Parameter1": "Tanggal format YYYY-MM-DD (contoh: 2021-04-16)",
+          "Parameter2": "Sumber waktu: 'rs' atau 'server'"
+        },
+        "requires_client_decryption": false,
+        "request": null,
+        "response_example": {
+          "metadata": {
+            "code": 200,
+            "message": "OK"
+          },
+          "response": {
+            "list": [
+              {
+                "kdppk": "1311R002",
+                "waktu_task1": 0,
+                "avg_waktu_task4": 0,
+                "jumlah_antrean": 1,
+                "avg_waktu_task3": 0,
+                "namapoli": "BEDAH",
+                "avg_waktu_task6": 0,
+                "avg_waktu_task5": 0,
+                "nmppk": "RSU AISYIYAH",
+                "avg_waktu_task2": 0,
+                "avg_waktu_task1": 0,
+                "kodepoli": "BED",
+                "waktu_task5": 0,
+                "waktu_task4": 0,
+                "waktu_task3": 0,
+                "insertdate": 1627873951000,
+                "tanggal": "2021-04-16",
+                "waktu_task2": 0,
+                "waktu_task6": 0
+              }
+            ]
+          }
+        },
+        "notes": [
+          "waktu_task1..6 = durasi dalam detik (1: tunggu admisi, 2: layan admisi, 3: tunggu poli, 4: layan poli, 5: tunggu farmasi, 6: layan farmasi).",
+          "insertdate = waktu pengambilan data, timestamp dalam milisecond.",
+          "waktu=server adalah data waktu (task 1-6) yang dicatat server BPJS setelah RS mengirim data; waktu=rs adalah data waktu yang dikirimkan oleh RS."
+        ]
+      },
+      {
+        "id": "dashboard_per_bulan",
+        "name": "Dashboard Per Bulan",
+        "method": "GET",
+        "path": "{Base URL}/{Service Name}/dashboard/waktutunggu/bulan/{Parameter1}/tahun/{Parameter2}/waktu/{Parameter3}",
+        "function": "Dashboard waktu per bulan",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "path_parameters": {
+          "Parameter1": "Bulan 2 digit (contoh: 07)",
+          "Parameter2": "Tahun 4 digit (contoh: 2021)",
+          "Parameter3": "Sumber waktu: 'rs' atau 'server'"
+        },
+        "requires_client_decryption": false,
+        "request": null,
+        "response_example": {
+          "metadata": {
+            "code": 200,
+            "message": "OK"
+          },
+          "response": {
+            "list": [
+              {
+                "kdppk": "1311R002",
+                "waktu_task1": 0,
+                "avg_waktu_task4": 0,
+                "jumlah_antrean": 1,
+                "avg_waktu_task3": 0,
+                "namapoli": "BEDAH",
+                "avg_waktu_task6": 0,
+                "avg_waktu_task5": 0,
+                "nmppk": "RSU AISYIYAH",
+                "avg_waktu_task2": 0,
+                "avg_waktu_task1": 0,
+                "kodepoli": "BED",
+                "waktu_task5": 0,
+                "waktu_task4": 0,
+                "waktu_task3": 0,
+                "insertdate": 1627873951000,
+                "tanggal": "2021-04-16",
+                "waktu_task2": 0,
+                "waktu_task6": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "antrean_per_tanggal",
+        "name": "Antrean Per Tanggal",
+        "badge": "New",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/antrean/pendaftaran/tanggal/{tanggal}",
+        "function": "Melihat pendaftaran antrean per tanggal",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "path_parameters": {
+          "tanggal": "Tanggal format YYYY-MM-DD"
+        },
+        "requires_client_decryption": true,
+        "request": null,
+        "response_example": {
+          "response": {
+            "list": [
+              {
+                "kodebooking": "ABC0000001",
+                "tanggal": "2021-03-24",
+                "kodepoli": "INT",
+                "kodedokter": 1234,
+                "jampraktek": "08:00-17:00",
+                "nik": "2749494383830001",
+                "nokapst": "0000000000013",
+                "nohp": "081234567890",
+                "norekammedis": "654321",
+                "jeniskunjungan": 1,
+                "nomorreferensi": "1029R0021221K000012",
+                "sumberdata": "Mobile JKN",
+                "ispeserta": 1,
+                "noantrean": "INT-0001",
+                "estimasidilayani": 1669278161000,
+                "createdtime": 1669278161000,
+                "status": "Selesai dilayani"
+              }
+            ]
+          },
+          "metadata": {
+            "code": 200,
+            "message": "OK"
+          }
+        }
+      },
+      {
+        "id": "antrean_per_kodebooking",
+        "name": "Antrean Per Kode Booking",
+        "badge": "New",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/antrean/pendaftaran/kodebooking/{kodebooking}",
+        "function": "Melihat pendaftaran antrean per kode booking",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "path_parameters": {
+          "kodebooking": "Kode booking antrean"
+        },
+        "requires_client_decryption": true,
+        "request": null,
+        "response_schema_ref": "Sama dengan Antrean Per Tanggal (response.list)"
+      },
+      {
+        "id": "antrean_belum_dilayani",
+        "name": "Antrean Belum Dilayani",
+        "badge": "New",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/antrean/pendaftaran/aktif",
+        "function": "Melihat pendaftaran antrean belum dilayani",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "requires_client_decryption": true,
+        "request": null,
+        "response_schema_ref": "Sama dengan Antrean Per Tanggal (response.list)"
+      },
+      {
+        "id": "antrean_belum_dilayani_filter",
+        "name": "Antrean Belum Dilayani Per Poli Per Dokter Per Hari Per Jam Praktek",
+        "badge": "New",
+        "method": "GET",
+        "path": "{BASE URL}/{Service Name}/antrean/pendaftaran/kodepoli/{kodepoli}/kodedokter/{kodedokter}/hari/{hari}/jampraktek/{jampraktek}",
+        "function": "Melihat pendaftaran antrean belum dilayani per poli per dokter per hari per jam praktek",
+        "format": "JSON",
+        "headers": ["x-cons-id", "x-timestamp", "x-signature", "user_key"],
+        "path_parameters": {
+          "kodepoli": "Kode poli/subspesialis BPJS",
+          "kodedokter": "Kode dokter BPJS",
+          "hari": "Kode hari (1-8)",
+          "jampraktek": "Jam praktek dokter"
+        },
+        "requires_client_decryption": true,
+        "request": null,
+        "response_schema_ref": "Sama dengan Antrean Per Tanggal (response.list)"
+      }
+    ]
+  },
+  "ws_rs": {
+    "description": "Web Service Antrean RS - Endpoint yang dibangun oleh RS (SIMRS) dan didaftarkan ke BPJS agar dapat diakses oleh sistem BPJS / Mobile JKN.",
+    "metadata_codes": {
+      "200": "Sukses",
+      "201": "Gagal (message diisi sesuai kondisi di lapangan)",
+      "202": "Pasien Baru (khusus Ambil Antrean: memicu Mobile JKN memanggil WS Info Pasien Baru)"
+    },
+    "endpoints": [
+      {
+        "id": "rs_token",
+        "name": "Token",
+        "method": "GET",
+        "path": "{URL RS untuk Token}",
+        "function": "Membuat token autentikasi untuk akses WS RS oleh BPJS",
+        "format": "JSON",
+        "headers": {
+          "x-username": "{user akses}",
+          "x-password": "{password akses}"
+        },
+        "request": null,
+        "response_example": {
+          "response": {
+            "token": "1231242353534645645"
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        },
+        "notes": [
+          "User dan password yang diberikan ke BPJS Kesehatan untuk mengakses WS yang dibuat oleh RS."
+        ]
+      },
+      {
+        "id": "rs_status_antrean",
+        "name": "Status Antrean",
+        "method": "POST",
+        "path": "{URL RS untuk Status Antrean}",
+        "function": "Menampilkan status antrean per poli (digunakan untuk perencanaan kedatangan pasien)",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "kodepoli": "ANA",
+            "kodedokter": 12346,
+            "tanggalperiksa": "2020-01-28",
+            "jampraktek": "08:00-16:00"
+          },
+          "fields": {
+            "kodepoli": "string - memakai kode subspesialis BPJS",
+            "kodedokter": "integer - kode dokter BPJS",
+            "tanggalperiksa": "string - tanggal rencana berobat (YYYY-MM-DD)",
+            "jampraktek": "string - waktu praktek dokter dari Aplikasi HFIS"
+          }
+        },
+        "response_example": {
+          "response": {
+            "namapoli": "Anak",
+            "namadokter": "Dr. Hendra",
+            "totalantrean": 25,
+            "sisaantrean": 4,
+            "antreanpanggil": "A-21",
+            "sisakuotajkn": 5,
+            "kuotajkn": 30,
+            "sisakuotanonjkn": 5,
+            "kuotanonjkn": 30,
+            "keterangan": ""
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        }
+      },
+      {
+        "id": "rs_ambil_antrean",
+        "name": "Ambil Antrean",
+        "method": "POST",
+        "path": "{URL RS untuk Ambil Antrean}",
+        "function": "Mengambil antrean dari Mobile JKN",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "nomorkartu": "00012345678",
+            "nik": "3212345678987654",
+            "nohp": "085635228888",
+            "kodepoli": "ANA",
+            "norm": "123345",
+            "tanggalperiksa": "2021-01-28",
+            "kodedokter": 12345,
+            "jampraktek": "08:00-16:00",
+            "jeniskunjungan": 1,
+            "nomorreferensi": "0001R0040116A000001"
+          },
+          "fields": {
+            "nomorkartu": "string - noka pasien BPJS, diisi kosong jika NON JKN",
+            "nik": "string - NIK pasien",
+            "nohp": "string - no hp pasien",
+            "kodepoli": "string - memakai kode subspesialis BPJS",
+            "norm": "string - no rekam medis pasien",
+            "tanggalperiksa": "string - tanggal periksa (YYYY-MM-DD)",
+            "kodedokter": "integer - kode dokter BPJS",
+            "jampraktek": "string - jam praktek dokter",
+            "jeniskunjungan": "integer - 1 (Rujukan FKTP), 2 (Rujukan Internal), 3 (Kontrol), 4 (Rujukan Antar RS)",
+            "nomorreferensi": "string - norujukan/kontrol pasien JKN, diisi kosong jika NON JKN"
+          }
+        },
+        "response_example": {
+          "response": {
+            "nomorantrean": "A-12",
+            "angkaantrean": 12,
+            "kodebooking": "16032021A001",
+            "norm": "123345",
+            "namapoli": "Anak",
+            "namadokter": "Dr. Hendra",
+            "estimasidilayani": 1615869169000,
+            "sisakuotajkn": 5,
+            "kuotajkn": 30,
+            "sisakuotanonjkn": 5,
+            "kuotanonjkn": 30,
+            "keterangan": "Peserta harap 60 menit lebih awal guna pencatatan administrasi."
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        },
+        "notes": [
+          "estimasidilayani dalam format milisecond.",
+          "Metadata code 200: Sukses, 201: Gagal, 202: Pasien Baru.",
+          "Ketika RS merespon code 202, Mobile JKN akan mengirimkan data pasien baru (hit WS Info Pasien Baru)."
+        ]
+      },
+      {
+        "id": "rs_sisa_antrean",
+        "name": "Sisa Antrean",
+        "method": "POST",
+        "path": "{URL RS untuk Sisa Antrean}",
+        "function": "Melihat sisa antrean di hari H pelayanan",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "kodebooking": "16032021A001"
+          },
+          "fields": {
+            "kodebooking": "string - kodebooking unik dari WS Ambil Antrean"
+          }
+        },
+        "response_example": {
+          "response": {
+            "nomorantrean": "A20",
+            "namapoli": "Anak",
+            "namadokter": "Dr. Hendra",
+            "sisaantrean": 12,
+            "antreanpanggil": "A-8",
+            "waktutunggu": 9000,
+            "keterangan": ""
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        },
+        "notes": [
+          "waktutunggu dalam detik dengan formula: SPM * (sisa antrean - 1)."
+        ]
+      },
+      {
+        "id": "rs_batal_antrean",
+        "name": "Batal Antrean",
+        "method": "POST",
+        "path": "{BASE URL}/antrean/batal",
+        "function": "Membatalkan antrean pasien",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "kodebooking": "16032021A001",
+            "keterangan": "Ada kebutuhan mendadak"
+          },
+          "fields": {
+            "kodebooking": "string - kodebooking dari WS Ambil Antrean",
+            "keterangan": "string - alasan pembatalan"
+          }
+        },
+        "response_example": {
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        }
+      },
+      {
+        "id": "rs_check_in",
+        "name": "Check In",
+        "method": "POST",
+        "path": "{URL RS untuk Check In}",
+        "function": "Memastikan pasien sudah datang di RS",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "kodebooking": "16032021A001",
+            "waktu": 1616559330000
+          },
+          "fields": {
+            "kodebooking": "string - kodebooking dari WS Ambil Antrean",
+            "waktu": "integer/long - waktu pasien checkin format timestamp dalam milisecond"
+          }
+        },
+        "response_example": {
+          "metadata": {
+            "code": 200,
+            "message": "OK"
+          }
+        }
+      },
+      {
+        "id": "rs_info_pasien_baru",
+        "name": "Info Pasien Baru",
+        "method": "POST",
+        "path": "{URL RS untuk Info Pasien Baru}",
+        "function": "Informasi identitas pasien baru yang belum punya rekam medis (tidak ada norm di Aplikasi VClaim)",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "nomorkartu": "00012345678",
+            "nik": "3212345678987654",
+            "nomorkk": "3212345678987654",
+            "nama": "sumarsono",
+            "jeniskelamin": "L",
+            "tanggallahir": "1985-03-01",
+            "nohp": "085635228888",
+            "alamat": "alamat yang muncul merupakan alamat lengkap",
+            "kodeprop": "11",
+            "namaprop": "Jawa Barat",
+            "kodedati2": "0120",
+            "namadati2": "Kab. Bandung",
+            "kodekec": "1319",
+            "namakec": "Soreang",
+            "kodekel": "D2105",
+            "namakel": "Cingcin",
+            "rw": "001",
+            "rt": "013"
+          },
+          "fields": {
+            "nomorkartu": "string - no kartu pasien JKN",
+            "nik": "string - NIK pasien",
+            "nomorkk": "string - no KK pasien",
+            "nama": "string - nama pasien",
+            "jeniskelamin": "string - jenis kelamin pasien (L/P)",
+            "tanggallahir": "string - tanggal lahir pasien (YYYY-MM-DD)",
+            "nohp": "string - no hp pasien",
+            "alamat": "string - alamat pasien",
+            "kodeprop": "string - kode propinsi BPJS",
+            "namaprop": "string - nama propinsi",
+            "kodedati2": "string - kode kota/kab BPJS",
+            "namadati2": "string - nama kota/kab",
+            "kodekec": "string - kode kecamatan BPJS",
+            "namakec": "string - nama kecamatan",
+            "kodekel": "string - kode kelurahan BPJS",
+            "namakel": "string - nama kelurahan",
+            "rw": "string - RW (catatan: di HTML dokumen asli keterangannya tertulis tertukar dengan RT)",
+            "rt": "string - RT (catatan: di HTML dokumen asli keterangannya tertulis tertukar dengan RW)"
+          }
+        },
+        "response_example": {
+          "response": {
+            "norm": "123456"
+          },
+          "metadata": {
+            "message": "Harap datang ke admisi untuk melengkapi data rekam medis",
+            "code": 200
+          }
+        }
+      },
+      {
+        "id": "rs_jadwal_operasi_rs",
+        "name": "Jadwal Operasi RS",
+        "method": "POST",
+        "path": "{URL RS untuk Jadwal Operasi RS}",
+        "function": "Informasi jadwal operasi di rumah sakit",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "tanggalawal": "2019-12-11",
+            "tanggalakhir": "2019-12-13"
+          },
+          "fields": {
+            "tanggalawal": "string - tanggal awal pencarian (YYYY-MM-DD)",
+            "tanggalakhir": "string - tanggal akhir pencarian (YYYY-MM-DD)"
+          }
+        },
+        "response_example": {
+          "response": {
+            "list": [
+              {
+                "kodebooking": "123456ZXC",
+                "tanggaloperasi": "2019-12-11",
+                "jenistindakan": "operasi gigi",
+                "kodepoli": "001",
+                "namapoli": "Poli Bedah Mulut",
+                "terlaksana": 1,
+                "nopeserta": "0000000924782",
+                "lastupdate": 1577417743000
+              },
+              {
+                "kodebooking": "67890QWE",
+                "tanggaloperasi": "2019-12-11",
+                "jenistindakan": "operasi mulut",
+                "kodepoli": "001",
+                "namapoli": "Poli Bedah Mulut",
+                "terlaksana": 0,
+                "nopeserta": "",
+                "lastupdate": 1577417743000
+              }
+            ]
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        },
+        "notes": [
+          "Kode poli memakai kode subspesialis BPJS."
+        ]
+      },
+      {
+        "id": "rs_jadwal_operasi_pasien",
+        "name": "Jadwal Operasi Pasien",
+        "method": "POST",
+        "path": "{URL RS untuk Jadwal Operasi Pasien}",
+        "function": "Informasi jadwal operasi per pasien",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "nopeserta": "0000000000123"
+          },
+          "fields": {
+            "nopeserta": "string - no kartu pasien JKN"
+          }
+        },
+        "response_example": {
+          "response": {
+            "list": [
+              {
+                "kodebooking": "123456ZXC",
+                "tanggaloperasi": "2019-12-11",
+                "jenistindakan": "operasi gigi",
+                "kodepoli": "001",
+                "namapoli": "Poli Bedah Mulut",
+                "terlaksana": 0
+              }
+            ]
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        },
+        "notes": [
+          "Kode poli memakai kode subspesialis BPJS."
+        ]
+      },
+      {
+        "id": "rs_ambil_antrean_farmasi",
+        "name": "Ambil Antrean Farmasi",
+        "badge": "New",
+        "method": "POST",
+        "path": "{URL RS untuk Ambil Antrean Farmasi}",
+        "function": "Mengambil antrean farmasi",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "kodebooking": "00012345678"
+          },
+          "fields": {
+            "kodebooking": "string - kode booking antrean"
+          }
+        },
+        "response_example": {
+          "response": {
+            "jenisresep": "Racikan/Non Racikan",
+            "nomorantrean": 1,
+            "keterangan": ""
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        }
+      },
+      {
+        "id": "rs_status_antrean_farmasi",
+        "name": "Status Antrean Farmasi",
+        "badge": "New",
+        "method": "POST",
+        "path": "{URL RS untuk Status Antrean Farmasi}",
+        "function": "Mengetahui status antrean farmasi",
+        "format": "JSON",
+        "headers": {
+          "x-token": "{token}",
+          "x-username": "{user akses}"
+        },
+        "request": {
+          "example": {
+            "kodebooking": "00012345678"
+          },
+          "fields": {
+            "kodebooking": "string - kode booking antrean"
+          }
+        },
+        "response_example": {
+          "response": {
+            "jenisresep": "Racikan/Non Racikan",
+            "totalantrean": 10,
+            "sisaantrean": 8,
+            "antreanpanggil": 2,
+            "keterangan": ""
+          },
+          "metadata": {
+            "message": "Ok",
+            "code": 200
+          }
+        }
+      }
+    ]
+  }
+}
