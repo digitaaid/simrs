@@ -175,14 +175,12 @@ class PasienForm extends Component
     }
     public function patient_by_nik($nik)
     {
-        $token = Cache::get('satusehat_access_token');
-        $api = Integration::where('name', 'Satu Sehat')->first();
-        $url = $api->base_url . "/Patient?identifier=https://fhir.kemkes.go.id/id/nik|" . $nik;
-        $response = Http::withToken($token)->get($url);
-        $data =  $response->json();
-        // satusehat
         $api = new SatuSehatController();
-        return $api->responseSatuSehat($data);
+        $response = $api->sendSatuSehatRequest(
+            'GET',
+            '/Patient?identifier=https://fhir.kemkes.go.id/id/nik|' . $nik
+        );
+        return $api->responseSatuSehat($response->json());
     }
     public function cariNoRM()
     {

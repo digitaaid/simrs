@@ -83,7 +83,7 @@ class LocationController extends SatuSehatController
                 'reference' => 'Organization/' . $request->organization_id,
             ]
         ];
-        $response = Http::withToken($token)->post($url, $data);
+        $response = $this->sendSatuSehatRequest('POST', '/Location', $data);
         $res = $response->json();
         return $this->responseSatuSehat($res);
     }

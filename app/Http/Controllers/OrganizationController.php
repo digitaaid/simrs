@@ -115,7 +115,7 @@ class OrganizationController extends SatuSehatController
                 'display' => $api->nama,
             ]
         ];
-        $response = Http::withToken($token)->post($url, $data);
+        $response = $this->sendSatuSehatRequest('POST', '/Organization', $data);
         $res = $response->json();
         return $this->responseSatuSehat($res);
     }

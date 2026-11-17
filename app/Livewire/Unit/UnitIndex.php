@@ -160,10 +160,9 @@ class UnitIndex extends Component
                 "reference" => "Organization/" . $request->organization_id,
             ]
         ];
-        $response = Http::withToken($token)->post($url, $data);
-        $res = $response->json();
         $api = new SatuSehatController();
-        return $api->responseSatuSehat($data);
+        $response = $api->sendSatuSehatRequest('POST', '/Organization', $data);
+        return $api->responseSatuSehat($response->json());
     }
     public function store()
     {

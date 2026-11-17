@@ -65,7 +65,7 @@ class CondititionController extends SatuSehatController
                 "display" => "Kunjungan " . $request->patient_name,
             ]
         ];
-        $response = Http::withToken($token)->post($url, $data);
+        $response = $this->sendSatuSehatRequest('POST', '/Condition', $data);
         $res = $response->json();
         return $this->responseSatuSehat($res);
     }

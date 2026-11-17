@@ -1047,14 +1047,6 @@ return [
             'icon'    => 'fas fa-project-diagram',
             'can' => ['satusehat'],
             'submenu' => [
-
-                [
-                    'text' => 'Token',
-                    'icon'    => 'fas fa-key',
-                    'url'  => 'satusehat/token',
-                    'shift'   => 'ml-2',
-                    'can' => ['satusehat'],
-                ],
                 [
                     'text' => 'Patient',
                     'icon'    => 'fas fa-user-injured',
@@ -1221,17 +1213,25 @@ return [
                     'can' => 'data-aplikasi',
                 ],
                 [
-                    'text' => 'Log Aktifitas',
-                    'url' => 'log-aktifitas',
-                    'icon' => 'fas fa-history',
-                    'shift'   => 'ml-2',
-                ],
-                [
                     'text' => 'Log Developer',
-                    'url' => 'log-viewer',
                     'icon' => 'fas fa-history',
                     'shift'   => 'ml-2',
                     'can' => 'data-aplikasi',
+                    'submenu' => [
+                        [
+                            'text' => 'Log Viewer',
+                            'url' => 'log-viewer',
+                            'icon' => 'fas fa-file-alt',
+                            'shift'   => 'ml-3',
+                            'can' => 'data-aplikasi',
+                        ],
+                        [
+                            'text' => 'Log Aktifitas',
+                            'url' => 'log-aktifitas',
+                            'icon' => 'fas fa-history',
+                            'shift'   => 'ml-3',
+                        ],
+                    ],
                 ],
             ],
         ],

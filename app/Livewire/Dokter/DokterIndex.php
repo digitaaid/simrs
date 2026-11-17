@@ -37,25 +37,24 @@ class DokterIndex extends Component
     {
         $res = $this->practitioner_by_nik($nik);
         $dokter = Dokter::where('nik', $nik)->first();
-        if (count($res->response->entry)) {
+        if (!empty($res->response->entry)) {
             $id = $res->response->entry[0]->resource->id;
-            $dokter->update([
+            $dokter?->update([
                 'idpractitioner' => $id
             ]);
             flash('Data Dokter sudah disinkronkan satusehat', 'success');
         } else {
-            flash('Data Dokter tidak ditemukan di satusehat', 'danger');
+            flash($res->metadata->message ?? 'Data Dokter tidak ditemukan di satusehat', 'danger');
         }
     }
     public function practitioner_by_nik($nik)
     {
-        $token = Cache::get('satusehat_access_token');
-        $api = PengaturanSatuSehat::first();
-        $url = $api->baseUrl . "/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|" . $nik;
-        $response = Http::withToken($token)->get($url);
-        $data = $response->json();
         $api = new SatuSehatController();
-        return $api->responseSatuSehat($data);
+        $response = $api->sendSatuSehatRequest(
+            'GET',
+            '/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|' . $nik
+        );
+        return $api->responseSatuSehat($response->json());
     }
     public function store()
     {

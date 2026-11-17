@@ -70,9 +70,6 @@ class EncounterController extends SatuSehatController
         if ($validator->fails()) {
             return $this->sendError('Data Belum Lengkap ' . $validator->errors()->first(), 400);
         }
-        $token = Cache::get('satusehat_access_token');
-        $api = Integration::where('name', 'Satu Sehat')->first();
-        $url =  $api->base_url .  "/Encounter";
         $data = [
             "resourceType" => "Encounter",
             "status" => "arrived",
@@ -133,7 +130,7 @@ class EncounterController extends SatuSehatController
                 ]
             ]
         ];
-        $response = Http::withToken($token)->post($url, $data);
+        $response = $this->sendSatuSehatRequest('POST', '/Encounter', $data);
         $res = $response->json();
         return $this->responseSatuSehat($res);
     }

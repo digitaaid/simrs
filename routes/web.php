@@ -98,14 +98,16 @@ use App\Livewire\Rekammedis\RekamMedisRajal;
 use App\Livewire\Rekammedis\RekamMedisRajalEdit;
 use App\Livewire\Satusehat\EncounterEdit;
 use App\Livewire\Satusehat\EncounterIndex;
+use App\Livewire\Satusehat\PatientIndex;
 use App\Livewire\Satusehat\PengaturanSatusehatIndex;
+use App\Livewire\Satusehat\PractitionerIndex;
 use App\Livewire\Satusehat\TokenIndex;
 use App\Livewire\Unit\UnitIndex;
 use App\Livewire\User\HomeIndex;
 use App\Livewire\User\LogAktifitas;
 use App\Livewire\User\RolePermission;
 use App\Livewire\User\UserIndex;
-use App\Livewire\Wa\WhatsappIndex;
+// use App\Livewire\Wa\WhatsappIndex;
 use App\Models\PengaturanSatuSehat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -146,7 +148,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // admin
     Route::middleware(['can:data-role'])->get('role-permission', RolePermission::class)->name('role-permission');
     Route::middleware(['can:data-user'])->get('user', UserIndex::class)->name('user.index');
-    Route::middleware(['can:data-whatsapp'])->get('pengaturan-whatsapp', WhatsappIndex::class)->name('pengaturan.whatsapp.index');
+    // Route::middleware(['can:data-whatsapp'])->get('pengaturan-whatsapp', WhatsappIndex::class)->name('pengaturan.whatsapp.index');
     Route::middleware(['can:data-aplikasi'])->get('pengaturan-aplikasi', PengaturanAplikasiIndex::class)->name('pengaturan.aplikasi.index');
     Route::middleware(['can:data-aplikasi'])->get('integration', IntegrationIndex::class)->name('integration.index');
 
@@ -242,8 +244,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:satusehat'])->group(function () {
         Route::get('satusehat/pengaturan', PengaturanSatusehatIndex::class)->name('pengaturan.satusehat.index');
         Route::get('satusehat/token', TokenIndex::class)->name('satusehat.token');
-        Route::get('satusehat/patient', PasienIndex::class)->name('satusehat.patient');
-        Route::get('satusehat/practitioner', DokterIndex::class)->name('satusehat.practitioner');
+        Route::get('satusehat/patient', PatientIndex::class)->name('satusehat.patient');
+        Route::get('satusehat/practitioner', PractitionerIndex::class)->name('satusehat.practitioner');
         Route::get('satusehat/organization', UnitIndex::class)->name('satusehat.organization');
         Route::get('satusehat/location', UnitIndex::class)->name('satusehat.location');
         Route::get('satusehat/encounter', EncounterIndex::class)->name('satusehat.encounter');
