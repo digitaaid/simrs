@@ -5,7 +5,10 @@ namespace App\Livewire\Aplikasi;
 use App\Exports\PengaturanAplikasiExport;
 use App\Imports\PengaturanAplikasiImport;
 use App\Models\Pengaturan;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -63,60 +66,86 @@ class PengaturanAplikasiIndex extends Component
     {
         return view('livewire.aplikasi.pengaturan-aplikasi-index')->title('Pengaturan Aplikasi');
     }
+    public function getImageUrl(?string $filename): ?string
+    {
+        if (! $filename) {
+            return null;
+        }
+        if (file_exists(public_path('pengaturan/' . $filename))) {
+            return asset('pengaturan/' . $filename);
+        }
+        if (file_exists(public_path('storage/pengaturan/' . $filename))) {
+            return asset('storage/pengaturan/' . $filename);
+        }
+        return null;
+    }
+
+    protected function uploadImage(string $field, string $prefix, ?string $oldFilename = null): ?string
+    {
+        $value = $this->{$field};
+        if ($value instanceof TemporaryUploadedFile) {
+            $ext = strtolower($value->getClientOriginalExtension() ?: 'png');
+            $filename = $prefix . '_' . time() . '.' . $ext;
+            $destinationDir = public_path('pengaturan');
+            File::ensureDirectoryExists($destinationDir);
+            File::copy($value->getRealPath(), $destinationDir . DIRECTORY_SEPARATOR . $filename);
+
+            if ($oldFilename && $oldFilename !== $filename) {
+                File::delete($destinationDir . DIRECTORY_SEPARATOR . $oldFilename);
+                Storage::disk('public')->delete('pengaturan/' . $oldFilename);
+            }
+
+            return $filename;
+        }
+
+        return is_string($value) ? $value : $oldFilename;
+    }
+
     public function store()
     {
-        $this->validate([
-            'nama' => 'required',
-        ]);
-        if (is_file($this->logo_icon)) {
-            $logo_icon =  'logo_icon.' . $this->logo_icon->getClientOriginalExtension();
-            $path =  $this->logo_icon->storeAs('public/pengaturan',  $logo_icon);
-            $this->logo_icon =  $logo_icon;
+        $rules = [
+            'nama' => 'required|string|max:255',
+            'nama_panjang' => 'nullable|string|max:255',
+            'anjungan_color' => 'nullable|string|max:50',
+        ];
+        $imageFields = [
+            'logo_icon' => 'logo_icon',
+            'auth_img' => 'auth_img',
+            'logo_karcis' => 'logo_karcis',
+            'anjungan_qr' => 'anjungan_qr',
+            'anjungan_img_info' => 'anjungan_img_info',
+        ];
+        foreach ($imageFields as $field => $prefix) {
+            if ($this->{$field} instanceof TemporaryUploadedFile) {
+                $rules[$field] = 'file|mimes:png,jpg,jpeg,webp,gif,svg|max:2048';
+            }
         }
-        if (is_file($this->auth_img)) {
-            $auth_img =  'auth_img.' . $this->auth_img->getClientOriginalExtension();
-            $path =  $this->auth_img->storeAs('public/pengaturan',  $auth_img);
-            $this->auth_img =  $auth_img;
-        }
-        if (is_file($this->logo_karcis)) {
-            $logo_karcis =  'logo_karcis.' . $this->logo_karcis->getClientOriginalExtension();
-            $path =  $this->logo_karcis->storeAs('public/pengaturan',  $logo_karcis);
-            $this->logo_karcis =  $logo_karcis;
-        }
-        if (is_file($this->anjungan_qr)) {
-            $anjungan_qr =  'anjungan_qr.' . $this->anjungan_qr->getClientOriginalExtension();
-            $path =  $this->anjungan_qr->storeAs('public/pengaturan',  $anjungan_qr);
-            $this->anjungan_qr =  $anjungan_qr;
-        }
-        if (is_file($this->anjungan_img_info)) {
-            $anjungan_img_info =  'anjungan_img_info.' . $this->anjungan_img_info->getClientOriginalExtension();
-            $path =  $this->anjungan_img_info->storeAs('public/pengaturan',  $anjungan_img_info);
-            $this->anjungan_img_info =  $anjungan_img_info;
-        }
+        $this->validate($rules);
+
         $pengaturan = Pengaturan::first();
-        if ($pengaturan) {
-            $pengaturan->update([
-                'nama' => $this->nama,
-                'nama_panjang' => $this->nama_panjang,
-                'logo_icon' => $this->logo_icon,
-                'auth_img' => $this->auth_img,
-                'anjungan_color' => $this->anjungan_color,
-                'anjungan_qr' => $this->anjungan_qr,
-                'anjungan_img_info' => $this->anjungan_img_info,
-                'logo_karcis' => $this->logo_karcis,
-            ]);
-        } else {
-            $pengaturan =  Pengaturan::create([
-                'nama' => $this->nama,
-                'nama_panjang' => $this->nama_panjang,
-                'logo_icon' => $this->logo_icon,
-                'auth_img' => $this->auth_img,
-                'anjungan_color' => $this->anjungan_color,
-                'anjungan_qr' => $this->anjungan_qr,
-                'anjungan_img_info' => $this->anjungan_img_info,
-                'logo_karcis' => $this->logo_karcis,
-            ]);
+        foreach ($imageFields as $field => $prefix) {
+            $oldFilename = $pengaturan ? $pengaturan->{$field} : null;
+            $this->{$field} = $this->uploadImage($field, $prefix, $oldFilename);
         }
+
+        $data = [
+            'nama' => $this->nama,
+            'nama_panjang' => $this->nama_panjang,
+            'logo_icon' => $this->logo_icon,
+            'auth_img' => $this->auth_img,
+            'anjungan_color' => $this->anjungan_color,
+            'anjungan_qr' => $this->anjungan_qr,
+            'anjungan_img_info' => $this->anjungan_img_info,
+            'logo_karcis' => $this->logo_karcis,
+        ];
+
+        if ($pengaturan) {
+            $pengaturan->update($data);
+        } else {
+            Pengaturan::create($data);
+        }
+
         flash('Data berhasil disimpan', 'success');
+        return redirect()->route('pengaturan.aplikasi.index');
     }
 }

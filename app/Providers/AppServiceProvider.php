@@ -31,17 +31,38 @@ class AppServiceProvider extends ServiceProvider
 
         try {
             if ($pengaturan = Pengaturan::first()) {
-                Config::set('adminlte.title',  $pengaturan->nama);
+                $logoImg = $this->resolvePengaturanImage($pengaturan->logo_icon, 'vendor/adminlte/dist/img/AdminLTELogo.png');
+                $authImg = $this->resolvePengaturanImage($pengaturan->auth_img, 'vendor/adminlte/dist/img/AdminLTELogo.png');
+                $logoKarcis = $this->resolvePengaturanImage($pengaturan->logo_karcis, 'vendor/adminlte/dist/img/AdminLTELogo.png');
+                $anjunganQr = $this->resolvePengaturanImage($pengaturan->anjungan_qr, 'img/image-placeholder.jpg');
+                $anjunganImgInfo = $this->resolvePengaturanImage($pengaturan->anjungan_img_info, 'img/image-placeholder.jpg');
+
+                Config::set('adminlte.title', $pengaturan->nama);
                 Config::set('adminlte.logo', '<b>' . $pengaturan->nama . '</b>');
-                Config::set('adminlte.logo_img', $pengaturan->logo_icon ? 'storage/pengaturan/' . $pengaturan->logo_icon : 'vendor/adminlte/dist/img/AdminLTELogo.png');
-                Config::set('adminlte.auth_img', $pengaturan->auth_img ? asset('storage/pengaturan/' . $pengaturan->auth_img) : asset('vendor/adminlte/dist/img/AdminLTELogo.png'));
-                Config::set('adminlte.logo_karcis', $pengaturan->logo_karcis ? 'storage/pengaturan/' . $pengaturan->logo_karcis : 'vendor/adminlte/dist/img/AdminLTELogo.png');
+                Config::set('adminlte.logo_img_alt', $pengaturan->nama);
+                Config::set('adminlte.logo_img', $logoImg);
+                Config::set('adminlte.auth_img', asset($authImg));
+                Config::set('adminlte.logo_karcis', $logoKarcis);
                 Config::set('adminlte.anjungan_color', $pengaturan->anjungan_color ?? 'green');
-                Config::set('adminlte.anjungan_qr', $pengaturan->anjungan_qr ? 'storage/pengaturan/' . $pengaturan->anjungan_qr : 'img/image-placeholder.jpg');
-                Config::set('adminlte.anjungan_img_info', $pengaturan->anjungan_img_info ? 'storage/pengaturan/' . $pengaturan->anjungan_img_info : 'img/image-placeholder.jpg');
+                Config::set('adminlte.anjungan_qr', $anjunganQr);
+                Config::set('adminlte.anjungan_img_info', $anjunganImgInfo);
             }
         } catch (\Throwable $th) {
             //
         }
+    }
+
+    protected function resolvePengaturanImage(?string $filename, string $default): string
+    {
+        if (! $filename) {
+            return $default;
+        }
+        if (file_exists(public_path('pengaturan/' . $filename))) {
+            return 'pengaturan/' . $filename;
+        }
+        if (file_exists(public_path('storage/pengaturan/' . $filename))) {
+            return 'storage/pengaturan/' . $filename;
+        }
+        return $default;
     }
 }
