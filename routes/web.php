@@ -96,8 +96,12 @@ use App\Livewire\Ranap\PendaftaranRanap;
 use App\Livewire\Ranap\PendaftaranRanapProses;
 use App\Livewire\Rekammedis\RekamMedisRajal;
 use App\Livewire\Rekammedis\RekamMedisRajalEdit;
+use App\Livewire\Satusehat\CondititionIndex;
 use App\Livewire\Satusehat\EncounterEdit;
 use App\Livewire\Satusehat\EncounterIndex;
+use App\Livewire\Satusehat\LocationIndex;
+use App\Livewire\Satusehat\MasterResourceIndex;
+use App\Livewire\Satusehat\OrganizationIndex;
 use App\Livewire\Satusehat\PatientIndex;
 use App\Livewire\Satusehat\PengaturanSatusehatIndex;
 use App\Livewire\Satusehat\PractitionerIndex;
@@ -244,13 +248,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:satusehat'])->group(function () {
         Route::get('satusehat/pengaturan', PengaturanSatusehatIndex::class)->name('pengaturan.satusehat.index');
         Route::get('satusehat/token', TokenIndex::class)->name('satusehat.token');
+        Route::get('satusehat/master-resource', MasterResourceIndex::class)->name('satusehat.master');
         Route::get('satusehat/patient', PatientIndex::class)->name('satusehat.patient');
         Route::get('satusehat/practitioner', PractitionerIndex::class)->name('satusehat.practitioner');
-        Route::get('satusehat/organization', UnitIndex::class)->name('satusehat.organization');
-        Route::get('satusehat/location', UnitIndex::class)->name('satusehat.location');
+        Route::get('satusehat/organization', OrganizationIndex::class)->name('satusehat.organization');
+        Route::get('satusehat/location', LocationIndex::class)->name('satusehat.location');
         Route::get('satusehat/encounter', EncounterIndex::class)->name('satusehat.encounter');
         Route::get('satusehat/encounter/{idencounter}', EncounterEdit::class)->name('satusehat.encounter.edit');
-        // Route::get('satusehat/conditition', CondititionIndex::class)->name('satusehat.conditition');
+        Route::get('satusehat/condition', CondititionIndex::class)->name('satusehat.condition');
     });
     // Route::middleware(['can:bpjs-aplicare'])->group(function () {
     Route::get('bpjs/aplicare/refkelas', ReferensiKamarIndex::class)->name('aplicare.refkelas');

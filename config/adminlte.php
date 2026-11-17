@@ -1048,6 +1048,13 @@ return [
             'can' => ['satusehat'],
             'submenu' => [
                 [
+                    'text' => 'Data Master FHIR',
+                    'icon'    => 'fas fa-database',
+                    'url'  => 'satusehat/master-resource',
+                    'shift'   => 'ml-2',
+                    'can' => ['satusehat'],
+                ],
+                [
                     'text' => 'Patient',
                     'icon'    => 'fas fa-user-injured',
                     'url'  => 'satusehat/patient',
@@ -1070,13 +1077,13 @@ return [
                 ],
                 [
                     'text' => 'Location',
-                    'icon'    => 'fas fa-hospital',
+                    'icon'    => 'fas fa-map-marker-alt',
                     'url'  => 'satusehat/location',
                     'shift'   => 'ml-2',
                     'can' => ['satusehat'],
                 ],
                 [
-                    'text' => 'Encouter',
+                    'text' => 'Encounter',
                     'icon'    => 'fas fa-hospital-user',
                     'url'  => 'satusehat/encounter',
                     'shift'   => 'ml-2',
