@@ -7,20 +7,24 @@
         </div>
     @endif
     <div class="col-md-12">
-        <x-adminlte-card title="Table Peserta Fingerprint" theme="secondary">
+        <x-adminlte-card title="Cetak Label Pasien" theme="secondary" icon="fas fa-tag">
             <div class="row">
                 <div class="col-md-6">
                     <x-adminlte-select wire:model='identitas' igroup-size="sm" fgroup-class="row"
                         label-class="text-left col-4" igroup-class="col-8" name="identitas" label="Identitas">
-                        <option value=null disabled>Pilih Identitas</option>
                         <option value="norm">No RM</option>
                         <option value="nik">NIK</option>
-                        <option value="noka">Nomor Kartu</option>
+                        <option value="noka">Nomor Kartu BPJS</option>
                     </x-adminlte-select>
-                    <x-adminlte-input wire:model='noidentitas' name="noidentitas" fgroup-class="row"
-                        label-class="text-left col-4" igroup-class="col-8" label="No Identitas" igroup-size="sm">
+                    <x-adminlte-input wire:model='noidentitas' wire:keydown.enter='cari' name="noidentitas" fgroup-class="row"
+                        label-class="text-left col-4" igroup-class="col-8" label="No Identitas" igroup-size="sm"
+                        placeholder="Masukkan No RM / NIK / Nomor Kartu">
                         <x-slot name="appendSlot">
-                            <x-adminlte-button wire:click='cari' theme="primary" label="Cari" />
+                            <button type="button" wire:click='cari' class="btn btn-primary btn-sm"
+                                wire:loading.attr="disabled" wire:target="cari">
+                                <span wire:loading.remove wire:target="cari"><i class="fas fa-search mr-1"></i> Cari</span>
+                                <span wire:loading wire:target="cari"><i class="fas fa-spinner fa-spin mr-1"></i> Mencari...</span>
+                            </button>
                         </x-slot>
                     </x-adminlte-input>
                 </div>
@@ -71,10 +75,17 @@
                     </div>
                     <div wire:loading.remove>
                         @if ($pasien)
-                            <b>NIK :</b> {{ $pasien->norm ?? '-' }} <br>
                             <b>Nama :</b> {{ $pasien->nama ?? '-' }} <br>
-                            <b>Tgl Lahir :</b> {{ $pasien->tempat_lahir ?? '-' }} , {{ $pasien->tgl_lahir ?? '-' }}<br>
-                            <b>Gender :</b> {{ $pasien->gender == 'L' ? 'Laki-Laki' : 'Perempuan' }} <br>
+                            <b>Tgl Lahir :</b>
+                            @if ($pasien->tgl_lahir)
+                                {{ $pasien->tgl_lahir->locale('id')->translatedFormat('j F Y') }} ({{ $pasien->tgl_lahir->age }} th)
+                            @else
+                                -
+                            @endif
+                            <br>
+                            <b>No RM :</b> {{ $pasien->norm ?? '-' }} <br>
+                            <b>NIK :</b> {{ $pasien->nik ?? '-' }} <br>
+                            <b>Alamat :</b> {{ $pasien->alamat ?? '-' }} <br>
                         @endif
                     </div>
                 </div>

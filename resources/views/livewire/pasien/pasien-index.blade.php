@@ -405,7 +405,7 @@
                                     <div class="font-weight-bold mt-1">{{ $item->nama }}</div>
                                     <small class="text-muted">
                                         @if ($item->tempat_lahir || $item->tgl_lahir)
-                                            {{ $item->tempat_lahir }}{{ $item->tempat_lahir && $item->tgl_lahir ? ', ' : '' }}{{ $item->tgl_lahir?->format('d-m-Y') }}
+                                            {{ $item->tempat_lahir }}{{ $item->tempat_lahir && $item->tgl_lahir ? ', ' : '' }}{{ $item->tgl_lahir?->locale('id')->translatedFormat('j F Y') }}
                                             @if ($item->tgl_lahir)
                                                 ({{ $item->tgl_lahir->age }} th)
                                             @endif

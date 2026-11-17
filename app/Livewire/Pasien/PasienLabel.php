@@ -15,19 +15,36 @@ class PasienLabel extends Component
 
     public function print_label(Request $request)
     {
-        $pasien = Pasien::where('norm', $request->norm)->first();
-        // return view('livewire.pasien.etiket-label-pasien', compact('pasien'));
+        $pasien = Pasien::where('norm', $request->norm)->firstOrFail();
         $pdf = Pdf::loadView('livewire.pasien.etiket-label-pasien', compact('pasien'));
         return $pdf->stream('labelpasien.pdf');
     }
 
     public function cari()
     {
-        $pasien = Pasien::where('norm', $this->noidentitas)->first();
+        $this->validate([
+            'noidentitas' => 'required',
+        ], [
+            'noidentitas.required' => 'Nomor identitas wajib diisi.',
+        ]);
+
+        $keyword = trim($this->noidentitas);
+        $query = Pasien::query();
+
+        if ($this->identitas === 'nik') {
+            $query->where('nik', $keyword);
+        } elseif ($this->identitas === 'noka') {
+            $query->where('nomorkartu', $keyword);
+        } else {
+            $query->where('norm', $keyword);
+        }
+
+        $pasien = $query->first();
         if ($pasien) {
             $this->pasien = $pasien;
             flash('Data pasien ditemukan', 'success');
         } else {
+            $this->pasien = null;
             flash('Data pasien tidak ditemukan', 'danger');
         }
     }

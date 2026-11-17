@@ -107,19 +107,21 @@
     </style>
 </head>
 
-<body style="font-size: 13px;">
-    <br>
-    <b>{{ $pasien->nama }}</b>
-    <br>
-
-    <b>{{ $pasien->norm }}</b>
-    <br>
-
-    <b>{{ $pasien->nik }}</b>
-    <br>
-    <br>
-    <b style="font-size: 11px;">{{ $pasien->alamat }}</b>
-    <br>
+<body style="font-size: 11px; line-height: 1.35;">
+    <div style="font-weight: bold; font-size: 13px;">{{ $pasien->nama }}</div>
+    <div>
+        @if ($pasien->tgl_lahir)
+            {{ $pasien->tgl_lahir->locale('id')->translatedFormat('j F Y') }} ({{ $pasien->tgl_lahir->age }} th)
+        @else
+            -
+        @endif
+    </div>
+    <div><b>{{ $pasien->norm ?? '-' }}</b> </div>
+    <div style="font-size: 10px; margin-top: 4px;">
+        <b>
+            {{ $pasien->alamat ?? '-' }}
+        </b>
+    </div>
 </body>
 
 </html>
