@@ -4,10 +4,39 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property int $id
+ * @property string $nama
+ * @property string|null $kemasan
+ * @property int $konversi_satuan
+ * @property string|null $satuan
+ * @property string|null $stok_minimum
+ * @property string|null $stok_buffer
+ * @property string|null $zat_aktif
+ * @property string|null $kekuatan
+ * @property string $jenisobat
+ * @property string|null $tipeobat
+ * @property float $harga_beli
+ * @property float $diskon_beli
+ * @property float $harga_jual
+ * @property float $harga_klinik
+ * @property float $harga_bpjs
+ * @property string|null $merk
+ * @property string|null $distributor
+ * @property string|null $bpom
+ * @property string|null $barcode
+ * @property string $user
+ * @property string $pic
+ * @property string $status
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ */
 class Obat extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
     protected $appends = ['real_stok'];
     public function reseps()

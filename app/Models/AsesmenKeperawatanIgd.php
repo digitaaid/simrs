@@ -4,10 +4,40 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property int $id
+ * @property int $kunjungan_id
+ * @property string $kodekunjungan
+ * @property \Illuminate\Support\Carbon|null $tgl_masuk
+ * @property \Illuminate\Support\Carbon|null $jam_asesmen
+ * @property array|null $header_kedatangan
+ * @property array|null $riwayat_penyakit
+ * @property array|null $pengkajian_fisik
+ * @property array|null $doa
+ * @property array|null $skrining_gizi
+ * @property array|null $asesmen_nyeri
+ * @property array|null $risiko_jatuh
+ * @property array|null $asesmen_anak
+ * @property array|null $psikososial_spiritual
+ * @property array|null $asesmen_fungsional
+ * @property array|null $edukasi
+ * @property array|null $masalah_keperawatan
+ * @property array|null $implementasi_keperawatan
+ * @property array|null $tindakan_kolaborasi_obat
+ * @property array|null $tindakan_kolaborasi_tindakan
+ * @property array|null $kondisi_pulang
+ * @property string|null $perawat_igd
+ * @property string|null $pic
+ * @property int|null $user
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ */
 class AsesmenKeperawatanIgd extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $guarded = ['id'];
 

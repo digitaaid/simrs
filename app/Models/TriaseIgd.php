@@ -4,10 +4,48 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property int $id
+ * @property string $kunjungan_id
+ * @property string|null $kodekunjungan
+ * @property string|null $keluhan_utama
+ * @property int|null $level_triase
+ * @property array|null $ats_items
+ * @property string|null $tekanan_darah
+ * @property string|null $sistole
+ * @property string|null $diastole
+ * @property string|null $nadi
+ * @property string|null $pernafasan
+ * @property string|null $suhu
+ * @property string|null $spo2
+ * @property string|null $gcs_e
+ * @property string|null $gcs_v
+ * @property string|null $gcs_m
+ * @property string|null $pupil_kanan
+ * @property string|null $pupil_kiri
+ * @property string|null $refleks_cahaya
+ * @property string|null $akral
+ * @property string|null $tinggi_badan
+ * @property string|null $berat_badan
+ * @property string|null $alergi_obat
+ * @property string|null $alergi_makanan
+ * @property string|null $alergi_lainnya
+ * @property string|null $golongan_darah
+ * @property string|null $rhesus
+ * @property string|null $dokter_igd
+ * @property string|null $perawat_igd
+ * @property \Illuminate\Support\Carbon|null $waktu_asesmen
+ * @property string|null $pic
+ * @property string|null $user
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ */
 class TriaseIgd extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $guarded = ['id'];
 

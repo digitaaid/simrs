@@ -6,6 +6,19 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Jenssegers\Agent\Agent;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property string $activity
+ * @property string $description
+ * @property string|null $ip_address
+ * @property string|null $user_agent
+ * @property string|null $device
+ * @property string|null $browser
+ * @property string|null $platform
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ */
 class ActivityLog extends Model
 {
     use HasFactory;

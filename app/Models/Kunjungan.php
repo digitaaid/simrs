@@ -4,10 +4,57 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property int $id
+ * @property string $kode
+ * @property int $counter
+ * @property \Illuminate\Support\Carbon $tgl_masuk
+ * @property \Illuminate\Support\Carbon|null $tgl_pulang
+ * @property string $jaminan
+ * @property string $nomorkartu
+ * @property string $norm
+ * @property string $nama
+ * @property \Illuminate\Support\Carbon $tgl_lahir
+ * @property string $gender
+ * @property string $kelas
+ * @property string $penjamin
+ * @property string $unit
+ * @property string $dokter
+ * @property string|null $kode_transfer
+ * @property string|null $kamar_id
+ * @property string|null $bed_id
+ * @property string|null $status_pulang
+ * @property \Illuminate\Support\Carbon|null $tgl_meninggal
+ * @property string|null $noSuratMeninggal
+ * @property string|null $noLPManual
+ * @property string $jeniskunjungan
+ * @property string|null $nomorreferensi
+ * @property string|null $sep
+ * @property string|null $diagnosa_awal
+ * @property string|null $diagnosa1
+ * @property string|null $diagnosa2
+ * @property string $cara_masuk
+ * @property string|null $alasan_pulang
+ * @property string|null $keterangan
+ * @property string|null $catatan
+ * @property string $status
+ * @property string|null $idencounter
+ * @property string|null $idconditition
+ * @property string|null $user1
+ * @property string|null $user2
+ * @property string|null $user3
+ * @property string|null $user4
+ * @property string|null $user5
+ * @property string|null $user6
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ */
 class Kunjungan extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
     public function antrian()
     {
