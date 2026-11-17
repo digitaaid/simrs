@@ -21,3 +21,23 @@
     </form>
 
 @stop
+
+@section('auth_footer')
+    @php( $logout_url = View::getSection('logout_url') ?? config('adminlte.logout_url', 'logout') )
+    @if (config('adminlte.use_route_url', false))
+        @php( $logout_url = $logout_url ? route($logout_url) : '' )
+    @else
+        @php( $logout_url = $logout_url ? url($logout_url) : '' )
+    @endif
+
+    <form method="POST" action="{{ $logout_url }}">
+        @if(config('adminlte.logout_method'))
+            {{ method_field(config('adminlte.logout_method')) }}
+        @endif
+        @csrf
+        <button type="submit" class="btn btn-outline-danger btn-block">
+            <i class="fas fa-sign-out-alt mr-1"></i>
+            {{ __('adminlte::adminlte.log_out') }}
+        </button>
+    </form>
+@stop
