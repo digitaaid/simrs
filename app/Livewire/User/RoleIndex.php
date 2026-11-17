@@ -18,7 +18,7 @@ class RoleIndex extends Component
     use WithFileUploads;
     use WithPagination;
 
-    public $roleId, $name;
+    public $id, $roleId, $name;
     public $permissions = [];
     public $selectedPermissions = [];
     public $form = false;

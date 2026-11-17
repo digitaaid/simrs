@@ -17,6 +17,7 @@ class BedIndex extends Component
     use WithFileUploads;
     public $form = 0, $formimport = 0, $fileimport;
     public $kamars, $beds;
+    public $search = '';
     public $bed, $id, $kamar_id, $nomorbed, $bedpria, $bedwanita, $status;
     public function render()
     {
@@ -58,35 +59,38 @@ class BedIndex extends Component
     }
     public function terisi(Bed $bed)
     {
-        $kamar = Kamar::find($bed->kamar_id);
-        $tersedia = $kamar->beds->where('status', 1)->count();
+        $kamar = Kamar::with('beds')->find($bed->kamar_id);
+        $newStatus = $bed->status == 1 ? 0 : 1;
+        $tersedia = $kamar->beds
+            ->filter(fn ($item) => $item->id === $bed->id ? $newStatus == 1 : $item->status == 1)
+            ->count();
+
         $data = [
-            "kodekelas" =>  $kamar->kodekelas,
-            "koderuang" =>  $kamar->koderuang,
-            "namaruang" => 'RUANG ' . $kamar->namaruang,
-            "kapasitas" => $kamar->kapasitastotal,
-            "tersedia" =>    $tersedia,
-            "tersediapria" => $kamar->kapasitaspria,
-            "tersediawanita" => $kamar->kapasitaswanita,
-            "tersediapriawanita" => $kamar->kapasitaspriawanita
+            'kodekelas' => (string) $kamar->kodekelas,
+            'koderuang' => (string) $kamar->koderuang,
+            'namaruang' => 'RUANG ' . $kamar->namaruang,
+            'kapasitas' => (string) ($kamar->kapasitastotal ?? 0),
+            'tersedia' => (string) $tersedia,
+            'tersediapria' => (string) ($kamar->kapasitaspria ?? 0),
+            'tersediawanita' => (string) ($kamar->kapasitaswanita ?? 0),
+            'tersediapriawanita' => (string) ($kamar->kapasitaspriawanita ?? 0),
         ];
         $request = new Request([
-            "data" => $data
+            'data' => $data,
         ]);
         $api = new AplicaresController();
-        $res  = $api->update_ketersediaan_kamar($request);
-        if ($res->metadata->code == 1) {
+        $res = $api->update_ketersediaan_kamar($request);
+        $code = data_get($res, 'metadata.code');
+        if (in_array($code, [1, 200])) {
             $bed->update([
-                'status' => $bed->status == 1 ? 0 : 1,
+                'status' => $newStatus,
                 'user' => auth()->user()->id,
                 'pic' => auth()->user()->name,
             ]);
-            $message = $bed->status == 1 ? 'Berhasil ubah status bed menjadi terisi' : 'Berhasil ubah status bed menjadi kosong';
+            $message = $newStatus == 1 ? 'Berhasil ubah status bed menjadi kosong' : 'Berhasil ubah status bed menjadi terisi';
             flash($message, 'success');
-            // flash('Ketersediaan kamar berhasil diupdate', 'success');
         } else {
-            dd($res, $data);
-            flash($res->metadata->message, 'danger');
+            flash(data_get($res, 'metadata.message', 'Gagal mengupdate ketersediaan kamar ke Aplicares'), 'danger');
         }
     }
     public function hapus(Bed $bed)

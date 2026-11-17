@@ -10,7 +10,7 @@ use App\Models\SupplierObat;
 
 class PemesananObatIndex extends Component
 {
-    public $tgl_pemesanan, $pemesanans;
+    public $id, $tgl_pemesanan, $pemesanans;
     public $suppliers;
     public $form = 0, $formimport = 0;
     public $obats = [], $frekuensiObats = [], $waktuObats = [];

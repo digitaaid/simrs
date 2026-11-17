@@ -4,6 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Antrian;
 use App\Models\Kunjungan;
+use App\Models\AsesmenIgd;
+use App\Models\AsesmenKeperawatanIgd;
+use App\Models\DischargePlanningIgd;
+use App\Models\ResumeMedisIgd;
+use App\Models\TriaseIgd;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -116,5 +121,148 @@ class RekamMedisController extends Controller
         // return view('print.pdf_resumeranap',  compact('kunjungan', 'resume', 'url'));
         $pdf = Pdf::loadView('print.pdf_resumeranap', compact('kunjungan', 'resume', 'url'));
         return $pdf->stream('pdf_resumeranap.pdf');
+    }
+    public function print_triase_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'triaseigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $triase = $kunjungan->triaseigd;
+        $atsMatrix = TriaseIgd::atsMatrix();
+        $levelMeta = TriaseIgd::levelMeta();
+
+        $pdf = Pdf::loadView('print.pdf_triase_igd', compact('kunjungan', 'triase', 'atsMatrix', 'levelMeta'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream('Triase-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_asesmen_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'asesmenigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $asesmen = $kunjungan->asesmenigd;
+        $jenisKasusOptions = AsesmenIgd::jenisKasusOptions();
+        $gangguanPerilakuOptions = AsesmenIgd::gangguanPerilakuOptions();
+        $kodeGambarOptions = AsesmenIgd::kodeGambarOptions();
+
+        $pdf = Pdf::loadView('print.pdf_asesmen_igd', compact(
+            'kunjungan',
+            'asesmen',
+            'jenisKasusOptions',
+            'gangguanPerilakuOptions',
+            'kodeGambarOptions'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Asesmen-Awal-Medis-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_asesmen_keperawatan_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'asesmenkeperawatanigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $asesmen = $kunjungan->asesmenkeperawatanigd;
+        $masalahOptions = AsesmenKeperawatanIgd::masalahKeperawatanOptions();
+        $implementasiOptions = AsesmenKeperawatanIgd::implementasiOptions();
+        $tindakanOptions = AsesmenKeperawatanIgd::tindakanKolaborasiOptions();
+
+        $pdf = Pdf::loadView('print.pdf_asesmen_keperawatan_igd', compact(
+            'kunjungan',
+            'asesmen',
+            'masalahOptions',
+            'implementasiOptions',
+            'tindakanOptions'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Asesmen-Keperawatan-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_discharge_planning_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'dischargeplanningigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $discharge = $kunjungan->dischargeplanningigd;
+        $keadaanPulangOptions = DischargePlanningIgd::keadaanPulangOptions();
+
+        $pdf = Pdf::loadView('print.pdf_discharge_planning_igd', compact(
+            'kunjungan',
+            'discharge',
+            'keadaanPulangOptions'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Discharge-Planning-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_resume_medis_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'resumemedisigd'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $resume = $kunjungan->resumemedisigd;
+
+        $pdf = Pdf::loadView('print.pdf_resume_medis_igd', compact('kunjungan', 'resume'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Resume-Medis-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_berkas_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with([
+            'pasien',
+            'dokters',
+            'triaseigd',
+            'asesmenigd',
+            'asesmenkeperawatanigd',
+            'dischargeplanningigd',
+            'resumemedisigd',
+        ])->where('kode', $kodebooking)->firstOrFail();
+
+        $triase = $kunjungan->triaseigd;
+        $atsMatrix = TriaseIgd::atsMatrix();
+        $levelMeta = TriaseIgd::levelMeta();
+
+        $asesmen = $kunjungan->asesmenigd;
+        $jenisKasusOptions = AsesmenIgd::jenisKasusOptions();
+        $gangguanPerilakuOptions = AsesmenIgd::gangguanPerilakuOptions();
+        $kodeGambarOptions = AsesmenIgd::kodeGambarOptions();
+
+        $asesmenKep = $kunjungan->asesmenkeperawatanigd;
+        $masalahOptions = AsesmenKeperawatanIgd::masalahKeperawatanOptions();
+        $implementasiOptions = AsesmenKeperawatanIgd::implementasiOptions();
+        $tindakanOptions = AsesmenKeperawatanIgd::tindakanKolaborasiOptions();
+
+        $discharge = $kunjungan->dischargeplanningigd;
+        $keadaanPulangOptions = DischargePlanningIgd::keadaanPulangOptions();
+
+        $resume = $kunjungan->resumemedisigd;
+
+        $pdf = Pdf::loadView('print.pdf_berkas_igd', compact(
+            'kunjungan',
+            'triase',
+            'atsMatrix',
+            'levelMeta',
+            'asesmen',
+            'jenisKasusOptions',
+            'gangguanPerilakuOptions',
+            'kodeGambarOptions',
+            'asesmenKep',
+            'masalahOptions',
+            'implementasiOptions',
+            'tindakanOptions',
+            'discharge',
+            'keadaanPulangOptions',
+            'resume'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Berkas-IGD-' . $kunjungan->kode . '.pdf');
     }
 }

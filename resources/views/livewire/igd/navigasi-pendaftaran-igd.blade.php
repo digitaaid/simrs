@@ -25,7 +25,7 @@
                             @break
 
                             @case(99)
-                                <span class="badge bg-success float-right">{{ $kunjungan->status }}. Batal
+                                <span class="badge bg-danger float-right">{{ $kunjungan->status }}. Batal
                                 </span>
                             @break
 
@@ -56,7 +56,7 @@
                             </span>
                         @endif
                     </a>
-                    <a href="#resepobat" class="nav-link">
+                    <a href="#resepdokterigd" class="nav-link">
                         <i class="fas fa-prescription-bottle-alt"></i> Resep Obat Dokter
                         @if ($kunjungan->resepfarmasidetails)
                             <span
@@ -86,17 +86,23 @@
                             <span class="badge bg-warning float-right">Belum Pulang</span>
                         @endif
                     </a>
+                    <a href="#berkasigd" class="nav-link">
+                        <i class="fas fa-folder-open"></i> Berkas IGD
+                    </a>
 
                 @endif
             </li>
         </ul>
         <x-slot name="footerSlot">
-            <a href="{{ route('pendaftaran.igd') }}?tanggal={{ $antrian->tanggalperiksa ?? now()->format('Y-m-d') }}">
+            <a
+                href="{{ route('pendaftaran.igd') }}?tanggal={{ $kunjungan?->tgl_masuk ? \Carbon\Carbon::parse($kunjungan->tgl_masuk)->format('Y-m-d') : now()->format('Y-m-d') }}">
                 <x-adminlte-button class="btn-xs mb-1" label="Kembali" theme="danger" icon="fas fa-arrow-left" />
             </a>
-            <x-adminlte-button wire:click='batal'
-                wire:confirm='Apakah anda yakin ingin membatalkan antrian dan kunjungan ini ?' label="Batal"
-                class="btn-xs mb-1" icon="fas fa-times" theme="danger" />
+            @if ($kunjungan && $kunjungan->status == 1)
+                <x-adminlte-button wire:click='batal'
+                    wire:confirm='Apakah anda yakin ingin membatalkan antrian dan kunjungan ini ?' label="Batal"
+                    class="btn-xs mb-1" icon="fas fa-times" theme="danger" />
+            @endif
             <div wire:loading>
                 <div class="spinner-border spinner-border-sm text-primary" role="status">
                 </div>

@@ -17,6 +17,7 @@ class PenjualanObat extends Component
 {
     public $tanggal, $reseps, $resepantri;
     public $resep;
+    public $search = '';
     public $playAudio = true;
     public $form = 0;
     public $obats = [], $frekuensiObats = [], $waktuObats = [];

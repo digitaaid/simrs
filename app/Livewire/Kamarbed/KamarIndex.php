@@ -15,6 +15,7 @@ class KamarIndex extends Component
     use WithFileUploads;
     public $form = 0, $formimport = 0, $fileimport;
     public $units, $kamars;
+    public $search = '';
     public $id, $unit_id, $koderuang, $nama, $kodekelas, $kapasitastotal, $kapasitaspria, $kapasitaswanita, $kapasitaspriawanita;
     public function store()
     {

@@ -1,4 +1,5 @@
 {{-- filepath: c:\laragon\www\simrs\resources\views\components\search-table.blade.php --}}
+@props(['isSearching' => false, 'data' => [], 'columns' => [], 'clickEvent' => '', 'parameter' => null])
 @if ($isSearching)
     <div
         style="position: absolute; z-index: 1000; background: white; border: 1px solid #ddd;  max-height: 200px; overflow-y: auto;">
@@ -13,7 +14,8 @@
             <tbody>
                 @if (!empty($data))
                     @foreach ($data as $item)
-                        <tr wire:click="{{ $clickEvent }}({{ json_encode($item) }})">
+                        <tr style="cursor: pointer;"
+                            wire:click="{{ $clickEvent }}({{ json_encode($item) }}{{ isset($parameter) ? ', ' . json_encode($parameter) : '' }})">
                             @foreach ($item as $value)
                                 <td>{{ $value }}</td>
                             @endforeach

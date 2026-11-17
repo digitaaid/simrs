@@ -24,7 +24,7 @@ class UserIndex extends Component
     public $sortDirection = 'asc';
     public $formUser = 0;
     public $roles = [];
-    public $userId, $name, $username, $phone, $email, $role, $password;
+    public $id, $userId, $name, $username, $phone, $email, $role, $password;
     public $formImport = 0;
     public $fileImport;
 

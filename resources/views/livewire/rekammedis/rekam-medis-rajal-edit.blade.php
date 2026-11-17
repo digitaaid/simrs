@@ -244,19 +244,39 @@
 
     {{-- form --}}
     <div class="col-md-9" style="overflow-y: auto ;max-height: 600px ;">
-        @livewire('pendaftaran.modal-pasien-rajal')
-        @livewire('pendaftaran.modal-antrian-rajal', ['antrian' => $antrian])
-        @livewire('pendaftaran.modal-kunjungan-rajal', ['antrian' => $antrian])
-        @if ($antrian->pasien && $antrian->jenispasien == 'JKN')
-            @livewire('pendaftaran.modal-sep', ['antrian' => $antrian])
-            @livewire('pendaftaran.modal-suratkontrol', ['antrian' => $antrian])
-        @endif
+        <div id="datapasien">
+            @livewire('pendaftaran.modal-pasien-rajal', ['lazy' => true])
+        </div>
+        <div id="antrian">
+            @livewire('pendaftaran.modal-antrian-rajal', ['antrian' => $antrian, 'lazy' => true])
+        </div>
+        <div id="kunjungan">
+            @livewire('pendaftaran.modal-kunjungan-rajal', ['antrian' => $antrian, 'lazy' => true])
+        </div>
         @if ($antrian->kunjungan)
-            @livewire('dokter.modal-cppt', ['antrian' => $antrian])
-            @livewire('laboratorium.modal-laboratorium', ['antrian' => $antrian])
-            @livewire('radiologi.modal-radiologi', ['antrian' => $antrian])
-            @livewire('penunjang.modal-penunjang', ['antrian' => $antrian])
-            @livewire('perawat.modal-layanan-tindakan', ['antrian' => $antrian])
+            @if ($antrian->pasien && $antrian->jenispasien == 'JKN')
+                <div id="modalsep">
+                    @livewire('pendaftaran.modal-sep', ['kunjungan' => $kunjungan, 'lazy' => true])
+                </div>
+                <div id="suratkontrol">
+                    @livewire('pendaftaran.modal-suratkontrol', ['kunjungan' => $kunjungan, 'lazy' => true])
+                </div>
+            @endif
+            <div id="cppt">
+                @livewire('dokter.modal-cppt', ['antrian' => $antrian, 'lazy' => true])
+            </div>
+            <div id="laboratorium">
+                @livewire('laboratorium.modal-laboratorium', ['antrian' => $antrian, 'lazy' => true])
+            </div>
+            <div id="radiologi">
+                @livewire('radiologi.modal-radiologi', ['antrian' => $antrian, 'lazy' => true])
+            </div>
+            <div id="penunjang">
+                @livewire('penunjang.modal-penunjang', ['antrian' => $antrian, 'lazy' => true])
+            </div>
+            <div id="layanan">
+                @livewire('perawat.modal-layanan-tindakan', ['kunjungan' => $kunjungan, 'lazy' => true])
+            </div>
             <div id="notaPembayaran">
                 <x-adminlte-card theme="primary" title="Nota Pembayaran Pasien">
                     <iframe src="{{ route('print.notarajalf', $antrian->kodebooking) }}" width="100%"
@@ -265,11 +285,18 @@
             </div>
         @endif
 
-        @livewire('dokter.modal-icare', ['antrian' => $antrian])
-        @livewire('dokter.modal-cppt', ['antrian' => $antrian])
+        <div id="icare">
+            @livewire('dokter.modal-icare', ['antrian' => $antrian, 'lazy' => true])
+        </div>
         {{-- @livewire('dokter.modal-asesmen-rajal') --}}
-        @livewire('perawat.modal-perawat-rajal', ['antrian' => $antrian])
-        @livewire('dokter.modal-dokter-rajal', ['antrian' => $antrian])
-        @livewire('dokter.modal-resume-rajal', ['antrian' => $antrian])
+        <div id="pemeriksaanperawat">
+            @livewire('perawat.modal-perawat-rajal', ['antrian' => $antrian, 'lazy' => true])
+        </div>
+        <div id="pemeriksaandokter">
+            @livewire('dokter.modal-dokter-rajal', ['antrian' => $antrian, 'lazy' => true])
+        </div>
+        <div id="resumerajal">
+            @livewire('dokter.modal-resume-rajal', ['antrian' => $antrian, 'lazy' => true])
+        </div>
     </div>
 </div>

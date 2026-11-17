@@ -4,7 +4,13 @@
             <tr>
                 <td>Nama</td>
                 <td>:</td>
-                <th>{{ $kunjungan->pasien?->nama ?? 'Belum Didaftarkan' }} ({{ $kunjungan->pasien?->gender ?? '' }})
+                <th>
+                    @if ($kunjungan)
+                        {{ $kunjungan->pasien?->nama ?? $kunjungan->nama }}
+                        ({{ $kunjungan->pasien?->gender ?? ($kunjungan->gender ?? '-') }})
+                    @else
+                        Belum Didaftarkan
+                    @endif
                 </th>
             </tr>
             <tr>
@@ -15,7 +21,7 @@
             <tr>
                 <td>No BPJS</td>
                 <td>:</td>
-                <th>{{ $kunjungan->pasien?->nomorkartu ?? 'Belum Didaftarkan' }}</th>
+                <th>{{ $kunjungan->pasien?->nomorkartu ?? ($kunjungan->nomorkartu ?? 'Belum Didaftarkan') }}</th>
             </tr>
             <tr>
                 <td>No HP</td>
@@ -25,9 +31,12 @@
             <tr>
                 <td>Tgl Lahir</td>
                 <td>:</td>
-                <th>{{ $kunjungan->pasien?->tgl_lahir ?? 'Belum Didaftarkan' }}
-                    @if ($kunjungan)
-                        ({{ \Carbon\Carbon::parse($kunjungan->pasien?->tgl_lahir)->age }} tahun)
+                <th>
+                    @if ($kunjungan && ($kunjungan->pasien?->tgl_lahir ?? $kunjungan->tgl_lahir))
+                        @php $tglLahir = $kunjungan->pasien?->tgl_lahir ?? $kunjungan->tgl_lahir; @endphp
+                        {{ $tglLahir }} ({{ \Carbon\Carbon::parse($tglLahir)->age }} tahun)
+                    @else
+                        Belum Didaftarkan
                     @endif
                 </th>
             </tr>
@@ -53,7 +62,26 @@
             <tr>
                 <td>Jaminan</td>
                 <td>:</td>
-                <th>{{ $kunjungan->tgl_pulang ?? '-' }}</th>
+                <th>{{ $kunjungan->jaminans?->nama ?? ($kunjungan->penjamin ?? '-') }}</th>
+            </tr>
+        </table>
+    </div>
+    <div class="col-md-3">
+        <table>
+            <tr>
+                <td>Unit</td>
+                <td>:</td>
+                <th>{{ $kunjungan->units?->nama ?? 'Belum Didaftarkan' }}</th>
+            </tr>
+            <tr>
+                <td>Dokter</td>
+                <td>:</td>
+                <th>{{ $kunjungan->dokters?->nama ?? 'Belum Didaftarkan' }}</th>
+            </tr>
+            <tr>
+                <td>No SEP</td>
+                <td>:</td>
+                <th>{{ $kunjungan?->sep ?: '-' }}</th>
             </tr>
         </table>
     </div>
@@ -70,9 +98,9 @@
                 <th>{{ $kunjungan->pic2?->name ?? 'Belum Didaftarkan' }}</th>
             </tr>
             <tr>
-                <td>Dokter</td>
+                <td>Dokter PIC</td>
                 <td>:</td>
-                <th>{{ $kunjungan->pic3->name ?? 'Belum Didaftarkan' }}</th>
+                <th>{{ $kunjungan->pic3?->name ?? 'Belum Didaftarkan' }}</th>
             </tr>
         </table>
     </div>

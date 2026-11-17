@@ -17,18 +17,32 @@ class PendaftaranIgdProses extends Component
     }
     public function mount($kodebooking)
     {
-        $this->kunjungan = Kunjungan::where('kode', $kodebooking)->first();
+        if ($kodebooking && $kodebooking !== '0') {
+            $this->kunjungan = Kunjungan::with([
+                'pasien',
+                'jaminans',
+                'units',
+                'dokters',
+                'pic1',
+                'pic2',
+                'pic3',
+                'layanans',
+                'resepfarmasidetails',
+            ])->where('kode', $kodebooking)->first();
+        }
     }
     public function batal()
     {
         $kunjungan = $this->kunjungan;
-        if ($kunjungan) {
-            $kunjungan->update([
-                'status' => 99,
-                'user1' => auth()->user()->id,
-            ]);
+        if (!$kunjungan) {
+            flash('Kunjungan belum dipilih atau belum didaftarkan.', 'danger');
+            return;
         }
-        Alert::success('Success', 'Kunjungan Pasien ' . $kunjungan->nama . ' telah dibatalakan pendaftaran.');
-        return redirect()->to(route('pendaftaran.igd') . "?tanggal=" . $kunjungan->tgl_masuk);
+        $kunjungan->update([
+            'status' => 99,
+            'user1' => auth()->user()->id,
+        ]);
+        Alert::success('Success', 'Kunjungan Pasien ' . $kunjungan->nama . ' telah dibatalkan pendaftaran.');
+        return redirect()->to(route('pendaftaran.igd') . "?tanggal=" . \Carbon\Carbon::parse($kunjungan->tgl_masuk)->format('Y-m-d'));
     }
 }

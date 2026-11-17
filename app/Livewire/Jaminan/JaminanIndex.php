@@ -15,6 +15,7 @@ class JaminanIndex extends Component
     use WithPagination;
     use WithFileUploads;
     public $jaminan;
+    public $id, $nama, $klasifikasi, $jenispasien, $jasa_pelayanan, $jasa_rs, $harga;
     public $search = '';
     public $form = false;
     public $formImport = false;

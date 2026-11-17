@@ -2,40 +2,49 @@
 
 namespace App\Livewire\Bpjs\Vclaim;
 
-use App\Http\Controllers\VclaimController;
-use Illuminate\Http\Request;
+use App\Livewire\Bpjs\Vclaim\Concerns\InteractsWithVclaim;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 
+#[Title('Monitoring Klaim Jasa Raharja')]
 class MonitoringKlaimJasaRaharja extends Component
 {
-    public $tanggalmulai, $tanggalakhir, $jenispelayanan;
-    public $kunjungans = [];
+    use InteractsWithVclaim;
 
-    public function cari()
+    public string $tanggalmulai = '';
+    public string $tanggalakhir = '';
+    public string $jenispelayanan = '2';
+    public array $kunjungans = [];
+
+    public function mount(): void
+    {
+        $this->tanggalmulai = now()->startOfMonth()->format('Y-m-d');
+        $this->tanggalakhir = now()->format('Y-m-d');
+    }
+
+    public function cari(): void
     {
         $this->validate([
-            'tanggalmulai' => 'required',
-            'tanggalakhir' => 'required',
-            'jenispelayanan' => 'required',
+            'tanggalmulai' => 'required|date',
+            'tanggalakhir' => 'required|date|after_or_equal:tanggalmulai',
+            'jenispelayanan' => 'required|in:1,2',
         ]);
-        $request = new Request([
+
+        $this->kunjungans = [];
+        $res = $this->callVclaim('monitoring_klaim_jasaraharja', [
             'jenisPelayanan' => $this->jenispelayanan,
             'tanggalMulai' => $this->tanggalmulai,
             'tanggalAkhir' => $this->tanggalakhir,
-        ]);
-        $api = new VclaimController($request);
-        $res  = $api->monitoring_klaim_jasaraharja($request);
-        if ($res->metadata->code == 200) {
-            $this->kunjungans = $res->response->sep;
-            flash($res->metadata->message, 'success');
-        } else {
-            flash($res->metadata->message, 'danger');
+        ], flashSuccess: true);
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $items = data_get($res, 'response.jaminan') ?? data_get($res, 'response.sep', []);
+            $this->kunjungans = $this->toArrayList($items);
         }
     }
+
     public function render()
     {
-        return view('livewire.bpjs.vclaim.monitoring-klaim-jasa-raharja')->title(
-            'Monitroing Klaim Jasa Raharja'
-        );
+        return view('livewire.bpjs.vclaim.monitoring-klaim-jasa-raharja');
     }
 }

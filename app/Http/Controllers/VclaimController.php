@@ -23,14 +23,14 @@ class VclaimController extends ApiController
     }
     public function signature()
     {
-        $cons_id =  $this->api()->user_id;
-        $secretKey = $this->api()->secret_key;
-        $userkey = $this->api()->user_key;
-        date_default_timezone_set('UTC');
-        $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
+        $api = $this->api();
+        $cons_id = $api->user_id;
+        $secretKey = $api->secret_key;
+        $userkey = $api->user_key;
+        $tStamp = strval(time());
         $signature = hash_hmac('sha256', $cons_id . "&" . $tStamp, $secretKey, true);
         $encodedSignature = base64_encode($signature);
-        $data['user_key'] =  $userkey;
+        $data['user_key'] = $userkey;
         $data['x-cons-id'] = $cons_id;
         $data['x-timestamp'] = $tStamp;
         $data['x-signature'] = $encodedSignature;
@@ -48,14 +48,18 @@ class VclaimController extends ApiController
     }
     public function response_decrypt($response, $signature)
     {
-        $code = json_decode($response->body())->metaData->code;
-        $message = json_decode($response->body())->metaData->message;
+        $body = json_decode($response->body());
+        if (!$body || !isset($body->metaData)) {
+            return $this->sendError('Response dari server BPJS tidak valid (HTTP ' . $response->status() . ')', $response->status() ?: 500);
+        }
+        $code = $body->metaData->code;
+        $message = $body->metaData->message ?? 'Terjadi kesalahan';
         if ($code == 200 || $code == 1) {
-            $response = json_decode($response->body())->response ?? null;
-            $decrypt = $this->stringDecrypt($signature['decrypt_key'], $response);
-            $data = json_decode($decrypt);
-            if ($code == 1)
+            $encrypted = $body->response ?? null;
+            $data = $encrypted ? json_decode($this->stringDecrypt($signature['decrypt_key'], $encrypted)) : null;
+            if ($code == 1) {
                 $code = 200;
+            }
             return $this->sendResponse($data, $code);
         } else {
             return $this->sendError($message, $code);
@@ -63,77 +67,97 @@ class VclaimController extends ApiController
     }
     public function response_no_decrypt($response)
     {
-        $code = json_decode($response->body())->metaData->code;
-        $message = json_decode($response->body())->metaData->message;
-        $response = json_decode($response->body())->metaData->response;
-        $response = [
-            'response' => $response,
+        $body = json_decode($response->body());
+        if (!$body || !isset($body->metaData)) {
+            return $this->sendError('Response dari server BPJS tidak valid (HTTP ' . $response->status() . ')', $response->status() ?: 500);
+        }
+        $code = $body->metaData->code;
+        $message = $body->metaData->message ?? 'Terjadi kesalahan';
+        $resData = $body->metaData->response ?? ($body->response ?? null);
+        $result = [
+            'response' => $resData,
             'metadata' => [
                 'message' => $message,
                 'code' => $code,
             ],
         ];
-        return json_decode(json_encode($response));
+        return json_decode(json_encode($result));
     }
     // MONITORING
     public function monitoring_data_kunjungan(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            "tanggal" => "required|date",
-            "jenispelayanan" => "required",
-        ]);
-        if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(), 400);
+        try {
+            $validator = Validator::make($request->all(), [
+                "tanggal" => "required|date",
+                "jenispelayanan" => "required",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "Monitoring/Kunjungan/Tanggal/" . $request->tanggal . "/JnsPelayanan/" . $request->jenispelayanan;
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
         }
-        $url =  $this->api()->base_url . "Monitoring/Kunjungan/Tanggal/" . $request->tanggal . "/JnsPelayanan/" . $request->jenispelayanan;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
     }
     public function monitoring_data_klaim(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            "tanggalPulang" => "required|date",
-            "jenisPelayanan" => "required",
-            "statusKlaim" => "required",
-        ]);
-        if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(), 400);
+        try {
+            $validator = Validator::make($request->all(), [
+                "tanggalPulang" => "required|date",
+                "jenisPelayanan" => "required",
+                "statusKlaim" => "required",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "Monitoring/Klaim/Tanggal/" . $request->tanggalPulang . "/JnsPelayanan/" . $request->jenisPelayanan . "/Status/" . $request->statusKlaim;
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
         }
-        $url =  $this->api()->base_url . "Monitoring/Klaim/Tanggal/" . $request->tanggalPulang . "/JnsPelayanan/" . $request->jenisPelayanan . "/Status/" . $request->statusKlaim;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
     }
     public function monitoring_pelayanan_peserta(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            "nomorkartu" => "required",
-            "tanggalMulai" => "required|date",
-            "tanggalAkhir" => "required|date",
-        ]);
-        if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(), 400);
+        try {
+            $validator = Validator::make($request->all(), [
+                "nomorkartu" => "required",
+                "tanggalMulai" => "required|date",
+                "tanggalAkhir" => "required|date",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "monitoring/HistoriPelayanan/NoKartu/" . $request->nomorkartu . "/tglMulai/" . $request->tanggalMulai . "/tglAkhir/" . $request->tanggalAkhir;
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
         }
-        $url =  $this->api()->base_url . "monitoring/HistoriPelayanan/NoKartu/" . $request->nomorkartu . "/tglMulai/" . $request->tanggalMulai . "/tglAkhir/" . $request->tanggalAkhir;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
     }
     public function monitoring_klaim_jasaraharja(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            "jenisPelayanan" => "required",
-            "tanggalMulai" => "required|date",
-            "tanggalAkhir" => "required|date",
-        ]);
-        if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(), 400);
+        try {
+            $validator = Validator::make($request->all(), [
+                "jenisPelayanan" => "required",
+                "tanggalMulai" => "required|date",
+                "tanggalAkhir" => "required|date",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "monitoring/JasaRaharja/JnsPelayanan/" . $request->jenisPelayanan . "/tglMulai/" . $request->tanggalMulai . "/tglAkhir/" . $request->tanggalAkhir;
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
         }
-        $url =  $this->api()->base_url . "monitoring/JasaRaharja/JnsPelayanan/" . $request->jenisPelayanan . "/tglMulai/" . $request->tanggalMulai . "/tglAkhir/" . $request->tanggalAkhir;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
     }
     // PESERTA
     public function peserta_nomorkartu(Request $request)
@@ -283,23 +307,31 @@ class VclaimController extends ApiController
     }
     public function ref_diagnosa_prb(Request $request)
     {
-        $url =  $this->api()->base_url . "referensi/diagnosaprb" . $request->kodekabupaten;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
+        try {
+            $url = $this->api()->base_url . "referensi/diagnosaprb";
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
     public function ref_obat_prb(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            "obat" => "required",
-        ]);
-        if ($validator->fails()) {
-            return $this->sendError($validator->errors()->first(), 400);
+        try {
+            $validator = Validator::make($request->all(), [
+                "obat" => "required",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "referensi/obatprb/" . $request->obat;
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
         }
-        $url =  $this->api()->base_url . "referensi/obatprb/" . $request->obat;
-        $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
-        return $this->response_decrypt($response, $signature);
     }
     public function ref_tindakan(Request $request)
     {
@@ -929,5 +961,173 @@ class VclaimController extends ApiController
         $signature = $this->signature();
         $response = Http::withHeaders($signature)->get($url);
         return $this->response_decrypt($response, $signature);
+    }
+    // PRB (Program Rujuk Balik)
+    public function prb_insert(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                "noSep" => "required",
+                "noKartu" => "required",
+                "alamat" => "required",
+                "email" => "required|email",
+                "programPRB" => "required",
+                "kodeDPJP" => "required",
+                "keterangan" => "required",
+                "saran" => "required",
+                "user" => "required",
+                "obat" => "required|array|min:1",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "PRB/insert";
+            $signature = $this->signature();
+            $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+            $data = [
+                "request" => [
+                    "t_prb" => [
+                        "noSep" => $request->noSep,
+                        "noKartu" => $request->noKartu,
+                        "alamat" => $request->alamat,
+                        "email" => $request->email,
+                        "programPRB" => $request->programPRB,
+                        "kodeDPJP" => $request->kodeDPJP,
+                        "keterangan" => $request->keterangan,
+                        "saran" => $request->saran,
+                        "user" => (string) $request->user,
+                        "obat" => $request->obat,
+                    ]
+                ]
+            ];
+            $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
+    }
+    public function prb_update(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                "noSrb" => "required",
+                "noSep" => "required",
+                "alamat" => "required",
+                "email" => "required|email",
+                "kodeDPJP" => "required",
+                "keterangan" => "required",
+                "saran" => "required",
+                "user" => "required",
+                "obat" => "required|array|min:1",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "PRB/Update";
+            $signature = $this->signature();
+            $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+            $data = [
+                "request" => [
+                    "t_prb" => [
+                        "noSrb" => $request->noSrb,
+                        "noSep" => $request->noSep,
+                        "alamat" => $request->alamat,
+                        "email" => $request->email,
+                        "kodeDPJP" => $request->kodeDPJP,
+                        "keterangan" => $request->keterangan,
+                        "saran" => $request->saran,
+                        "user" => (string) $request->user,
+                        "obat" => $request->obat,
+                    ]
+                ]
+            ];
+            $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
+    }
+    public function prb_delete(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                "noSrb" => "required",
+                "noSep" => "required",
+                "user" => "required",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "PRB/Delete";
+            $signature = $this->signature();
+            $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+            $data = [
+                "request" => [
+                    "t_prb" => [
+                        "noSrb" => $request->noSrb,
+                        "noSep" => $request->noSep,
+                        "user" => (string) $request->user,
+                    ]
+                ]
+            ];
+            $response = Http::withHeaders($signature)->timeout(15)->delete($url, $data);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
+    }
+    public function prb_nomor(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                "noSrb" => "required",
+                "noSep" => "required",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "prb/" . $request->noSrb . "/nosep/" . $request->noSep;
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
+    }
+    public function prb_tanggal(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                "tglMulai" => "required|date",
+                "tglAkhir" => "required|date",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "prb/tglMulai/" . $request->tglMulai . "/tglAkhir/" . $request->tglAkhir;
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
+    }
+    public function prb_potensi(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                "tahun" => "required|digits:4",
+                "bulan" => "required",
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url . "prbpotensi/tahun/" . $request->tahun . "/bulan/" . $request->bulan;
+            $signature = $this->signature();
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
 }

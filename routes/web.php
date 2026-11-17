@@ -40,12 +40,14 @@ use App\Livewire\Bpjs\Antrian\RefPoliklinik;
 use App\Livewire\Bpjs\Antrian\RefPoliklinikFingerprint;
 use App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex;
 use App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex;
+use App\Livewire\Bpjs\Vclaim\LembarPengajuanKlaim;
 use App\Livewire\Bpjs\Vclaim\MonitoringDataKlaim;
 use App\Livewire\Bpjs\Vclaim\MonitoringDataKunjungan;
 use App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja;
 use App\Livewire\Bpjs\Vclaim\MonitoringPelayananPeserta;
 use App\Livewire\Bpjs\Vclaim\PengaturanVclaimIndex;
 use App\Livewire\Bpjs\Vclaim\Peserta;
+use App\Livewire\Bpjs\Vclaim\PrbIndex;
 use App\Livewire\Bpjs\Vclaim\Referensi;
 use App\Livewire\Bpjs\Vclaim\Rujukan;
 use App\Livewire\Bpjs\Vclaim\Sep;
@@ -268,6 +270,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('bpjs/antrian/antreandokter', AntreanDokter::class)->name('antrian.antreandokter');
     });
     Route::middleware(['can:bpjs-vclaim'])->group(function () {
+        Route::get('lpk', LembarPengajuanKlaim::class)->name('vclaim.lpk');
+        Route::get('vclaim/prb', PrbIndex::class)->name('vclaim.prb');
         Route::get('bpjs/vclaim/pengaturan', PengaturanVclaimIndex::class)->name('pengaturan.vclaim.index');
         Route::get('bpjs/vclaim/monitoring-data-kunjungan', MonitoringDataKunjungan::class)->name('vclaim.monitoring.datakunjungan');
         Route::get('bpjs/vclaim/monitoring-data-klaim', MonitoringDataKlaim::class)->name('vclaim.monitoring.dataklaim');
@@ -301,3 +305,9 @@ Route::get('rekammedis/rajal_print/{kodebooking}',  [RekamMedisController::class
 Route::get('rekammedis/rajal_printf/{kodebooking}',  [RekamMedisController::class, 'rajal_printf'])->name('rekammedis.rajal.printf');
 Route::get('kasir/print_notarajal/{kodebooking}', [KasirController::class, 'print_notarajal'])->name('print.notarajal');
 Route::get('kasir/print_notarajalf/{kodebooking}', [KasirController::class, 'print_notarajalf'])->name('print.notarajalf');
+Route::get('igd/triase/print/{kodebooking}', [RekamMedisController::class, 'print_triase_igd'])->name('print.triase.igd');
+Route::get('igd/asesmen/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_igd'])->name('print.asesmen.igd');
+Route::get('igd/asesmen-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_keperawatan_igd'])->name('print.asesmen.keperawatan.igd');
+Route::get('igd/discharge-planning/print/{kodebooking}', [RekamMedisController::class, 'print_discharge_planning_igd'])->name('print.discharge.planning.igd');
+Route::get('igd/resume-medis/print/{kodebooking}', [RekamMedisController::class, 'print_resume_medis_igd'])->name('print.resume.medis.igd');
+Route::get('igd/berkas/print/{kodebooking}', [RekamMedisController::class, 'print_berkas_igd'])->name('print.berkas.igd');

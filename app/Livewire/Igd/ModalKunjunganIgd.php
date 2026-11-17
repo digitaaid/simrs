@@ -10,6 +10,7 @@ use App\Models\Pasien;
 use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -19,17 +20,25 @@ class ModalKunjunganIgd extends Component
     public $jaminans, $units, $dokters;
     public $norm, $nohp, $nomorkartu, $nama, $nik, $tgl_lahir, $jenispeserta, $fktp, $hakkelas, $gender;
     public $id, $kode, $counter, $tgl_masuk, $unit, $dokter, $cara_masuk, $jeniskunjungan, $penjamin, $nomorreferensi, $sep;
+
+    #[On('pilihPasien')]
+    public function onPilihPasien($norm)
+    {
+        $this->norm = $norm;
+        $this->cariNoRM();
+    }
+
     public function editKunjungan()
     {
         $this->validate([
             'norm' => 'required',
-            'nomorkartu' => 'required',
-            'nik' => 'required|digits:16',
+            'nomorkartu' => 'nullable',
+            'nik' => 'nullable|digits:16',
             'nama' => 'required',
             'tgl_lahir' => 'required|date',
             'gender' => 'required',
-            'hakkelas' => 'required',
-            'jenispeserta' => 'required',
+            'hakkelas' => 'nullable',
+            'jenispeserta' => 'nullable',
             'tgl_masuk' => 'required',
             'penjamin' => 'required',
             'unit' => 'required',
@@ -37,18 +46,22 @@ class ModalKunjunganIgd extends Component
             'cara_masuk' => 'required',
             'jeniskunjungan' => 'required',
         ]);
-        $kunjunganaktif = Kunjungan::where('norm', $this->norm)
+        $kunjunganaktif = Kunjungan::with('units')
+            ->where('norm', $this->norm)
             ->where('status', 1)
             ->first();
         if ($kunjunganaktif && $this->id == null) {
-            return flash('Pasien atas nama ' . $kunjunganaktif->nama . ' masih memiliki kunjungan aktif ke ' . $kunjunganaktif->units->nama . ' (' . $kunjunganaktif->tgl_masuk . ')', 'danger');
+            return flash('Pasien atas nama ' . $kunjunganaktif->nama . ' masih memiliki kunjungan aktif ke ' . ($kunjunganaktif->units?->nama ?? '-') . ' (' . $kunjunganaktif->tgl_masuk . ')', 'danger');
+        }
+        $pasien = Pasien::firstWhere('norm', $this->norm);
+        if (!$pasien) {
+            return flash('Pasien dengan No RM ' . $this->norm . ' belum terdaftar. Silakan daftarkan pada menu Data Pasien terlebih dahulu.', 'danger');
         }
         if (!$this->kode && !$this->counter) {
-            $this->counter = Kunjungan::where('norm', $this->norm)->first()?->counter ?? 1;
+            $this->counter = (Kunjungan::where('norm', $this->norm)->max('counter') ?? 0) + 1;
             $this->kode = strtoupper(uniqid());
         }
         // update pasien
-        $pasien = Pasien::firstWhere('norm', $this->norm);
         $pasien->update([
             'nomorkartu' => $this->nomorkartu,
             'nik' => $this->nik,
@@ -84,7 +97,7 @@ class ModalKunjunganIgd extends Component
         ]);
         Alert::success('Success', 'Kunjungan berhasil disimpan');
         $url = route('pendaftaran.igd.proses', $kunjungan->kode);
-        redirect()->to($url);
+        return redirect()->to($url);
     }
     public function cariNomorKartu()
     {
@@ -98,20 +111,20 @@ class ModalKunjunganIgd extends Component
             $this->nohp = $pasien->nohp;
         }
         $api = new VclaimController();
-        $res =  $api->peserta_nomorkartu($request);
-        if ($res->metadata->code == 200) {
+        $res = $api->peserta_nomorkartu($request);
+        if (($res->metadata->code ?? null) == 200) {
             $peserta = $res->response->peserta;
             $this->nama = $peserta->nama;
             $this->nomorkartu = $peserta->noKartu;
-            $this->nik = $pasien->nik;
+            $this->nik = $peserta->nik ?? $pasien?->nik;
             $this->tgl_lahir = $peserta->tglLahir;
-            $this->fktp = $peserta->provUmum->nmProvider;
-            $this->jenispeserta = $peserta->jenisPeserta->keterangan;
-            $this->hakkelas = $peserta->hakKelas->kode;
+            $this->fktp = $peserta->provUmum->nmProvider ?? null;
+            $this->jenispeserta = $peserta->jenisPeserta->keterangan ?? null;
+            $this->hakkelas = $peserta->hakKelas->kode ?? null;
             $this->gender = $peserta->sex;
             flash($res->metadata->message, 'success');
         } else {
-            flash($res->metadata->message, 'danger');
+            flash($res->metadata->message ?? 'Gagal terhubung ke VClaim BPJS.', 'danger');
         }
     }
     public function cariNIK()
@@ -126,20 +139,20 @@ class ModalKunjunganIgd extends Component
             $this->nohp = $pasien->nohp;
         }
         $api = new VclaimController();
-        $res =  $api->peserta_nik($request);
-        if ($res->metadata->code == 200) {
+        $res = $api->peserta_nik($request);
+        if (($res->metadata->code ?? null) == 200) {
             $peserta = $res->response->peserta;
             $this->nama = $peserta->nama;
             $this->nomorkartu = $peserta->noKartu;
             $this->nik = $peserta->nik;
             $this->tgl_lahir = $peserta->tglLahir;
-            $this->fktp = $peserta->provUmum->nmProvider;
-            $this->jenispeserta = $peserta->jenisPeserta->keterangan;
-            $this->hakkelas = $peserta->hakKelas->kode;
+            $this->fktp = $peserta->provUmum->nmProvider ?? null;
+            $this->jenispeserta = $peserta->jenisPeserta->keterangan ?? null;
+            $this->hakkelas = $peserta->hakKelas->kode ?? null;
             $this->gender = $peserta->sex;
             flash($res->metadata->message, 'success');
         } else {
-            flash($res->metadata->message, 'danger');
+            flash($res->metadata->message ?? 'Gagal terhubung ke VClaim BPJS.', 'danger');
         }
     }
     public function cariNoRM()
@@ -155,15 +168,22 @@ class ModalKunjunganIgd extends Component
             $this->tgl_lahir = $pasien->tgl_lahir;
             $this->gender = $pasien->gender;
             $this->jenispeserta = $pasien->jenispeserta;
+            flash('Data pasien ' . $pasien->nama . ' ditemukan.', 'success');
+        } else {
+            flash('Pasien dengan No RM ' . $this->norm . ' tidak ditemukan.', 'danger');
         }
     }
     public function mount($kunjungan)
     {
         $this->kunjungan = $kunjungan;
+        $this->jaminans = Jaminan::pluck('nama', 'kode');
+        $this->units = Unit::where("jenis", "Pelayanan IGD")->pluck('nama', 'kode');
+        $this->dokters = Dokter::where("status", 1)->pluck('nama', 'kode');
+
         if ($kunjungan) {
             $this->id = $kunjungan->id;
             $this->nomorkartu = $kunjungan->nomorkartu;
-            $this->nik = $kunjungan->pasien?->nik;
+            $this->nik = $kunjungan->pasien?->nik ?? $kunjungan->nik;
             $this->nohp = $kunjungan->pasien?->nohp;
             $this->norm = $kunjungan->norm;
             $this->nama = $kunjungan->nama;
@@ -173,7 +193,7 @@ class ModalKunjunganIgd extends Component
             $this->jenispeserta = $kunjungan->penjamin;
             $this->kode = $kunjungan->kode;
             $this->counter = $kunjungan->counter;
-            $this->tgl_masuk = $kunjungan->tgl_masuk;
+            $this->tgl_masuk = $kunjungan->tgl_masuk ? Carbon::parse($kunjungan->tgl_masuk)->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i');
             $this->unit = $kunjungan->unit;
             $this->dokter = $kunjungan->dokter;
             $this->cara_masuk = $kunjungan->cara_masuk;
@@ -181,10 +201,13 @@ class ModalKunjunganIgd extends Component
             $this->penjamin = $kunjungan->jaminan;
             $this->nomorreferensi = $kunjungan->nomorreferensi;
             $this->sep = $kunjungan->sep;
+        } else {
+            $this->tgl_masuk = now()->format('Y-m-d\TH:i');
+            $this->jeniskunjungan = '5';
+            if ($this->units->count() === 1) {
+                $this->unit = $this->units->keys()->first();
+            }
         }
-        $this->jaminans = Jaminan::pluck('nama', 'kode');
-        $this->units = Unit::where("jenis", "Pelayanan IGD")->pluck('nama', 'kode');
-        $this->dokters = Dokter::where("status", 1)->pluck('nama', 'kode');
     }
     public function render()
     {

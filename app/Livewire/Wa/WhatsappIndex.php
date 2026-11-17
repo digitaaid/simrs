@@ -22,16 +22,17 @@ class WhatsappIndex extends Component
     }
     public function kirim(Request $request)
     {
-        $api = new WhatsappController();
-        $request['number'] = $this->number;
-        $request['message'] = $this->message;
-        $res = $api->send_message($request);
-        if ($res->status) {
-            return flash('Berhasil mengirim pesan', 'success');
-        } else {
-            dd($res);
-            return flash('Berhasil mengirim pesan', 'danger');
-        }
+        // $api = new WhatsappController();
+        // $request['number'] = $this->number;
+        // $request['message'] = $this->message;
+        // $res = $api->send_message($request);
+        // if ($res->status) {
+        //     return flash('Berhasil mengirim pesan', 'success');
+        // } else {
+        //     dd($res);
+        //     return flash('Berhasil mengirim pesan', 'danger');
+        // }
+        return flash('Fitur kirim pesan WhatsApp sedang dinonaktifkan.', 'warning');
     }
     public function mount()
     {

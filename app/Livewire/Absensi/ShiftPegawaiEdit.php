@@ -17,6 +17,7 @@ class ShiftPegawaiEdit extends Component
     public $bulan, $tanggal, $nama;
     public $shift, $id, $shift_id, $user_id, $tgl_awal, $tgl_akhir;
     public $formTambah = 0, $formEdit = 0;
+    public $search = '';
     public function tambah()
     {
         $this->formTambah = $this->formTambah ? 0 : 1;

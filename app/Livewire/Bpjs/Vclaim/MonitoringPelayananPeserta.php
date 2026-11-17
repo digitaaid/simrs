@@ -2,38 +2,48 @@
 
 namespace App\Livewire\Bpjs\Vclaim;
 
-use App\Http\Controllers\VclaimController;
-use Illuminate\Http\Request;
+use App\Livewire\Bpjs\Vclaim\Concerns\InteractsWithVclaim;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 
+#[Title('Monitoring Pelayanan Peserta')]
 class MonitoringPelayananPeserta extends Component
 {
-    public $nomorkartu;
-    public $kunjungans = [];
-    public function cari()
+    use InteractsWithVclaim;
+
+    public string $nomorkartu = '';
+    public string $tanggalMulai = '';
+    public string $tanggalAkhir = '';
+    public array $kunjungans = [];
+
+    public function mount(): void
+    {
+        $this->tanggalMulai = now()->subDays(90)->format('Y-m-d');
+        $this->tanggalAkhir = now()->format('Y-m-d');
+    }
+
+    public function cari(): void
     {
         $this->validate([
             'nomorkartu' => 'required',
+            'tanggalMulai' => 'required|date',
+            'tanggalAkhir' => 'required|date|after_or_equal:tanggalMulai',
         ]);
 
-        $request = new Request([
-            'nomorkartu' => $this->nomorkartu,
-            'tanggalMulai' => now()->subDays(90)->format('Y-m-d'),
-            'tanggalAkhir' => now()->format('Y-m-d'),
-        ]);
-        $api = new VclaimController();
-        $res  = $api->monitoring_pelayanan_peserta($request);
-        if ($res->metadata->code == 200) {
-            $this->kunjungans = $res->response->histori;
-            flash($res->metadata->message, 'success');
-        } else {
-            flash($res->metadata->message, 'danger');
+        $this->kunjungans = [];
+        $res = $this->callVclaim('monitoring_pelayanan_peserta', [
+            'nomorkartu' => trim($this->nomorkartu),
+            'tanggalMulai' => $this->tanggalMulai,
+            'tanggalAkhir' => $this->tanggalAkhir,
+        ], flashSuccess: true);
+
+        if (data_get($res, 'metadata.code') == 200) {
+            $this->kunjungans = $this->toArrayList(data_get($res, 'response.histori', []));
         }
     }
+
     public function render()
     {
-        return view('livewire.bpjs.vclaim.monitoring-pelayanan-peserta')->title(
-            'Monitroing Pelayanan Peserta'
-        );
+        return view('livewire.bpjs.vclaim.monitoring-pelayanan-peserta');
     }
 }

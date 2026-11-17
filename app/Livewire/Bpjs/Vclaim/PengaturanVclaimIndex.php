@@ -2,56 +2,91 @@
 
 namespace App\Livewire\Bpjs\Vclaim;
 
+use App\Livewire\Bpjs\Vclaim\Concerns\InteractsWithVclaim;
 use App\Models\ActivityLog;
 use App\Models\PengaturanVclaim;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 
+#[Title('Pengaturan VClaim BPJS')]
 class PengaturanVclaimIndex extends Component
 {
-    public $pengaturan;
-    public $id, $nama, $kode, $baseUrl, $authUrl, $userKey, $secretKey;
-    public function render()
+    use InteractsWithVclaim;
+
+    public string $activeTab = 'bridging';
+    public string $nama = '';
+    public string $kode = '';
+    public string $baseUrl = '';
+    public string $authUrl = '';
+    public string $userKey = '';
+    public string $secretKey = '';
+
+    public ?array $testResult = null;
+
+    public function mount(): void
     {
-        return view('livewire.bpjs.vclaim.pengaturan-vclaim-index')
-            ->title('Pengaturan Vclaim BPJS');
+        $pengaturan = PengaturanVclaim::first();
+        if ($pengaturan) {
+            $this->nama = (string) ($pengaturan->nama ?? '');
+            $this->kode = (string) ($pengaturan->kode ?? '');
+            $this->baseUrl = (string) ($pengaturan->baseUrl ?? '');
+            $this->authUrl = (string) ($pengaturan->authUrl ?? '');
+            $this->userKey = (string) ($pengaturan->userKey ?? '');
+            $this->secretKey = (string) ($pengaturan->secretKey ?? '');
+        }
     }
-    public function save()
+
+    public function save(): void
     {
         $this->validate([
             'nama' => 'required',
             'kode' => 'required',
+            'baseUrl' => 'required|url',
+            'userKey' => 'required',
+            'secretKey' => 'required',
         ]);
+
         $user = Auth::user();
-        $pengaturan = PengaturanVclaim::first();
-        if (!$pengaturan) {
-            $pengaturan = new PengaturanVclaim();
-        }
-        $pengaturan->nama = $this->nama;
-        $pengaturan->kode = $this->kode;
-        $pengaturan->baseUrl = $this->baseUrl;
-        $pengaturan->authUrl = $this->authUrl;
-        $pengaturan->userKey = $this->userKey;
-        $pengaturan->secretKey = $this->secretKey;
+        $pengaturan = PengaturanVclaim::first() ?? new PengaturanVclaim();
+        $pengaturan->nama = trim($this->nama);
+        $pengaturan->kode = trim($this->kode);
+        $pengaturan->baseUrl = trim($this->baseUrl);
+        $pengaturan->authUrl = trim($this->authUrl);
+        $pengaturan->userKey = trim($this->userKey);
+        $pengaturan->secretKey = trim($this->secretKey);
         $pengaturan->save();
+
         ActivityLog::create([
             'user_id' => $user->id,
             'activity' => 'Update Pengaturan Vclaim',
             'description' => 'User ' . $user->name . ' telah memperbaharui pengaturan vclaim',
         ]);
-        flash('Pengaturan Vclaim updated successfully!', 'success');
+
+        flash('Pengaturan VClaim berhasil disimpan!', 'success');
     }
-    public function mount()
+
+    public function testKoneksi(): void
     {
-        $pengaturan = PengaturanVclaim::first();
-        if ($pengaturan) {
-            $this->pengaturan = $pengaturan;
-            $this->nama = $pengaturan->nama;
-            $this->kode = $pengaturan->kode;
-            $this->baseUrl = $pengaturan->baseUrl;
-            $this->authUrl = $pengaturan->authUrl;
-            $this->userKey = $pengaturan->userKey;
-            $this->secretKey = $pengaturan->secretKey;
-        }
+        $this->activeTab = 'koneksi';
+        $start = microtime(true);
+        $res = $this->callVclaim('ref_kelas_rawat', [], flashSuccess: false, flashError: false);
+        $elapsedMs = round((microtime(true) - $start) * 1000, 1);
+
+        $code = data_get($res, 'metadata.code', 500);
+        $message = data_get($res, 'metadata.message', 'Tidak ada respons dari server BPJS');
+
+        $this->testResult = [
+            'ok' => $code == 200,
+            'code' => $code,
+            'message' => $message,
+            'latency_ms' => $elapsedMs,
+            'checked_at' => now()->format('Y-m-d H:i:s'),
+        ];
+    }
+
+    public function render()
+    {
+        return view('livewire.bpjs.vclaim.pengaturan-vclaim-index');
     }
 }

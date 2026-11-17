@@ -18,6 +18,7 @@ class ModalPasienRajal extends Component
     public $search = '';
     public $form = false;
     public $id, $norm, $nama, $nomorkartu, $nik, $idpatient, $nohp, $gender, $tempat_lahir, $tgl_lahir, $hakkelas, $jenispeserta, $fktp, $desa_id, $kecamatan_id, $kabupaten_id, $provinsi_id, $alamat, $status = 1, $keterangan;
+    public $nama_ibu, $bahasa, $status_nikah;
     public $kabupatens = [], $provinsis = [], $kecamatans = [], $desas = [];
     public function render()
     {
@@ -107,11 +108,16 @@ class ModalPasienRajal extends Component
             $pasien->pic = auth()->user()->name;
             $pasien->updated_at = now();
             $pasien->save();
+            $this->dispatch('pilihPasien', norm: $pasien->norm);
             flash('Pasien ' . $pasien->nama . ' saved successfully', 'success');
             $this->form = false;
         } catch (\Throwable $th) {
             flash($th->getMessage(), 'danger');
         }
+    }
+    public function pilihPasien($norm)
+    {
+        $this->dispatch('pilihPasien', norm: $norm);
     }
     public function tambahPasien()
     {

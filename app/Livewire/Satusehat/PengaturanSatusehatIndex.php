@@ -5,6 +5,9 @@ namespace App\Livewire\Satusehat;
 use App\Models\ActivityLog;
 use App\Models\PengaturanSatuSehat;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
 class PengaturanSatusehatIndex extends Component
@@ -12,11 +15,22 @@ class PengaturanSatusehatIndex extends Component
     public $pengaturan;
     public $id, $nama, $kode, $baseUrl, $authUrl, $userKey, $secretKey;
     public $phone, $email, $url, $address, $postalCode, $province, $city, $district, $village;
+
+    public $token;
+    public $activeTab = 'briding';
+    public $testNik = '9271060312000001';
+    public $testStatus; // 'success' | 'danger' | null
+    public $testTitle;
+    public $testMessage;
+    public $testResponse;
+
     public function render()
     {
+        $this->token = Cache::get('satusehat_access_token');
         return view('livewire.satusehat.pengaturan-satusehat-index')
             ->title('Pengaturan Satu Sehat');
     }
+
     public function save()
     {
         $user = Auth::user();
@@ -36,20 +50,200 @@ class PengaturanSatusehatIndex extends Component
         $pengaturan->address = $this->address;
         $pengaturan->postalCode = $this->postalCode;
         $pengaturan->province = $this->province;
-        $pengaturan->secretKey = $this->secretKey;
         $pengaturan->city = $this->city;
         $pengaturan->district = $this->district;
         $pengaturan->village = $this->village;
         $pengaturan->save();
+
+        $this->pengaturan = $pengaturan;
+
         ActivityLog::create([
             'user_id' => $user->id,
-            'activity' => 'Update Pengaturan Vclaim',
-            'description' => 'User ' . $user->name . ' telah memperbaharui pengaturan vclaim',
+            'activity' => 'Update Pengaturan Satu Sehat',
+            'description' => 'User ' . $user->name . ' telah memperbaharui pengaturan Satu Sehat',
         ]);
-        flash('Pengaturan Antrian updated successfully!', 'success');
+        flash('Pengaturan Satu Sehat berhasil disimpan!', 'success');
     }
+
+    public function testToken()
+    {
+        $this->activeTab = 'koneksi';
+        $this->validate([
+            'authUrl' => 'required|url',
+            'userKey' => 'required',
+            'secretKey' => 'required',
+        ], [
+            'authUrl.required' => 'Auth Url wajib diisi.',
+            'authUrl.url' => 'Format Auth Url tidak valid.',
+            'userKey.required' => 'User Key (Client ID) wajib diisi.',
+            'secretKey.required' => 'Secret Key (Client Secret) wajib diisi.',
+        ]);
+
+        try {
+            $url = rtrim($this->authUrl, '/') . '/accesstoken?grant_type=client_credentials';
+            $response = Http::timeout(15)->asForm()->post($url, [
+                'client_id' => trim($this->userKey),
+                'client_secret' => trim($this->secretKey),
+            ]);
+
+            $json = $response->json();
+
+            if ($response->successful() && isset($json['access_token'])) {
+                $expiresIn = isset($json['expires_in']) ? (int) $json['expires_in'] : 3600;
+                Cache::put('satusehat_access_token', $json['access_token'], $expiresIn);
+                Cache::put('satusehat_client_id', $json['client_id'] ?? $this->userKey, $expiresIn);
+                Cache::put('satusehat_application_name', $json['application_name'] ?? '', $expiresIn);
+
+                $this->token = $json['access_token'];
+                $this->testStatus = 'success';
+                $this->testTitle = 'Test Token Berhasil (HTTP ' . $response->status() . ')';
+                $this->testMessage = 'Token OAuth2 berhasil didapatkan dari server SATUSEHAT untuk organisasi: ' . ($json['organization_name'] ?? '-') . ' (App: ' . ($json['application_name'] ?? '-') . ').';
+                $this->testResponse = $json;
+
+                Log::notice('Auth Token Satu Sehat : ' . $json['access_token']);
+                flash('Test Token Satu Sehat Berhasil! Token aktif telah disimpan di cache.', 'success');
+            } else {
+                $this->testStatus = 'danger';
+                $this->testTitle = 'Test Token Gagal (HTTP ' . $response->status() . ')';
+                $errMsg = $json['issue'][0]['details']['text']
+                    ?? $json['Error']
+                    ?? $json['error_description']
+                    ?? $response->body();
+                $this->testMessage = 'Gagal mendapatkan token: ' . $errMsg;
+                $this->testResponse = $json ?? ['raw' => $response->body()];
+                flash('Test Token Gagal: ' . $errMsg, 'danger');
+            }
+        } catch (\Throwable $th) {
+            $this->testStatus = 'danger';
+            $this->testTitle = 'Error Koneksi Saat Test Token';
+            $this->testMessage = $th->getMessage();
+            $this->testResponse = ['error' => $th->getMessage()];
+            flash('Terjadi kesalahan koneksi: ' . $th->getMessage(), 'danger');
+        }
+    }
+
+    public function testKoneksi()
+    {
+        $this->activeTab = 'koneksi';
+        $this->validate([
+            'baseUrl' => 'required|url',
+            'kode' => 'required',
+        ], [
+            'baseUrl.required' => 'Base Url wajib diisi.',
+            'baseUrl.url' => 'Format Base Url tidak valid.',
+            'kode.required' => 'Kode Faskes (Organization ID) wajib diisi.',
+        ]);
+
+        try {
+            $token = Cache::get('satusehat_access_token');
+            if (!$token) {
+                $this->testToken();
+                $token = Cache::get('satusehat_access_token');
+                if (!$token) {
+                    return;
+                }
+            }
+
+            $url = rtrim($this->baseUrl, '/') . '/Organization/' . trim($this->kode);
+            $response = Http::timeout(15)->withToken($token)->get($url);
+            $json = $response->json();
+
+            // Jika token expired (401 / invalid-access-token), coba generate ulang sekali
+            if ($response->status() === 401 || (isset($json['issue'][0]['code']) && $json['issue'][0]['code'] === 'invalid-access-token')) {
+                $this->testToken();
+                $token = Cache::get('satusehat_access_token');
+                if ($token) {
+                    $response = Http::timeout(15)->withToken($token)->get($url);
+                    $json = $response->json();
+                }
+            }
+
+            if ($response->successful() && isset($json['resourceType']) && $json['resourceType'] === 'Organization') {
+                $this->testStatus = 'success';
+                $this->testTitle = 'Terhubung ke SATUSEHAT FHIR API (HTTP ' . $response->status() . ')';
+                $orgName = $json['name'] ?? $this->nama;
+                $active = isset($json['active']) ? ($json['active'] ? 'Aktif' : 'Nonaktif') : '-';
+                $this->testMessage = "Koneksi Berhasil! Data Organization ditemukan: {$orgName} (ID: {$json['id']}, Status: {$active}).";
+                $this->testResponse = $json;
+                flash("Terhubung dengan SATUSEHAT! Organization: {$orgName}", 'success');
+            } else {
+                $this->testStatus = 'danger';
+                $this->testTitle = 'Gagal Terhubung ke Endpoint Organization (HTTP ' . $response->status() . ')';
+                $errMsg = $json['issue'][0]['details']['text']
+                    ?? $json['issue'][0]['diagnostics']
+                    ?? $json['issue'][0]['code']
+                    ?? $response->body();
+                $this->testMessage = 'Server merespons dengan kendala: ' . $errMsg;
+                $this->testResponse = $json ?? ['raw' => $response->body()];
+                flash('Test Koneksi Gagal: ' . $errMsg, 'danger');
+            }
+        } catch (\Throwable $th) {
+            $this->testStatus = 'danger';
+            $this->testTitle = 'Error Koneksi ke Server SATUSEHAT';
+            $this->testMessage = $th->getMessage();
+            $this->testResponse = ['error' => $th->getMessage()];
+            flash('Terjadi kesalahan koneksi: ' . $th->getMessage(), 'danger');
+        }
+    }
+
+    public function testPatientByNik()
+    {
+        $this->activeTab = 'koneksi';
+        $this->validate([
+            'baseUrl' => 'required|url',
+            'testNik' => 'required|digits:16',
+        ], [
+            'baseUrl.required' => 'Base Url wajib diisi.',
+            'testNik.required' => 'NIK uji coba wajib diisi.',
+            'testNik.digits' => 'NIK harus berjumlah 16 digit.',
+        ]);
+
+        try {
+            $token = Cache::get('satusehat_access_token');
+            if (!$token) {
+                $this->testToken();
+                $token = Cache::get('satusehat_access_token');
+                if (!$token) {
+                    return;
+                }
+            }
+
+            $url = rtrim($this->baseUrl, '/') . '/Patient?identifier=https://fhir.kemkes.go.id/id/nik|' . trim($this->testNik);
+            $response = Http::timeout(15)->withToken($token)->get($url);
+            $json = $response->json();
+
+            if ($response->successful() && isset($json['resourceType']) && $json['resourceType'] === 'Bundle') {
+                $total = $json['total'] ?? count($json['entry'] ?? []);
+                $patientName = $json['entry'][0]['resource']['name'][0]['text'] ?? '-';
+                $patientId = $json['entry'][0]['resource']['id'] ?? '-';
+                $this->testStatus = 'success';
+                $this->testTitle = 'Test Lookup Patient Berhasil (HTTP ' . $response->status() . ')';
+                $this->testMessage = "Koneksi FHIR Patient berjalan baik! Ditemukan {$total} data (IHS Number: {$patientId}, Nama: {$patientName}).";
+                $this->testResponse = $json;
+                flash("Test Patient Berhasil! IHS ID: {$patientId} ({$patientName})", 'success');
+            } else {
+                $this->testStatus = 'danger';
+                $this->testTitle = 'Test Lookup Patient Gagal (HTTP ' . $response->status() . ')';
+                $errMsg = $json['issue'][0]['details']['text']
+                    ?? $json['issue'][0]['diagnostics']
+                    ?? $json['issue'][0]['code']
+                    ?? $response->body();
+                $this->testMessage = 'Gagal mengambil data Patient: ' . $errMsg;
+                $this->testResponse = $json ?? ['raw' => $response->body()];
+                flash('Test Patient Gagal: ' . $errMsg, 'danger');
+            }
+        } catch (\Throwable $th) {
+            $this->testStatus = 'danger';
+            $this->testTitle = 'Error Koneksi Saat Test Patient';
+            $this->testMessage = $th->getMessage();
+            $this->testResponse = ['error' => $th->getMessage()];
+            flash('Terjadi kesalahan koneksi: ' . $th->getMessage(), 'danger');
+        }
+    }
+
     public function mount()
     {
+        $this->token = Cache::get('satusehat_access_token');
         $pengaturan = PengaturanSatuSehat::first();
         if ($pengaturan) {
             $this->pengaturan = $pengaturan;

@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 use Jenssegers\Agent\Agent;
 use Illuminate\Http\Request;
 
@@ -99,7 +100,7 @@ class RegisterController extends Controller
                 'username' => ['required', 'string', 'alpha_dash', 'max:16', 'min:3', 'unique:users'],
                 'phone' => ['required'],
                 'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-                'password' => ['required', 'string', 'min:6', 'confirmed'],
+                'password' => ['required', 'string', 'confirmed', Password::defaults()],
                 'captcha' => ['required', 'captcha'],
             ],
             [

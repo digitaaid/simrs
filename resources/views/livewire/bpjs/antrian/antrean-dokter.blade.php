@@ -7,7 +7,38 @@
         </div>
     @endif
     <div class="col-md-12">
-        <x-adminlte-card title="Antrian Dokter Poliklinik" theme="secondary">
+        <x-adminlte-card title="Antrian Dokter Poliklinik" theme="secondary" icon="fas fa-user-md">
+            <div class="row mb-2">
+                <div class="col-md-3">
+                    <x-adminlte-input wire:model="kodepoli" name="kodepoli" label="Kode Poli" igroup-size="sm"
+                        placeholder="Contoh: ANA" />
+                </div>
+                <div class="col-md-3">
+                    <x-adminlte-input wire:model="kodedokter" name="kodedokter" label="Kode Dokter" igroup-size="sm"
+                        placeholder="Kode Dokter BPJS" />
+                </div>
+                <div class="col-md-2">
+                    <x-adminlte-select wire:model="hari" name="hari" label="Hari" igroup-size="sm">
+                        <option value="">Pilih Hari</option>
+                        <option value="1">1 - Senin</option>
+                        <option value="2">2 - Selasa</option>
+                        <option value="3">3 - Rabu</option>
+                        <option value="4">4 - Kamis</option>
+                        <option value="5">5 - Jumat</option>
+                        <option value="6">6 - Sabtu</option>
+                        <option value="7">7 - Minggu</option>
+                        <option value="8">8 - Hari Libur</option>
+                    </x-adminlte-select>
+                </div>
+                <div class="col-md-4">
+                    <x-adminlte-input wire:model="jampraktek" name="jampraktek" label="Jam Praktek" igroup-size="sm"
+                        placeholder="Contoh: 08:00-12:00">
+                        <x-slot name="appendSlot">
+                            <x-adminlte-button wire:click="cari" theme="primary" label="Cari" />
+                        </x-slot>
+                    </x-adminlte-input>
+                </div>
+            </div>
             <div wire:loading class="col-md-12">
                 @include('components.placeholder.placeholder-text')
             </div>
@@ -15,46 +46,49 @@
                 <table class="table text-nowrap table-sm table-hover table-bordered table-responsive-xl mb-3">
                     <thead>
                         <tr>
-                            <td>tanggal</td>
-                            <td>noantrean</td>
-                            <td>kodebooking</td>
-                            <td>norekammedis</td>
-                            <td>nik</td>
-                            <td>nokapst</td>
-                            <td>nohp</td>
-                            <td>kodepoli</td>
-                            <td>kodedokter</td>
-                            <td>jeniskunjungan</td>
-                            <td>nomorreferensi</td>
-                            <td>sumberdata</td>
-                            <td>status</td>
-                            <td>createdtime</td>
+                            <th>Tanggal</th>
+                            <th>No Antrean</th>
+                            <th>Kodebooking</th>
+                            <th>No RM</th>
+                            <th>NIK</th>
+                            <th>No Kartu</th>
+                            <th>No HP</th>
+                            <th>Kode Poli</th>
+                            <th>Kode Dokter</th>
+                            <th>Jenis Kunjungan</th>
+                            <th>No Referensi</th>
+                            <th>Sumber Data</th>
+                            <th>Status</th>
+                            <th>Created Time</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($antrians as $item)
+                        @forelse ($antrians as $item)
                             <tr>
-                                <td>{{ \Carbon\Carbon::createFromTimestampMs($item->tanggal)->setTimezone('Asia/Jakarta')->format('Y-m-d') }}
-                                <td>{{ $item->noantrean }}</td>
+                                <td>{{ !empty($item->tanggal) ? (is_numeric($item->tanggal) ? \Carbon\Carbon::createFromTimestampMs($item->tanggal)->setTimezone('Asia/Jakarta')->format('Y-m-d') : $item->tanggal) : '-' }}</td>
+                                <td>{{ $item->noantrean ?? '-' }}</td>
                                 <td>
                                     <a href="{{ route('antrian.antreankodebooking', $item->kodebooking) }}" target="_blank">
                                         {{ $item->kodebooking }}
                                     </a>
                                 </td>
-                                <td>{{ $item->norekammedis }}</td>
-                                <td>{{ $item->nik }}</td>
-                                <td>{{ $item->nokapst }}</td>
-                                <td>{{ $item->nohp }}</td>
-                                <td>{{ $item->kodepoli }}</td>
-                                <td>{{ $item->kodedokter }}</td>
-                                <td>{{ $item->jeniskunjungan }}</td>
-                                <td>{{ $item->nomorreferensi }}</td>
-                                <td>{{ $item->sumberdata }}</td>
-                                <td>{{ $item->status }}</td>
-                                <td>{{ \Carbon\Carbon::createFromTimestampMs($item->createdtime)->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') }}
-                                </td>
+                                <td>{{ $item->norekammedis ?? '-' }}</td>
+                                <td>{{ $item->nik ?? '-' }}</td>
+                                <td>{{ $item->nokapst ?? '-' }}</td>
+                                <td>{{ $item->nohp ?? '-' }}</td>
+                                <td>{{ $item->kodepoli ?? '-' }}</td>
+                                <td>{{ $item->kodedokter ?? '-' }}</td>
+                                <td>{{ $item->jeniskunjungan ?? '-' }}</td>
+                                <td>{{ $item->nomorreferensi ?? '-' }}</td>
+                                <td>{{ $item->sumberdata ?? '-' }}</td>
+                                <td>{{ $item->status ?? '-' }}</td>
+                                <td>{{ !empty($item->createdtime) ? (is_numeric($item->createdtime) ? \Carbon\Carbon::createFromTimestampMs($item->createdtime)->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') : $item->createdtime) : '-' }}</td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="14" class="text-center text-muted">Belum ada data antrean.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
