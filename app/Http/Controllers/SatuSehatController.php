@@ -88,7 +88,8 @@ class SatuSehatController extends ApiController
             $url = $urlOrEndpoint;
         } else {
             $api = PengaturanSatuSehat::firstOrFail();
-            $url = rtrim($api->baseUrl, '/') . '/' . ltrim($urlOrEndpoint, '/');
+            $endpoint = ltrim($urlOrEndpoint, '/');
+            $url = $endpoint === '' ? rtrim($api->baseUrl, '/') : rtrim($api->baseUrl, '/') . '/' . $endpoint;
         }
 
         $execute = function (?string $token) use ($method, $url, $payload, $headers) {

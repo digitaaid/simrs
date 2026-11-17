@@ -643,7 +643,7 @@ return [
             'icon'    => 'fas fa-file-medical',
             'submenu' => [
                 [
-                    'text' => 'RM IGD',
+                    'text' => 'Rekam Medis IGD',
                     'url' => 'rekam-medis/igd',
                     'active' => ['rekam-medis/igd', 'rekam-medis/igd/*'],
                     'icon' => 'fas fa-ambulance',
