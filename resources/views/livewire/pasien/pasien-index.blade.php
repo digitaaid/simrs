@@ -7,11 +7,25 @@
                 <x-adminlte-input-file wire:model='fileImport' name="fileImport"
                     placeholder="{{ $fileImport ? $fileImport->getClientOriginalName() : 'Pilih File Import' }}"
                     igroup-size="sm" label="File Import" />
+                <div wire:loading wire:target="fileImport" class="text-info small mt-1">
+                    <i class="fas fa-spinner fa-spin mr-1"></i> Mengunggah file...
+                </div>
+                <div wire:loading wire:target="import" class="text-primary small mt-1">
+                    <i class="fas fa-spinner fa-spin mr-1"></i> Sedang memproses import data pasien...
+                </div>
                 <x-slot name="footerSlot">
-                    <x-adminlte-button class="btn-sm" wire:click='import' icon="fas fa-save"
-                        theme="success" label="Import" wire:confirm='Apakah anda yakin akan mengimport data pasien ?' />
+                    <button type="button" class="btn btn-sm btn-success" wire:click='import'
+                        wire:confirm='Apakah anda yakin akan mengimport data pasien ?'
+                        wire:loading.attr="disabled" wire:target="import,fileImport">
+                        <span wire:loading.remove wire:target="import">
+                            <i class="fas fa-save mr-1"></i> Import
+                        </span>
+                        <span wire:loading wire:target="import">
+                            <i class="fas fa-spinner fa-spin mr-1"></i> Mengimport...
+                        </span>
+                    </button>
                     <x-adminlte-button theme="danger" wire:click='closeFormImport' class="btn-sm" icon="fas fa-times"
-                        label="Tutup" />
+                        label="Tutup" wire:loading.attr="disabled" wire:target="import" />
                 </x-slot>
             </x-modal>
         @endif
@@ -54,9 +68,11 @@
                         <x-adminlte-input wire:model="nik" fgroup-class="row" label-class="text-left col-4"
                             igroup-class="col-8" igroup-size="sm" name="nik" label="NIK">
                             <x-slot name="appendSlot">
-                                <div class="btn btn-primary btn-sm" wire:click='cariNIK'>
-                                    <i class="fas fa-search"></i> Cari
-                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" wire:click='cariNIK'
+                                    wire:loading.attr="disabled" wire:target="cariNIK">
+                                    <span wire:loading.remove wire:target="cariNIK"><i class="fas fa-search"></i> Cari</span>
+                                    <span wire:loading wire:target="cariNIK"><i class="fas fa-spinner fa-spin"></i></span>
+                                </button>
                             </x-slot>
                         </x-adminlte-input>
                         <x-adminlte-input wire:model="no_paspor" fgroup-class="row" label-class="text-left col-4"
@@ -68,17 +84,21 @@
                         <x-adminlte-input wire:model="nomorkartu" fgroup-class="row" label-class="text-left col-4"
                             igroup-class="col-8" igroup-size="sm" name="nomorkartu" label="No Kartu">
                             <x-slot name="appendSlot">
-                                <div class="btn btn-primary btn-sm" wire:click='cariNomorKartu'>
-                                    <i class="fas fa-search"></i> Cari
-                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" wire:click='cariNomorKartu'
+                                    wire:loading.attr="disabled" wire:target="cariNomorKartu">
+                                    <span wire:loading.remove wire:target="cariNomorKartu"><i class="fas fa-search"></i> Cari</span>
+                                    <span wire:loading wire:target="cariNomorKartu"><i class="fas fa-spinner fa-spin"></i></span>
+                                </button>
                             </x-slot>
                         </x-adminlte-input>
                         <x-adminlte-input wire:model="idpatient" fgroup-class="row" label-class="text-left col-4"
                             igroup-class="col-8" igroup-size="sm" name="idpatient" label="IdPatient">
                             <x-slot name="appendSlot">
-                                <div class="btn btn-primary btn-sm" wire:click="cariIdPatient()">
-                                    <i class="fas fa-search"></i> Cari
-                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" wire:click="cariIdPatient()"
+                                    wire:loading.attr="disabled" wire:target="cariIdPatient">
+                                    <span wire:loading.remove wire:target="cariIdPatient"><i class="fas fa-search"></i> Cari</span>
+                                    <span wire:loading wire:target="cariIdPatient"><i class="fas fa-spinner fa-spin"></i></span>
+                                </button>
                             </x-slot>
                         </x-adminlte-input>
                         <x-adminlte-input wire:model="hakkelas" fgroup-class="row" label-class="text-left col-4"
@@ -294,28 +314,45 @@
         {{-- Tabel Data Pasien --}}
         <x-adminlte-card title="Data Pasien" theme="secondary" icon="fas fa-user-injured">
             <div class="row mb-2">
-                <div class="col-md-8">
-                    <x-adminlte-button wire:click="openCreate" class="btn-sm" title="Tambah Pasien"
-                        label="Tambah" theme="success" icon="fas fa-folder-plus" />
-                    <x-adminlte-button wire:click='export'
-                        wire:confirm='Apakah anda yakin akan mendownload file pasien saat ini ? ' class="btn-sm"
-                        title="Export" theme="primary" icon="fas fa-file-export" />
-                    <x-adminlte-button wire:click='openFormImport' class="btn-sm" title="Import" theme="primary"
-                        icon="fas fa-file-import" />
+                <div class="col-md-8 d-flex align-items-center flex-wrap" style="gap: 4px;">
+                    <button type="button" wire:click="openCreate" class="btn btn-sm btn-success"
+                        wire:loading.attr="disabled" wire:target="openCreate">
+                        <span wire:loading.remove wire:target="openCreate"><i class="fas fa-folder-plus mr-1"></i> Tambah</span>
+                        <span wire:loading wire:target="openCreate"><i class="fas fa-spinner fa-spin mr-1"></i> Membuka...</span>
+                    </button>
+                    <button type="button" wire:click='export'
+                        wire:confirm='Apakah anda yakin akan mendownload file pasien saat ini ?'
+                        class="btn btn-sm btn-primary" wire:loading.attr="disabled" wire:target="export">
+                        <span wire:loading.remove wire:target="export"><i class="fas fa-file-export mr-1"></i> Export</span>
+                        <span wire:loading wire:target="export"><i class="fas fa-spinner fa-spin mr-1"></i> Exporting...</span>
+                    </button>
+                    <button type="button" wire:click='openFormImport' class="btn btn-sm btn-primary"
+                        wire:loading.attr="disabled" wire:target="openFormImport">
+                        <span wire:loading.remove wire:target="openFormImport"><i class="fas fa-file-import mr-1"></i> Import</span>
+                        <span wire:loading wire:target="openFormImport"><i class="fas fa-spinner fa-spin mr-1"></i> Membuka...</span>
+                    </button>
                 </div>
                 <div class="col-md-4">
-                    <x-adminlte-input wire:model.live="search" name="search" placeholder="Cari Nama / RM / NIK / BPJS / Wilayah"
-                        igroup-size="sm">
+                    <x-adminlte-input wire:model.live.debounce.300ms="search" name="search"
+                        placeholder="Cari Nama / RM / NIK / BPJS / Wilayah" igroup-size="sm">
                         <x-slot name="appendSlot">
-                            <x-adminlte-button theme="primary" label="Cari" />
+                            <span class="btn btn-primary btn-sm">
+                                <span wire:loading.remove wire:target="search">Cari</span>
+                                <span wire:loading wire:target="search"><i class="fas fa-spinner fa-spin"></i></span>
+                            </span>
                         </x-slot>
                         <x-slot name="prependSlot">
                             <div class="input-group-text text-primary">
-                                <i class="fas fa-search"></i>
+                                <i class="fas fa-search" wire:loading.remove wire:target="search"></i>
+                                <i class="fas fa-spinner fa-spin" wire:loading wire:target="search"></i>
                             </div>
                         </x-slot>
                     </x-adminlte-input>
                 </div>
+            </div>
+            <div wire:loading.flex wire:target="search,sort,gotoPage,previousPage,nextPage,getPatientId"
+                class="align-items-center text-primary small mb-2">
+                <i class="fas fa-spinner fa-spin mr-2"></i> Memuat data pasien...
             </div>
             <div class="table-responsive">
                 <table class="table table-sm table-bordered table-hover align-middle">
@@ -401,9 +438,14 @@
                                             @if ($item->nik)
                                                 <button type="button"
                                                     wire:click="getPatientId('{{ $item->nik }}')"
+                                                    wire:loading.attr="disabled"
+                                                    wire:target="getPatientId('{{ $item->nik }}')"
                                                     class="btn btn-xs btn-warning ml-1"
                                                     title="Sinkron IdPatient SatuSehat">
-                                                    <i class="fas fa-sync"></i>
+                                                    <i class="fas fa-sync" wire:loading.remove
+                                                        wire:target="getPatientId('{{ $item->nik }}')"></i>
+                                                    <i class="fas fa-spinner fa-spin" wire:loading
+                                                        wire:target="getPatientId('{{ $item->nik }}')"></i>
                                                 </button>
                                             @endif
                                         @endif
