@@ -18,21 +18,8 @@ class RoleSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        $roles = [
-            'Admin',
-        ];
-        foreach ($roles as $item) {
-            $permission = Permission::firstOrCreate([
-                'name' => Str::slug($item),
-                'guard_name' => 'web',
-            ]);
-            $role = Role::firstOrCreate([
-                'name' => $item,
-                'guard_name' => 'web',
-            ]);
-            $role->syncPermissions($permission);
-        }
         $permissions = [
+            'admin',
             'data-role',
             'data-user',
             'data-aplikasi',
@@ -87,17 +74,156 @@ class RoleSeeder extends Seeder
             'kasir',
             'keuangan',
         ];
+
         foreach ($permissions as $item) {
             Permission::firstOrCreate([
                 'name' => Str::slug($item),
                 'guard_name' => 'web',
             ]);
         }
-        $role = Role::firstOrCreate([
+
+        $rolePermissions = [
+            'Admin' => [
+                'admin',
+                'data-role',
+                'data-user',
+                'data-aplikasi',
+                'data-whatsapp',
+                'data-pasien',
+                'data-dokter',
+                'data-unit',
+                'data-jadwaldokter',
+                'data-pegawai',
+                'data-absensi',
+                'data-perawat',
+                'data-apoteker',
+                'data-tindakan',
+                'data-jaminan',
+                'data-diagnosa',
+                'data-wilayah-indonesia',
+                'satusehat',
+                'bpjs-antrian',
+                'bpjs-vclaim',
+                'inacbg',
+            ],
+            'Pendaftaran' => [
+                'rajal-pendaftaran',
+                'igd-pendaftaran',
+                'ranap-pendaftaran',
+                'data-pasien',
+                'data-jadwaldokter',
+                'data-unit',
+                'data-dokter',
+                'data-jaminan',
+                'bpjs-antrian',
+                'bpjs-vclaim',
+            ],
+            'Perawat' => [
+                'rajal-keperawatan',
+                'igd-keperawatan',
+                'ranap-keperawatan',
+                'data-pasien',
+                'data-tindakan',
+            ],
+            'Dokter' => [
+                'rajal-pemeriksaan',
+                'igd-pemeriksaan',
+                'ranap-pemeriksaan',
+                'data-pasien',
+                'data-tindakan',
+                'data-diagnosa',
+            ],
+            'Farmasi' => [
+                'farmasi',
+                'rajal-farmasi',
+                'igd-farmasi',
+                'ranap-farmasi',
+                'data-apoteker',
+            ],
+            'Apotek' => [
+                'apotek',
+                'rajal-farmasi',
+                'igd-farmasi',
+                'ranap-farmasi',
+            ],
+            'Kasir' => [
+                'kasir',
+                'rajal-kasir',
+                'igd-kasir',
+                'ranap-kasir',
+                'data-jaminan',
+                'data-tindakan',
+            ],
+            'Keuangan' => [
+                'keuangan',
+                'kasir',
+                'rajal-kasir',
+                'igd-kasir',
+                'ranap-kasir',
+                'data-tindakan',
+                'data-jaminan',
+            ],
+            'Rekam Medis' => [
+                'rekam-medis',
+                'data-pasien',
+                'data-diagnosa',
+                'satusehat',
+            ],
+            'Casemix' => [
+                'rajal-casemix',
+                'inacbg',
+                'bpjs-vclaim',
+                'rekam-medis',
+                'data-diagnosa',
+            ],
+            'Laboratorium' => [
+                'laboratorium',
+                'data-pasien',
+            ],
+            'Radiologi' => [
+                'radiologi',
+                'data-pasien',
+            ],
+            'Kemoterapi' => [
+                'kemoterapi',
+                'data-pasien',
+            ],
+            'Bank Darah' => [
+                'bank-darah',
+                'data-pasien',
+            ],
+            'Kepegawaian' => [
+                'data-pegawai',
+                'data-absensi',
+                'data-dokter',
+                'data-perawat',
+                'data-apoteker',
+                'data-unit',
+                'data-jadwaldokter',
+            ],
+            'BPJS' => [
+                'bpjs-antrian',
+                'bpjs-vclaim',
+                'inacbg',
+            ],
+            'Satu Sehat' => [
+                'satusehat',
+            ],
+        ];
+
+        foreach ($rolePermissions as $roleName => $perms) {
+            $role = Role::firstOrCreate([
+                'name' => $roleName,
+                'guard_name' => 'web',
+            ]);
+            $role->syncPermissions($perms);
+        }
+
+        $superAdmin = Role::firstOrCreate([
             'name' => 'Admin Super',
             'guard_name' => 'web',
         ]);
         $allPermissions = Permission::pluck('id', 'id')->all();
-        $role->syncPermissions($allPermissions);
+        $superAdmin->syncPermissions($allPermissions);
     }
 }
