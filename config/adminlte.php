@@ -428,7 +428,7 @@ return [
                     'url' => 'rajal/casemix',
                     'icon' => 'fas fa-notes-medical',
                     'shift'   => 'ml-2',
-                    // 'can' => 'rajal/casemix',
+                    'can' => 'rajal-casemix',
                 ],
             ],
         ],
@@ -497,7 +497,7 @@ return [
                     'icon' => 'fas fa-user-plus',
                     'shift'   => 'ml-2',
                     'active'  => ['ranap/pendaftaran', 'ranap/pendaftaran/proses/*'],
-                    'can' => 'igd-pendaftaran',
+                    'can' => 'ranap-pendaftaran',
                 ],
                 [
                     'text' => 'Keperawatan Ranap',
@@ -505,7 +505,7 @@ return [
                     'icon' => 'fas fa-user-nurse',
                     'shift'   => 'ml-2',
                     'active'  => ['ranap/keperawatan', 'ranap/keperawatan/proses/*'],
-                    'can' => 'igd-keperawatan',
+                    'can' => 'ranap-keperawatan',
                 ],
                 [
                     'text' => 'Pemeriksaan Ranap',
@@ -513,7 +513,7 @@ return [
                     'icon' => 'fas fa-user-md',
                     'shift'   => 'ml-2',
                     'active'  => ['ranap/pemeriksaan', 'ranap/pemeriksaan/proses/*'],
-                    'can' => 'igd-pemeriksaan',
+                    'can' => 'ranap-pemeriksaan',
                 ],
                 [
                     'text' => 'Farmasi Ranap',
@@ -521,7 +521,7 @@ return [
                     'icon' => 'fas fa-pills',
                     'shift'   => 'ml-2',
                     'active'  => ['ranap/farmasi', 'ranap/farmasi/proses/*'],
-                    'can' => 'igd-farmasi',
+                    'can' => 'ranap-farmasi',
                 ],
                 [
                     'text' => 'Kasir Ranap',
@@ -529,7 +529,7 @@ return [
                     'icon' => 'fas fa-cash-register',
                     'shift'   => 'ml-2',
                     'active'  => ['ranap/kasir', 'ranap/kasir/proses'],
-                    'can' => 'igd-kasir',
+                    'can' => 'ranap-kasir',
                 ],
             ]
         ],
@@ -641,6 +641,7 @@ return [
         [
             'text'    => 'Rekam Medis & Casemix',
             'icon'    => 'fas fa-file-medical',
+            'can'     => 'rekam-medis',
             'submenu' => [
                 [
                     'text' => 'Rekam Medis IGD',
@@ -648,6 +649,7 @@ return [
                     'active' => ['rekam-medis/igd', 'rekam-medis/igd/*'],
                     'icon' => 'fas fa-ambulance',
                     'shift'   => 'ml-2',
+                    'can' => 'rekam-medis',
                 ],
                 [
                     'text' => 'Rekam Medis Rawat Jalan',
@@ -655,6 +657,7 @@ return [
                     'active' => ['rekam-medis/rajal', 'rekam-medis/rajal/edit/*'],
                     'icon' => 'fas fa-laptop-medical',
                     'shift'   => 'ml-2',
+                    'can' => 'rekam-medis',
                 ],
             ],
         ],
@@ -669,6 +672,7 @@ return [
                     'shift'   => 'ml-2',
                     'url' => 'label-pasien',
                     'icon' => 'fas fa-address-book',
+                    'can' => 'data-pasien',
                 ],
                 [
                     'text' => 'Data Pasien',
@@ -731,6 +735,14 @@ return [
                     'active'  => ['perawat', 'perawat/create', 'perawat/edit/*'],
                     'shift'   => 'ml-2',
                 ],
+                [
+                    'text' => 'Data Apoteker',
+                    'url' => 'apoteker',
+                    'icon' => 'fas fa-user-nurse',
+                    'can' => 'data-apoteker',
+                    'active'  => ['apoteker', 'apoteker/create', 'apoteker/edit/*'],
+                    'shift'   => 'ml-2',
+                ],
             ],
         ],
         // ABSENSI
@@ -743,12 +755,14 @@ return [
                     'icon'    => 'fas fa-street-view',
                     'url'  => 'absensi-proses',
                     'shift'   => 'ml-2',
+                    'can'  => 'data-absensi',
                 ],
                 [
                     'text' => 'Lokasi Saya',
                     'icon'    => 'fas fa-map-marked-alt',
                     'url'  => 'lokasi-saya',
                     'shift'   => 'ml-2',
+                    'can'  => 'data-absensi',
                 ],
                 [
                     'text' => 'Lokasi Absensi',
@@ -777,6 +791,7 @@ return [
                     'icon' => 'fas fa-chart-line',
                     'url'  => 'laporan-absensi',
                     'shift'   => 'ml-2',
+                    'can'  => 'data-absensi',
                 ],
                 [
                     'text' => 'Lembur',
@@ -1200,7 +1215,7 @@ return [
                 [
                     'text' => 'User',
                     'url' => 'user',
-                    'can' => 'data-pegawai',
+                    'can' => 'data-user',
                     'icon' => 'fas fa-users',
                     'shift'   => 'ml-2',
                 ],
@@ -1209,7 +1224,7 @@ return [
                     'url' => 'integration',
                     'icon' => 'fas fa-cloud-upload-alt',
                     'shift'   => 'ml-2',
-                    'can' => 'data-pegawai',
+                    'can' => 'data-aplikasi',
 
                 ],
                 [

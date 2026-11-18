@@ -1,149 +1,207 @@
 <div>
     <x-flash-message />
-    @if ($formImport)
-        <x-modal size="lg" title="Import Data" icon="fas fa-file-import" theme="dark">
-            <x-adminlte-input-file wire:model='fileImport' name="fileImport"
-                placeholder="{{ $fileImport ? $fileImport->getClientOriginalName() : 'Pilih File Import' }}"
-                igroup-size="sm" label="File Import" />
-            <x-slot name="footerSlot">
-                <x-adminlte-button class="btn-sm" wire:click='import' class="btn-sm" icon="fas fa-save" theme="success"
-                    label="Import" wire:confirm='Apakah anda yakin akan mengimport data dokter ?' />
-                <x-adminlte-button theme="danger" wire:click='openFormImport' class="btn-sm" icon="fas fa-times"
-                    label="Tutup" data-dismiss="modal" />
-            </x-slot>
-        </x-modal>
-    @endif
-    @if ($formUser)
-        <x-modal size="xl" title="User" icon="fas fa-user" theme="dark">
-            <form>
-                <input hidden wire:model="id" name="id">
-                <x-adminlte-input wire:model="name" fgroup-class="row" label-class="text-left col-3"
-                    igroup-class="col-9" igroup-size="sm" name="name" label="Nama" />
-                <x-adminlte-input wire:model="username" fgroup-class="row" label-class="text-left col-3"
-                    igroup-class="col-9" igroup-size="sm" name="username" label="Username" />
-                <x-adminlte-input wire:model="email" fgroup-class="row" label-class="text-left col-3"
-                    igroup-class="col-9" igroup-size="sm" name="email" type="email" label="Email" />
-                <x-adminlte-input wire:model="phone" fgroup-class="row" label-class="text-left col-3"
-                    igroup-class="col-9" igroup-size="sm" name="phone" label="Phone" />
-                <x-adminlte-select wire:model="role" name="role" label="Role" fgroup-class="row"
-                    label-class="text-left col-3" igroup-class="col-9" igroup-size="sm">
-                    <option value="">--Pilih Role--</option>
-                    @foreach ($roles as $item)
-                        <option value="{{ $item }}">{{ $item }}</option>
-                    @endforeach
-                </x-adminlte-select>
-                <x-adminlte-input wire:model="password" fgroup-class="row" label-class="text-left col-3"
-                    igroup-class="col-9" igroup-size="sm" type="password" name="password" label="Password"
-                    placeholder="Kosongkan jika tidak ingin ada perubahan" />
-            </form>
-            <x-slot name="footerSlot">
-                <x-adminlte-button label="Simpan" class="btn-sm" icon="fas fa-save" wire:click="save"
-                    wire:confirm="Apakah anda yakin ingin menambahkan user ?" form="formUpdate" theme="success" />
-                <x-adminlte-button class="btn-sm" wire:click="batal" label="Batal" theme="danger"
-                    icon="fas fa-times" />
-            </x-slot>
-        </x-modal>
-    @endif
-    <div>
-        <x-adminlte-card title="Data User" theme="secondary" icon="fas fa-users">
-            <div class="row ">
-                <div class="col-md-6">
-                    <x-adminlte-button class="btn-sm mb-2" wire:click='tambah' title="Tambah User" theme="success"
-                        icon="fas fa-user-plus" />
-                    <x-adminlte-button wire:click='export'
-                        wire:confirm='Apakah anda yakin akan mendownload file user saat ini ? ' class="btn-sm mb-2"
-                        title="Export" theme="primary" icon="fas fa-file-export" />
-                    <x-adminlte-button wire:click='openFormImport' class="btn-sm mb-2" title="Import"
-                        theme="primary" icon="fas fa-file-import" />
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <x-adminlte-small-box title="{{ $users_total }}" text="User Terdaftar" theme="success" icon="fas fa-users" />
+        </div>
+        <div class="col-12">
+            <x-adminlte-card title="Data User Sistem" theme="primary" theme-mode="outline" icon="fas fa-users-cog">
+                <div class="row mb-3">
+                    <div class="col-md-5 mb-2 mb-md-0">
+                        <button wire:click="openCreate" class="btn btn-sm btn-success">
+                            <i class="fas fa-plus mr-1"></i> Tambah User
+                        </button>
+                        @if (\Illuminate\Support\Facades\Route::has('user_synchronize'))
+                            <a href="{{ route('user_synchronize') }}" class="btn btn-sm btn-warning">
+                                <i class="fas fa-sync mr-1"></i> Synchronize
+                            </a>
+                        @endif
+                        <button type="button" wire:click="export" wire:confirm="Apakah anda yakin ingin export data User?" class="btn btn-sm btn-primary">
+                            <i class="fas fa-file-export mr-1"></i> Export
+                        </button>
+                        <button type="button" wire:click="openImport" class="btn btn-sm btn-info">
+                            <i class="fas fa-file-import mr-1"></i> Import
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-2 mb-md-0">
+                        <select wire:model.live="filterRole" class="form-control form-control-sm">
+                            <option value="">-- Semua Role --</option>
+                            @foreach ($roleList as $r)
+                                <option value="{{ $r->name }}">{{ $r->name }} ({{ $r->users_count }})</option>
+                            @endforeach
+                            <option value="__none__">-- Tanpa Role --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text text-primary"><i class="fas fa-search"></i></span>
+                            </div>
+                            <input type="text" wire:model.live.debounce.300ms="search" class="form-control"
+                                placeholder="Pencarian Nama / Username / Email...">
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-3">
-                    <x-adminlte-select wire:model.live="searchRole" name="searchRole" igroup-size="sm">
-                        <option value="">Pilih Role</option>
-                        @foreach ($roles as $key => $item)
-                            <option value="{{ $item }}">{{ $item }}</option>
-                        @endforeach
-                        <x-slot name="prependSlot">
-                            <x-adminlte-button theme="primary" icon="fas fa-user-tie" title="Role" />
-                        </x-slot>
-                    </x-adminlte-select>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered table-hover text-nowrap mb-2">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>ID</th>
+                                <th wire:click="sort('name')" style="cursor: pointer;">
+                                    Nama
+                                    @if ($sortBy === 'name')
+                                        <i class="fas fa-sort-{{ $sortDirection === 'asc' ? 'up' : 'down' }} float-right mt-1"></i>
+                                    @endif
+                                </th>
+                                <th>Username</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th wire:click="sort('role')" style="cursor: pointer;">
+                                    Role
+                                    @if ($sortBy === 'role')
+                                        <i class="fas fa-sort-{{ $sortDirection === 'asc' ? 'up' : 'down' }} float-right mt-1"></i>
+                                    @endif
+                                </th>
+                                <th wire:click="sort('email_verified_at')" style="cursor: pointer;">
+                                    Verifikasi
+                                    @if ($sortBy === 'email_verified_at')
+                                        <i class="fas fa-sort-{{ $sortDirection === 'asc' ? 'up' : 'down' }} float-right mt-1"></i>
+                                    @endif
+                                </th>
+                                <th wire:click="sort('updated_at')" style="cursor: pointer;">
+                                    Updated
+                                    @if ($sortBy === 'updated_at')
+                                        <i class="fas fa-sort-{{ $sortDirection === 'asc' ? 'up' : 'down' }} float-right mt-1"></i>
+                                    @endif
+                                </th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($users as $item)
+                                <tr wire:key="usr-{{ $item->id }}">
+                                    <td>{{ $item->id }}</td>
+                                    <td class="font-weight-bold">{{ $item->name }}</td>
+                                    <td><code>{{ $item->username }}</code></td>
+                                    <td>{{ $item->phone }}</td>
+                                    <td>{{ $item->email }}</td>
+                                    <td>
+                                        @forelse ($item->roles as $r)
+                                            <span class="badge badge-success">{{ $r->name }}</span>
+                                        @empty
+                                            <span class="text-muted">-</span>
+                                        @endforelse
+                                    </td>
+                                    <td>
+                                        @if ($item->email_verified_at)
+                                            <span class="badge badge-primary"><i class="fas fa-user-check mr-1"></i>Verified</span>
+                                            <small class="text-muted">
+                                                {{ $item->relationLoaded('verificator') ? ($item->verificator->name ?? '') : ($item->user_verify ?? '') }}
+                                            </small>
+                                        @else
+                                            <span class="badge badge-danger"><i class="fas fa-user-times mr-1"></i>Unverified</span>
+                                        @endif
+                                    </td>
+                                    <td>{{ $item->updated_at }}</td>
+                                    <td>
+                                        <button wire:click="openEdit({{ $item->id }})" class="btn btn-xs btn-warning" title="Edit User">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button wire:click="toggleVerify({{ $item->id }})"
+                                            wire:confirm="{{ $item->email_verified_at ? 'Batalkan verifikasi' : 'Verifikasi' }} user {{ $item->name }}?"
+                                            class="btn btn-xs btn-{{ $item->email_verified_at ? 'secondary' : 'success' }}"
+                                            title="{{ $item->email_verified_at ? 'Batalkan Verifikasi' : 'Verifikasi User' }}">
+                                            <i class="fas fa-{{ $item->email_verified_at ? 'user-times' : 'user-check' }}"></i>
+                                        </button>
+                                        @if (!$item->email_verified_at && $item->id !== auth()->id())
+                                            <button wire:click="delete({{ $item->id }})"
+                                                wire:confirm="Hapus user {{ $item->name }}?"
+                                                class="btn btn-xs btn-danger" title="Hapus User">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="9" class="text-center text-muted py-4">Tidak ada user ditemukan.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
-                <div class="col-md-3">
-                    <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian"
-                        igroup-size="sm">
-                        <x-slot name="prependSlot">
-                            <x-adminlte-button theme="primary" icon="fas fa-search" title="Pencarian" />
-                        </x-slot>
-                    </x-adminlte-input>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">Menampilkan {{ $users->count() }} dari {{ $users->total() }} user</small>
+                    {{ $users->links() }}
                 </div>
-            </div>
-            <table class="table text-nowrap table-sm table-hover table-bordered table-responsive-xl mb-3">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th wire:click="sort('name')">Nama
-                            @if ($sortBy == 'name')
-                                <i class="fas fa-sort-alpha-{{ $sortDirection == 'asc' ? 'down' : 'up' }}"
-                                    style="float: right;"></i>
-                            @endif
-                        </th>
-                        <th>Username</th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th wire:click="sort('role')">Role
-                            @if ($sortBy == 'role')
-                                <i class="fas fa-sort-alpha-{{ $sortDirection == 'asc' ? 'down' : 'up' }}"
-                                    style="float: right;"></i>
-                            @endif
-                        </th>
-                        <th>PIC</th>
-                        <th wire:click="sort('email_verified_at')">Verify
-                            @if ($sortBy == 'email_verified_at')
-                                <i class="fas fa-sort-alpha-{{ $sortDirection == 'asc' ? 'down' : 'up' }}"
-                                    style="float: right;"></i>
-                            @endif
-                        </th>
-                        <th wire:click="sort('updated_at')">Updated
-                            @if ($sortBy == 'updated_at')
-                                <i class="fas fa-sort-alpha-{{ $sortDirection == 'asc' ? 'down' : 'up' }}"
-                                    style="float: right;"></i>
-                            @endif
-                        </th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($users as $user)
-                        <tr wire:key="{{ $user->id }}">
-                            <td>{{ $user->id }}</td>
-                            <td>{{ $user->name }}</td>
-                            <td>{{ $user->username }}</td>
-                            <td>{{ $user->phone }}</td>
-                            <td>{{ $user->email }}</td>
-                            <td>
-                                @foreach ($user->roles as $role)
-                                    {{ $role->name }}
-                                @endforeach
-                            </td>
-                            <td>{{ $user->pic }}</td>
-                            <td>{{ $user->email_verified_at }}</td>
-                            <td>{{ $user->updated_at }}</td>
-                            <td>
-                                <x-adminlte-button class="btn-xs" wire:click="edit('{{ $user->id }}')"
-                                    label="Edit" theme="warning" icon="fas fa-edit" />
-                                <x-adminlte-button wire:click="verifikasi('{{ $user->id }}')"
-                                    wire:confirm="Apakah anda yakin ingin memverifikasi user {{ $user->name }} ?"
-                                    class="btn-xs" title="Verifikasi Email"
-                                    theme="{{ $user->email_verified_at ? 'danger' : 'success' }}"
-                                    icon="fas fa-{{ $user->email_verified_at ? 'times' : 'check' }}" />
-                                <x-adminlte-button wire:click='hapus({{ $user->id }})'
-                                    wire:confirm="Apakah anda yakin ingin menghapus user {{ $user->name }} ?"
-                                    class="btn-xs" title="Hapus User" theme="danger" icon="fas fa-trash" />
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            {{ $users->links() }}
-        </x-adminlte-card>
+            </x-adminlte-card>
+        </div>
     </div>
+
+    @if ($showModal)
+        <x-modal title="{{ $isEdit ? 'Edit User: ' . $name : 'Tambah User Baru' }}" icon="fas fa-user" theme="success" closeAction="$set('showModal', false)">
+            <div class="form-group mb-2">
+                <label>Nama Lengkap <span class="text-danger">*</span></label>
+                <input type="text" wire:model="name" class="form-control form-control-sm">
+                @error('name') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+            <div class="form-group mb-2">
+                <label>Role / Jabatan <span class="text-danger">*</span></label>
+                <select wire:model="role" class="form-control form-control-sm">
+                    <option value="">-- Pilih Role --</option>
+                    @foreach ($roles as $r)
+                        <option value="{{ $r }}">{{ $r }}</option>
+                    @endforeach
+                </select>
+                @error('role') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+            <div class="form-group mb-2">
+                <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
+                <input type="text" wire:model="phone" class="form-control form-control-sm">
+                @error('phone') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+            <div class="form-group mb-2">
+                <label>Email <span class="text-danger">*</span></label>
+                <input type="email" wire:model="email" class="form-control form-control-sm">
+                @error('email') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+            <div class="form-group mb-2">
+                <label>Username <span class="text-danger">*</span></label>
+                <input type="text" wire:model="username" class="form-control form-control-sm">
+                @error('username') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+            <div class="form-group mb-2">
+                <label>Password {{ $isEdit ? '(Kosongkan jika tidak diubah)' : '*' }}</label>
+                <input type="password" wire:model="password" class="form-control form-control-sm">
+                @error('password') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+            <div class="form-group mb-2">
+                <label>Konfirmasi Password</label>
+                <input type="password" wire:model="password_confirmation" class="form-control form-control-sm">
+            </div>
+            <x-slot name="footerSlot">
+                <button type="button" wire:click="save" class="btn btn-success btn-sm">
+                    <i class="fas fa-save mr-1"></i> Simpan
+                </button>
+                <button type="button" wire:click="$set('showModal', false)" class="btn btn-secondary btn-sm">Batal</button>
+            </x-slot>
+        </x-modal>
+    @endif
+
+    @if ($showImportModal)
+        <x-modal title="Import Data User" icon="fas fa-file-import" theme="info" closeAction="$set('showImportModal', false)">
+            <div class="form-group mb-2">
+                <label>File Excel (.xlsx / .xls / .csv) <span class="text-danger">*</span></label>
+                <input type="file" wire:model="fileImport" class="form-control-file" accept=".xlsx,.xls,.csv">
+                <small class="text-muted">Kolom wajib: <code>username</code>, <code>email</code>. Opsional: <code>name</code>, <code>phone</code>, <code>password</code>, <code>roles</code>.</small><br>
+                @error('fileImport') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+            <x-slot name="footerSlot">
+                <button type="button" wire:click="import" wire:loading.attr="disabled" wire:confirm="Apakah anda yakin ingin mengimport data User?" class="btn btn-info btn-sm">
+                    <i class="fas fa-upload mr-1"></i> Import
+                </button>
+                <button type="button" wire:click="$set('showImportModal', false)" class="btn btn-secondary btn-sm">Tutup</button>
+            </x-slot>
+        </x-modal>
+    @endif
 </div>

@@ -14,7 +14,7 @@ class RoleExport implements FromCollection, WithHeadings
             return [
                 'id' => $role->id,
                 'name' => $role->name,
-                'guard_name' => $role->role,
+                'guard_name' => $role->guard_name,
                 'created_at' => $role->created_at,
                 'updated_at' => $role->updated_at,
                 'permissions' => $role->permissions->pluck('name')->implode(','),

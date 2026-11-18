@@ -24,6 +24,7 @@ use App\Livewire\Antrian\AnjunganAntrianMandiri;
 use App\Livewire\Antrian\AnjunganAntrianUmum;
 use App\Livewire\Antrian\DaftarAntrian;
 use App\Livewire\Aplikasi\PengaturanAplikasiIndex;
+use App\Livewire\Apoteker\ApotekerIndex;
 use App\Livewire\Apotek\PenjualanObat;
 use App\Livewire\Bpjs\Antrian\AntreanBelumLayani;
 use App\Livewire\Bpjs\Antrian\AntreanDokter;
@@ -175,25 +176,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware(['can:data-pasien'])->get('pasien', PasienIndex::class)->name('pasien.index');
     Route::middleware(['can:data-pasien'])->get('label-pasien', PasienLabel::class)->name('pasien.label');
-    Route::get('pasien/print_label_pasien', [PasienLabel::class, 'print_label'])->name('print.label.pasien');
+    Route::middleware(['can:data-pasien'])->get('pasien/print_label_pasien', [PasienLabel::class, 'print_label'])->name('print.label.pasien');
     Route::middleware(['can:data-pasien'])->get('pasien/create', PasienForm::class)->name('pasien.create');
     Route::middleware(['can:data-pasien'])->get('pasien/edit/{norm}', PasienForm::class)->name('pasien.edit');
 
     Route::middleware(['can:data-unit'])->get('unit', UnitIndex::class)->name('unit.index');
     Route::middleware(['can:data-dokter'])->get('dokter', DokterIndex::class)->name('dokter.index');
     Route::middleware(['can:data-perawat'])->get('perawat', PerawatIndex::class)->name('perawat.index');
+    Route::middleware(['can:data-apoteker'])->get('apoteker', ApotekerIndex::class)->name('apoteker.index');
     Route::middleware(['can:data-tindakan'])->get('tindakan', TindakanIndex::class)->name('tindakan.index');
     Route::middleware(['can:data-jaminan'])->get('jaminan', JaminanIndex::class)->name('jaminan.index');
     Route::middleware(['can:data-wilayah-indonesia'])->get('wilayah-indonesia', WilayahIndonesia::class)->name('wilayah.indonesia');
 
-    Route::get('anjunganantrian', AnjunganAntrian::class)->name('anjunganantrian.index');
-    Route::get('anjunganantrian/mandiri', AnjunganAntrianMandiri::class)->name('anjunganantrian.mandiri');
-    Route::get('anjunganantrian/umum', AnjunganAntrianUmum::class)->name('anjunganantrian.umum');
-    Route::get('anjunganantrian/bpjs', AnjunganAntrianBpjs::class)->name('anjunganantrian.bpjs');
-    Route::get('anjunganantrian/create', AnjunganAntrianCreate::class)->name('anjunganantrian.create');
-    Route::get('anjunganantrian/checkin/', AnjunganAntrian::class)->name('anjunganantrian.checkin');
-    Route::get('anjunganantrian/print/{kodebooking}', [PendaftaranController::class, 'printkarcis'])->name('anjunganantrian.print');
-    Route::get('anjunganantrian/test/', [AnjunganAntrian::class, 'test'])->name('anjunganantrian.test');
+    Route::middleware(['can:rajal-pendaftaran'])->group(function () {
+        Route::get('anjunganantrian', AnjunganAntrian::class)->name('anjunganantrian.index');
+        Route::get('anjunganantrian/mandiri', AnjunganAntrianMandiri::class)->name('anjunganantrian.mandiri');
+        Route::get('anjunganantrian/umum', AnjunganAntrianUmum::class)->name('anjunganantrian.umum');
+        Route::get('anjunganantrian/bpjs', AnjunganAntrianBpjs::class)->name('anjunganantrian.bpjs');
+        Route::get('anjunganantrian/create', AnjunganAntrianCreate::class)->name('anjunganantrian.create');
+        Route::get('anjunganantrian/checkin/', AnjunganAntrian::class)->name('anjunganantrian.checkin');
+        Route::get('anjunganantrian/print/{kodebooking}', [PendaftaranController::class, 'printkarcis'])->name('anjunganantrian.print');
+        Route::get('anjunganantrian/test/', [AnjunganAntrian::class, 'test'])->name('anjunganantrian.test');
+    });
 
     Route::middleware(['can:rajal-pendaftaran'])->get('rajal/pendaftaran', PendaftaranRajal::class)->name('pendaftaran.rajal.index');
     Route::middleware(['can:rajal-pendaftaran'])->get('rajal/pendaftaran/proses/{kodebooking}', PendaftaranRajalProses::class)->name('pendaftaran.rajal.proses');
@@ -205,15 +209,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:rajal-farmasi'])->get('rajal/farmasi/penjualanobat', PenjualanObat::class)->name('apotek.resepobat.rajal');
     Route::middleware(['can:rajal-kasir'])->get('rajal/kasir', KasirRajal::class)->name('kasir.rajal.index');
 
-    // Route::middleware(['can:rajal-casemix'])->get('rajal/casemix', CasemixRajal::class)->name('casemix.rajal');
-    Route::get('rajal/casemix', CasemixRajal::class)->name('casemix.rajal');
+    Route::middleware(['can:rajal-casemix'])->get('rajal/casemix', CasemixRajal::class)->name('casemix.rajal');
     // Route::middleware(['can:rajal-casemix'])->get('rajal/casemix', FarmasiRajal::class)->name('farmasi.rajal.index');
     // Route::middleware(['can:rajal-kasir'])->get('rajal/kasir', FarmasiRajal::class)->name('farmasi.rajal.index');
     // Route::middleware(['can:rajal-kasir'])->get('rajal/kasir', FarmasiRajal::class)->name('farmasi.rajal.index');
 
 
     Route::middleware(['can:rajal-pendaftaran'])->get('rajal/monitoring', MonitoringRajal::class)->name('monitoring.rajal');
-    Route::middleware(['can:rajal-pendaftaran'])->get('rajal/pendaftaran/jadwaldokter', JadwalDokterIndex::class)->name('pendaftaran.rajal.jadwaldokter');
+    Route::middleware(['can:data-jadwaldokter'])->get('rajal/pendaftaran/jadwaldokter', JadwalDokterIndex::class)->name('pendaftaran.rajal.jadwaldokter');
 
     Route::middleware(['can:igd-pendaftaran'])->get('igd/pendaftaran', PendaftaranIgd::class)->name('pendaftaran.igd');
     Route::middleware(['can:igd-pendaftaran'])->get('igd/pendaftaran/proses/{kodebooking}', PendaftaranIgdProses::class)->name('pendaftaran.igd.proses');
@@ -243,10 +246,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:farmasi'])->get('stokobat', StokObatIndex::class)->name('stokobat.index');
     Route::middleware(['can:farmasi'])->get('farmasi/stok-opname', PemesananObatIndex::class)->name('stok.opname');
     // rekam medis
-    Route::get('rekam-medis/igd', RekamMedisIgd::class)->name('rekammedis.igd');
-    Route::get('rekam-medis/igd/{kodebooking}', RekamMedisIgdDetail::class)->name('rekammedis.igd.detail');
-    Route::get('rekam-medis/rajal', RekamMedisRajal::class)->name('rekammedis.rajal');
-    Route::get('rekam-medis/rajal/edit/{kodebooking}', RekamMedisRajalEdit::class)->name('rekammedis.rajal.edit');
+    Route::middleware(['can:rekam-medis'])->group(function () {
+        Route::get('rekam-medis/igd', RekamMedisIgd::class)->name('rekammedis.igd');
+        Route::get('rekam-medis/igd/{kodebooking}', RekamMedisIgdDetail::class)->name('rekammedis.igd.detail');
+        Route::get('rekam-medis/rajal', RekamMedisRajal::class)->name('rekammedis.rajal');
+        Route::get('rekam-medis/rajal/edit/{kodebooking}', RekamMedisRajalEdit::class)->name('rekammedis.rajal.edit');
+    });
     Route::middleware(['can:ranap-pendaftaran'])->get('kamar-bed', KamarBedIndex::class)->name('kamar.bed.index');
 
     Route::middleware(['can:satusehat'])->group(function () {
@@ -261,10 +266,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('satusehat/encounter/{idencounter}', EncounterEdit::class)->name('satusehat.encounter.edit');
         Route::get('satusehat/condition', CondititionIndex::class)->name('satusehat.condition');
     });
-    // Route::middleware(['can:bpjs-aplicare'])->group(function () {
-    Route::get('bpjs/aplicare/refkelas', ReferensiKamarIndex::class)->name('aplicare.refkelas');
-    Route::get('bpjs/aplicare/ketersediaankamar', KetersediaanKamarIndex::class)->name('aplicare.ketersediaankamar');
-    // });
+    Route::middleware(['can:bpjs-antrian'])->group(function () {
+        Route::get('bpjs/aplicare/refkelas', ReferensiKamarIndex::class)->name('aplicare.refkelas');
+        Route::get('bpjs/aplicare/ketersediaankamar', KetersediaanKamarIndex::class)->name('aplicare.ketersediaankamar');
+    });
     Route::middleware(['can:bpjs-antrian'])->group(function () {
         Route::get('bpjs/antrian/pengaturan', PengaturanAntrianIndex::class)->name('pengaturan.antrian.index');
         Route::get('bpjs/antrian/refpoliklinik', RefPoliklinik::class)->name('antrian.refpoliklinik');

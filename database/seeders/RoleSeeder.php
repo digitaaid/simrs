@@ -6,6 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 use Illuminate\Support\Str;
 
 class RoleSeeder extends Seeder
@@ -15,16 +16,24 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
+        app()[PermissionRegistrar::class]->forgetCachedPermissions();
+
         $roles = [
             'Admin',
         ];
         foreach ($roles as $item) {
-            $permission = Permission::create(['name' => Str::slug($item)]);
-            $role = Role::create(['name' => $item]);
+            $permission = Permission::firstOrCreate([
+                'name' => Str::slug($item),
+                'guard_name' => 'web',
+            ]);
+            $role = Role::firstOrCreate([
+                'name' => $item,
+                'guard_name' => 'web',
+            ]);
             $role->syncPermissions($permission);
         }
-        $permission = [
-            'data-role-permission',
+        $permissions = [
+            'data-role',
             'data-user',
             'data-aplikasi',
             'data-whatsapp',
@@ -36,16 +45,19 @@ class RoleSeeder extends Seeder
             'data-pegawai',
             'data-absensi',
             'data-perawat',
+            'data-apoteker',
 
             'data-tindakan',
             'data-jaminan',
             'data-diagnosa',
+            'data-wilayah-indonesia',
 
             'rajal-pendaftaran',
             'rajal-keperawatan',
             'rajal-pemeriksaan',
             'rajal-farmasi',
             'rajal-kasir',
+            'rajal-casemix',
 
             'igd-pendaftaran',
             'igd-keperawatan',
@@ -58,6 +70,8 @@ class RoleSeeder extends Seeder
             'ranap-pemeriksaan',
             'ranap-farmasi',
             'ranap-kasir',
+
+            'rekam-medis',
 
             'inacbg',
             'satusehat',
@@ -73,11 +87,17 @@ class RoleSeeder extends Seeder
             'kasir',
             'keuangan',
         ];
-        foreach ($permission as $item) {
-            $permission = Permission::create(['name' => Str::slug($item)]);
+        foreach ($permissions as $item) {
+            Permission::firstOrCreate([
+                'name' => Str::slug($item),
+                'guard_name' => 'web',
+            ]);
         }
-        $role = Role::create(['name' => 'Admin Super']);
-        $permissions = Permission::pluck('id', 'id')->all();
-        $role->syncPermissions($permissions);
+        $role = Role::firstOrCreate([
+            'name' => 'Admin Super',
+            'guard_name' => 'web',
+        ]);
+        $allPermissions = Permission::pluck('id', 'id')->all();
+        $role->syncPermissions($allPermissions);
     }
 }

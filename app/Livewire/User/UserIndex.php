@@ -6,27 +6,55 @@ use App\Exports\UserExport;
 use App\Imports\UserImport;
 use App\Models\ActivityLog;
 use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 use Maatwebsite\Excel\Facades\Excel;
-use RealRashid\SweetAlert\Facades\Alert;
 use Spatie\Permission\Models\Role;
 
 class UserIndex extends Component
 {
-    use WithPagination;
-    use WithFileUploads;
+    use WithPagination, WithFileUploads;
 
+    protected $paginationTheme = 'bootstrap';
+
+    #[Url]
     public $search = '';
-    public $searchRole = '';
-    public $sortBy = 'name';
-    public $sortDirection = 'asc';
-    public $formUser = 0;
-    public $roles = [];
-    public $id, $userId, $name, $username, $phone, $email, $role, $password;
-    public $formImport = 0;
+
+    #[Url]
+    public $filterRole = '';
+
+    public $sortBy = 'updated_at';
+    public $sortDirection = 'desc';
+    public $perPage = 25;
+
+    public $showModal = false;
+    public $isEdit = false;
+    public $showImportModal = false;
     public $fileImport;
+
+    public $userId = null;
+    public $name = '';
+    public $role = '';
+    public $phone = '';
+    public $email = '';
+    public $username = '';
+    public $password = '';
+    public $password_confirmation = '';
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingFilterRole()
+    {
+        $this->resetPage();
+    }
 
     public function sort($field)
     {
@@ -37,147 +65,205 @@ class UserIndex extends Component
         }
         $this->sortBy = $field;
     }
-    public function tambah()
+
+    public function openCreate()
     {
-        $this->reset(['userId', 'name', 'username', 'phone', 'email', 'role', 'password']);
-        $this->formUser = 1;
+        $this->resetValidation();
+        $this->isEdit = false;
+        $this->userId = null;
+        $this->name = '';
+        $this->role = '';
+        $this->phone = '';
+        $this->email = '';
+        $this->username = '';
+        $this->password = '';
+        $this->password_confirmation = '';
+        $this->showModal = true;
     }
-    public function batal()
+
+    public function openEdit($id)
     {
-        $this->formUser = 0;
+        $this->resetValidation();
+        $u = User::with('roles')->findOrFail($id);
+        $this->isEdit = true;
+        $this->userId = $u->id;
+        $this->name = $u->name;
+        $this->role = $u->roles->first()->name ?? '';
+        $this->phone = $u->phone;
+        $this->email = $u->email;
+        $this->username = $u->username;
+        $this->password = '';
+        $this->password_confirmation = '';
+        $this->showModal = true;
     }
-    public function edit($id)
-    {
-        $user = User::find($id);
-        $this->userId = $user->id;
-        $this->name = $user->name;
-        $this->username = $user->username;
-        $this->phone = $user->phone;
-        $this->email = $user->email;
-        $this->role = $user->roles->first()->name ?? null;
-        $this->formUser = 1;
-    }
+
     public function save()
     {
-        $this->validate([
-            'name' => 'required|string|min:3',
-            'username' => 'required|string|min:3',
-            'phone' => 'required|numeric|min:9',
-            'email' => 'required|email',
-            'role' => 'required',
-        ]);
-        $data = [
+        $rules = [
+            'name' => 'required|string|max:255',
+            'role' => 'required|string',
+            'phone' => 'required|numeric',
+            'email' => 'required|email|unique:users,email,' . ($this->userId ?? 'NULL'),
+            'username' => 'required|alpha_dash|unique:users,username,' . ($this->userId ?? 'NULL'),
+        ];
+
+        if (!$this->isEdit || !empty($this->password)) {
+            $rules['password'] = 'required|confirmed|min:6';
+        }
+
+        $this->validate($rules);
+
+        $payload = [
             'name' => $this->name,
-            'username' => $this->username,
             'phone' => $this->phone,
             'email' => $this->email,
-            'pic' => auth()->user()->name,
+            'username' => $this->username,
+            'pic' => Auth::user()->name,
         ];
+
         if (!empty($this->password)) {
-            $data['password'] = bcrypt($this->password);
+            $payload['password'] = Hash::make($this->password);
         }
-        $user = User::updateOrCreate(
-            ['id' => $this->userId],
-            $data
-        );
-        $user->syncRoles($this->role);
+
+        if ($this->isEdit && $this->userId) {
+            $user = User::findOrFail($this->userId);
+            $user->update($payload);
+        } else {
+            $user = User::create($payload);
+        }
+
+        $user->syncRoles([$this->role]);
+
         ActivityLog::createLog(
             'Update/Create User',
-            auth()->user()->name . ' menyimpan user ' . $user->name
+            Auth::user()->name . ' menyimpan user ' . $user->name
         );
-        return flash('Berhasil simpan data user', 'success');
+
+        $this->showModal = false;
+        flash('Data User berhasil disimpan.', 'success');
     }
-    public function verifikasi($id)
+
+    public function toggleVerify($id)
     {
-        $user = User::find($id);
-        $user->email_verified_at = $user->email_verified_at ? null : now();
-        $user->pic = auth()->user()->name;
-        $user->user_verify = auth()->user()->name;
-        $user->save();
-        $status = $user->email_verified_at ? 'memverifikasi' : 'membatalkan verifikasi';
-        ActivityLog::createLog(
-            'Verify User',
-            auth()->user()->name . " $status user " . $user->name
-        );
-        return flash('Verifikasi User successfully', 'success');
+        $user = User::findOrFail($id);
+        if ($user->email_verified_at) {
+            $user->email_verified_at = null;
+            $user->user_verify = null;
+            $user->pic = Auth::user()->name;
+            $user->save();
+            ActivityLog::createLog(
+                'Verify User',
+                Auth::user()->name . ' membatalkan verifikasi user ' . $user->name
+            );
+            flash("Akun {$user->name} dinonaktifkan.", 'warning');
+        } else {
+            $user->email_verified_at = Carbon::now();
+            $user->user_verify = Auth::user()->name;
+            $user->pic = Auth::user()->name;
+            $user->save();
+            ActivityLog::createLog(
+                'Verify User',
+                Auth::user()->name . ' memverifikasi user ' . $user->name
+            );
+            flash("Akun {$user->name} berhasil diverifikasi.", 'success');
+        }
     }
-    public function hapus($id)
+
+    public function delete($id)
     {
-        $user = User::find($id);
+        if ($id == Auth::id()) {
+            flash('Tidak dapat menghapus akun sendiri.', 'danger');
+            return;
+        }
+        $user = User::findOrFail($id);
         $user->delete();
 
         ActivityLog::createLog(
             'Delete User',
-            auth()->user()->name . ' menghapus user ' . $user->name
+            Auth::user()->name . ' menghapus user ' . $user->name
         );
-        return flash('Berhasil hapus data user', 'success');
+
+        flash("User {$user->name} berhasil dihapus.", 'warning');
     }
+
     public function export()
     {
         try {
-            $time = now()->format('Y-m-d');
-
+            $time = Carbon::now()->format('Y-m-d_H-i-s');
             ActivityLog::createLog(
                 'Export User',
-                auth()->user()->name . ' mengekspor data user'
+                Auth::user()->name . ' mengekspor data user'
             );
-
-            flash('Export User successfully', 'success');
             return Excel::download(new UserExport, 'user_backup_' . $time . '.xlsx');
         } catch (\Throwable $th) {
-            return flash('Mohon maaf ' . $th->getMessage(), 'danger');
+            flash('Mohon maaf ' . $th->getMessage(), 'danger');
         }
     }
-    public function openFormImport()
+
+    public function openImport()
     {
-        $this->formImport = $this->formImport ? 0 : 1;
+        $this->resetValidation();
+        $this->reset('fileImport');
+        $this->showImportModal = true;
     }
+
     public function import()
     {
-        try {
-            $this->validate([
-                'fileImport' => 'required|mimes:xlsx'
-            ]);
+        $this->validate([
+            'fileImport' => 'required|mimes:xlsx,xls,csv',
+        ]);
 
+        try {
             Excel::import(new UserImport, $this->fileImport->getRealPath());
             ActivityLog::createLog(
                 'Import User',
-                auth()->user()->name . ' mengimpor data user'
+                Auth::user()->name . ' mengimpor data user'
             );
-            Alert::success('Success', 'User imported successfully');
-            return redirect()->route('user.index');
+            $this->reset('fileImport');
+            $this->showImportModal = false;
+            flash('Import User berhasil.', 'success');
         } catch (\Throwable $th) {
-            return flash('Mohon maaf ' . $th->getMessage(), 'danger');
+            flash('Mohon maaf ' . $th->getMessage(), 'danger');
         }
     }
-    public function mount()
-    {
-        $this->roles = Role::pluck('name', 'id');
-    }
+
     public function render()
     {
-        $search = '%' . $this->search . '%';
         $users = User::with('roles')
-            ->where(function ($query) use ($search) {
-                $query->where('users.name', 'like', $search) // Tambahkan prefix 'users.'
-                    ->orWhere('users.email', 'like', $search); // Tambahkan prefix 'users.'
-            })
-            ->when($this->searchRole, function ($query) {
-                $query->whereHas('roles', function ($roleQuery) {
-                    $roleQuery->where('roles.name', $this->searchRole); // Tambahkan prefix 'roles.'
+            ->when($this->search, function ($q) {
+                $q->where(function ($sub) {
+                    $sub->where('users.name', 'LIKE', "%{$this->search}%")
+                        ->orWhere('users.email', 'LIKE', "%{$this->search}%")
+                        ->orWhere('users.username', 'LIKE', "%{$this->search}%");
                 });
             })
-            ->when($this->sortBy === 'role', function ($query) {
-                $query->leftJoin('model_has_roles', 'users.id', '=', 'model_has_roles.model_id') // Ganti join dengan leftJoin
-                    ->leftJoin('roles', 'model_has_roles.role_id', '=', 'roles.id') // Ganti join dengan leftJoin
+            ->when($this->filterRole, function ($q) {
+                if ($this->filterRole === '__none__') {
+                    $q->doesntHave('roles');
+                } else {
+                    $q->role($this->filterRole);
+                }
+            })
+            ->when($this->sortBy === 'role', function ($q) {
+                $q->leftJoin('model_has_roles', function ($join) {
+                    $join->on('users.id', '=', 'model_has_roles.model_id')
+                        ->where('model_has_roles.model_type', '=', User::class);
+                })
+                    ->leftJoin('roles', 'model_has_roles.role_id', '=', 'roles.id')
                     ->select('users.*', 'roles.name as role_name')
                     ->orderBy('role_name', $this->sortDirection);
-            }, function ($query) {
-                $query->orderBy('users.' . $this->sortBy, $this->sortDirection); // Tambahkan prefix 'users.'
+            }, function ($q) {
+                $q->orderBy('users.' . $this->sortBy, $this->sortDirection);
             })
-            ->paginate(20);
+            ->paginate($this->perPage);
 
-        return view('livewire.user.user-index', compact('users'))
-            ->title('User');
+        $roleList = Role::withCount('users')->orderBy('name')->get();
+
+        return view('livewire.user.user-index', [
+            'users' => $users,
+            'users_total' => User::count(),
+            'roles' => $roleList->pluck('name'),
+            'roleList' => $roleList,
+        ])->title('User Management');
     }
 }

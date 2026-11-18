@@ -4,6 +4,7 @@ namespace App\Imports;
 
 use App\Models\User;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
@@ -12,28 +13,38 @@ class UserImport implements ToCollection, WithHeadingRow
     public function collection(Collection $collection)
     {
         foreach ($collection as $row) {
+            if (empty($row['username']) || empty($row['email'])) {
+                continue;
+            }
+
+            $password = $row['password'] ?? Hash::make($row['username']);
+            if (!str_starts_with((string) $password, '$2y$') && !str_starts_with((string) $password, '$2a$')) {
+                $password = Hash::make($password);
+            }
+
             $user = User::updateOrCreate(
                 [
-                    'username' => $row['username'],
+                    'username' => trim($row['username']),
                 ],
                 [
-                    'name' => $row['name'],
-                    'email' => $row['email'],
-                    'phone' => $row['phone'],
-                    'google_id' => $row['google_id'],
-                    'avatar' => $row['avatar'],
-                    'avatar_original' => $row['avatar_original'],
-                    'password' => $row['password'],
-                    'email_verified_at' => $row['email_verified_at'],
-                    'user_verify' => $row['user_verify'],
-                    'pic' => $row['pic'],
-                    'created_at' => $row['created_at'],
-                    'updated_at' => $row['updated_at'],
-                    'deleted_at' => $row['deleted_at'],
+                    'name' => $row['name'] ?? $row['username'],
+                    'email' => trim($row['email']),
+                    'phone' => $row['phone'] ?? null,
+                    'google_id' => $row['google_id'] ?? null,
+                    'avatar' => $row['avatar'] ?? null,
+                    'avatar_original' => $row['avatar_original'] ?? null,
+                    'password' => $password,
+                    'email_verified_at' => $row['email_verified_at'] ?? null,
+                    'user_verify' => $row['user_verify'] ?? null,
+                    'pic' => $row['pic'] ?? null,
                 ]
             );
-            if (isset($row['roles'])) {
-                $user->syncRoles([$row['roles']]);
+
+            if (!empty($row['roles'])) {
+                $roles = array_filter(array_map('trim', explode(',', $row['roles'])));
+                if (!empty($roles)) {
+                    $user->syncRoles($roles);
+                }
             }
         }
     }

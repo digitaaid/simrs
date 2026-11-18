@@ -10,8 +10,15 @@ class PermissionExport implements FromCollection, WithHeadings
 {
     public function collection()
     {
-        return Permission::get();
+        return Permission::get([
+            'id',
+            'name',
+            'guard_name',
+            'created_at',
+            'updated_at',
+        ]);
     }
+
     public function headings(): array
     {
         return [
