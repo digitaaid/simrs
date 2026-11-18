@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Dokter;
+use App\Models\PengaturanSatuSehat;
 use Illuminate\Http\Request;
 
 class PractitionerController extends SatuSehatController
@@ -47,11 +48,9 @@ class PractitionerController extends SatuSehatController
      */
     public function practitioner_by_nik(Request $request)
     {
-        $response = $this->sendSatuSehatRequest(
-            'GET',
-            '/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|' . $request->nik
-        );
-
+        $api = PengaturanSatuSehat::firstOrFail();
+        $url = rtrim($api->baseUrl, '/') . '/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|' . trim((string) $request->nik);
+        $response = $this->sendSatuSehatRequest('GET', $url);
         return $this->formatSatuSehatResponse($response);
     }
 
@@ -61,8 +60,9 @@ class PractitionerController extends SatuSehatController
      */
     public function practitioner_by_id(Request $request)
     {
-        $response = $this->sendSatuSehatRequest('GET', '/Practitioner/' . $request->idpractitioner);
-
+        $api = PengaturanSatuSehat::firstOrFail();
+        $url = rtrim($api->baseUrl, '/') . '/Practitioner/' . trim((string) $request->idpractitioner);
+        $response = $this->sendSatuSehatRequest('GET', $url);
         return $this->formatSatuSehatResponse($response);
     }
 
@@ -72,7 +72,7 @@ class PractitionerController extends SatuSehatController
     public function get_practitioner_id(Request $request)
     {
         $dokter = Dokter::where('nik', $request->nik)->first();
-        $nik = $request->nik ?: $dokter?->nik;
+        $nik = trim((string) ($request->nik ?: $dokter?->nik));
 
         if (!$nik) {
             return json_decode(json_encode([
@@ -86,8 +86,7 @@ class PractitionerController extends SatuSehatController
         $res = $this->practitioner_by_nik(new Request(['nik' => $nik]));
         if ($res->metadata->code == 200) {
             if (!empty($res->response->entry)) {
-                $resource = $res->response->entry[0]->resource;
-                $id = $resource->id;
+                $id = $res->response->entry[0]->resource->id;
                 if ($dokter) {
                     $dokter->update([
                         'idpractitioner' => $id,
