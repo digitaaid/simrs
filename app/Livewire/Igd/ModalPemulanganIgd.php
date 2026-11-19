@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Igd;
 
+use App\Http\Controllers\AplicaresController;
 use App\Http\Controllers\VclaimController;
 use App\Models\AsesmenIgd;
 use App\Models\Bed;
@@ -193,6 +194,16 @@ class ModalPemulanganIgd extends Component
         $unit = Unit::firstWhere('kode', $this->unit);
         $kamar = $unit ? Kamar::firstWhere('unit_id', $unit->id) : null;
         $bed = Bed::find($this->bed);
+        $oldBedId = $this->kunjunganranap?->bed_id;
+
+        if (!$bed) {
+            return flash('Data bed tidak ditemukan.', 'danger');
+        }
+
+        if (((int) $bed->status === 1 || $bed->terisi) && $bed->id != $oldBedId) {
+            $this->beds = Bed::where('koderuang', $this->unit)->get();
+            return flash('BED ' . $bed->nomorbed . ' sudah terisi / dipakai pasien lain. Silakan pilih bed yang kosong.', 'danger');
+        }
 
         $kunjunganRanap = Kunjungan::updateOrCreate([
             'kode' => $kodetf,
@@ -218,6 +229,27 @@ class ModalPemulanganIgd extends Component
             'status' => 1,
             'user1' => auth()->user()->id,
         ]);
+
+        // Sinkronisasi status bed dengan menu Kamar & Bed Rawat Inap (/kamar-bed)
+        $bed->update([
+            'status' => 1,
+            'user' => auth()->user()->id,
+            'pic' => auth()->user()->name,
+        ]);
+
+        if ($oldBedId && $oldBedId != $bed->id) {
+            $oldBed = Bed::find($oldBedId);
+            if ($oldBed && !Kunjungan::where('bed_id', $oldBed->id)->where('status', 1)->exists()) {
+                $oldBed->update([
+                    'status' => 0,
+                    'user' => auth()->user()->id,
+                    'pic' => auth()->user()->name,
+                ]);
+                $this->syncAplicaresBed($oldBed->kamar_id);
+            }
+        }
+
+        $this->syncAplicaresBed($bed->kamar_id);
 
         if (Schema::hasTable('surat_perintah_rawat_inaps')) {
             \App\Models\SuratPerintahRawatInap::where('kunjungan_asal_id', $kunjunganigd->id)
@@ -249,6 +281,42 @@ class ModalPemulanganIgd extends Component
         flash('Kunjungan IGD berhasil ditransfer ke Rawat Inap', 'success');
         $url = route('pendaftaran.igd.proses', $kunjunganigd->kode);
         return redirect()->to($url);
+    }
+
+    protected function syncAplicaresBed($kamarId): void
+    {
+        if (!$kamarId) {
+            return;
+        }
+
+        try {
+            $kamar = Kamar::with('beds')->find($kamarId);
+            if (!$kamar) {
+                return;
+            }
+
+            $tersedia = $kamar->beds
+                ->filter(fn ($item) => (int) $item->status === 0 && !$item->terisi)
+                ->count();
+
+            $request = new Request([
+                'data' => [
+                    'kodekelas' => (string) $kamar->kodekelas,
+                    'koderuang' => (string) $kamar->koderuang,
+                    'namaruang' => 'RUANG ' . $kamar->namaruang,
+                    'kapasitas' => (string) ($kamar->kapasitastotal ?? 0),
+                    'tersedia' => (string) $tersedia,
+                    'tersediapria' => (string) ($kamar->kapasitaspria ?? 0),
+                    'tersediawanita' => (string) ($kamar->kapasitaswanita ?? 0),
+                    'tersediapriawanita' => (string) ($kamar->kapasitaspriawanita ?? 0),
+                ],
+            ]);
+
+            $api = new AplicaresController();
+            $api->update_ketersediaan_kamar($request);
+        } catch (\Throwable $th) {
+            // Abaikan error bridging Aplicares agar proses transfer pasien tetap berjalan
+        }
     }
 
     public function updatedUnit($value)

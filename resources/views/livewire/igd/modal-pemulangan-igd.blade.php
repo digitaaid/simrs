@@ -177,10 +177,10 @@
                         <option value="">--Pilih Bed--</option>
                         @foreach ($beds as $itemBed)
                             @php
-                                $sedangDipakai = $itemBed->terisi && $itemBed->id != $bed;
+                                $sedangDipakai = ((int) $itemBed->status === 1 || $itemBed->terisi) && $itemBed->id != $bed;
                             @endphp
                             <option value="{{ $itemBed->id }}" {{ $sedangDipakai ? 'disabled' : null }}>
-                                BED {{ $itemBed->nomorbed }} {{ $sedangDipakai ? '(Dipakai)' : '(Kosong)' }}
+                                BED {{ $itemBed->nomorbed }} {{ $sedangDipakai ? '(Terisi / Dipakai)' : '(Kosong)' }}
                             </option>
                         @endforeach
                     </x-adminlte-select>
