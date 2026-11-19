@@ -820,6 +820,60 @@
                 text-align: left;
             }
         }
+
+        /* One-Page No-Scroll Rule */
+        html, body {
+            height: 100vh !important;
+            max-height: 100vh !important;
+            overflow: hidden !important;
+        }
+
+        .display-wrapper {
+            height: 100vh !important;
+            max-height: 100vh !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+        }
+
+        .display-header,
+        .audio-banner,
+        .display-footer {
+            flex-shrink: 0;
+        }
+
+        .display-main {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+            padding: 12px 18px;
+        }
+
+        .display-main > .row {
+            height: 100%;
+            min-height: 0;
+        }
+
+        .display-main > .row > [class*="col-"] {
+            height: 100%;
+            min-height: 0;
+        }
+
+        .next-card {
+            min-height: 0;
+        }
+
+        .next-card-body {
+            min-height: 0;
+            overflow: hidden !important;
+        }
+
+        .media-video-wrap {
+            max-height: clamp(160px, 34vh, 300px);
+        }
+
+        .carousel-img {
+            height: clamp(140px, 26vh, 220px);
+        }
     </style>
 @endsection
 
