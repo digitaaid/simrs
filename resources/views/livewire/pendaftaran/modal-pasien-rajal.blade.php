@@ -1,57 +1,76 @@
-<div>
+<div id="modal-pasien-rajal-wrapper">
     @if ($form)
-        <x-modal size="xl" title="Identitas Pasien" icon="fas fa-user-injured" theme="dark">
+        <x-modal size="xl" title="{{ $id ? 'Edit Data Pasien' : 'Tambah Data Pasien' }}"
+            icon="fas fa-user-injured" theme="{{ $id ? 'warning' : 'success' }}" closeAction="closeForm">
+            @if (flash()->message)
+                <x-adminlte-alert theme="{{ flash()->class }}" title="{{ flash()->class }} !" dismissable>
+                    {{ flash()->message }}
+                </x-adminlte-alert>
+            @endif
+            @if ($errors->any())
+                <x-adminlte-alert theme="danger" title="Validasi Gagal !" dismissable>
+                    <ul class="mb-0 pl-3">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </x-adminlte-alert>
+            @endif
+
             <div class="row">
-                <input hidden wire:model="id" name="id">
-                <div class="col-md-6">
+                <input type="hidden" wire:model="id" name="id">
+
+                {{-- Kolom 1: Identitas & Kepesertaan --}}
+                <div class="col-md-4">
+                    <h6 class="text-primary font-weight-bold border-bottom pb-1 mb-2">Identitas & Kepesertaan</h6>
                     <x-adminlte-input wire:model="norm" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="norm" label="No RM" readonly />
+                        igroup-class="col-8" igroup-size="sm" name="norm" label="No RM"
+                        placeholder="Otomatis jika kosong" />
                     <x-adminlte-input wire:model="nama" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="nama" label="Nama" />
+                        igroup-class="col-8" igroup-size="sm" name="nama" label="Nama *" />
+                    <x-adminlte-select wire:model="jenis_identitas" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="jenis_identitas" label="Jns Identitas">
+                        <option value="NIK">NIK (WNI)</option>
+                        <option value="NIK_IBU">NIK Ibu (Bayi)</option>
+                        <option value="PASPOR">Paspor (WNA)</option>
+                        <option value="KITAS">KITAS (WNA)</option>
+                    </x-adminlte-select>
                     <x-adminlte-input wire:model="nik" fgroup-class="row" label-class="text-left col-4"
                         igroup-class="col-8" igroup-size="sm" name="nik" label="NIK">
                         <x-slot name="appendSlot">
-                            <div class="btn btn-primary" wire:click='cariNIK'>
-                                <i class="fas fa-search"></i> Cari
-                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" wire:click='cariNIK'
+                                wire:loading.attr="disabled" wire:target="cariNIK">
+                                <span wire:loading.remove wire:target="cariNIK"><i class="fas fa-search"></i> Cari</span>
+                                <span wire:loading wire:target="cariNIK"><i class="fas fa-spinner fa-spin"></i></span>
+                            </button>
                         </x-slot>
                     </x-adminlte-input>
+                    <x-adminlte-input wire:model="no_paspor" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="no_paspor" label="Paspor/KITAS"
+                        placeholder="Khusus WNA" />
+                    <x-adminlte-input wire:model="nik_ibu" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="nik_ibu" label="NIK Ibu"
+                        placeholder="Khusus pasien bayi" />
                     <x-adminlte-input wire:model="nomorkartu" fgroup-class="row" label-class="text-left col-4"
                         igroup-class="col-8" igroup-size="sm" name="nomorkartu" label="No Kartu">
                         <x-slot name="appendSlot">
-                            <div class="btn btn-primary" wire:click='cariNomorKartu'>
-                                <i class="fas fa-search"></i> Cari
-                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" wire:click='cariNomorKartu'
+                                wire:loading.attr="disabled" wire:target="cariNomorKartu">
+                                <span wire:loading.remove wire:target="cariNomorKartu"><i class="fas fa-search"></i> Cari</span>
+                                <span wire:loading wire:target="cariNomorKartu"><i class="fas fa-spinner fa-spin"></i></span>
+                            </button>
                         </x-slot>
                     </x-adminlte-input>
                     <x-adminlte-input wire:model="idpatient" fgroup-class="row" label-class="text-left col-4"
                         igroup-class="col-8" igroup-size="sm" name="idpatient" label="IdPatient">
                         <x-slot name="appendSlot">
-                            <div class="btn btn-primary" wire:click='cariNomorKartu'>
-                                <i class="fas fa-search"></i> Cari
-                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" wire:click="cariIdPatient()"
+                                wire:loading.attr="disabled" wire:target="cariIdPatient">
+                                <span wire:loading.remove wire:target="cariIdPatient"><i class="fas fa-search"></i> Cari</span>
+                                <span wire:loading wire:target="cariIdPatient"><i class="fas fa-spinner fa-spin"></i></span>
+                            </button>
                         </x-slot>
                     </x-adminlte-input>
-                    <x-adminlte-input wire:model="nohp" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="nohp" label="No HP" />
-                </div>
-                <div class="col-md-6">
-                    <x-adminlte-select wire:model="gender" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="gender" label="Sex">
-                        <option value=null disabled>Pilih Jenis Kelamin</option>
-                        <option value="L">Laki-laki</option>
-                        <option value="P">Perempuan</option>
-                    </x-adminlte-select>
-                    <x-adminlte-input wire:model.live="tempat_lahir" list="tempat_lahir_list" fgroup-class="row"
-                        label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="tempat_lahir"
-                        label="Tempat Lahir" />
-                    <datalist id="tempat_lahir_list">
-                        @foreach ($kabupatens as $code => $name)
-                            <option value="{{ $name }}"></option>
-                        @endforeach
-                    </datalist>
-                    <x-adminlte-input wire:model="tgl_lahir" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="tgl_lahir" label="Tgl Lahir" type="date" />
                     <x-adminlte-input wire:model="hakkelas" fgroup-class="row" label-class="text-left col-4"
                         igroup-class="col-8" igroup-size="sm" name="hakkelas" label="Hak Kelas" />
                     <x-adminlte-input wire:model="jenispeserta" fgroup-class="row" label-class="text-left col-4"
@@ -59,77 +78,184 @@
                     <x-adminlte-input wire:model="fktp" fgroup-class="row" label-class="text-left col-4"
                         igroup-class="col-8" igroup-size="sm" name="fktp" label="FKTP" />
                 </div>
-                <div class="col-md-12">
-                    <hr>
+
+                {{-- Kolom 2: Demografi, Telekomunikasi & Status --}}
+                <div class="col-md-4">
+                    <h6 class="text-primary font-weight-bold border-bottom pb-1 mb-2">Demografi & Kontak</h6>
+                    <x-adminlte-select wire:model="gender" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="gender" label="Sex *">
+                        <option value="">Pilih Jenis Kelamin</option>
+                        <option value="L">Laki-laki</option>
+                        <option value="P">Perempuan</option>
+                    </x-adminlte-select>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Tempat Lahir *</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_tempat_lahir" data-field="tempat_lahir"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;">
+                                <option value="">-- Pilih Tempat Lahir --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <x-adminlte-input wire:model="tgl_lahir" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="tgl_lahir" label="Tgl Lahir *" type="date" />
+                    <x-adminlte-input wire:model="multiple_birth" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="multiple_birth" label="Kelahiran Ke"
+                        type="number" min="0" placeholder="0 jika bukan kembar" />
+                    <x-adminlte-select wire:model="status_pernikahan" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="status_pernikahan" label="Status Nikah">
+                        <option value="">Pilih Status</option>
+                        <option value="U">Belum Menikah (Unmarried)</option>
+                        <option value="M">Menikah (Married)</option>
+                        <option value="W">Cerai Mati (Widowed)</option>
+                        <option value="D">Cerai Hidup (Divorced)</option>
+                        <option value="L">Terpisah (Legally Separated)</option>
+                    </x-adminlte-select>
+                    <x-adminlte-select wire:model="bahasa" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="bahasa" label="Bahasa">
+                        <option value="id-ID">Indonesia (id-ID)</option>
+                        <option value="en">Inggris (en)</option>
+                    </x-adminlte-select>
+                    <x-adminlte-input wire:model="nohp" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="nohp" label="No HP *" />
+                    <x-adminlte-input wire:model="no_telp_rumah" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="no_telp_rumah" label="Telp Rumah" />
+                    <x-adminlte-input wire:model="email" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="email" label="Email" type="email" />
+
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Meninggal</label>
+                        <div class="col-8 d-flex align-items-center">
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" class="custom-control-input" id="is_meninggal_rajal_modal"
+                                    wire:model.live="is_meninggal">
+                                <label class="custom-control-label" for="is_meninggal_rajal_modal">Pasien Meninggal</label>
+                            </div>
+                        </div>
+                    </div>
+                    @if ($is_meninggal)
+                        <x-adminlte-input wire:model="tgl_meninggal" fgroup-class="row" label-class="text-left col-4"
+                            igroup-class="col-8" igroup-size="sm" name="tgl_meninggal" label="Tgl Meninggal"
+                            type="datetime-local" />
+                    @endif
                 </div>
-                <div class="col-md-6">
+
+                {{-- Kolom 3: Alamat Administratif & Kontak Darurat --}}
+                <div class="col-md-4">
+                    <h6 class="text-primary font-weight-bold border-bottom pb-1 mb-2">Alamat & Kontak Keluarga</h6>
                     <x-adminlte-input wire:model="alamat" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="alamat" label="Alamat" />
-                    <x-adminlte-input wire:model.live="provinsi_id" list="provinsi_id_list" fgroup-class="row"
-                        label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="provinsi_id"
-                        label="Provinsi" />
-                    <datalist id="provinsi_id_list">
-                        @foreach ($provinsis as $code => $name)
-                            <option value="{{ $name }}"></option>
-                        @endforeach
-                    </datalist>
-                    <x-adminlte-input wire:model.live="kabupaten_id" list="kabupaten_id_list" fgroup-class="row"
-                        label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="kabupaten_id"
-                        label="Kabupaten" />
-                    <datalist id="kabupaten_id_list">
-                        @foreach ($kabupatens as $code => $name)
-                            <option value="{{ $name }}"></option>
-                        @endforeach
-                    </datalist>
-                    <x-adminlte-input wire:model.live="kecamatan_id" list="kecamatan_id_list" fgroup-class="row"
-                        label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="kecamatan_id"
-                        label="Kecamatan" />
-                    <datalist id="kecamatan_id_list">
-                        @foreach ($kecamatans as $code => $name)
-                            <option value="{{ $name }}"></option>
-                        @endforeach
-                    </datalist>
-                    <x-adminlte-input wire:model.live="desa_id" list="desa_id_list" fgroup-class="row"
-                        label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="Desa"
-                        label="Desa" />
-                    <datalist id="desa_id_list">
-                        @foreach ($desas as $code => $name)
-                            <option value="{{ $name }}"></option>
-                        @endforeach
-                    </datalist>
+                        igroup-class="col-8" igroup-size="sm" name="alamat" label="Alamat *" />
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">RT / RW</label>
+                        <div class="col-4">
+                            <input type="text" class="form-control form-control-sm" wire:model="rt"
+                                placeholder="RT">
+                        </div>
+                        <div class="col-4">
+                            <input type="text" class="form-control form-control-sm" wire:model="rw"
+                                placeholder="RW">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Provinsi</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_provinsi" data-field="provinsi_id"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;">
+                                <option value="">-- Pilih Provinsi --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Kabupaten</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_kabupaten" data-field="kabupaten_id"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;"
+                                disabled>
+                                <option value="">-- Pilih Kabupaten/Kota --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Kecamatan</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_kecamatan" data-field="kecamatan_id"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;"
+                                disabled>
+                                <option value="">-- Pilih Kecamatan --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Desa</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_desa" data-field="desa_id"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;"
+                                disabled>
+                                <option value="">-- Pilih Kelurahan/Desa --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Kode Pos / Negara</label>
+                        <div class="col-5">
+                            <input type="text" class="form-control form-control-sm" wire:model="kode_pos"
+                                placeholder="Kode Pos">
+                        </div>
+                        <div class="col-3">
+                            <input type="text" class="form-control form-control-sm" wire:model="negara"
+                                placeholder="ID">
+                        </div>
+                    </div>
+                    <x-adminlte-input wire:model="nama_ibu_kandung" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="nama_ibu_kandung" label="Ibu Kandung" />
+                    <x-adminlte-input wire:model="nama_kontak" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="nama_kontak" label="Nama Kontak" />
+                    <x-adminlte-input wire:model="no_hp_kontak" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="no_hp_kontak" label="HP Kontak" />
+                    <x-adminlte-select wire:model="hubungan_kontak" fgroup-class="row" label-class="text-left col-4"
+                        igroup-class="col-8" igroup-size="sm" name="hubungan_kontak" label="Hubungan">
+                        <option value="C">Kontak Darurat (C)</option>
+                        <option value="N">Keluarga Terdekat (N)</option>
+                        <option value="MTH">Ibu (MTH)</option>
+                        <option value="FTH">Ayah (FTH)</option>
+                        <option value="SPS">Pasangan (SPS)</option>
+                    </x-adminlte-select>
                     <x-adminlte-input wire:model="keterangan" fgroup-class="row" label-class="text-left col-4"
                         igroup-class="col-8" igroup-size="sm" name="keterangan" label="Keterangan" />
                 </div>
-                <div class="col-md-6">
-                    <x-adminlte-input wire:model="nama_ibu" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="nama_ibu" label="Ibu Kandung" />
-                    <x-adminlte-input wire:model="bahasa" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="bahasa" label="Bahasa Digunakan" />
-                    <x-adminlte-input wire:model="status_nikah" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="status_nikah" label="Status Nikah" />
-                </div>
             </div>
+
             <x-slot name="footerSlot">
-                <x-adminlte-button label="Simpan" class="btn-sm" onclick="store()" icon="fas fa-save"
-                    wire:click="store" wire:confirm="Apakah anda yakin ingin menambahkan pasien ?" form="formUpdate"
-                    theme="success" />
-                <x-adminlte-button wire:click='tambahPasien' class="btn-sm" label="Tutup" theme="danger"
+                <x-adminlte-button label="{{ $id ? 'Update' : 'Simpan' }}" class="btn-sm" icon="fas fa-save"
+                    wire:click="store" theme="success" />
+                <x-adminlte-button wire:click='closeForm' class="btn-sm" label="Tutup" theme="danger"
                     icon="fas fa-times" />
+                <div wire:loading wire:target="store" class="ml-2 text-muted small">Menyimpan...</div>
             </x-slot>
         </x-modal>
     @endif
+
     <x-adminlte-card theme="primary" title="Data Pasien" icon="fas fa-user-injured">
-        <div class="row">
+        @if (flash()->message)
+            <x-adminlte-alert theme="{{ flash()->class }}" title="{{ flash()->class }} !" dismissable>
+                {{ flash()->message }}
+            </x-adminlte-alert>
+        @endif
+        <div class="row mb-2">
             <div class="col-md-8">
-                <x-adminlte-button wire:click='tambahPasien' class="btn-sm mb-2" label="Tambah Pasien Baru"
-                    theme="success" icon="fas fa-user-plus" />
+                <button type="button" wire:click='tambahPasien' class="btn btn-sm btn-success mb-2"
+                    wire:loading.attr="disabled" wire:target="tambahPasien">
+                    <span wire:loading.remove wire:target="tambahPasien">
+                        <i class="fas fa-user-plus mr-1"></i> Tambah Pasien Baru
+                    </span>
+                    <span wire:loading wire:target="tambahPasien">
+                        <i class="fas fa-spinner fa-spin mr-1"></i> Memuat...
+                    </span>
+                </button>
             </div>
             <div class="col-md-4">
-                <x-adminlte-input wire:model.live="search" name="searchPasien" placeholder="Pencarian Pasien"
-                    igroup-size="sm">
-                    <x-slot name="appendSlot">
-                        <x-adminlte-button theme="primary" label="Cari" />
-                    </x-slot>
+                <x-adminlte-input wire:model.live.debounce.300ms="search" name="searchPasien"
+                    placeholder="Cari No RM / Nama / NIK / No BPJS / Alamat" igroup-size="sm">
                     <x-slot name="prependSlot">
                         <div class="input-group-text text-primary">
                             <i class="fas fa-search"></i>
@@ -158,7 +284,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($pasiens as $item)
+                    @forelse ($pasiens as $item)
                         <tr>
                             <td>{{ $loop->index + $pasiens->firstItem() }}</td>
                             <td>{{ $item->norm }}</td>
@@ -169,27 +295,37 @@
                             <td>
                                 <x-adminlte-button wire:click="pilihPasien('{{ $item->norm }}')" theme="success"
                                     class="btn-xs" icon="fas fa-check" title="Pilih Pasien" />
-                                <a href="#editPasien">
-                                    <x-adminlte-button wire:click='editPasien({{ $item }})' theme="warning"
-                                        class="btn-xs" icon="fas fa-edit" />
-                                </a>
+                                <button type="button" wire:click='editPasien({{ $item->id }})'
+                                    class="btn btn-xs btn-warning" title="Edit Pasien"
+                                    wire:loading.attr="disabled" wire:target="editPasien({{ $item->id }})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
                                 <x-adminlte-button
                                     onclick="window.open('{{ route('print.label.pasien') }}?norm={{ $item->norm }}', 'Print Label Pasien', 'window settings');"
                                     theme="primary" icon="fas fa-address-book" title="Print Label" class="btn-xs" />
-                                <x-adminlte-button wire:click='nonaktifPasien({{ $item }})' theme="danger"
-                                    class="btn-xs" icon="fas fa-times"
+                                <x-adminlte-button wire:click='nonaktifPasien({{ $item->id }})' theme="danger"
+                                    class="btn-xs" icon="fas fa-times" title="Nonaktifkan Pasien"
                                     wire:confirm='Apakah anda yakin akan menonaktifkan pasien tersebut ?' />
                             </td>
                             <td>{{ $item->alamat }}</td>
                             <td>{{ $item->nohp }}</td>
                             <td>{{ $item->tempat_lahir }}</td>
-                            <td>{{ $item->tgl_lahir }}</td>
+                            <td>{{ $item->tgl_lahir?->format('Y-m-d') }}</td>
                             <td>{{ $item->pic }}</td>
                             <td>{{ $item->updated_at }}</td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="13" class="text-center text-muted py-3">
+                                Data pasien tidak ditemukan.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
+        </div>
+        <div class="mt-2">
+            {{ $pasiens->links() }}
         </div>
         <x-slot name="footerSlot">
             <div wire:loading>
@@ -199,4 +335,109 @@
             </div>
         </x-slot>
     </x-adminlte-card>
+
+    @script
+        <script>
+            const ensureSelect2Initialized = ($el) => {
+                if (!$el.length || typeof $ === 'undefined' || !$.fn.select2) return;
+
+                if (!$el.hasClass('select2-hidden-accessible')) {
+                    const $modalContent = $el.closest('.modal-content');
+                    $el.select2({
+                        theme: 'bootstrap4',
+                        width: '100%',
+                        allowClear: true,
+                        placeholder: $el.find('option:first').text(),
+                        dropdownParent: $modalContent.length ? $modalContent : $el.closest('.modal')
+                    });
+
+                    $el.off('change.wilayahPasien').on('change.wilayahPasien', function() {
+                        const field = $(this).data('field');
+                        const val = $(this).val();
+                        $wire.set(field, val);
+                    });
+
+                    $el.off('select2:open.wilayahPasien').on('select2:open.wilayahPasien', function() {
+                        setTimeout(() => {
+                            const searchField = document.querySelector(
+                                '.select2-container--open .select2-search__field');
+                            if (searchField) {
+                                searchField.focus();
+                            }
+                        }, 10);
+                    });
+                }
+            };
+
+            const updateSelect2Options = ($el, optionsMap, selectedValue, placeholder, disableIfEmpty = false) => {
+                if (!$el.length) return;
+
+                ensureSelect2Initialized($el);
+
+                const entries = Object.entries(optionsMap || {});
+                $el.empty();
+                $el.append(new Option(placeholder, '', false, false));
+
+                let matched = false;
+                entries.forEach(([code, name]) => {
+                    const isSelected = Boolean(selectedValue && (selectedValue == name || selectedValue == code));
+                    if (isSelected) matched = true;
+                    $el.append(new Option(name, name, isSelected, isSelected));
+                });
+
+                if (selectedValue && !matched) {
+                    $el.append(new Option(selectedValue, selectedValue, true, true));
+                }
+
+                $el.prop('disabled', disableIfEmpty ? entries.length === 0 : false);
+                $el.trigger('change.select2');
+            };
+
+            $wire.on('wilayah-updated', ({ wilayah }) => {
+                if (!wilayah) return;
+                setTimeout(() => {
+                    if (typeof $ === 'undefined' || !$.fn.select2) return;
+
+                    if (wilayah.includeStatic) {
+                        updateSelect2Options(
+                            $('#select2_rajal_tempat_lahir'),
+                            wilayah.tempatLahirList,
+                            wilayah.tempat_lahir,
+                            '-- Pilih Tempat Lahir --',
+                            false
+                        );
+                        updateSelect2Options(
+                            $('#select2_rajal_provinsi'),
+                            wilayah.provinsis,
+                            wilayah.provinsi_id,
+                            '-- Pilih Provinsi --',
+                            false
+                        );
+                    }
+
+                    updateSelect2Options(
+                        $('#select2_rajal_kabupaten'),
+                        wilayah.kabupatens,
+                        wilayah.kabupaten_id,
+                        '-- Pilih Kabupaten/Kota --',
+                        true
+                    );
+                    updateSelect2Options(
+                        $('#select2_rajal_kecamatan'),
+                        wilayah.kecamatans,
+                        wilayah.kecamatan_id,
+                        '-- Pilih Kecamatan --',
+                        true
+                    );
+                    updateSelect2Options(
+                        $('#select2_rajal_desa'),
+                        wilayah.desas,
+                        wilayah.desa_id,
+                        '-- Pilih Kelurahan/Desa --',
+                        true
+                    );
+                }, 50);
+            });
+        </script>
+    @endscript
 </div>
