@@ -2,7 +2,7 @@
     <x-flash-message />
     {{-- navigasi --}}
     <div class="col-md-3 onepage-nav">
-        <x-adminlte-card theme="primary" title="Navigasi" body-class="p-0">
+        <x-adminlte-card theme="secondary" title="Navigasi" body-class="p-0">
             <ul class="nav nav-pills flex-column">
                 <li class="nav-item">
                     <a href="#identitas" class="nav-link">

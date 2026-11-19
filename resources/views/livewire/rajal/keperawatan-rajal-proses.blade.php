@@ -12,7 +12,7 @@
     </div>
     {{-- navigasis --}}
     <div class="col-md-3 onepage-nav">
-        <x-adminlte-card theme="primary" title="Navigasi" body-class="p-0">
+        <x-adminlte-card theme="secondary" title="Navigasi" body-class="p-0">
             @include('livewire.dokter.navigasi-pemeriksaan-rajal')
             <x-slot name="footerSlot">
                 <a
