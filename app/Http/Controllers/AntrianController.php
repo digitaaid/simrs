@@ -33,12 +33,16 @@ class AntrianController extends ApiController
         $antrian = Antrian::where('tanggalperiksa', now()->format('Y-m-d'))->where('kodepoli', '!=', 'FAR')->get(['kodebooking', 'nomorantrean', 'taskid', 'nama', 'namapoli', 'kodepoli']);
         $antrianpendaftaran = Antrian::where('tanggalperiksa', now()->format('Y-m-d'))->where('taskid', 2)->orderBy('updated_at', 'desc')->first();
         $antriandokter = Antrian::where('tanggalperiksa', now()->format('Y-m-d'))->where('taskid', 4)->orderBy('updated_at', 'desc')->first();
+        $pendaftaranMenunggu = $antrian->where('taskid', 1);
+        $poliklinikMenunggu = $antrian->where('taskid', 3);
         $data = [
             "pendaftaran" => $antrianpendaftaran ?  substr($antrianpendaftaran->nomorantrean, 1) : "-",
             "pendaftaranhuruf" =>  $antrianpendaftaran ? substr($antrianpendaftaran->nomorantrean, 0, 1)  : "-",
             "pendaftarankodebooking" =>  $antrianpendaftaran ? $antrianpendaftaran->kodebooking : "-",
             "pendaftaranstatus" =>  $antrianpendaftaran ? $antrianpendaftaran->panggil : "-",
-            "pendaftaranselanjutnya" => $antrian->where('taskid', 1)->pluck('kodebooking', 'nomorantrean'),
+            "pendaftaranpoli" => $antrianpendaftaran ? ($antrianpendaftaran->namapoli ?? "-") : "-",
+            "pendaftaranmenunggu" => $pendaftaranMenunggu->count(),
+            "pendaftaranselanjutnya" => $pendaftaranMenunggu->pluck('kodebooking', 'nomorantrean'),
 
             "poliklinik" => $antriandokter ? substr($antriandokter->nomorantrean, 1) : "-",
             "poliklinikhuruf" => $antriandokter ? substr($antriandokter->nomorantrean, 0, 1) : "-",
@@ -47,12 +51,11 @@ class AntrianController extends ApiController
             "poliklinikpoli" => $antriandokter ?  $antriandokter->namapoli : "",
             "poliklinikkodebooking" => $antriandokter ?  $antriandokter->kodebooking : "-",
             "poliklinikstatus" => $antriandokter ?  $antriandokter->panggil : "-",
-            "poliklinikselanjutnya" => $antrian->where('taskid', 3),
+            "poliklinikmenunggu" => $poliklinikMenunggu->count(),
+            "poliklinikselanjutnya" => $poliklinikMenunggu->values(),
 
-            // "farmasi" => $antrian->where('taskid', 7)->first()->angkaantrean ?? "-",
-            // "farmasistatus" => $antrian->where('taskid', 7)->first()->panggil ?? "-",
-            // "farmasikodebooking" => $antrian->where('taskid', 7)->first()->kodebooking ?? "-",
-            // "farmasiselanjutnya" => $antrian->where('taskid', 6)->first()->angkaantrean ?? "-",
+            "totalantrian" => $antrian->where('taskid', '!=', 99)->count(),
+            "selesaiantrian" => $antrian->whereIn('taskid', [5, 6, 7])->count(),
         ];
         return $this->sendResponse($data, 200);
     }
@@ -85,15 +88,20 @@ class AntrianController extends ApiController
             "poliklinikhuruf" => $antriandokter ? substr($antriandokter->nomorantrean, 0, 1) : "-",
             "poliklinikkode" => $antriandokter ? $antriandokter->kodepoli : "-",
             "polikliniknama" => $antriandokter ? $antriandokter->namapoli : "-",
+            "poliklinikpasien" => $antriandokter ? $antriandokter->nama : "-",
             "poliklinikkodebooking" => $antriandokter ? $antriandokter->kodebooking : "-",
             "poliklinikstatus" => $antriandokter ? $antriandokter->panggil : "-",
-            "poliklinikselanjutnya" => $antrian->where('taskid', 3),
+            "poliklinikmenunggu" => $antrian->where('taskid', 3)->count(),
+            "poliklinikselanjutnya" => $antrian->where('taskid', 3)->values(),
 
             "farmasi" => $antrianfarmasi ? substr($antrianfarmasi->nomorantrean, 1) : "-",
             "farmasihuruf" => $antrianfarmasi ? substr($antrianfarmasi->nomorantrean, 0, 1) : "-",
+            "farmasinama" => $antrianfarmasi ? $antrianfarmasi->nama : "-",
+            "farmasipoli" => $antrianfarmasi ? ($antrianfarmasi->namapoli ?? "-") : "-",
             "farmasistatus" => $antrianfarmasi ? $antrianfarmasi->panggil : "-",
             "farmasikodebooking" => $antrianfarmasi ? $antrianfarmasi->kodebooking : "-",
-            "farmasiselanjutnya" => $antrian->where('taskid', '>=', 5)->where('taskid', '<=', 6),
+            "farmasimenunggu" => $antrian->where('taskid', '>=', 5)->where('taskid', '<=', 6)->count(),
+            "farmasiselanjutnya" => $antrian->where('taskid', '>=', 5)->where('taskid', '<=', 6)->values(),
         ];
         return $this->sendResponse($data, 200);
     }

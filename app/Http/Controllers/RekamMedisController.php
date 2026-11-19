@@ -182,6 +182,20 @@ class RekamMedisController extends Controller
         return $pdf->stream('Asesmen-Keperawatan-IGD-' . $kunjungan->kode . '.pdf');
     }
 
+    public function print_observasi_igd($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'observasiigds'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $observasis = $kunjungan->observasiigds;
+
+        $pdf = Pdf::loadView('print.pdf_observasi_igd', compact('kunjungan', 'observasis'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream('Observasi-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
     public function print_discharge_planning_igd($kodebooking)
     {
         $kunjungan = Kunjungan::with(['pasien', 'dokters', 'dischargeplanningigd'])
@@ -222,6 +236,7 @@ class RekamMedisController extends Controller
             'triaseigd',
             'asesmenigd',
             'asesmenkeperawatanigd',
+            'observasiigds',
             'dischargeplanningigd',
             'resumemedisigd',
         ])->where('kode', $kodebooking)->firstOrFail();
@@ -239,6 +254,8 @@ class RekamMedisController extends Controller
         $masalahOptions = AsesmenKeperawatanIgd::masalahKeperawatanOptions();
         $implementasiOptions = AsesmenKeperawatanIgd::implementasiOptions();
         $tindakanOptions = AsesmenKeperawatanIgd::tindakanKolaborasiOptions();
+
+        $observasis = $kunjungan->observasiigds;
 
         $discharge = $kunjungan->dischargeplanningigd;
         $keadaanPulangOptions = DischargePlanningIgd::keadaanPulangOptions();
@@ -258,6 +275,7 @@ class RekamMedisController extends Controller
             'masalahOptions',
             'implementasiOptions',
             'tindakanOptions',
+            'observasis',
             'discharge',
             'keadaanPulangOptions',
             'resume'

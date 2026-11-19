@@ -1,35 +1,58 @@
-<div class="wrapper">
-    <div class="row p-1">
-        <div class="col-md-12">
-            <x-anjungan-header />
-        </div>
-        <div class="col-md-6">
-            <x-adminlte-card title="Pilih Jenis Pasien" theme="{{ config('adminlte.anjungan_color') }}"
-                icon="fas fa-user-plus">
-                <h1>Pasien BPJS</h1>
-                <h5>Apakah pasien baru atau pasien lama (pernah berobat) di kami ?</h5>
-                <div class="text-center text-white">
+<div class="flex-grow-1 d-flex flex-column">
+    <x-anjungan-header />
+
+    <div class="row flex-grow-1">
+        <div class="col-lg-7 mb-3 mb-lg-0">
+            <div class="kiosk-panel">
+                <div class="kiosk-panel-header">
+                    <span><i class="fas fa-notes-medical mr-2"></i>Pasien BPJS (JKN)</span>
+                    <span class="badge badge-light text-success px-2 py-1" style="font-size: 0.78rem;">PILIH KATEGORI</span>
+                </div>
+                <div class="kiosk-panel-body d-flex flex-column justify-content-center">
+                    <div class="mb-4">
+                        <h3 class="font-weight-bold mb-1" style="color: #047857;">Apakah Anda Pasien Baru atau Lama?</h3>
+                        <p class="text-muted mb-0">Silakan pilih sesuai riwayat kunjungan Anda di klinik kami.</p>
+                    </div>
+
                     <a wire:navigate
-                        href="{{ route('anjunganantrian.create') }}?pasienbaru=1&jenispasien=JKN&tanggalperiksa={{ now()->format('Y-m-d') }}">
-                        <x-adminlte-card class="mb-2 withLoad" body-class="bg-{{ config('adminlte.anjungan_color') }}">
-                            <h1>PASIEN BPJS BARU</h1>
-                        </x-adminlte-card>
+                        href="{{ route('anjunganantrian.create') }}?pasienbaru=1&jenispasien=JKN&tanggalperiksa={{ now()->format('Y-m-d') }}"
+                        class="kiosk-action-btn kiosk-action-mandiri withLoad">
+                        <div class="kiosk-action-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div>
+                            <h2 class="kiosk-action-title">PASIEN BPJS BARU</h2>
+                            <p class="kiosk-action-desc">Belum pernah berobat / belum memiliki nomor rekam medis</p>
+                        </div>
+                        <div class="kiosk-action-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
                     </a>
+
                     <a wire:navigate
-                        href="{{ route('anjunganantrian.create') }}?pasienbaru=0&jenispasien=JKN&tanggalperiksa={{ now()->format('Y-m-d') }}">
-                        <x-adminlte-card class="mb-2 withLoad" body-class="bg-{{ config('adminlte.anjungan_color') }}">
-                            <h1>PASIEN BPJS LAMA</h1>
-                        </x-adminlte-card>
+                        href="{{ route('anjunganantrian.create') }}?pasienbaru=0&jenispasien=JKN&tanggalperiksa={{ now()->format('Y-m-d') }}"
+                        class="kiosk-action-btn kiosk-action-bpjs withLoad mb-0">
+                        <div class="kiosk-action-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div>
+                            <h2 class="kiosk-action-title">PASIEN BPJS LAMA</h2>
+                            <p class="kiosk-action-desc">Sudah pernah berobat / sudah memiliki kartu berobat</p>
+                        </div>
+                        <div class="kiosk-action-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
                     </a>
                 </div>
-                <x-slot name="footerSlot">
-                    <a href="{{ route('anjunganantrian.index') }}">
-                        <x-adminlte-button icon="fas fa-arrow-left" class="withLoad" theme="danger" label="Kembali" />
+                <div class="kiosk-panel-footer">
+                    <a wire:navigate href="{{ route('anjunganantrian.index') }}" class="btn btn-danger kiosk-util-btn withLoad">
+                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Menu Utama
                     </a>
-                </x-slot>
-            </x-adminlte-card>
+                </div>
+            </div>
         </div>
-        <div class="col-md-6">
+
+        <div class="col-lg-5">
             <x-anjungan-info />
         </div>
     </div>

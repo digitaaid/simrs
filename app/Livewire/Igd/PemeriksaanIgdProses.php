@@ -19,6 +19,8 @@ class PemeriksaanIgdProses extends Component
             'triaseigd',
             'asesmenigd',
             'asesmenkeperawatanigd',
+            'observasiigd',
+            'observasiigds',
             'dischargeplanningigd',
             'resumemedisigd',
             'penunjangOrders',

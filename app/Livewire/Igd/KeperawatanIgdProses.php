@@ -22,6 +22,8 @@ class KeperawatanIgdProses extends Component
             'triaseigd',
             'asesmenigd',
             'asesmenkeperawatanigd',
+            'observasiigd',
+            'observasiigds',
             'dischargeplanningigd',
             'resumemedisigd',
             'riwayatobat',

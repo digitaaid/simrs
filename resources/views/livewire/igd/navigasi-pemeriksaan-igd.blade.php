@@ -32,6 +32,14 @@
                         <span class="badge bg-secondary float-right">Belum</span>
                     @endif
                 </a>
+                <a href="#observasiigd" class="nav-link">
+                    <i class="fas fa-clipboard-check"></i> Observasi IGD
+                    @if ($kunjungan?->observasiigd)
+                        <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                    @else
+                        <span class="badge bg-secondary float-right">Belum</span>
+                    @endif
+                </a>
                 <a href="#dischargeplanning" class="nav-link">
                     <i class="fas fa-clipboard-check"></i> Discharge Planning
                     @if ($kunjungan?->dischargeplanningigd)

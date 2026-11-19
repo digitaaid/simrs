@@ -282,7 +282,79 @@
     </table>
 
     {{-- ===================================================================== --}}
-    {{-- 4. DISCHARGE PLANNING (RM7-IGD)                                       --}}
+    {{-- 4. OBSERVASI IGD (RM6-IGD)                                            --}}
+    {{-- ===================================================================== --}}
+    <div class="page-break"></div>
+    @php
+        $obsGender = strtoupper((string) ($kunjungan->pasien?->gender ?? $kunjungan->gender ?? ''));
+        $obsIsL = str_starts_with($obsGender, 'L');
+        $obsIsP = str_starts_with($obsGender, 'P');
+        $obsTglMasuk = $kunjungan->tgl_masuk ? \Carbon\Carbon::parse($kunjungan->tgl_masuk)->format('d-m-Y') : '-';
+        $obsJamMasuk = $kunjungan->tgl_masuk ? \Carbon\Carbon::parse($kunjungan->tgl_masuk)->format('H:i') : '-';
+        $obsList = $observasis ?? collect();
+    @endphp
+    <div class="rm-badge">RM6-IGD</div>
+    {!! $kopHtml() !!}
+    <table class="form-table">
+        <tr><td colspan="2" class="section-title">FORMULIR OBSERVASI INSTALASI GAWAT DARURAT</td></tr>
+        <tr>
+            <td width="55%">
+                <strong>Jenis kelamin :</strong>
+                <span style="{{ $obsIsL ? 'font-weight:bold; text-decoration:underline;' : '' }}">L</span> /
+                <span style="{{ $obsIsP ? 'font-weight:bold; text-decoration:underline;' : '' }}">P</span><br>
+                <strong>Tgl masuk :</strong> {{ $obsTglMasuk }} &nbsp;&nbsp; <strong>Jam :</strong> {{ $obsJamMasuk }} wib
+            </td>
+            <td width="45%">
+                <strong>Dokter DPJP :</strong> {{ $kunjungan->dokters?->nama ?? '-' }}
+            </td>
+        </tr>
+    </table>
+    <table class="form-table" style="font-size: 7.5px;">
+        <thead>
+            <tr style="background-color: #f4f6f9; text-align: center;">
+                <th rowspan="2" style="width: 10%;">Tgl / Jam</th>
+                <th colspan="4" style="width: 22%;">TANDA - TANDA VITAL</th>
+                <th rowspan="2" style="width: 10%;">Keadaan Umum</th>
+                <th rowspan="2" style="width: 7%;">GCS</th>
+                <th rowspan="2" style="width: 16%;">Tindakan</th>
+                <th rowspan="2" style="width: 12%;">Lateralisasi (Refleks Cahaya)</th>
+                <th rowspan="2" style="width: 13%;">Keterangan</th>
+                <th rowspan="2" style="width: 10%;">TTD dan Nama</th>
+            </tr>
+            <tr style="background-color: #f4f6f9; text-align: center;">
+                <th>Tensi</th>
+                <th>Nadi</th>
+                <th>Suhu</th>
+                <th>Pernafasan</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($obsList as $obsRow)
+                <tr>
+                    <td style="text-align: center;">
+                        {{ $obsRow->waktu_observasi ? $obsRow->waktu_observasi->format('d-m-Y H:i') : '-' }}
+                    </td>
+                    <td style="text-align: center;">{{ $obsRow->tensi ?? '' }}</td>
+                    <td style="text-align: center;">{{ $obsRow->nadi ?? '' }}</td>
+                    <td style="text-align: center;">{{ $obsRow->suhu ?? '' }}</td>
+                    <td style="text-align: center;">{{ $obsRow->pernafasan ?? '' }}</td>
+                    <td>{{ $obsRow->keadaan_umum ?? '' }}</td>
+                    <td style="text-align: center;">{{ $obsRow->gcs ?? '' }}</td>
+                    <td>{!! $obsRow->tindakan ? nl2br(e($obsRow->tindakan)) : '' !!}</td>
+                    <td>{{ $obsRow->lateralisasi ?? '' }}</td>
+                    <td>{!! $obsRow->keterangan ? nl2br(e($obsRow->keterangan)) : '' !!}</td>
+                    <td style="text-align: center;">{{ $obsRow->ttd_nama ?? '' }}</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="11" style="text-align: center;">Belum ada catatan observasi IGD.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+
+    {{-- ===================================================================== --}}
+    {{-- 5. DISCHARGE PLANNING (RM7-IGD)                                       --}}
     {{-- ===================================================================== --}}
     <div class="page-break"></div>
     @php

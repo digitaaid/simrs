@@ -62,58 +62,62 @@ class ModalKunjunganIgd extends Component
             $this->counter = (Kunjungan::where('norm', $this->norm)->max('counter') ?? 0) + 1;
             $this->kode = strtoupper(uniqid());
         }
-        // update pasien
-        $pasien->update([
-            'nomorkartu' => $this->nomorkartu,
-            'nik' => $this->nik,
-            'nama' => $this->nama,
-            'nohp' => $this->nohp,
-            'tgl_lahir' => $this->tgl_lahir,
-            'gender' => $this->gender,
-            'hakkelas' => $this->hakkelas,
-            'jenispeserta' => $this->jenispeserta,
-        ]);
-        $kunjungan = Kunjungan::updateOrCreate([
-            'kode' => $this->kode,
-            'counter' => $this->counter,
-        ], [
-            'tgl_masuk' => Carbon::parse($this->tgl_masuk),
-            'jaminan' => $this->penjamin,
-            'nomorkartu' => $this->nomorkartu,
-            'nik' => $this->nik,
-            'norm' => $this->norm,
-            'nama' => $this->nama,
-            'tgl_lahir' => $this->tgl_lahir,
-            'gender' => $this->gender,
-            'kelas' => $this->hakkelas,
-            'penjamin' => $this->jenispeserta,
-            'unit' => $this->unit,
-            'dokter' => $this->dokter,
-            'jeniskunjungan' => $this->jeniskunjungan,
-            'nomorreferensi' => $this->nomorreferensi,
-            'sep' => $this->sep,
-            'cara_masuk' => $this->cara_masuk,
-            'status' => 1,
-            'user1' => auth()->user()->id,
-        ]);
-
-        if (!KunjunganLokasiHistory::where('kunjungan_id', $kunjungan->id)->exists()) {
-            $unitModel = Unit::where('kode', $this->unit)->first();
-            KunjunganLokasiHistory::create([
-                'kunjungan_id' => $kunjungan->id,
-                'kodekunjungan' => $kunjungan->kode,
-                'unit_id' => $unitModel?->id,
-                'id_location' => $unitModel?->idlocation,
-                'nama_lokasi' => $unitModel?->nama ?? 'Instalasi Gawat Darurat',
-                'status_encounter' => 'arrived',
-                'waktu_mulai' => Carbon::parse($this->tgl_masuk),
-                'user_id' => auth()->id(),
+        try {
+            // update pasien
+            $pasien->update([
+                'nomorkartu' => $this->nomorkartu,
+                'nik' => $this->nik,
+                'nama' => $this->nama,
+                'nohp' => $this->nohp,
+                'tgl_lahir' => $this->tgl_lahir,
+                'gender' => $this->gender,
+                'hakkelas' => $this->hakkelas,
+                'jenispeserta' => $this->jenispeserta,
             ]);
-        }
+            $kunjungan = Kunjungan::updateOrCreate([
+                'kode' => $this->kode,
+                'counter' => $this->counter,
+            ], [
+                'tgl_masuk' => Carbon::parse($this->tgl_masuk),
+                'jaminan' => $this->penjamin,
+                'nomorkartu' => $this->nomorkartu ?: '-',
+                'nik' => $this->nik,
+                'norm' => $this->norm,
+                'nama' => $this->nama,
+                'tgl_lahir' => $this->tgl_lahir,
+                'gender' => $this->gender,
+                'kelas' => $this->hakkelas ?: '-',
+                'penjamin' => $this->jenispeserta ?: '-',
+                'unit' => $this->unit,
+                'dokter' => $this->dokter,
+                'jeniskunjungan' => $this->jeniskunjungan,
+                'nomorreferensi' => $this->nomorreferensi,
+                'sep' => $this->sep,
+                'cara_masuk' => $this->cara_masuk,
+                'status' => 1,
+                'user1' => auth()->user()->id,
+            ]);
 
-        Alert::success('Success', 'Kunjungan berhasil disimpan');
-        $url = route('pendaftaran.igd.proses', $kunjungan->kode);
-        return redirect()->to($url);
+            if (!KunjunganLokasiHistory::where('kunjungan_id', $kunjungan->id)->exists()) {
+                $unitModel = Unit::where('kode', $this->unit)->first();
+                KunjunganLokasiHistory::create([
+                    'kunjungan_id' => $kunjungan->id,
+                    'kodekunjungan' => $kunjungan->kode,
+                    'unit_id' => $unitModel?->id,
+                    'id_location' => $unitModel?->idlocation,
+                    'nama_lokasi' => $unitModel?->nama ?? 'Instalasi Gawat Darurat',
+                    'status_encounter' => 'arrived',
+                    'waktu_mulai' => Carbon::parse($this->tgl_masuk),
+                    'user_id' => auth()->id(),
+                ]);
+            }
+
+            Alert::success('Success', 'Kunjungan berhasil disimpan');
+            $url = route('pendaftaran.igd.proses', $kunjungan->kode);
+            return redirect()->to($url);
+        } catch (\Throwable $th) {
+            return flash('Gagal menyimpan kunjungan: ' . $th->getMessage(), 'danger');
+        }
     }
     public function cariNomorKartu()
     {

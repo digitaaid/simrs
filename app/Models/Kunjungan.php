@@ -108,6 +108,14 @@ class Kunjungan extends Model
     {
         return $this->hasOne(AsesmenKeperawatanIgd::class);
     }
+    public function observasiigd()
+    {
+        return $this->hasOne(ObservasiIgd::class)->latestOfMany();
+    }
+    public function observasiigds()
+    {
+        return $this->hasMany(ObservasiIgd::class)->orderBy('waktu_observasi');
+    }
     public function dischargeplanningigd()
     {
         return $this->hasOne(DischargePlanningIgd::class);

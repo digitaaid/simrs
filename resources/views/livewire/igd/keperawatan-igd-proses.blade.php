@@ -35,7 +35,15 @@
                             <span class="badge bg-secondary float-right">Belum</span>
                         @endif
                     </a>
-                    <a href="#dischargeplanning" class="nav-link">
+                    <a href="#observasiigd" class="nav-link">
+                        <i class="fas fa-clipboard-check"></i> Observasi IGD
+                        @if ($kunjungan?->observasiigd)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                      <a href="#dischargeplanning" class="nav-link">
                         <i class="fas fa-clipboard-check"></i> Discharge Planning
                         @if ($kunjungan?->dischargeplanningigd)
                             <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
@@ -114,6 +122,9 @@
         </div>
         <div id="asesmenkeperawatanigd">
             @livewire('igd.modal-asesmen-keperawatan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="observasiigd">
+            @livewire('igd.modal-observasi-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
         <div id="dischargeplanning">
             @livewire('igd.modal-discharge-planning-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
