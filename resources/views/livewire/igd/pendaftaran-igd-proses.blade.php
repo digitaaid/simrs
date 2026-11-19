@@ -11,7 +11,7 @@
         </x-adminlte-card>
     </div>
     {{-- navigasi --}}
-    <div class="col-md-3">
+    <div class="col-md-3 onepage-nav">
         <x-adminlte-card theme="primary" title="Navigasi" body-class="p-0">
             <ul class="nav nav-pills flex-column">
                 <li class="nav-item">
@@ -134,7 +134,7 @@
         </x-adminlte-card>
     </div>
     {{-- form --}}
-    <div class="col-md-9" style="overflow-y: auto; max-height: 600px; scroll-behavior: smooth;">
+    <div class="col-md-9 onepage-content">
         <div id="datapasien">
             @livewire('pendaftaran.modal-pasien-rajal', ['lazy' => true])
         </div>
@@ -166,7 +166,9 @@
             <div id="spri">
                 @livewire('ranap.modal-spri', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
             </div>
-            @include('livewire.igd.modal-berkas-igd')
+            <div id="berkasigd">
+                @livewire('igd.modal-berkas-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+            </div>
         @endif
     </div>
 </div>

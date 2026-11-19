@@ -1,7 +1,7 @@
 <div class="row">
     <x-flash-message />
     {{-- navigasi --}}
-    <div class="col-md-3">
+    <div class="col-md-3 onepage-nav">
         <x-adminlte-card theme="primary" title="Navigasi" body-class="p-0">
             <ul class="nav nav-pills flex-column">
                 <li class="nav-item">
@@ -115,7 +115,7 @@
         </x-adminlte-card>
     </div>
     {{-- form --}}
-    <div class="col-md-9" style="overflow-y: auto ;max-height: 600px ;">
+    <div class="col-md-9 onepage-content">
         <div id="identitas">
             @livewire('igd.modal-identitas-pasien', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
@@ -149,6 +149,8 @@
         <div id="resepobat">
             @livewire('igd.modal-resep-dokter-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
-        @include('livewire.igd.modal-berkas-igd')
+        <div id="berkasigd">
+            @livewire('igd.modal-berkas-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
     </div>
 </div>

@@ -13,7 +13,7 @@
     {{-- navigasi --}}
     @include('livewire.pendaftaran.modal-navigasi-rajal')
     {{-- form --}}
-    <div class="col-md-9" style="overflow-y: auto ;max-height: 600px ;">
+    <div class="col-md-9 onepage-content">
         <div id="datapasien">
             @livewire('pendaftaran.modal-pasien-rajal', ['lazy' => true])
         </div>

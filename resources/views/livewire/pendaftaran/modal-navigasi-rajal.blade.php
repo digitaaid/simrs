@@ -1,4 +1,4 @@
-<div class="col-md-3">
+<div class="col-md-3 onepage-nav">
     <x-adminlte-card theme="primary" title="Navigasi" body-class="p-0">
         <ul class="nav nav-pills flex-column">
             <li class="nav-item">

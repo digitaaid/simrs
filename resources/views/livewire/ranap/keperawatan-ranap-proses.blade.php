@@ -2,7 +2,7 @@
     <x-loading-overlay />
     <x-flash-message />
     {{-- navigasi --}}
-    <div class="col-md-3">
+    <div class="col-md-3 onepage-nav">
         <x-adminlte-card theme="primary" title="Navigasi" body-class="p-0">
             <ul class="nav nav-pills flex-column">
                 <li class="nav-item">
@@ -89,6 +89,9 @@
                             <span class="badge bg-warning float-right">Belum Pulang</span>
                         @endif
                     </a>
+                    <a href="#berkasigd" class="nav-link">
+                        <i class="fas fa-folder-open"></i> Berkas IGD
+                    </a>
                 </li>
             </ul>
             <x-slot name="footerSlot">
@@ -101,7 +104,7 @@
     </div>
 
     {{-- form --}}
-    <div class="col-md-9" style="overflow-y: auto; max-height: 600px;">
+    <div class="col-md-9 onepage-content">
         <div id="identitas">
             @livewire('igd.modal-identitas-pasien', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
@@ -140,6 +143,9 @@
         </div>
         <div id="pemulanganpasien">
             @livewire('ranap.modal-pemulangan-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="berkasigd">
+            @livewire('igd.modal-berkas-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
     </div>
 </div>

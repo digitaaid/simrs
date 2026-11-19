@@ -3,7 +3,7 @@
     {{-- navigasi --}}
     @include('livewire.igd.navigasi-pemeriksaan-igd')
     {{-- form --}}
-    <div class="col-md-9" style="overflow-y: auto ;max-height: 600px ;">
+    <div class="col-md-9 onepage-content">
         <div id="identitas">
             @livewire('igd.modal-identitas-pasien', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
@@ -40,6 +40,8 @@
         <div id="resepobat">
             @livewire('igd.modal-resep-dokter-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
-        @include('livewire.igd.modal-berkas-igd')
+        <div id="berkasigd">
+            @livewire('igd.modal-berkas-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
     </div>
 </div>

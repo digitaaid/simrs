@@ -11,7 +11,7 @@
         </x-adminlte-card>
     </div>
     {{-- navigasis --}}
-    <div class="col-md-3">
+    <div class="col-md-3 onepage-nav">
         <x-adminlte-card theme="primary" title="Navigasi" body-class="p-0">
             @include('livewire.dokter.navigasi-pemeriksaan-rajal')
             <x-slot name="footerSlot">
@@ -33,7 +33,7 @@
         </x-adminlte-card>
     </div>
     {{-- form --}}
-    <div class="col-md-9" style="overflow-y: auto ;max-height: 600px ;">
+    <div class="col-md-9 onepage-content">
         <div id="icare">
             @livewire('dokter.modal-icare', ['antrian' => $antrian, 'lazy' => true])
         </div>
