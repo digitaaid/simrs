@@ -119,6 +119,33 @@ class ModalKunjunganIgd extends Component
             return flash('Gagal menyimpan kunjungan: ' . $th->getMessage(), 'danger');
         }
     }
+    protected function formatTanggalLahir($value): ?string
+    {
+        if (empty($value)) {
+            return null;
+        }
+
+        try {
+            return Carbon::parse($value)->format('Y-m-d');
+        } catch (\Throwable $th) {
+            return null;
+        }
+    }
+
+    protected function fillFromPasien(Pasien $pasien): void
+    {
+        $this->nomorkartu = $pasien->nomorkartu;
+        $this->nik = $pasien->nik;
+        $this->norm = $pasien->norm;
+        $this->nama = $pasien->nama;
+        $this->nohp = $pasien->nohp;
+        $this->hakkelas = $pasien->hakkelas;
+        $this->tgl_lahir = $this->formatTanggalLahir($pasien->tgl_lahir);
+        $this->gender = $pasien->gender;
+        $this->jenispeserta = $pasien->jenispeserta;
+        $this->fktp = $pasien->fktp ?? $this->fktp;
+    }
+
     public function cariNomorKartu()
     {
         $request = new Request([
@@ -127,8 +154,7 @@ class ModalKunjunganIgd extends Component
         ]);
         $pasien = Pasien::where('nomorkartu', $this->nomorkartu)->first();
         if ($pasien) {
-            $this->norm = $pasien->norm;
-            $this->nohp = $pasien->nohp;
+            $this->fillFromPasien($pasien);
         }
         $api = new VclaimController();
         $res = $api->peserta_nomorkartu($request);
@@ -137,12 +163,14 @@ class ModalKunjunganIgd extends Component
             $this->nama = $peserta->nama;
             $this->nomorkartu = $peserta->noKartu;
             $this->nik = $peserta->nik ?? $pasien?->nik;
-            $this->tgl_lahir = $peserta->tglLahir;
-            $this->fktp = $peserta->provUmum->nmProvider ?? null;
-            $this->jenispeserta = $peserta->jenisPeserta->keterangan ?? null;
-            $this->hakkelas = $peserta->hakKelas->kode ?? null;
-            $this->gender = $peserta->sex;
+            $this->tgl_lahir = $this->formatTanggalLahir($peserta->tglLahir ?? null) ?? $this->tgl_lahir;
+            $this->fktp = $peserta->provUmum->nmProvider ?? $this->fktp;
+            $this->jenispeserta = $peserta->jenisPeserta->keterangan ?? $this->jenispeserta;
+            $this->hakkelas = $peserta->hakKelas->kode ?? $this->hakkelas;
+            $this->gender = $peserta->sex ?? $this->gender;
             flash($res->metadata->message, 'success');
+        } elseif ($pasien) {
+            flash('Data pasien ' . $pasien->nama . ' ditemukan dari database. (' . ($res->metadata->message ?? 'VClaim BPJS tidak terhubung') . ')', 'warning');
         } else {
             flash($res->metadata->message ?? 'Gagal terhubung ke VClaim BPJS.', 'danger');
         }
@@ -155,8 +183,7 @@ class ModalKunjunganIgd extends Component
         ]);
         $pasien = Pasien::where('nik', $this->nik)->first();
         if ($pasien) {
-            $this->norm = $pasien->norm;
-            $this->nohp = $pasien->nohp;
+            $this->fillFromPasien($pasien);
         }
         $api = new VclaimController();
         $res = $api->peserta_nik($request);
@@ -165,12 +192,14 @@ class ModalKunjunganIgd extends Component
             $this->nama = $peserta->nama;
             $this->nomorkartu = $peserta->noKartu;
             $this->nik = $peserta->nik;
-            $this->tgl_lahir = $peserta->tglLahir;
-            $this->fktp = $peserta->provUmum->nmProvider ?? null;
-            $this->jenispeserta = $peserta->jenisPeserta->keterangan ?? null;
-            $this->hakkelas = $peserta->hakKelas->kode ?? null;
-            $this->gender = $peserta->sex;
+            $this->tgl_lahir = $this->formatTanggalLahir($peserta->tglLahir ?? null) ?? $this->tgl_lahir;
+            $this->fktp = $peserta->provUmum->nmProvider ?? $this->fktp;
+            $this->jenispeserta = $peserta->jenisPeserta->keterangan ?? $this->jenispeserta;
+            $this->hakkelas = $peserta->hakKelas->kode ?? $this->hakkelas;
+            $this->gender = $peserta->sex ?? $this->gender;
             flash($res->metadata->message, 'success');
+        } elseif ($pasien) {
+            flash('Data pasien ' . $pasien->nama . ' ditemukan dari database. (' . ($res->metadata->message ?? 'VClaim BPJS tidak terhubung') . ')', 'warning');
         } else {
             flash($res->metadata->message ?? 'Gagal terhubung ke VClaim BPJS.', 'danger');
         }
@@ -179,15 +208,7 @@ class ModalKunjunganIgd extends Component
     {
         $pasien = Pasien::where('norm', $this->norm)->first();
         if ($pasien) {
-            $this->nomorkartu = $pasien->nomorkartu;
-            $this->nik = $pasien->nik;
-            $this->norm = $pasien->norm;
-            $this->nama = $pasien->nama;
-            $this->nohp = $pasien->nohp;
-            $this->hakkelas = $pasien->hakkelas;
-            $this->tgl_lahir = $pasien->tgl_lahir;
-            $this->gender = $pasien->gender;
-            $this->jenispeserta = $pasien->jenispeserta;
+            $this->fillFromPasien($pasien);
             flash('Data pasien ' . $pasien->nama . ' ditemukan.', 'success');
         } else {
             flash('Pasien dengan No RM ' . $this->norm . ' tidak ditemukan.', 'danger');
@@ -207,7 +228,7 @@ class ModalKunjunganIgd extends Component
             $this->nohp = $kunjungan->pasien?->nohp;
             $this->norm = $kunjungan->norm;
             $this->nama = $kunjungan->nama;
-            $this->tgl_lahir = $kunjungan->tgl_lahir;
+            $this->tgl_lahir = $this->formatTanggalLahir($kunjungan->tgl_lahir);
             $this->gender = $kunjungan->gender;
             $this->hakkelas = $kunjungan->kelas;
             $this->jenispeserta = $kunjungan->penjamin;

@@ -94,7 +94,7 @@
                     @endforeach
                 </x-adminlte-select>
                 <x-adminlte-input wire:model="nomorreferensi" name="nomorreferensi" fgroup-class="row"
-                    label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" label="Nomor Referensi" />
+                    label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" label="Nomor Rujukan/SPRI" />
                 <x-adminlte-input wire:model="sep" name="sep" fgroup-class="row" label-class="text-left col-4"
                     igroup-class="col-8" igroup-size="sm" label="Nomor SEP" />
             </div>
