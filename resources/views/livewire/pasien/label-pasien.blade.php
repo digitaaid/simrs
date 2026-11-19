@@ -117,9 +117,20 @@
         @endif
     </div>
     <div><b>{{ $pasien->norm ?? '-' }}</b> </div>
+    @php
+        $wilayah = array_filter([
+            $pasien->desa_id,
+            $pasien->kecamatan_id,
+            $pasien->kabupaten_id,
+            $pasien->provinsi_id,
+        ], fn ($item) => filled($item));
+    @endphp
     <div style="font-size: 10px; margin-top: 4px;">
         <b>
             {{ $pasien->alamat ?? '-' }}
+            @if (!empty($wilayah))
+                <br>{{ implode(', ', $wilayah) }}
+            @endif
         </b>
     </div>
 </body>

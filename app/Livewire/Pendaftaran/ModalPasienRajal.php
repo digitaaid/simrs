@@ -150,28 +150,73 @@ class ModalPasienRajal extends Component
         $this->dispatchWilayahUpdated(true);
     }
 
+    private function findProvinsi($value)
+    {
+        if (!$value) {
+            return null;
+        }
+
+        return Provinsi::where('name', $value)->orWhere('code', $value)->first();
+    }
+
+    private function findKabupaten($value, ?Provinsi $provinsi = null)
+    {
+        if (!$value) {
+            return null;
+        }
+
+        if ($provinsi) {
+            $scoped = Kabupaten::where('province_code', $provinsi->code)
+                ->where(function ($query) use ($value) {
+                    $query->where('name', $value)->orWhere('code', $value);
+                })
+                ->first();
+
+            if ($scoped) {
+                return $scoped;
+            }
+        }
+
+        return Kabupaten::where('name', $value)->orWhere('code', $value)->first();
+    }
+
+    private function findKecamatan($value, ?Kabupaten $kabupaten = null)
+    {
+        if (!$value) {
+            return null;
+        }
+
+        if ($kabupaten) {
+            $scoped = Kecamatan::where('city_code', $kabupaten->code)
+                ->where(function ($query) use ($value) {
+                    $query->where('name', $value)->orWhere('code', $value);
+                })
+                ->first();
+
+            if ($scoped) {
+                return $scoped;
+            }
+        }
+
+        return Kecamatan::where('name', $value)->orWhere('code', $value)->first();
+    }
+
     private function loadWilayahOptions()
     {
         $this->provinsis = Provinsi::orderBy('name')->pluck('name', 'code')->toArray();
         $this->tempatLahirList = Kabupaten::orderBy('name')->pluck('name', 'code')->toArray();
 
-        $provinsi = $this->provinsi_id
-            ? Provinsi::where('name', $this->provinsi_id)->orWhere('code', $this->provinsi_id)->first()
-            : null;
+        $provinsi = $this->findProvinsi($this->provinsi_id);
         $this->kabupatens = $provinsi
             ? Kabupaten::where('province_code', $provinsi->code)->orderBy('name')->pluck('name', 'code')->toArray()
             : [];
 
-        $kabupaten = $this->kabupaten_id
-            ? Kabupaten::where('name', $this->kabupaten_id)->orWhere('code', $this->kabupaten_id)->first()
-            : null;
+        $kabupaten = $this->findKabupaten($this->kabupaten_id, $provinsi);
         $this->kecamatans = $kabupaten
             ? Kecamatan::where('city_code', $kabupaten->code)->orderBy('name')->pluck('name', 'code')->toArray()
             : [];
 
-        $kecamatan = $this->kecamatan_id
-            ? Kecamatan::where('name', $this->kecamatan_id)->orWhere('code', $this->kecamatan_id)->first()
-            : null;
+        $kecamatan = $this->findKecamatan($this->kecamatan_id, $kabupaten);
         $this->desas = $kecamatan
             ? Kelurahan::where('district_code', $kecamatan->code)->orderBy('name')->pluck('name', 'code')->toArray()
             : [];
@@ -305,9 +350,7 @@ class ModalPasienRajal extends Component
         $this->kecamatans = [];
         $this->desas = [];
 
-        $provinsi = $value
-            ? Provinsi::where('name', $value)->orWhere('code', $value)->first()
-            : null;
+        $provinsi = $this->findProvinsi($value);
         $this->kabupatens = $provinsi
             ? Kabupaten::where('province_code', $provinsi->code)->orderBy('name')->pluck('name', 'code')->toArray()
             : [];
@@ -321,9 +364,8 @@ class ModalPasienRajal extends Component
         $this->desa_id = null;
         $this->desas = [];
 
-        $kabupaten = $value
-            ? Kabupaten::where('name', $value)->orWhere('code', $value)->first()
-            : null;
+        $provinsi = $this->findProvinsi($this->provinsi_id);
+        $kabupaten = $this->findKabupaten($value, $provinsi);
         $this->kecamatans = $kabupaten
             ? Kecamatan::where('city_code', $kabupaten->code)->orderBy('name')->pluck('name', 'code')->toArray()
             : [];
@@ -335,9 +377,9 @@ class ModalPasienRajal extends Component
     {
         $this->desa_id = null;
 
-        $kecamatan = $value
-            ? Kecamatan::where('name', $value)->orWhere('code', $value)->first()
-            : null;
+        $provinsi = $this->findProvinsi($this->provinsi_id);
+        $kabupaten = $this->findKabupaten($this->kabupaten_id, $provinsi);
+        $kecamatan = $this->findKecamatan($value, $kabupaten);
         $this->desas = $kecamatan
             ? Kelurahan::where('district_code', $kecamatan->code)->orderBy('name')->pluck('name', 'code')->toArray()
             : [];

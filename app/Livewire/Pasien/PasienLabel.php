@@ -16,7 +16,7 @@ class PasienLabel extends Component
     public function print_label(Request $request)
     {
         $pasien = Pasien::where('norm', $request->norm)->firstOrFail();
-        $pdf = Pdf::loadView('livewire.pasien.etiket-label-pasien', compact('pasien'));
+        $pdf = Pdf::loadView('livewire.pasien.label-pasien', compact('pasien'));
         return $pdf->stream('labelpasien.pdf');
     }
 

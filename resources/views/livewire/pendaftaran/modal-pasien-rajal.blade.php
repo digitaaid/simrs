@@ -338,49 +338,55 @@
 
     @script
         <script>
-            const ensureSelect2Initialized = ($el) => {
+            const initSelect2Element = ($el, placeholder) => {
                 if (!$el.length || typeof $ === 'undefined' || !$.fn.select2) return;
 
-                if (!$el.hasClass('select2-hidden-accessible')) {
-                    const $modalContent = $el.closest('.modal-content');
-                    $el.select2({
-                        theme: 'bootstrap4',
-                        width: '100%',
-                        allowClear: true,
-                        placeholder: $el.find('option:first').text(),
-                        dropdownParent: $modalContent.length ? $modalContent : $el.closest('.modal')
-                    });
+                const $modalContent = $el.closest('.modal-content');
+                $el.select2({
+                    theme: 'bootstrap4',
+                    width: '100%',
+                    allowClear: true,
+                    placeholder: placeholder || $el.find('option:first').text(),
+                    dropdownParent: $modalContent.length ? $modalContent : $el.closest('.modal')
+                });
 
-                    $el.off('change.wilayahPasien').on('change.wilayahPasien', function() {
-                        const field = $(this).data('field');
-                        const val = $(this).val();
-                        $wire.set(field, val);
-                    });
+                $el.off('change.wilayahPasien').on('change.wilayahPasien', function() {
+                    const field = $(this).data('field');
+                    const val = $(this).val();
+                    $wire.set(field, val || null);
+                });
 
-                    $el.off('select2:open.wilayahPasien').on('select2:open.wilayahPasien', function() {
-                        setTimeout(() => {
-                            const searchField = document.querySelector(
-                                '.select2-container--open .select2-search__field');
-                            if (searchField) {
-                                searchField.focus();
-                            }
-                        }, 10);
-                    });
-                }
+                $el.off('select2:open.wilayahPasien').on('select2:open.wilayahPasien', function() {
+                    setTimeout(() => {
+                        const searchField = document.querySelector(
+                            '.select2-container--open .select2-search__field');
+                        if (searchField) {
+                            searchField.focus();
+                        }
+                    }, 10);
+                });
             };
 
             const updateSelect2Options = ($el, optionsMap, selectedValue, placeholder, disableIfEmpty = false) => {
-                if (!$el.length) return;
+                if (!$el.length || typeof $ === 'undefined' || !$.fn.select2) return;
 
-                ensureSelect2Initialized($el);
+                if ($el.hasClass('select2-hidden-accessible')) {
+                    $el.select2('destroy');
+                }
 
                 const entries = Object.entries(optionsMap || {});
+                const normalizedSelected = selectedValue ? String(selectedValue).trim().toLowerCase() : '';
+
                 $el.empty();
                 $el.append(new Option(placeholder, '', false, false));
 
                 let matched = false;
                 entries.forEach(([code, name]) => {
-                    const isSelected = Boolean(selectedValue && (selectedValue == name || selectedValue == code));
+                    const isSelected = Boolean(
+                        normalizedSelected &&
+                        (normalizedSelected === String(name).trim().toLowerCase() ||
+                         normalizedSelected === String(code).trim().toLowerCase())
+                    );
                     if (isSelected) matched = true;
                     $el.append(new Option(name, name, isSelected, isSelected));
                 });
@@ -389,8 +395,15 @@
                     $el.append(new Option(selectedValue, selectedValue, true, true));
                 }
 
-                $el.prop('disabled', disableIfEmpty ? entries.length === 0 : false);
-                $el.trigger('change.select2');
+                const shouldDisable = disableIfEmpty ? entries.length === 0 : false;
+                $el.prop('disabled', shouldDisable);
+                if (shouldDisable) {
+                    $el.attr('disabled', 'disabled');
+                } else {
+                    $el.removeAttr('disabled');
+                }
+
+                initSelect2Element($el, placeholder);
             };
 
             $wire.on('wilayah-updated', ({ wilayah }) => {
