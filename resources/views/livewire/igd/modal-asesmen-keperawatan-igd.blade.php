@@ -1,6 +1,149 @@
 <div>
     <x-adminlte-card theme="info" title="Asesmen Awal Keperawatan Pasien Gawat Darurat (Asesmen Keperawatan IGD)"
         icon="fas fa-user-nurse">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                @if ($asesmen)
+                    <span class="badge badge-success"><i class="fas fa-check"></i> Sudah Diisi</span>
+                @else
+                    <span class="badge badge-secondary">Belum Diisi</span>
+                @endif
+            </div>
+            <div>
+                <button type="button" wire:click="bukaModal" class="btn btn-sm btn-info">
+                    <i class="fas {{ $asesmen ? 'fa-edit' : 'fa-plus' }}"></i>
+                    {{ $asesmen ? 'Edit Asesmen Keperawatan' : 'Isi Asesmen Keperawatan' }}
+                </button>
+                @if ($kunjungan?->kode)
+                    <a href="{{ route('print.asesmen.keperawatan.igd', $kunjungan->kode) }}" target="_blank"
+                        class="btn btn-primary btn-sm ml-1">
+                        <i class="fas fa-print"></i> Print PDF
+                    </a>
+                @endif
+            </div>
+        </div>
+
+        @php
+            $kepHdr = $asesmen?->header_kedatangan ?? [];
+            $kepRiw = $asesmen?->riwayat_penyakit ?? [];
+            $kepFis = $asesmen?->pengkajian_fisik ?? [];
+            $kepGizi = $asesmen?->skrining_gizi ?? [];
+            $kepBatuk = $asesmen?->skrining_batuk ?? [];
+            $kepNyeri = $asesmen?->asesmen_nyeri ?? [];
+            $kepJatuh = $asesmen?->risiko_jatuh ?? [];
+            $kepMasalah = $asesmen?->masalah_keperawatan ?? [];
+            $kepObat = $asesmen?->tindakan_kolaborasi_obat ?? [];
+            $kepPulang = $asesmen?->kondisi_pulang ?? [];
+            $fmtVal = fn ($v) => is_array($v)
+                ? (empty($v) ? '-' : implode(', ', array_map(fn ($x) => is_scalar($x) ? (string) $x : '', array_filter($v))))
+                : (($v !== null && $v !== '') ? (string) $v : '-');
+        @endphp
+
+        {{-- Tampilan Text Table Sesuai Cetakan Asesmen Keperawatan IGD --}}
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm text-sm mb-0">
+                <tr>
+                    <th colspan="4" class="text-center bg-light">ASESMEN AWAL KEPERAWATAN PASIEN GAWAT DARURAT</th>
+                </tr>
+                <tr>
+                    <td style="width: 22%;"><strong>Tgl Masuk / Jam Asesmen</strong></td>
+                    <td style="width: 28%;">
+                        {{ $asesmen?->tgl_masuk ? $asesmen->tgl_masuk->format('d-m-Y') : '-' }} /
+                        {{ $asesmen?->jam_asesmen ? $asesmen->jam_asesmen->format('H:i') . ' WIB' : '-' }}
+                    </td>
+                    <td style="width: 20%;"><strong>Perawat IGD</strong></td>
+                    <td style="width: 30%;">{{ $asesmen?->perawat_igd ?: '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Informasi Kedatangan</strong></td>
+                    <td colspan="3">
+                        Informasi Dari: {{ $fmtVal($kepHdr['informasi_dari'] ?? null) }} |
+                        Transportasi: {{ $fmtVal($kepHdr['transportasi'] ?? null) }} |
+                        Cara Masuk: {{ $fmtVal($kepHdr['cara_masuk'] ?? null) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Riwayat Penyakit &amp; Alergi</strong></td>
+                    <td colspan="3">
+                        Keluhan: {{ $fmtVal($kepRiw['keluhan_utama'] ?? null) }} |
+                        Penyakit Dahulu: {{ $fmtVal($kepRiw['penyakit_dahulu'] ?? null) }} |
+                        Alergi: {{ $fmtVal($kepRiw['alergi'] ?? null) }} {{ !empty($kepRiw['alergi_ket']) ? '(' . $fmtVal($kepRiw['alergi_ket']) . ')' : '' }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Pengkajian Fisik / TTV</strong></td>
+                    <td colspan="3">
+                        TD: {{ $fmtVal($kepFis['td'] ?? null) }} |
+                        Nadi: {{ $fmtVal($kepFis['nadi'] ?? null) }} |
+                        RR: {{ $fmtVal($kepFis['rr'] ?? null) }} |
+                        Suhu: {{ $fmtVal($kepFis['suhu'] ?? null) }} |
+                        SpO2: {{ $fmtVal($kepFis['spo2'] ?? null) }} |
+                        GCS: E{{ $fmtVal($kepFis['gcs_e'] ?? null) }} V{{ $fmtVal($kepFis['gcs_v'] ?? null) }} M{{ $fmtVal($kepFis['gcs_m'] ?? null) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Skrining Gizi &amp; Batuk</strong></td>
+                    <td colspan="3">
+                        BB/TB/IMT: {{ $fmtVal($kepGizi['bb'] ?? null) }} kg / {{ $fmtVal($kepGizi['tb'] ?? null) }} cm / {{ $fmtVal($kepGizi['imt'] ?? null) }} |
+                        Skor Gizi: {{ $fmtVal($kepGizi['skor_total'] ?? null) }} |
+                        Demam/Batuk: {{ $fmtVal($kepBatuk['demam'] ?? null) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Nyeri &amp; Risiko Jatuh</strong></td>
+                    <td colspan="3">
+                        Nyeri: {{ $fmtVal($kepNyeri['nyeri'] ?? null) }} (Skala: {{ $fmtVal($kepNyeri['skala'] ?? null) }}) |
+                        Risiko Jatuh: {{ $fmtVal($kepJatuh['kategori'] ?? null) }} (Skor: {{ $fmtVal($kepJatuh['skor'] ?? null) }}) |
+                        Risiko Dekubitus: {{ $asesmen?->risiko_decubitus === null ? '-' : ($asesmen->risiko_decubitus ? 'Ya' : 'Tidak') }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Masalah Keperawatan</strong></td>
+                    <td colspan="3">{{ $fmtVal($kepMasalah) }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Kolaborasi Pemberian Obat</strong></td>
+                    <td colspan="3">
+                        @if (!empty($kepObat))
+                            {{ count($kepObat) }} item obat diberikan
+                        @else
+                            -
+                        @endif
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Kondisi Pulang / Tindak Lanjut</strong></td>
+                    <td colspan="3">
+                        Tindakan Lanjutan: {{ $fmtVal($kepPulang['tindakan_lanjutan'] ?? null) }} |
+                        Transportasi Pulang: {{ $fmtVal($kepPulang['transportasi_pulang'] ?? null) }} |
+                        Dirujuk: {{ $fmtVal($kepPulang['dirujuk_rs'] ?? null) }}
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <x-slot name="footerSlot">
+            <button type="button" wire:click="bukaModal" class="btn btn-sm btn-info">
+                <i class="fas {{ $asesmen ? 'fa-edit' : 'fa-plus' }}"></i>
+                {{ $asesmen ? 'Edit Asesmen Keperawatan' : 'Isi Asesmen Keperawatan' }}
+            </button>
+            @if ($kunjungan?->kode)
+                <a href="{{ route('print.asesmen.keperawatan.igd', $kunjungan->kode) }}" target="_blank"
+                    class="btn btn-primary btn-sm ml-1">
+                    <i class="fas fa-print"></i> Print Asesmen Keperawatan (PDF)
+                </a>
+            @endif
+            @if (flash()->message)
+                <span class="ml-2 text-{{ flash()->class }}" wire:loading.remove>
+                    {{ flash()->message }}
+                </span>
+            @endif
+        </x-slot>
+    </x-adminlte-card>
+
+    @if ($showModal)
+        <x-modal size="xl" title="Form Asesmen Awal Keperawatan Pasien Gawat Darurat" icon="fas fa-user-nurse"
+            theme="info" closeAction="tutupModal">
 
         {{-- Waktu Asesmen & Perawat --}}
         <div class="row">
@@ -1650,25 +1793,14 @@
             </div>
         </div>
 
-        <x-slot name="footerSlot">
-            <x-adminlte-button theme="success" icon="fas fa-save" class="btn-sm" label="Simpan Asesmen Keperawatan IGD"
-                wire:click="simpanAsesmenKeperawatan"
-                wire:confirm="Apakah anda yakin akan menyimpan data Asesmen Keperawatan IGD?" />
-            @if ($kunjungan?->kode)
-                <a href="{{ route('print.asesmen.keperawatan.igd', $kunjungan->kode) }}" target="_blank"
-                    class="btn btn-primary btn-sm ml-1">
-                    <i class="fas fa-print"></i> Print Asesmen Keperawatan (PDF)
-                </a>
-            @endif
-            <div wire:loading class="ml-2">
-                <div class="spinner-border spinner-border-sm text-primary"></div>
-                Menyimpan ...
-            </div>
-            @if (flash()->message)
-                <span class="ml-2 text-{{ flash()->class }}" wire:loading.remove>
-                    {{ flash()->message }}
-                </span>
-            @endif
-        </x-slot>
-    </x-adminlte-card>
+            <x-slot name="footerSlot">
+                <button type="button" wire:click="tutupModal" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="button" wire:click="simpanAsesmenKeperawatan" class="btn btn-sm btn-success">
+                    <i class="fas fa-save"></i> Simpan Asesmen Keperawatan IGD
+                </button>
+            </x-slot>
+        </x-modal>
+    @endif
 </div>

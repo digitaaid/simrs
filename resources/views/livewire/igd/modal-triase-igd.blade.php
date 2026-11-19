@@ -1,5 +1,132 @@
 <div>
     <x-adminlte-card theme="primary" title="ATS (Australian Triage Scale) - RM2-IGD" icon="fas fa-ambulance">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                @if ($triase)
+                    <span class="badge badge-success"><i class="fas fa-check"></i> Sudah Diisi</span>
+                    @if ($triase->level_triase && isset($this->levelMeta[$triase->level_triase]))
+                        @php $lm = $this->levelMeta[$triase->level_triase]; @endphp
+                        <span class="badge ml-1" style="background: {{ $lm['hex'] }}; color: {{ $lm['text'] }}; border: 1px solid #000;">
+                            {{ $lm['label'] }} ({{ $lm['title'] }} - {{ $lm['time'] }})
+                        </span>
+                    @endif
+                @else
+                    <span class="badge badge-secondary">Belum Diisi</span>
+                @endif
+            </div>
+            <div>
+                <button type="button" wire:click="bukaModal" class="btn btn-sm btn-primary">
+                    <i class="fas {{ $triase ? 'fa-edit' : 'fa-plus' }}"></i>
+                    {{ $triase ? 'Edit Triase IGD' : 'Isi Triase IGD' }}
+                </button>
+                @if ($kunjungan?->kode)
+                    <a href="{{ route('print.triase.igd', $kunjungan->kode) }}" target="_blank"
+                        class="btn btn-outline-primary btn-sm ml-1">
+                        <i class="fas fa-print"></i> Print PDF
+                    </a>
+                @endif
+            </div>
+        </div>
+
+        @php
+            $triaseTd = ($triase?->sistole || $triase?->diastole)
+                ? trim(($triase->sistole ?? '-') . ' / ' . ($triase->diastole ?? '-'))
+                : ($triase?->tekanan_darah ?? '-');
+            $triaseAtsSelected = array_keys(array_filter($triase?->ats_items ?? []));
+        @endphp
+
+        {{-- Tampilan Text Table Sesuai Cetakan RM2-IGD --}}
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm text-sm mb-0">
+                <tr>
+                    <th colspan="4" class="text-center bg-light">ATS (AUSTRALIAN TRIAGE SCALE)</th>
+                </tr>
+                <tr>
+                    <td style="width: 20%;"><strong>Keluhan Utama</strong></td>
+                    <td colspan="3">{{ $triase?->keluhan_utama ?: '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Transportasi Datang</strong></td>
+                    <td style="width: 30%;">{{ $transportasi ?: '-' }}</td>
+                    <td style="width: 20%;"><strong>Pengantar Rujukan</strong></td>
+                    <td style="width: 30%;">{{ $rujukan_igd ?: '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Kondisi Pasien Tiba</strong></td>
+                    <td>{{ $kondisi_datang ?: '-' }}</td>
+                    <td><strong>Waktu Asesmen</strong></td>
+                    <td>{{ $triase?->waktu_asesmen ? $triase->waktu_asesmen->format('d-m-Y H:i') : '-' }}</td>
+                </tr>
+                <tr>
+                    <th colspan="4" class="bg-light">Tanda-Tanda Vital (TTV)</th>
+                </tr>
+                <tr>
+                    <td><strong>TD / Nadi / RR</strong></td>
+                    <td>TD: {{ $triaseTd }} mmHg | N: {{ $triase?->nadi ?: '-' }} x/mnt | RR: {{ $triase?->pernafasan ?: '-' }} x/mnt</td>
+                    <td><strong>Suhu / SpO2</strong></td>
+                    <td>Suhu: {{ $triase?->suhu ?: '-' }} °C | SpO2: {{ $triase?->spo2 ?: '-' }} %</td>
+                </tr>
+                <tr>
+                    <td><strong>GCS (E / V / M)</strong></td>
+                    <td>E: {{ $triase?->gcs_e ?: '-' }} / V: {{ $triase?->gcs_v ?: '-' }} / M: {{ $triase?->gcs_m ?: '-' }}</td>
+                    <td><strong>Pupil / Refleks / Akral</strong></td>
+                    <td>Pupil: {{ $triase?->pupil_kanan ?: '-' }} / {{ $triase?->pupil_kiri ?: '-' }} | RC: {{ $triase?->refleks_cahaya ?: '-' }} | Akral: {{ $triase?->akral ?: '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>TB / BB</strong></td>
+                    <td>{{ $triase?->tinggi_badan ?: '-' }} cm / {{ $triase?->berat_badan ?: '-' }} kg</td>
+                    <td><strong>Gol. Darah / Rhesus</strong></td>
+                    <td>{{ $triase?->golongan_darah ?: '-' }} / {{ $triase?->rhesus ?: '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Riwayat Alergi</strong></td>
+                    <td colspan="3">
+                        Obat: {{ $triase?->alergi_obat ?: '-' }} |
+                        Makanan: {{ $triase?->alergi_makanan ?: '-' }} |
+                        Lainnya: {{ $triase?->alergi_lainnya ?: '-' }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Item ATS Terpilih</strong></td>
+                    <td colspan="3">
+                        @if (!empty($triaseAtsSelected))
+                            {{ count($triaseAtsSelected) }} kriteria ATS dipilih
+                        @else
+                            -
+                        @endif
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Dokter IGD</strong></td>
+                    <td>{{ $triase?->dokter_igd ?: '-' }}</td>
+                    <td><strong>Perawat IGD</strong></td>
+                    <td>{{ $triase?->perawat_igd ?: '-' }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <x-slot name="footerSlot">
+            <button type="button" wire:click="bukaModal" class="btn btn-sm btn-primary">
+                <i class="fas {{ $triase ? 'fa-edit' : 'fa-plus' }}"></i>
+                {{ $triase ? 'Edit Triase IGD' : 'Isi Triase IGD' }}
+            </button>
+            @if ($kunjungan?->kode)
+                <a href="{{ route('print.triase.igd', $kunjungan->kode) }}" target="_blank"
+                    class="btn btn-outline-primary btn-sm ml-1">
+                    <i class="fas fa-print"></i> Print Triase (PDF)
+                </a>
+            @endif
+            @if (flash()->message)
+                <span class="ml-2 text-{{ flash()->class }}" wire:loading.remove>
+                    {{ flash()->message }}
+                </span>
+            @endif
+        </x-slot>
+    </x-adminlte-card>
+
+    @if ($showModal)
+        <x-modal size="xl" title="Form ATS (Australian Triage Scale) - RM2-IGD" icon="fas fa-ambulance"
+            theme="primary" closeAction="tutupModal">
         <div class="row mb-2">
             <div class="col-md-4">
                 <x-adminlte-select wire:model="transportasi" igroup-size="sm" name="transportasi"
@@ -257,24 +384,14 @@
             </div>
         </div>
 
-        <x-slot name="footerSlot">
-            <x-adminlte-button theme="success" icon="fas fa-save" class="btn-sm" label="Simpan Triase"
-                wire:click="simpanTriase" wire:confirm="Apakah anda yakin akan simpan data triase?" />
-            @if ($kunjungan?->kode)
-                <a href="{{ route('print.triase.igd', $kunjungan->kode) }}" target="_blank"
-                    class="btn btn-primary btn-sm ml-1">
-                    <i class="fas fa-print"></i> Print Triase (PDF)
-                </a>
-            @endif
-            <div wire:loading class="ml-2">
-                <div class="spinner-border spinner-border-sm text-primary"></div>
-                Menyimpan ...
-            </div>
-            @if (flash()->message)
-                <span class="ml-2 text-{{ flash()->class }}" wire:loading.remove>
-                    {{ flash()->message }}
-                </span>
-            @endif
-        </x-slot>
-    </x-adminlte-card>
+            <x-slot name="footerSlot">
+                <button type="button" wire:click="tutupModal" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="button" wire:click="simpanTriase" class="btn btn-sm btn-success">
+                    <i class="fas fa-save"></i> Simpan Triase
+                </button>
+            </x-slot>
+        </x-modal>
+    @endif
 </div>

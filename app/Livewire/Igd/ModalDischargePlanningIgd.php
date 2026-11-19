@@ -15,6 +15,7 @@ class ModalDischargePlanningIgd extends Component
     public $kunjungan;
     public $discharge;
     public $dokters = [];
+    public $showModal = false;
 
     public $tgl_masuk, $tgl_keluar;
     public $diagnosa_masuk, $diagnosa_keluar;
@@ -102,6 +103,16 @@ class ModalDischargePlanningIgd extends Component
         return DischargePlanningIgd::keadaanPulangOptions();
     }
 
+    public function bukaModal()
+    {
+        $this->showModal = true;
+    }
+
+    public function tutupModal()
+    {
+        $this->showModal = false;
+    }
+
     public function simpanDischargePlanning()
     {
         if (!Schema::hasTable('discharge_planning_igds')) {
@@ -140,6 +151,7 @@ class ModalDischargePlanningIgd extends Component
             ]
         );
 
+        $this->showModal = false;
         $this->dispatch('refreshPage');
         return flash('Data Lembar Discharge Planning (RM7-IGD) berhasil disimpan.', 'success');
     }

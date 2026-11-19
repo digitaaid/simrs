@@ -18,6 +18,7 @@ class ModalAsesmenIgd extends Component
     public $kunjungan;
     public $asesmen;
     public $dokters = [];
+    public $showModal = false;
 
     // Halaman 1: Header, Waktu & Jenis Kasus
     public $tgl_masuk;
@@ -263,6 +264,16 @@ class ModalAsesmenIgd extends Component
             || in_array('Membahayakan diri sendiri / orang lain', $this->gangguan_perilaku ?? [], true);
     }
 
+    public function bukaModal()
+    {
+        $this->showModal = true;
+    }
+
+    public function tutupModal()
+    {
+        $this->showModal = false;
+    }
+
     public function simpanAsesmen()
     {
         $this->validate([
@@ -384,6 +395,7 @@ class ModalAsesmenIgd extends Component
             }
         }
 
+        $this->showModal = false;
         $this->dispatch('refreshPage');
         return flash('Data Asesmen Awal Medis IGD (RM3-IGD) berhasil disimpan.', 'success');
     }

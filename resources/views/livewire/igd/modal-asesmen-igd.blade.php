@@ -1,5 +1,160 @@
 <div>
     <x-adminlte-card theme="primary" title="Asesmen Awal Medis Pasien Gawat Darurat (RM3-IGD)" icon="fas fa-user-md">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                @if ($asesmen && ($asesmen->jam_asesmen || $asesmen->keluhan_utama))
+                    <span class="badge badge-success"><i class="fas fa-check"></i> Sudah Diisi</span>
+                @else
+                    <span class="badge badge-secondary">Belum Diisi</span>
+                @endif
+            </div>
+            <div>
+                <button type="button" wire:click="bukaModal" class="btn btn-sm btn-primary">
+                    <i class="fas {{ $asesmen ? 'fa-edit' : 'fa-plus' }}"></i>
+                    {{ $asesmen ? 'Edit Asesmen Awal Medis' : 'Isi Asesmen Awal Medis' }}
+                </button>
+                @if ($kunjungan?->kode)
+                    <a href="{{ route('print.asesmen.igd', $kunjungan->kode) }}" target="_blank"
+                        class="btn btn-outline-primary btn-sm ml-1">
+                        <i class="fas fa-print"></i> Print PDF
+                    </a>
+                @endif
+            </div>
+        </div>
+
+        @php
+            $asTd = ($asesmen?->sistole || $asesmen?->diastole)
+                ? trim(($asesmen->sistole ?? '-') . ' / ' . ($asesmen->diastole ?? '-'))
+                : ($asesmen?->tekanan_darah ?? '-');
+            $asKasus = implode(', ', $asesmen?->jenis_kasus ?? []);
+            if ($asesmen?->jenis_kasus_lainnya) {
+                $asKasus = trim($asKasus . ($asKasus ? ', ' : '') . $asesmen->jenis_kasus_lainnya);
+            }
+            $asTindakLanjut = implode(', ', $asesmen?->tindak_lanjut ?? []);
+        @endphp
+
+        {{-- Tampilan Text Table Sesuai Cetakan RM3-IGD --}}
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm text-sm mb-0">
+                <tr>
+                    <th colspan="4" class="text-center bg-light">ASESMEN AWAL MEDIS PASIEN GAWAT DARURAT</th>
+                </tr>
+                <tr>
+                    <td style="width: 22%;"><strong>Tgl Masuk / Jam Asesmen</strong></td>
+                    <td style="width: 28%;">
+                        {{ $asesmen?->tgl_masuk ? $asesmen->tgl_masuk->format('d-m-Y') : '-' }} /
+                        {{ $asesmen?->jam_asesmen ? $asesmen->jam_asesmen->format('H:i') . ' WIB' : '-' }}
+                    </td>
+                    <td style="width: 20%;"><strong>Dokter Jaga</strong></td>
+                    <td style="width: 30%;">{{ $asesmen?->dokter_jaga ?: '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Jenis Kasus</strong></td>
+                    <td colspan="3">{{ $asKasus ?: '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Keluhan Utama</strong></td>
+                    <td colspan="3">{!! $asesmen?->keluhan_utama ? nl2br(e($asesmen->keluhan_utama)) : '-' !!}</td>
+                </tr>
+                <tr>
+                    <td><strong>Keluhan Penyerta</strong></td>
+                    <td colspan="3">{!! $asesmen?->keluhan_penyerta ? nl2br(e($asesmen->keluhan_penyerta)) : '-' !!}</td>
+                </tr>
+                <tr>
+                    <td><strong>Riwayat Penyakit Sekarang</strong></td>
+                    <td colspan="3">{!! $asesmen?->riwayat_penyakit_sekarang ? nl2br(e($asesmen->riwayat_penyakit_sekarang)) : '-' !!}</td>
+                </tr>
+                <tr>
+                    <td><strong>RPD / RPK</strong></td>
+                    <td colspan="3">
+                        RPD: {{ $asesmen?->riwayat_penyakit_terdahulu ?: '-' }} |
+                        RPK: {{ $asesmen?->riwayat_penyakit_keluarga ?: '-' }}
+                    </td>
+                </tr>
+                <tr>
+                    <th colspan="4" class="bg-light">Tanda-Tanda Vital &amp; Status Alergi</th>
+                </tr>
+                <tr>
+                    <td><strong>TD / Nadi / RR</strong></td>
+                    <td>TD: {{ $asTd }} mmHg | N: {{ $asesmen?->nadi ?: '-' }} | RR: {{ $asesmen?->pernafasan ?: '-' }}</td>
+                    <td><strong>Suhu / SpO2 / GCS</strong></td>
+                    <td>S: {{ $asesmen?->suhu ?: '-' }} °C | SpO2: {{ $asesmen?->spo2 ?: '-' }}% | GCS: E{{ $asesmen?->gcs_e ?: '-' }} V{{ $asesmen?->gcs_v ?: '-' }} M{{ $asesmen?->gcs_m ?: '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>BB / TB / Akral</strong></td>
+                    <td>{{ $asesmen?->berat_badan ?: '-' }} kg / {{ $asesmen?->tinggi_badan ?: '-' }} cm | Akral: {{ $asesmen?->akral ?: '-' }}</td>
+                    <td><strong>Status Alergi</strong></td>
+                    <td>{{ $asesmen?->status_alergi ?: '-' }} {{ $asesmen?->alergi_keterangan ? '(' . $asesmen->alergi_keterangan . ')' : '' }}</td>
+                </tr>
+                <tr>
+                    <th colspan="4" class="bg-light">Pemeriksaan Fisik, Penunjang &amp; Diagnosis</th>
+                </tr>
+                <tr>
+                    <td><strong>Subjektif / Objektif</strong></td>
+                    <td colspan="3">
+                        <strong>S:</strong> {{ $asesmen?->subjektif ?: '-' }}<br>
+                        <strong>O:</strong> {{ $asesmen?->objektif ?: '-' }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Catatan Pemeriksaan Fisik</strong></td>
+                    <td colspan="3">{!! $asesmen?->pemeriksaan_fisik_catatan ? nl2br(e($asesmen->pemeriksaan_fisik_catatan)) : '-' !!}</td>
+                </tr>
+                <tr>
+                    <td><strong>Penunjang</strong></td>
+                    <td colspan="3">
+                        EKG: {{ $asesmen?->penunjang_ekg ?: '-' }} |
+                        Radiologi: {{ $asesmen?->penunjang_radiologi ?: '-' }} |
+                        Lab: {{ $asesmen?->penunjang_laboratorium ?: '-' }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Diagnosa Kerja / Banding</strong></td>
+                    <td colspan="3">
+                        <strong>Kerja:</strong> {{ $asesmen?->diagnosa_kerja ?: '-' }}<br>
+                        <strong>Banding:</strong> {{ $asesmen?->diagnosa_banding ?: '-' }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Rencana Asuhan &amp; Instruksi</strong></td>
+                    <td colspan="3">
+                        <strong>Rencana:</strong> {{ $asesmen?->rencana_asuhan ?: '-' }}<br>
+                        <strong>Instruksi:</strong> {{ $asesmen?->instruksi ?: '-' }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Tindak Lanjut &amp; Terapi Pulang</strong></td>
+                    <td colspan="3">
+                        <strong>Tindak Lanjut:</strong> {{ $asTindakLanjut ?: '-' }}
+                        @if ($asesmen?->rujuk_ke) (Rujuk ke: {{ $asesmen->rujuk_ke }}) @endif<br>
+                        <strong>Terapi Pulang:</strong> {{ $asesmen?->terapi_pulang ?: '-' }}
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <x-slot name="footerSlot">
+            <button type="button" wire:click="bukaModal" class="btn btn-sm btn-primary">
+                <i class="fas {{ $asesmen ? 'fa-edit' : 'fa-plus' }}"></i>
+                {{ $asesmen ? 'Edit Asesmen Awal Medis' : 'Isi Asesmen Awal Medis' }}
+            </button>
+            @if ($kunjungan?->kode)
+                <a href="{{ route('print.asesmen.igd', $kunjungan->kode) }}" target="_blank"
+                    class="btn btn-outline-primary btn-sm ml-1">
+                    <i class="fas fa-print"></i> Print RM3-IGD (PDF)
+                </a>
+            @endif
+            @if (flash()->message)
+                <span class="ml-2 text-{{ flash()->class }}" wire:loading.remove>
+                    {{ flash()->message }}
+                </span>
+            @endif
+        </x-slot>
+    </x-adminlte-card>
+
+    @if ($showModal)
+        <x-modal size="xl" title="Form Asesmen Awal Medis Pasien Gawat Darurat (RM3-IGD)" icon="fas fa-user-md"
+            theme="primary" closeAction="tutupModal">
         {{-- Identitas Pasien Ringkas --}}
         <div class="alert alert-light border py-2 mb-3 text-sm">
             <div class="row">
@@ -618,24 +773,14 @@
             </div>
         </div>
 
-        <x-slot name="footerSlot">
-            <x-adminlte-button theme="success" icon="fas fa-save" class="btn-sm" label="Simpan Asesmen Awal Medis"
-                wire:click="simpanAsesmen" wire:confirm="Apakah anda yakin akan menyimpan data Asesmen Awal Medis IGD?" />
-            @if ($kunjungan?->kode)
-                <a href="{{ route('print.asesmen.igd', $kunjungan->kode) }}" target="_blank"
-                    class="btn btn-primary btn-sm ml-1">
-                    <i class="fas fa-print"></i> Print RM3-IGD (PDF)
-                </a>
-            @endif
-            <div wire:loading class="ml-2">
-                <div class="spinner-border spinner-border-sm text-primary"></div>
-                Menyimpan ...
-            </div>
-            @if (flash()->message)
-                <span class="ml-2 text-{{ flash()->class }}" wire:loading.remove>
-                    {{ flash()->message }}
-                </span>
-            @endif
-        </x-slot>
-    </x-adminlte-card>
+            <x-slot name="footerSlot">
+                <button type="button" wire:click="tutupModal" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="button" wire:click="simpanAsesmen" class="btn btn-sm btn-success">
+                    <i class="fas fa-save"></i> Simpan Asesmen Awal Medis
+                </button>
+            </x-slot>
+        </x-modal>
+    @endif
 </div>

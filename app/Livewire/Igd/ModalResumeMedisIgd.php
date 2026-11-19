@@ -17,6 +17,7 @@ class ModalResumeMedisIgd extends Component
     public $kunjungan;
     public $resume;
     public $dokters = [];
+    public $showModal = false;
 
     public $tgl_pemeriksaan;
     public $anamnesa;
@@ -314,6 +315,16 @@ class ModalResumeMedisIgd extends Component
         $this->resetValidation();
     }
 
+    public function bukaModal()
+    {
+        $this->showModal = true;
+    }
+
+    public function tutupModal()
+    {
+        $this->showModal = false;
+    }
+
     public function simpanResumeMedis()
     {
         if (!Schema::hasTable('resume_medis_igds')) {
@@ -349,6 +360,7 @@ class ModalResumeMedisIgd extends Component
             ]
         );
 
+        $this->showModal = false;
         $this->dispatch('refreshPage');
         return flash('Data Resume Medis IGD (RM8-IGD) berhasil disimpan.', 'success');
     }

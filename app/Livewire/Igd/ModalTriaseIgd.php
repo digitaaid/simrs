@@ -16,6 +16,7 @@ class ModalTriaseIgd extends Component
 {
     public $kunjungan;
     public $triase;
+    public $showModal = false;
 
     public $keluhan_utama;
     public $level_triase;
@@ -121,6 +122,16 @@ class ModalTriaseIgd extends Component
         return TriaseIgd::atsMatrix();
     }
 
+    public function bukaModal()
+    {
+        $this->showModal = true;
+    }
+
+    public function tutupModal()
+    {
+        $this->showModal = false;
+    }
+
     public function simpanTriase()
     {
         $this->validate([
@@ -215,6 +226,7 @@ class ModalTriaseIgd extends Component
             }
         }
 
+        $this->showModal = false;
         $this->dispatch('refreshPage');
         return flash('Data triase IGD berhasil disimpan.', 'success');
     }

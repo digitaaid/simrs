@@ -30,6 +30,7 @@ class PemeriksaanIgdProses extends Component
     }
     public function render()
     {
-        return view('livewire.igd.pemeriksaan-igd-proses');
+        return view('livewire.igd.pemeriksaan-igd-proses')
+        ->title('Pemeriksaan IGD');
     }
 }

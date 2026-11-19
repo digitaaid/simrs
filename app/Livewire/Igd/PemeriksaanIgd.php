@@ -22,19 +22,19 @@ class PemeriksaanIgd extends Component
         if ($this->tanggal) {
             $query->where(function ($q) {
                 $q->whereDate('tgl_masuk', '<=', $this->tanggal)
-                  ->whereDate('tgl_pulang', '>=', $this->tanggal);
+                    ->whereDate('tgl_pulang', '>=', $this->tanggal);
             });
         }
         if ($this->search) {
             $query->where(function ($q) use ($search) {
                 $q->where('nama', 'like', $search)
-                  ->orWhere('norm', 'like', $search);
+                    ->orWhere('norm', 'like', $search);
             });
         } else {
             $query->orWhere('status', 1)->where('jeniskunjungan', 5);
         }
         $this->kunjungans = $query->get();
-        return view('livewire.igd.pemeriksaan-igd');
+        return view('livewire.igd.pemeriksaan-igd')
+            ->title('Pemeriksaan IGD');
     }
 }
-

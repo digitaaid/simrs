@@ -13,6 +13,7 @@ class ModalAsesmenKeperawatanIgd extends Component
 {
     public $kunjungan;
     public $asesmen;
+    public $showModal = false;
 
     public $tgl_masuk;
     public $jam_asesmen;
@@ -265,6 +266,16 @@ class ModalAsesmenKeperawatanIgd extends Component
         return AsesmenKeperawatanIgd::flaccOptions();
     }
 
+    public function bukaModal()
+    {
+        $this->showModal = true;
+    }
+
+    public function tutupModal()
+    {
+        $this->showModal = false;
+    }
+
     public function simpanAsesmenKeperawatan()
     {
         if (!Schema::hasTable('asesmen_keperawatan_igds')) {
@@ -306,6 +317,7 @@ class ModalAsesmenKeperawatanIgd extends Component
             ]
         );
 
+        $this->showModal = false;
         $this->dispatch('refreshPage');
         return flash('Data Asesmen Keperawatan IGD berhasil disimpan.', 'success');
     }
