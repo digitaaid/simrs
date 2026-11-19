@@ -80,6 +80,9 @@
                 @livewire('pendaftaran.modal-suratkontrol', ['antrian' => $antrian, 'lazy' => true])
             </div>
         @endif
+        <div id="spri">
+            @livewire('ranap.modal-spri', ['kunjungan' => $kunjungan, 'antrian' => $antrian, 'asal' => 'POLIKLINIK', 'lazy' => true])
+        </div>
         <div id="resumerajal">
             @livewire('dokter.modal-resume-rajal', ['antrian' => $antrian, 'lazy' => true])
         </div>

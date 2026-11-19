@@ -77,6 +77,16 @@
         </a>
     </li>
     <li class="nav-item">
+        <a href="#spri" class="nav-link">
+            <i class="fas fa-hospital-user"></i> Surat Pengantar Rawat Inap
+            @if ($antrian->spri || $antrian->kunjungan?->spriAsal)
+                <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+            @else
+                <span class="badge bg-secondary float-right">Belum</span>
+            @endif
+        </a>
+    </li>
+    <li class="nav-item">
         <a href="#resumerajal" class="nav-link">
             <i class="fas fa-file-medical-alt"></i> Resume Rawat Jalan
         </a>

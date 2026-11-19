@@ -1,4 +1,5 @@
 <div>
+    <x-loading-overlay />
     <x-adminlte-card theme="primary" title="Pemulangan Pasien Rawat Inap" icon="fas fa-bed">
         <div class="row">
             <div class="col-md-6">
@@ -40,11 +41,6 @@
             <x-adminlte-button theme="success" icon="fas fa-bed" class="btn-sm" label="Simpan"
                 wire:click="editKunjungan"
                 wire:confirm='Apakah anda yakin akan menyimpan kunjungan pasien rawat inap ?' />
-            <div wire:loading>
-                <div class="spinner-border spinner-border-sm text-primary" role="status">
-                </div>
-                Loading ...
-            </div>
             @if (flash()->message)
                 <div class="text-{{ flash()->class }}" wire:loading.remove>
                     Loading Result : {{ flash()->message }}

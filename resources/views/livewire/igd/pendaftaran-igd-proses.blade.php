@@ -21,6 +21,9 @@
             @livewire('igd.modal-kunjungan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
         @if ($kunjungan)
+            <div id="spri">
+                @livewire('ranap.modal-spri', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+            </div>
             <div id="suratkontrol">
                 @livewire('pendaftaran.modal-suratkontrol', ['kunjungan' => $kunjungan, 'lazy' => true])
             </div>

@@ -40,4 +40,36 @@ class ResumeRanap extends Model
 {
     use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'tgl_resume' => 'date',
+        'tgl_masuk' => 'date',
+        'tgl_keluar' => 'date',
+        'tgl_kontrol' => 'datetime',
+        'diagnosis_sekunder_list' => 'array',
+        'tindakan_list' => 'array',
+        'obat_pulang' => 'array',
+    ];
+
+    public const KONDISI_PULANG_OPTIONS = [
+        '1' => 'Sembuh',
+        '2' => 'Membaik',
+        '3' => 'Belum Sembuh',
+        '4' => 'Mati < 48 Jam',
+        '5' => 'Mati > 48 Jam',
+    ];
+
+    public const CARA_PULANG_OPTIONS = [
+        '1' => 'Diijinkan Pulang',
+        '2' => 'Pulang Paksa',
+        '3' => 'Dirujuk Ke',
+        '4' => 'Lari',
+        '5' => 'Pindah',
+        '6' => 'Lain-lain',
+    ];
+
+    public function kunjungan()
+    {
+        return $this->belongsTo(Kunjungan::class);
+    }
 }

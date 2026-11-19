@@ -194,7 +194,7 @@ class ModalPemulanganIgd extends Component
         $kamar = $unit ? Kamar::firstWhere('unit_id', $unit->id) : null;
         $bed = Bed::find($this->bed);
 
-        Kunjungan::updateOrCreate([
+        $kunjunganRanap = Kunjungan::updateOrCreate([
             'kode' => $kodetf,
             'counter' => $this->counter,
         ], [
@@ -218,6 +218,14 @@ class ModalPemulanganIgd extends Component
             'status' => 1,
             'user1' => auth()->user()->id,
         ]);
+
+        if (Schema::hasTable('surat_perintah_rawat_inaps')) {
+            \App\Models\SuratPerintahRawatInap::where('kunjungan_asal_id', $kunjunganigd->id)
+                ->update([
+                    'kunjungan_ranap_id' => $kunjunganRanap->id,
+                    'kode_kunjungan_ranap' => $kunjunganRanap->kode,
+                ]);
+        }
 
         // Tandai kunjungan IGD selesai karena alih rawat ke Rawat Inap (status_pulang = 6)
         $waktuSelesai = Carbon::parse($this->tgl_transfer);

@@ -36,6 +36,14 @@
                     @endif
                 </a>
                 @if ($kunjungan)
+                    <a href="#spri" class="nav-link">
+                        <i class="fas fa-hospital-user"></i> Surat Perintah Rawat Inap
+                        @if ($kunjungan?->spri_episode)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
                     <a href="#suratkontrol" class="nav-link">
                         <i class="fas fa-file-medical"></i> Surat Kontrol & SPRI
                     </a>

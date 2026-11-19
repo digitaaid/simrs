@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Antrian;
+use App\Models\Dokter;
 use App\Models\Kunjungan;
 use App\Models\AsesmenIgd;
 use App\Models\AsesmenKeperawatanIgd;
@@ -104,23 +105,71 @@ class RekamMedisController extends Controller
     }
     public function print_cpptranap(Request $request)
     {
-        $kunjungan = Kunjungan::where('kode', $request->kode)->first();
+        $kunjungan = Kunjungan::with([
+            'pasien',
+            'units',
+            'beds',
+            'dokters',
+            'asesmenranap',
+            'cppt_ranap' => fn ($q) => $q->orderBy('tgl_input', 'asc'),
+        ])->where('kode', $request->kode)->firstOrFail();
+
         $inputs = $kunjungan->cppt_ranap;
         $qrurl = QrCode::format('png')->size(150)->generate(route('print.cpptranap') . "?kode=" . $kunjungan->kode);
         $url = "data:image/png;base64," . base64_encode($qrurl);
-        // return view('print.pdf_cpptranap',  compact('kunjungan', 'inputs', 'url'));
-        $pdf = Pdf::loadView('print.pdf_cpptranap', compact('kunjungan', 'inputs', 'url'));
-        return $pdf->stream('pdf_cpptranap.pdf');
+        $pdf = Pdf::loadView('print.pdf_cpptranap', compact('kunjungan', 'inputs', 'url'))
+            ->setPaper('a4', 'portrait');
+        return $pdf->stream('CPPT-Ranap-RM6-RI-' . $kunjungan->kode . '.pdf');
+    }
+    public function print_handover_ranap(Request $request)
+    {
+        $kunjungan = Kunjungan::with([
+            'pasien',
+            'units',
+            'beds',
+            'dokters',
+            'asesmenranap',
+            'hand_over_ranap' => fn ($q) => $q->orderBy('waktu_serah_terima', 'asc'),
+        ])->where('kode', $request->kode)->firstOrFail();
+
+        $items = $kunjungan->hand_over_ranap;
+        $pdf = Pdf::loadView('print.pdf_handover_ranap', compact('kunjungan', 'items'))
+            ->setPaper('a4', 'landscape');
+        return $pdf->stream('Hand-Over-Ranap-RM3.1-RI-' . $kunjungan->kode . '.pdf');
+    }
+    public function print_discharge_planning_ranap(Request $request)
+    {
+        $kunjungan = Kunjungan::with([
+            'pasien',
+            'units',
+            'beds',
+            'dokters',
+            'asesmenranap',
+            'discharge_planning_ranap',
+        ])->where('kode', $request->kode)->firstOrFail();
+
+        $planning = $kunjungan->discharge_planning_ranap;
+        $pdf = Pdf::loadView('print.pdf_discharge_planning_ranap', compact('kunjungan', 'planning'))
+            ->setPaper('a4', 'portrait');
+        return $pdf->stream('Discharge-Planning-Ranap-RM11-RI-' . $kunjungan->kode . '.pdf');
     }
     public function print_resumeranap(Request $request)
     {
-        $kunjungan = Kunjungan::where('kode', $request->kode)->first();
+        $kunjungan = Kunjungan::with(['pasien', 'units', 'beds', 'dokters', 'resume_ranap'])
+            ->where('kode', $request->kode)
+            ->firstOrFail();
         $resume = $kunjungan->resume_ranap;
+        $dokterDpjp = null;
+        if ($resume?->dokter_dpjp) {
+            $dokterDpjp = Dokter::where('nama', $resume->dokter_dpjp)->first();
+        }
+        $dokterDpjp = $dokterDpjp ?? $kunjungan->dokters;
+
         $qrurl = QrCode::format('png')->size(150)->generate(route('print.resumeranap') . "?kode=" . $kunjungan->kode);
         $url = "data:image/png;base64," . base64_encode($qrurl);
-        // return view('print.pdf_resumeranap',  compact('kunjungan', 'resume', 'url'));
-        $pdf = Pdf::loadView('print.pdf_resumeranap', compact('kunjungan', 'resume', 'url'));
-        return $pdf->stream('pdf_resumeranap.pdf');
+        $pdf = Pdf::loadView('print.pdf_resumeranap', compact('kunjungan', 'resume', 'dokterDpjp', 'url'))
+            ->setPaper('a4', 'portrait');
+        return $pdf->stream('Resume-Medis-Ranap-' . $kunjungan->kode . '.pdf');
     }
     public function print_triase_igd($kodebooking)
     {
@@ -282,5 +331,76 @@ class RekamMedisController extends Controller
         ))->setPaper('a4', 'portrait');
 
         return $pdf->stream('Berkas-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_spri_ranap($id)
+    {
+        $spri = \App\Models\SuratPerintahRawatInap::findOrFail($id);
+        $pdf = Pdf::loadView('print.pdf_spri_ranap', compact('spri'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->stream($spri->kode_rm . '-' . ($spri->norm ?? $spri->id) . '.pdf');
+    }
+
+    public function print_asesmen_ranap($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'asesmenranap'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $asesmen = $kunjungan->asesmenranap;
+        $organKiri = \App\Models\AsesmenRanap::ORGAN_KIRI;
+        $organKanan = \App\Models\AsesmenRanap::ORGAN_KANAN;
+        $dischargeOptions = \App\Models\AsesmenRanap::DISCHARGE_OPTIONS;
+
+        $pdf = Pdf::loadView('print.pdf_asesmen_ranap', compact(
+            'kunjungan',
+            'asesmen',
+            'organKiri',
+            'organKanan',
+            'dischargeOptions'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('RM2-RI-Asesmen-Medis-Ranap-' . $kodebooking . '.pdf');
+    }
+
+    public function print_implementasi_evaluasi_ranap($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'units', 'beds', 'implementasi_evaluasi_ranap'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $items = $kunjungan->implementasi_evaluasi_ranap;
+        $pdf = Pdf::loadView('print.pdf_implementasi_evaluasi_ranap', compact('kunjungan', 'items'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream('RM7-RI-Implementasi-Evaluasi-Ranap-' . $kodebooking . '.pdf');
+    }
+
+    public function print_perintah_lisan_ranap($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'units', 'beds', 'perintah_lisan_ranap'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $items = $kunjungan->perintah_lisan_ranap;
+        $pdf = Pdf::loadView('print.pdf_perintah_lisan_ranap', compact('kunjungan', 'items'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream('RM2.1-RI-Perintah-Lisan-SBAR-TBAK-' . $kodebooking . '.pdf');
+    }
+
+    public function print_resume_keperawatan_ranap($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'units', 'beds', 'resume_keperawatan_ranap'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $resume = $kunjungan->resume_keperawatan_ranap;
+        $edukasiOptions = \App\Models\ResumeKeperawatanRanap::EDUKASI_OPTIONS;
+        $pdf = Pdf::loadView('print.pdf_resume_keperawatan_ranap', compact('kunjungan', 'resume', 'edukasiOptions'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->stream('RM12-RI-Resume-Keperawatan-Ranap-' . $kodebooking . '.pdf');
     }
 }

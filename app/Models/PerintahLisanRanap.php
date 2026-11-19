@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class PerintahLisanRanap extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'tgl_jam' => 'datetime',
+        'waktu_konfirmasi' => 'datetime',
+        'tbak_tulis' => 'boolean',
+        'tbak_baca' => 'boolean',
+        'tbak_konfirmasi' => 'boolean',
+    ];
+
+    public function kunjungan()
+    {
+        return $this->belongsTo(Kunjungan::class);
+    }
+}

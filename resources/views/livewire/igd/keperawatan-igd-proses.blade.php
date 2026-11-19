@@ -59,6 +59,14 @@
                             <span class="badge bg-secondary float-right">Belum</span>
                         @endif
                     </a>
+                    <a href="#spri" class="nav-link">
+                        <i class="fas fa-hospital-user"></i> Surat Perintah Rawat Inap
+                        @if ($kunjungan?->spri_episode)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
                     {{-- <a href="#sbartbak" class="nav-link">
                         <i class="fas fa-comment-medical"></i> SBAR TBAK
                     </a>
@@ -131,6 +139,9 @@
         </div>
         <div id="resumemedisigd">
             @livewire('igd.modal-resume-medis-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="spri">
+            @livewire('ranap.modal-spri', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
         </div>
         <div id="layanan">
             @livewire('igd.modal-layanan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])

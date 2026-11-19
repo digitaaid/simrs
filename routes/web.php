@@ -93,6 +93,10 @@ use App\Livewire\Rajal\PendaftaranRajal;
 use App\Livewire\Rajal\PendaftaranRajalProses;
 use App\Livewire\User\ProfilIndex;
 use App\Livewire\Ranap\DisplayRanap;
+use App\Livewire\Ranap\KeperawatanRanap;
+use App\Livewire\Ranap\KeperawatanRanapProses;
+use App\Livewire\Ranap\PemeriksaanRanap;
+use App\Livewire\Ranap\PemeriksaanRanapProses;
 use App\Livewire\Ranap\PendaftaranRanap;
 use App\Livewire\Ranap\PendaftaranRanapProses;
 use App\Livewire\Rekammedis\RekamMedisIgd;
@@ -230,10 +234,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware(['can:ranap-pendaftaran'])->get('ranap/pendaftaran', PendaftaranRanap::class)->name('pendaftaran.ranap');
     Route::middleware(['can:ranap-pendaftaran'])->get('ranap/pendaftaran/proses/{kodebooking}', PendaftaranRanapProses::class)->name('pendaftaran.ranap.proses');
-    Route::middleware(['can:ranap-keperawatan'])->get('ranap/keperawatan', KeperawatanIgd::class)->name('keperawatan.ranap');
-    Route::middleware(['can:ranap-keperawatan'])->get('ranap/keperawatan/proses/{kodebooking}', KeperawatanIgdProses::class)->name('keperawatan.ranap.proses');
-    Route::middleware(['can:ranap-pemeriksaan'])->get('ranap/pemeriksaan', PemeriksaanIgd::class)->name('pemeriksaan.ranap');
-    Route::middleware(['can:ranap-pemeriksaan'])->get('ranap/pemeriksaan/proses/{kodebooking}', PemeriksaanIgdProses::class)->name('pemeriksaan.ranap.proses');
+    Route::middleware(['can:ranap-keperawatan'])->get('ranap/keperawatan', KeperawatanRanap::class)->name('keperawatan.ranap');
+    Route::middleware(['can:ranap-keperawatan'])->get('ranap/keperawatan/proses/{kodebooking}', KeperawatanRanapProses::class)->name('keperawatan.ranap.proses');
+    Route::middleware(['can:ranap-pemeriksaan'])->get('ranap/pemeriksaan', PemeriksaanRanap::class)->name('pemeriksaan.ranap');
+    Route::middleware(['can:ranap-pemeriksaan'])->get('ranap/pemeriksaan/proses/{kodebooking}', PemeriksaanRanapProses::class)->name('pemeriksaan.ranap.proses');
     Route::middleware(['can:ranap-farmasi'])->get('ranap/farmasi', FarmasiIgd::class)->name('farmasi.ranap');
     Route::middleware(['can:ranap-farmasi'])->get('ranap/farmasi/proses/{kodebooking}', FarmasiIgdProses::class)->name('farmasi.ranap.proses');
     Route::middleware(['can:ranap-kasir'])->get('ranap/kasir', KasirIgd::class)->name('kasir.ranap');
@@ -316,6 +320,8 @@ Route::get('farmasi/print_gelang', [FarmasiController::class, 'print_gelang'])->
 Route::get('resumerajal/{kodebooking}',  [RekamMedisController::class, 'resumerajal'])->name('resume.rajal');
 Route::get('resumerajalf/{kodebooking}',  [RekamMedisController::class, 'resumerajalf'])->name('resume.rajalf');
 Route::get('print_cpptranap',  [RekamMedisController::class, 'print_cpptranap'])->name('print.cpptranap');
+Route::get('print_handoverranap',  [RekamMedisController::class, 'print_handover_ranap'])->name('print.handoverranap');
+Route::get('print_dischargeplanningranap',  [RekamMedisController::class, 'print_discharge_planning_ranap'])->name('print.dischargeplanningranap');
 Route::get('print_resumeranap',  [RekamMedisController::class, 'print_resumeranap'])->name('print.resumeranap');
 Route::get('rekammedis/rajal_print/{kodebooking}',  [RekamMedisController::class, 'rajal_print'])->name('rekammedis.rajal.print');
 Route::get('rekammedis/rajal_printf/{kodebooking}',  [RekamMedisController::class, 'rajal_printf'])->name('rekammedis.rajal.printf');
@@ -328,3 +334,8 @@ Route::get('igd/observasi/print/{kodebooking}', [RekamMedisController::class, 'p
 Route::get('igd/discharge-planning/print/{kodebooking}', [RekamMedisController::class, 'print_discharge_planning_igd'])->name('print.discharge.planning.igd');
 Route::get('igd/resume-medis/print/{kodebooking}', [RekamMedisController::class, 'print_resume_medis_igd'])->name('print.resume.medis.igd');
 Route::get('igd/berkas/print/{kodebooking}', [RekamMedisController::class, 'print_berkas_igd'])->name('print.berkas.igd');
+Route::get('ranap/spri/print/{id}', [RekamMedisController::class, 'print_spri_ranap'])->name('print.spri.ranap');
+Route::get('ranap/asesmen/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_ranap'])->name('print.asesmen.ranap');
+Route::get('ranap/implementasi-evaluasi/print/{kodebooking}', [RekamMedisController::class, 'print_implementasi_evaluasi_ranap'])->name('print.implementasi.evaluasi.ranap');
+Route::get('ranap/perintah-lisan/print/{kodebooking}', [RekamMedisController::class, 'print_perintah_lisan_ranap'])->name('print.perintah.lisan.ranap');
+Route::get('ranap/resume-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_resume_keperawatan_ranap'])->name('print.resume.keperawatan.ranap');

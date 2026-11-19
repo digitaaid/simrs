@@ -106,6 +106,10 @@ class Antrian extends Model
     {
         return $this->hasOne(AsesmenRajal::class);
     }
+    public function spri()
+    {
+        return $this->hasOne(SuratPerintahRawatInap::class, 'antrian_id');
+    }
     public function pic1()
     {
         return $this->hasOne(User::class,  'id', 'user1');

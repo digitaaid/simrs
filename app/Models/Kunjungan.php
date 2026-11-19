@@ -80,9 +80,33 @@ class Kunjungan extends Model
     {
         return $this->hasMany(CpptRanap::class);
     }
+    public function hand_over_ranap()
+    {
+        return $this->hasMany(HandOverRanap::class);
+    }
+    public function discharge_planning_ranap()
+    {
+        return $this->hasOne(DischargePlanningRanap::class);
+    }
     public function resume_ranap()
     {
         return $this->hasOne(ResumeRanap::class);
+    }
+    public function asesmenranap()
+    {
+        return $this->hasOne(AsesmenRanap::class);
+    }
+    public function implementasi_evaluasi_ranap()
+    {
+        return $this->hasMany(ImplementasiEvaluasiRanap::class)->orderBy('tgl_jam');
+    }
+    public function perintah_lisan_ranap()
+    {
+        return $this->hasMany(PerintahLisanRanap::class)->orderBy('tgl_jam');
+    }
+    public function resume_keperawatan_ranap()
+    {
+        return $this->hasOne(ResumeKeperawatanRanap::class);
     }
     public function beds()
     {
@@ -175,6 +199,63 @@ class Kunjungan extends Model
     public function pic3()
     {
         return $this->hasOne(User::class,  'id', 'user3');
+    }
+    public function spriAsal()
+    {
+        return $this->hasOne(SuratPerintahRawatInap::class, 'kunjungan_asal_id');
+    }
+    public function spriRanap()
+    {
+        return $this->hasOne(SuratPerintahRawatInap::class, 'kunjungan_ranap_id');
+    }
+    public function getSpriEpisodeAttribute(): ?SuratPerintahRawatInap
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('surat_perintah_rawat_inaps')) {
+            return null;
+        }
+
+        if ($this->spriRanap) {
+            return $this->spriRanap;
+        }
+
+        if ($this->spriAsal) {
+            return $this->spriAsal;
+        }
+
+        if ($this->kode_transfer) {
+            $ranap = static::where('kode', $this->kode_transfer)->first();
+            if ($ranap) {
+                $spri = SuratPerintahRawatInap::where('kunjungan_ranap_id', $ranap->id)->first();
+                if ($spri) {
+                    return $spri;
+                }
+            }
+        }
+
+        if ($this->kode) {
+            $asal = static::where('kode_transfer', $this->kode)->first();
+            if ($asal) {
+                $spri = SuratPerintahRawatInap::where('kunjungan_asal_id', $asal->id)->first();
+                if ($spri) {
+                    return $spri;
+                }
+            }
+        }
+
+        if ($this->norm && $this->counter) {
+            $episodeIds = static::where('norm', $this->norm)
+                ->where('counter', $this->counter)
+                ->pluck('id');
+
+            if ($episodeIds->isNotEmpty()) {
+                return SuratPerintahRawatInap::where(function ($q) use ($episodeIds) {
+                    $q->whereIn('kunjungan_asal_id', $episodeIds)
+                        ->orWhereIn('kunjungan_ranap_id', $episodeIds);
+                })->first();
+            }
+        }
+
+        return null;
     }
     public function pic4()
     {

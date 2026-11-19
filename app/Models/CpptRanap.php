@@ -29,4 +29,25 @@ class CpptRanap extends Model
 {
     use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'tgl_input' => 'datetime',
+        'verifikasi_dpjp_tgl' => 'datetime',
+        'status_verifikasi' => 'boolean',
+    ];
+
+    public const PROFESI_OPTIONS = [
+        'Dokter',
+        'Perawat',
+        'Bidan',
+        'Farmasi',
+        'Gizi',
+        'Fisioterapis',
+        'Lainnya',
+    ];
+
+    public function kunjungan()
+    {
+        return $this->belongsTo(Kunjungan::class);
+    }
 }

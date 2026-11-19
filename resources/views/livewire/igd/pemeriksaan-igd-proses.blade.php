@@ -28,6 +28,9 @@
         <div id="resumemedisigd">
             @livewire('igd.modal-resume-medis-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
+        <div id="spri">
+            @livewire('ranap.modal-spri', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+        </div>
         <div id="layanan">
             @livewire('igd.modal-layanan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
