@@ -43,6 +43,16 @@
                             <span class="badge bg-secondary float-right">Belum</span>
                         @endif
                     </a>
+                    <a href="#implementasievaluasi" class="nav-link">
+                        <i class="fas fa-user-nurse"></i> Implementasi &amp; Evaluasi
+                        <span class="badge bg-info float-right">{{ $kunjungan?->implementasi_evaluasi_episode?->count() ?? 0 }}
+                            Catatan</span>
+                    </a>
+                    <a href="#handover" class="nav-link">
+                        <i class="fas fa-exchange-alt"></i> Hand Over Pasien
+                        <span class="badge bg-info float-right">{{ $kunjungan?->hand_over_episode?->count() ?? 0 }}
+                            Catatan</span>
+                    </a>
                     <a href="#dischargeplanning" class="nav-link">
                         <i class="fas fa-clipboard-check"></i> Discharge Planning
                         @if ($kunjungan?->dischargeplanningigd)
@@ -135,6 +145,12 @@
         </div>
         <div id="observasiigd">
             @livewire('igd.modal-observasi-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="implementasievaluasi">
+            @livewire('ranap.modal-implementasi-evaluasi-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+        </div>
+        <div id="handover">
+            @livewire('ranap.modal-hand-over-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
         </div>
         <div id="dischargeplanning">
             @livewire('igd.modal-discharge-planning-igd', ['lazy' => true, 'kunjungan' => $kunjungan])

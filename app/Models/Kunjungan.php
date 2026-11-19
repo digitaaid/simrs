@@ -84,6 +84,67 @@ class Kunjungan extends Model
     {
         return $this->hasMany(HandOverRanap::class);
     }
+    public function handOverAsal()
+    {
+        return $this->hasMany(HandOverRanap::class, 'kunjungan_asal_id')->orderBy('waktu_serah_terima');
+    }
+    public function handOverRanap()
+    {
+        return $this->hasMany(HandOverRanap::class, 'kunjungan_ranap_id')->orderBy('waktu_serah_terima');
+    }
+    public function resolveEpisodeKunjunganIds()
+    {
+        $episodeIds = collect([$this->id]);
+
+        if ($this->kode_transfer) {
+            $ranap = static::where('kode', $this->kode_transfer)->first();
+            if ($ranap) {
+                $episodeIds->push($ranap->id);
+            }
+        }
+
+        if ($this->kode) {
+            $asal = static::where('kode_transfer', $this->kode)->first();
+            if ($asal) {
+                $episodeIds->push($asal->id);
+            }
+        }
+
+        if ($this->norm && $this->counter) {
+            $sameCounterIds = static::where('norm', $this->norm)
+                ->where('counter', $this->counter)
+                ->pluck('id');
+            $episodeIds = $episodeIds->merge($sameCounterIds);
+        }
+
+        return $episodeIds->filter()->unique()->values();
+    }
+    public function getHandOverEpisodeAttribute()
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('hand_over_ranaps')) {
+            return collect();
+        }
+
+        $ids = $this->resolveEpisodeKunjunganIds();
+        if ($ids->isEmpty()) {
+            return collect();
+        }
+
+        $hasEpisodeCols = \Illuminate\Support\Facades\Schema::hasColumn('hand_over_ranaps', 'kunjungan_asal_id')
+            && \Illuminate\Support\Facades\Schema::hasColumn('hand_over_ranaps', 'kunjungan_ranap_id');
+
+        return HandOverRanap::query()
+            ->where(function ($q) use ($ids, $hasEpisodeCols) {
+                $q->whereIn('kunjungan_id', $ids);
+                if ($hasEpisodeCols) {
+                    $q->orWhereIn('kunjungan_asal_id', $ids)
+                        ->orWhereIn('kunjungan_ranap_id', $ids);
+                }
+            })
+            ->orderBy('waktu_serah_terima', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
+    }
     public function discharge_planning_ranap()
     {
         return $this->hasOne(DischargePlanningRanap::class);
@@ -99,6 +160,40 @@ class Kunjungan extends Model
     public function implementasi_evaluasi_ranap()
     {
         return $this->hasMany(ImplementasiEvaluasiRanap::class)->orderBy('tgl_jam');
+    }
+    public function implementasiEvaluasiAsal()
+    {
+        return $this->hasMany(ImplementasiEvaluasiRanap::class, 'kunjungan_asal_id')->orderBy('tgl_jam');
+    }
+    public function implementasiEvaluasiRanap()
+    {
+        return $this->hasMany(ImplementasiEvaluasiRanap::class, 'kunjungan_ranap_id')->orderBy('tgl_jam');
+    }
+    public function getImplementasiEvaluasiEpisodeAttribute()
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('implementasi_evaluasi_ranaps')) {
+            return collect();
+        }
+
+        $ids = $this->resolveEpisodeKunjunganIds();
+        if ($ids->isEmpty()) {
+            return collect();
+        }
+
+        $hasEpisodeCols = \Illuminate\Support\Facades\Schema::hasColumn('implementasi_evaluasi_ranaps', 'kunjungan_asal_id')
+            && \Illuminate\Support\Facades\Schema::hasColumn('implementasi_evaluasi_ranaps', 'kunjungan_ranap_id');
+
+        return ImplementasiEvaluasiRanap::query()
+            ->where(function ($q) use ($ids, $hasEpisodeCols) {
+                $q->whereIn('kunjungan_id', $ids);
+                if ($hasEpisodeCols) {
+                    $q->orWhereIn('kunjungan_asal_id', $ids)
+                        ->orWhereIn('kunjungan_ranap_id', $ids);
+                }
+            })
+            ->orderBy('tgl_jam')
+            ->orderBy('id')
+            ->get();
     }
     public function perintah_lisan_ranap()
     {

@@ -1,5 +1,13 @@
 <div>
     <x-adminlte-card theme="primary" title="Implementasi dan Evaluasi Keperawatan (RM7-RI)" icon="fas fa-user-nurse">
+        @if ($kunjunganAsal && $kunjunganRanap)
+            <div class="alert alert-info py-1 px-2 mb-2 text-xs">
+                <i class="fas fa-link"></i>
+                Terhubung dalam 1 episode:
+                <b>IGD ({{ $kunjunganAsal->kode }})</b> &harr; <b>Rawat Inap ({{ $kunjunganRanap->kode }})</b>
+            </div>
+        @endif
+
         <div class="d-flex justify-content-between align-items-center mb-2">
             <div>
                 <button type="button" wire:click="tambah" class="btn btn-sm btn-primary">
@@ -31,7 +39,15 @@
                     @forelse ($items as $row)
                         <tr>
                             <td class="text-center">{{ $loop->iteration }}</td>
-                            <td>{{ $row->tgl_jam ? $row->tgl_jam->format('d-m-Y H:i') : '-' }}</td>
+                            <td>
+                                {{ $row->tgl_jam ? $row->tgl_jam->format('d-m-Y H:i') : '-' }}
+                                @if ($row->asal_input)
+                                    <br>
+                                    <span class="badge {{ $row->asal_input === 'IGD' ? 'badge-warning' : 'badge-info' }}">
+                                        {{ $row->asal_input }}
+                                    </span>
+                                @endif
+                            </td>
                             <td>{!! nl2br(e($row->implementasi_evaluasi)) !!}</td>
                             <td>{{ $row->nama_perawat ?: ($row->pic ?? '-') }}</td>
                             <td class="text-center">

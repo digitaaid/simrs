@@ -12,6 +12,10 @@ use Livewire\Component;
 class ModalHandOverRanap extends Component
 {
     public $kunjungan;
+    public $asal;
+    public $contextMode = 'RANAP'; // IGD | RANAP
+    public $kunjunganAsal;
+    public $kunjunganRanap;
     public $items;
     public $showModal = false;
 
@@ -28,10 +32,65 @@ class ModalHandOverRanap extends Component
 
     protected $listeners = ['refreshPage' => 'loadData'];
 
-    public function mount(Kunjungan $kunjungan)
+    public function mount(Kunjungan $kunjungan, $asal = null)
     {
         $this->kunjungan = $kunjungan;
+        $this->asal = $asal;
+
+        if ($asal) {
+            $this->contextMode = strtoupper($asal);
+        } elseif ($kunjungan->jeniskunjungan == 5) {
+            $this->contextMode = 'IGD';
+        } else {
+            $this->contextMode = 'RANAP';
+        }
+
         $this->loadData();
+    }
+
+    /**
+     * Resolve pasangan kunjungan asal (IGD/Poli) dan kunjungan Ranap dalam 1 episode.
+     *
+     * @return array{0: ?Kunjungan, 1: ?Kunjungan} [$kunjunganAsal, $kunjunganRanap]
+     */
+    protected function resolveEpisodeKunjungan(): array
+    {
+        if (!$this->kunjungan) {
+            return [null, null];
+        }
+
+        if ($this->contextMode === 'RANAP') {
+            $kunjunganRanap = $this->kunjungan;
+            $kunjunganAsal = $kunjunganRanap->kode
+                ? Kunjungan::where('kode_transfer', $kunjunganRanap->kode)->first()
+                : null;
+
+            if (!$kunjunganAsal && $kunjunganRanap->norm && $kunjunganRanap->counter) {
+                $kunjunganAsal = Kunjungan::where('norm', $kunjunganRanap->norm)
+                    ->where('counter', $kunjunganRanap->counter)
+                    ->where('id', '!=', $kunjunganRanap->id)
+                    ->where('jeniskunjungan', '!=', 6)
+                    ->latest('id')
+                    ->first();
+            }
+
+            return [$kunjunganAsal, $kunjunganRanap];
+        }
+
+        $kunjunganAsal = $this->kunjungan;
+        $kunjunganRanap = $kunjunganAsal->kode_transfer
+            ? Kunjungan::where('kode', $kunjunganAsal->kode_transfer)->first()
+            : null;
+
+        if (!$kunjunganRanap && $kunjunganAsal->norm && $kunjunganAsal->counter) {
+            $kunjunganRanap = Kunjungan::where('norm', $kunjunganAsal->norm)
+                ->where('counter', $kunjunganAsal->counter)
+                ->where('jeniskunjungan', 6)
+                ->latest('id')
+                ->first();
+        }
+
+        return [$kunjunganAsal, $kunjunganRanap];
     }
 
     public function loadData()
@@ -41,9 +100,53 @@ class ModalHandOverRanap extends Component
             return;
         }
 
-        $this->items = HandOverRanap::where('kunjungan_id', $this->kunjungan->id)
+        [$kunjunganAsal, $kunjunganRanap] = $this->resolveEpisodeKunjungan();
+        $this->kunjunganAsal = $kunjunganAsal;
+        $this->kunjunganRanap = $kunjunganRanap;
+
+        $episodeIds = collect([$this->kunjungan?->id, $kunjunganAsal?->id, $kunjunganRanap?->id])
+            ->filter()
+            ->unique()
+            ->values();
+
+        if ($episodeIds->isEmpty()) {
+            $this->items = collect();
+            return;
+        }
+
+        $hasEpisodeCols = Schema::hasColumn('hand_over_ranaps', 'kunjungan_asal_id')
+            && Schema::hasColumn('hand_over_ranaps', 'kunjungan_ranap_id');
+
+        $rows = HandOverRanap::query()
+            ->where(function ($q) use ($episodeIds, $hasEpisodeCols) {
+                $q->whereIn('kunjungan_id', $episodeIds);
+                if ($hasEpisodeCols) {
+                    $q->orWhereIn('kunjungan_asal_id', $episodeIds)
+                        ->orWhereIn('kunjungan_ranap_id', $episodeIds);
+                }
+            })
             ->orderBy('waktu_serah_terima', 'asc')
+            ->orderBy('id', 'asc')
             ->get();
+
+        if ($hasEpisodeCols && ($kunjunganAsal || $kunjunganRanap)) {
+            foreach ($rows as $row) {
+                $sync = [];
+                if ($kunjunganAsal && !$row->kunjungan_asal_id) {
+                    $sync['kunjungan_asal_id'] = $kunjunganAsal->id;
+                    $sync['kode_kunjungan_asal'] = $kunjunganAsal->kode;
+                }
+                if ($kunjunganRanap && !$row->kunjungan_ranap_id) {
+                    $sync['kunjungan_ranap_id'] = $kunjunganRanap->id;
+                    $sync['kode_kunjungan_ranap'] = $kunjunganRanap->kode;
+                }
+                if (!empty($sync)) {
+                    $row->update($sync);
+                }
+            }
+        }
+
+        $this->items = $rows;
     }
 
     public function bukaModalTambah()
@@ -114,27 +217,49 @@ class ModalHandOverRanap extends Component
             return flash('Tabel hand_over_ranaps belum dimigrasi. Silakan jalankan: php artisan migrate', 'danger');
         }
 
-        HandOverRanap::updateOrCreate(
-            ['id' => $this->handOverId],
-            [
-                'kunjungan_id' => $this->kunjungan->id,
-                'kodekunjungan' => $this->kunjungan->kode,
-                'norm' => $this->kunjungan->norm,
-                'waktu_serah_terima' => Carbon::parse($this->waktu_serah_terima)->format('Y-m-d H:i:s'),
-                'hal_kritikal' => $this->hal_kritikal,
-                'yang_menyerahkan' => $this->yang_menyerahkan,
-                'yang_menerima' => $this->yang_menerima,
-                'mengetahui_pasien_keluarga' => $this->mengetahui_pasien_keluarga,
-                'evaluasi' => $this->evaluasi,
-                'evaluasi_waktu' => $this->evaluasi_waktu
-                    ? Carbon::parse($this->evaluasi_waktu)->format('Y-m-d H:i:s')
-                    : null,
-                'verifikasi_karu_ppja' => $this->verifikasi_karu_ppja,
-                'status_verifikasi' => (bool) ($this->status_verifikasi || trim((string) $this->verifikasi_karu_ppja) !== ''),
-                'user' => Auth::id() ?? '0',
-                'pic' => Auth::user()?->name ?? 'System',
-            ]
-        );
+        [$kunjunganAsal, $kunjunganRanap] = $this->resolveEpisodeKunjungan();
+        $hasEpisodeCols = Schema::hasColumn('hand_over_ranaps', 'kunjungan_asal_id')
+            && Schema::hasColumn('hand_over_ranaps', 'kunjungan_ranap_id');
+
+        $payload = [
+            'waktu_serah_terima' => Carbon::parse($this->waktu_serah_terima)->format('Y-m-d H:i:s'),
+            'hal_kritikal' => $this->hal_kritikal,
+            'yang_menyerahkan' => $this->yang_menyerahkan,
+            'yang_menerima' => $this->yang_menerima,
+            'mengetahui_pasien_keluarga' => $this->mengetahui_pasien_keluarga,
+            'evaluasi' => $this->evaluasi,
+            'evaluasi_waktu' => $this->evaluasi_waktu
+                ? Carbon::parse($this->evaluasi_waktu)->format('Y-m-d H:i:s')
+                : null,
+            'verifikasi_karu_ppja' => $this->verifikasi_karu_ppja,
+            'status_verifikasi' => (bool) ($this->status_verifikasi || trim((string) $this->verifikasi_karu_ppja) !== ''),
+            'user' => Auth::id() ?? '0',
+            'pic' => Auth::user()?->name ?? 'System',
+        ];
+
+        if ($hasEpisodeCols) {
+            if ($kunjunganAsal) {
+                $payload['kunjungan_asal_id'] = $kunjunganAsal->id;
+                $payload['kode_kunjungan_asal'] = $kunjunganAsal->kode;
+            }
+            if ($kunjunganRanap) {
+                $payload['kunjungan_ranap_id'] = $kunjunganRanap->id;
+                $payload['kode_kunjungan_ranap'] = $kunjunganRanap->kode;
+            }
+        }
+
+        if ($this->handOverId) {
+            $row = HandOverRanap::findOrFail($this->handOverId);
+            $row->update($payload);
+        } else {
+            $payload['kunjungan_id'] = $this->kunjungan->id;
+            $payload['kodekunjungan'] = $this->kunjungan->kode;
+            $payload['norm'] = $this->kunjungan->norm;
+            if ($hasEpisodeCols && Schema::hasColumn('hand_over_ranaps', 'asal_input')) {
+                $payload['asal_input'] = $this->contextMode;
+            }
+            HandOverRanap::create($payload);
+        }
 
         $this->showModal = false;
         $this->resetForm();

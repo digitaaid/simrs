@@ -132,7 +132,7 @@ class RekamMedisController extends Controller
             'hand_over_ranap' => fn ($q) => $q->orderBy('waktu_serah_terima', 'asc'),
         ])->where('kode', $request->kode)->firstOrFail();
 
-        $items = $kunjungan->hand_over_ranap;
+        $items = $kunjungan->hand_over_episode;
         $pdf = Pdf::loadView('print.pdf_handover_ranap', compact('kunjungan', 'items'))
             ->setPaper('a4', 'landscape');
         return $pdf->stream('Hand-Over-Ranap-RM3.1-RI-' . $kunjungan->kode . '.pdf');
@@ -370,7 +370,7 @@ class RekamMedisController extends Controller
             ->where('kode', $kodebooking)
             ->firstOrFail();
 
-        $items = $kunjungan->implementasi_evaluasi_ranap;
+        $items = $kunjungan->implementasi_evaluasi_episode;
         $pdf = Pdf::loadView('print.pdf_implementasi_evaluasi_ranap', compact('kunjungan', 'items'))
             ->setPaper('a4', 'landscape');
 

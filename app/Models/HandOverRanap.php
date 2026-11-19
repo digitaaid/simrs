@@ -22,4 +22,14 @@ class HandOverRanap extends Model
     {
         return $this->belongsTo(Kunjungan::class);
     }
+
+    public function kunjunganAsal()
+    {
+        return $this->belongsTo(Kunjungan::class, 'kunjungan_asal_id');
+    }
+
+    public function kunjunganRanap()
+    {
+        return $this->belongsTo(Kunjungan::class, 'kunjungan_ranap_id');
+    }
 }

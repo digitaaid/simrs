@@ -28,12 +28,12 @@
                     </a>
                     <a href="#handover" class="nav-link">
                         <i class="fas fa-exchange-alt"></i> Hand Over Pasien
-                        <span class="badge bg-info float-right">{{ $kunjungan?->relationLoaded('hand_over_ranap') ? $kunjungan->hand_over_ranap->count() : 0 }}
+                        <span class="badge bg-info float-right">{{ $kunjungan?->hand_over_episode?->count() ?? 0 }}
                             Catatan</span>
                     </a>
                     <a href="#implementasievaluasi" class="nav-link">
                         <i class="fas fa-user-nurse"></i> Implementasi &amp; Evaluasi
-                        <span class="badge bg-info float-right">{{ $kunjungan?->implementasi_evaluasi_ranap?->count() ?? 0 }}
+                        <span class="badge bg-info float-right">{{ $kunjungan?->implementasi_evaluasi_episode?->count() ?? 0 }}
                             Catatan</span>
                     </a>
                     <a href="#resumeranap" class="nav-link">
@@ -118,10 +118,10 @@
             @livewire('ranap.modal-cppt-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
         <div id="handover">
-            @livewire('ranap.modal-hand-over-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])
+            @livewire('ranap.modal-hand-over-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'RANAP'])
         </div>
         <div id="implementasievaluasi">
-            @livewire('ranap.modal-implementasi-evaluasi-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])
+            @livewire('ranap.modal-implementasi-evaluasi-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'RANAP'])
         </div>
         <div id="resumeranap">
             @livewire('ranap.modal-resume-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])

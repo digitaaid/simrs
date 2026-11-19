@@ -9,8 +9,13 @@ use App\Models\KunjunganLokasiHistory;
 use App\Models\TriaseIgd;
 use App\Models\Unit;
 use Carbon\Carbon;
+use Carbon\Exceptions\InvalidFormatException;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 
 class ModalAsesmenIgd extends Component
@@ -19,6 +24,10 @@ class ModalAsesmenIgd extends Component
     public $asesmen;
     public $dokters = [];
     public $showModal = false;
+    public $showErrorModal = false;
+    public $errorModalTitle = 'Gagal Menyimpan Asesmen Awal Medis IGD';
+    public $errorModalMessage = '';
+    public $errorModalDetails = [];
 
     // Halaman 1: Header, Waktu & Jenis Kasus
     public $tgl_masuk;
@@ -266,133 +275,230 @@ class ModalAsesmenIgd extends Component
 
     public function bukaModal()
     {
+        $this->tutupErrorModal();
         $this->showModal = true;
     }
 
     public function tutupModal()
     {
+        $this->tutupErrorModal();
         $this->showModal = false;
+    }
+
+    public function tutupErrorModal()
+    {
+        $this->showErrorModal = false;
+        $this->errorModalMessage = '';
+        $this->errorModalDetails = [];
+    }
+
+    protected function tampilkanErrorModal(
+        string $message,
+        array $details = [],
+        string $title = 'Gagal Menyimpan Asesmen Awal Medis IGD'
+    ): void {
+        $this->errorModalTitle = $title;
+        $this->errorModalMessage = $message;
+        $this->errorModalDetails = array_values(array_filter($details, fn ($item) => filled($item)));
+        $this->showErrorModal = true;
+    }
+
+    protected function formatSaveException(\Throwable $e): array
+    {
+        if ($e instanceof QueryException) {
+            $raw = $e->getMessage();
+            $summary = match (true) {
+                str_contains($raw, 'Data too long') || str_contains($raw, '1406') =>
+                    'Salah satu isian melebihi batas panjang karakter yang diizinkan di database.',
+                str_contains($raw, 'Incorrect datetime') || str_contains($raw, 'Incorrect date') || str_contains($raw, '1292') =>
+                    'Format tanggal atau jam tidak sesuai dengan format database.',
+                str_contains($raw, 'cannot be null') || str_contains($raw, '1048') =>
+                    'Ada kolom wajib di database yang masih kosong (NULL).',
+                str_contains($raw, 'foreign key constraint') || str_contains($raw, '1452') || str_contains($raw, '1451') =>
+                    'Relasi data kunjungan atau referensi tidak valid di database.',
+                str_contains($raw, 'Unknown column') || str_contains($raw, 'Base table or view not found') =>
+                    'Struktur tabel atau kolom database belum sesuai (kemungkinan migrasi belum dijalankan).',
+                default => 'Terjadi kesalahan pada database saat menyimpan data asesmen.',
+            };
+
+            return [$summary, ['Detail teknis: ' . $raw]];
+        }
+
+        if ($e instanceof InvalidFormatException) {
+            return [
+                'Format tanggal masuk atau jam asesmen tidak valid.',
+                ['Detail teknis: ' . $e->getMessage()],
+            ];
+        }
+
+        return [
+            'Terjadi kesalahan sistem saat menyimpan data Asesmen Awal Medis IGD.',
+            ['Detail teknis: ' . $e->getMessage()],
+        ];
     }
 
     public function simpanAsesmen()
     {
-        $this->validate([
-            'keluhan_utama' => 'required|string',
-        ], [
-            'keluhan_utama.required' => 'Keluhan utama wajib diisi.',
-        ]);
+        $this->tutupErrorModal();
+        $this->resetValidation();
 
-        if (!Schema::hasTable('asesmen_igds') || !Schema::hasColumn('asesmen_igds', 'jam_asesmen')) {
-            return flash('Kolom RM3-IGD pada tabel asesmen_igds belum dimigrasi. Silakan jalankan: php artisan migrate', 'danger');
+        try {
+            $this->validate([
+                'keluhan_utama' => 'required|string',
+            ], [
+                'keluhan_utama.required' => 'Keluhan utama wajib diisi.',
+            ]);
+        } catch (ValidationException $e) {
+            $this->setErrorBag($e->validator->errors());
+            $this->tampilkanErrorModal(
+                'Data belum lengkap atau tidak valid. Silakan periksa kembali isian berikut:',
+                $e->validator->errors()->all(),
+                'Validasi Asesmen Awal Medis IGD Gagal'
+            );
+            return;
         }
 
-        $tekananDarah = ($this->sistole || $this->diastole)
-            ? trim("{$this->sistole}/{$this->diastole}", '/')
-            : $this->tekanan_darah;
+        if (!$this->kunjungan || !$this->kunjungan->id) {
+            $msg = 'Data kunjungan pasien tidak ditemukan atau belum dimuat.';
+            $this->tampilkanErrorModal($msg);
+            return flash($msg, 'danger');
+        }
 
-        $this->asesmen = AsesmenIgd::updateOrCreate(
-            ['kunjungan_id' => $this->kunjungan->id],
-            [
-                'kodekunjungan' => $this->kunjungan->kode,
-                'tgl_masuk' => $this->tgl_masuk ?: now(),
-                'jam_asesmen' => $this->jam_asesmen ?: now(),
-                'jenis_kasus' => array_values($this->jenis_kasus ?? []),
-                'jenis_kasus_lainnya' => in_array('Lainnya', $this->jenis_kasus ?? [], true) ? $this->jenis_kasus_lainnya : null,
-                'keluhan_utama' => $this->keluhan_utama,
-                'keluhan_penyerta' => $this->keluhan_penyerta,
-                'riwayat_penyakit_sekarang' => $this->riwayat_penyakit_sekarang,
-                'riwayat_penyakit_terdahulu' => $this->riwayat_penyakit_terdahulu,
-                'riwayat_penyakit_keluarga' => $this->riwayat_penyakit_keluarga,
-                'gcs_e' => $this->gcs_e,
-                'gcs_v' => $this->gcs_v,
-                'gcs_m' => $this->gcs_m,
-                'sistole' => $this->sistole,
-                'diastole' => $this->diastole,
-                'tekanan_darah' => $tekananDarah,
-                'nadi' => $this->nadi,
-                'pernafasan' => $this->pernafasan,
-                'suhu' => $this->suhu,
-                'berat_badan' => $this->berat_badan,
-                'tinggi_badan' => $this->tinggi_badan,
-                'refleks_cahaya' => $this->refleks_cahaya,
-                'spo2' => $this->spo2,
-                'pupil_kanan' => $this->pupil_kanan,
-                'pupil_kiri' => $this->pupil_kiri,
-                'akral' => $this->akral,
-                'status_alergi' => $this->status_alergi,
-                'alergi_keterangan' => $this->status_alergi === 'Ya' ? $this->alergi_keterangan : null,
-                'alergi_kategori' => $this->status_alergi === 'Ya' ? $this->alergi_kategori : null,
-                'alergi_kode' => $this->status_alergi === 'Ya' ? $this->alergi_kode : null,
-                'riwayat_alergi' => $this->status_alergi === 'Ya' ? $this->alergi_keterangan : 'Tidak',
-                'gangguan_perilaku' => array_values($this->gangguan_perilaku ?? []),
-                'pengkajian_restrain' => $this->perluPengkajianRestrain ? $this->pengkajian_restrain : null,
-                'pemeriksaan_fisik_gambar' => array_values($this->pemeriksaan_fisik_gambar ?? []),
-                'pemeriksaan_fisik_catatan' => $this->pemeriksaan_fisik_catatan,
-                'subjektif' => $this->subjektif,
-                'objektif' => $this->objektif,
-                'penunjang_ekg' => $this->penunjang_ekg,
-                'penunjang_radiologi' => $this->penunjang_radiologi,
-                'penunjang_laboratorium' => $this->penunjang_laboratorium,
-                'diagnosa_kerja' => $this->diagnosa_kerja,
-                'diagnosa_banding' => $this->diagnosa_banding,
-                'rasional_klinis' => $this->rasional_klinis,
-                'riwayat_perjalanan_penyakit' => $this->riwayat_perjalanan_penyakit,
-                'penilaian_risiko' => $this->penilaian_risiko,
-                'sasaran' => $this->sasaran,
-                'rencana_asuhan' => $this->rencana_asuhan,
-                'instruksi' => $this->instruksi,
-                'konsul_spesialis' => $this->konsul_spesialis,
-                'jam_konsul' => $this->jam_konsul,
-                'status_pulang' => $this->status_pulang,
-                'terapi_pulang' => $this->terapi_pulang,
-                'tindak_lanjut' => array_values($this->tindak_lanjut ?? []),
-                'rujuk_ke' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->rujuk_ke : null,
-                'sarana_transportasi_rujuk' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->sarana_transportasi_rujuk : null,
-                'alasan_rujuk' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->alasan_rujuk : null,
-                'edukasi_tindak_lanjut' => in_array('Edukasi', $this->tindak_lanjut ?? [], true) ? $this->edukasi_tindak_lanjut : null,
-                'dokter_jaga' => $this->dokter_jaga,
-                'pic' => Auth::user()?->name,
-                'user' => Auth::id(),
-            ]
-        );
+        if (!Schema::hasTable('asesmen_igds') || !Schema::hasColumn('asesmen_igds', 'jam_asesmen')) {
+            $msg = 'Kolom RM3-IGD pada tabel asesmen_igds belum dimigrasi. Silakan jalankan: php artisan migrate';
+            $this->tampilkanErrorModal($msg);
+            return flash($msg, 'danger');
+        }
 
-        if (Schema::hasTable('kunjungan_diagnosas')) {
-            KunjunganDiagnosa::where('kunjungan_id', $this->kunjungan->id)->delete();
-            foreach ($this->diagnosa_list ?? [] as $row) {
-                if (!empty($row['kode_icd10']) || !empty($row['nama_icd10'])) {
-                    KunjunganDiagnosa::create([
+        try {
+            DB::beginTransaction();
+
+            $tekananDarah = ($this->sistole || $this->diastole)
+                ? trim("{$this->sistole}/{$this->diastole}", '/')
+                : $this->tekanan_darah;
+
+            $this->asesmen = AsesmenIgd::updateOrCreate(
+                ['kunjungan_id' => $this->kunjungan->id],
+                [
+                    'kodekunjungan' => $this->kunjungan->kode,
+                    'tgl_masuk' => $this->tgl_masuk ?: now(),
+                    'jam_asesmen' => $this->jam_asesmen ?: now(),
+                    'jenis_kasus' => array_values($this->jenis_kasus ?? []),
+                    'jenis_kasus_lainnya' => in_array('Lainnya', $this->jenis_kasus ?? [], true) ? $this->jenis_kasus_lainnya : null,
+                    'keluhan_utama' => $this->keluhan_utama,
+                    'keluhan_penyerta' => $this->keluhan_penyerta,
+                    'riwayat_penyakit_sekarang' => $this->riwayat_penyakit_sekarang,
+                    'riwayat_penyakit_terdahulu' => $this->riwayat_penyakit_terdahulu,
+                    'riwayat_penyakit_keluarga' => $this->riwayat_penyakit_keluarga,
+                    'gcs_e' => $this->gcs_e,
+                    'gcs_v' => $this->gcs_v,
+                    'gcs_m' => $this->gcs_m,
+                    'sistole' => $this->sistole,
+                    'diastole' => $this->diastole,
+                    'tekanan_darah' => $tekananDarah,
+                    'nadi' => $this->nadi,
+                    'pernafasan' => $this->pernafasan,
+                    'suhu' => $this->suhu,
+                    'berat_badan' => $this->berat_badan,
+                    'tinggi_badan' => $this->tinggi_badan,
+                    'refleks_cahaya' => $this->refleks_cahaya,
+                    'spo2' => $this->spo2,
+                    'pupil_kanan' => $this->pupil_kanan,
+                    'pupil_kiri' => $this->pupil_kiri,
+                    'akral' => $this->akral,
+                    'status_alergi' => $this->status_alergi,
+                    'alergi_keterangan' => $this->status_alergi === 'Ya' ? $this->alergi_keterangan : null,
+                    'alergi_kategori' => $this->status_alergi === 'Ya' ? $this->alergi_kategori : null,
+                    'alergi_kode' => $this->status_alergi === 'Ya' ? $this->alergi_kode : null,
+                    'riwayat_alergi' => $this->status_alergi === 'Ya' ? $this->alergi_keterangan : 'Tidak',
+                    'gangguan_perilaku' => array_values($this->gangguan_perilaku ?? []),
+                    'pengkajian_restrain' => $this->perluPengkajianRestrain ? $this->pengkajian_restrain : null,
+                    'pemeriksaan_fisik_gambar' => array_values($this->pemeriksaan_fisik_gambar ?? []),
+                    'pemeriksaan_fisik_catatan' => $this->pemeriksaan_fisik_catatan,
+                    'subjektif' => $this->subjektif,
+                    'objektif' => $this->objektif,
+                    'penunjang_ekg' => $this->penunjang_ekg,
+                    'penunjang_radiologi' => $this->penunjang_radiologi,
+                    'penunjang_laboratorium' => $this->penunjang_laboratorium,
+                    'diagnosa_kerja' => $this->diagnosa_kerja,
+                    'diagnosa_banding' => $this->diagnosa_banding,
+                    'rasional_klinis' => $this->rasional_klinis,
+                    'riwayat_perjalanan_penyakit' => $this->riwayat_perjalanan_penyakit,
+                    'penilaian_risiko' => $this->penilaian_risiko,
+                    'sasaran' => $this->sasaran,
+                    'rencana_asuhan' => $this->rencana_asuhan,
+                    'instruksi' => $this->instruksi,
+                    'konsul_spesialis' => $this->konsul_spesialis,
+                    'jam_konsul' => $this->jam_konsul,
+                    'status_pulang' => $this->status_pulang,
+                    'terapi_pulang' => $this->terapi_pulang,
+                    'tindak_lanjut' => array_values($this->tindak_lanjut ?? []),
+                    'rujuk_ke' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->rujuk_ke : null,
+                    'sarana_transportasi_rujuk' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->sarana_transportasi_rujuk : null,
+                    'alasan_rujuk' => in_array('Rujuk', $this->tindak_lanjut ?? [], true) ? $this->alasan_rujuk : null,
+                    'edukasi_tindak_lanjut' => in_array('Edukasi', $this->tindak_lanjut ?? [], true) ? $this->edukasi_tindak_lanjut : null,
+                    'dokter_jaga' => $this->dokter_jaga,
+                    'pic' => Auth::user()?->name,
+                    'user' => Auth::id(),
+                ]
+            );
+
+            if (Schema::hasTable('kunjungan_diagnosas')) {
+                KunjunganDiagnosa::where('kunjungan_id', $this->kunjungan->id)->delete();
+                foreach ($this->diagnosa_list ?? [] as $row) {
+                    if (!empty($row['kode_icd10']) || !empty($row['nama_icd10'])) {
+                        KunjunganDiagnosa::create([
+                            'kunjungan_id' => $this->kunjungan->id,
+                            'kodekunjungan' => $this->kunjungan->kode,
+                            'jenis' => $row['jenis'] ?? 'kerja',
+                            'kode_icd10' => strtoupper(trim($row['kode_icd10'] ?? '')),
+                            'nama_icd10' => trim($row['nama_icd10'] ?? ''),
+                            'verification_status' => $row['verification_status'] ?? 'confirmed',
+                            'user_id' => Auth::id(),
+                        ]);
+                    }
+                }
+            }
+
+            if (Schema::hasTable('kunjungan_lokasi_histories')) {
+                $waktuAsesmen = $this->jam_asesmen ? Carbon::parse($this->jam_asesmen) : now();
+                KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)
+                    ->whereIn('status_encounter', ['arrived', 'triaged'])
+                    ->whereNull('waktu_selesai')
+                    ->update(['waktu_selesai' => $waktuAsesmen]);
+
+                if (!KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)->where('status_encounter', 'in-progress')->exists()) {
+                    $unit = $this->kunjungan->units;
+                    KunjunganLokasiHistory::create([
                         'kunjungan_id' => $this->kunjungan->id,
                         'kodekunjungan' => $this->kunjungan->kode,
-                        'jenis' => $row['jenis'] ?? 'kerja',
-                        'kode_icd10' => strtoupper(trim($row['kode_icd10'] ?? '')),
-                        'nama_icd10' => trim($row['nama_icd10'] ?? ''),
-                        'verification_status' => $row['verification_status'] ?? 'confirmed',
+                        'unit_id' => $unit?->id,
+                        'id_location' => $unit?->idlocation,
+                        'nama_lokasi' => $unit?->nama ?? 'Ruang Pemeriksaan IGD',
+                        'status_encounter' => 'in-progress',
+                        'waktu_mulai' => $waktuAsesmen,
                         'user_id' => Auth::id(),
                     ]);
                 }
             }
-        }
 
-        if (Schema::hasTable('kunjungan_lokasi_histories')) {
-            $waktuAsesmen = $this->jam_asesmen ? Carbon::parse($this->jam_asesmen) : now();
-            KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)
-                ->whereIn('status_encounter', ['arrived', 'triaged'])
-                ->whereNull('waktu_selesai')
-                ->update(['waktu_selesai' => $waktuAsesmen]);
-
-            if (!KunjunganLokasiHistory::where('kunjungan_id', $this->kunjungan->id)->where('status_encounter', 'in-progress')->exists()) {
-                $unit = $this->kunjungan->units;
-                KunjunganLokasiHistory::create([
-                    'kunjungan_id' => $this->kunjungan->id,
-                    'kodekunjungan' => $this->kunjungan->kode,
-                    'unit_id' => $unit?->id,
-                    'id_location' => $unit?->idlocation,
-                    'nama_lokasi' => $unit?->nama ?? 'Ruang Pemeriksaan IGD',
-                    'status_encounter' => 'in-progress',
-                    'waktu_mulai' => $waktuAsesmen,
-                    'user_id' => Auth::id(),
-                ]);
+            DB::commit();
+        } catch (\Throwable $e) {
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack();
             }
+
+            Log::error('Gagal menyimpan Asesmen Awal Medis IGD (RM3-IGD)', [
+                'kunjungan_id' => $this->kunjungan?->id,
+                'kodekunjungan' => $this->kunjungan?->kode,
+                'user_id' => Auth::id(),
+                'exception' => $e,
+            ]);
+
+            [$summary, $details] = $this->formatSaveException($e);
+            $this->tampilkanErrorModal($summary, $details);
+
+            return flash($summary, 'danger');
         }
 
         $this->showModal = false;

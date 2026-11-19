@@ -1,6 +1,14 @@
 <div>
     <x-loading-overlay />
     <x-adminlte-card theme="primary" title="Serah Terima (Hand Over) Pasien (RM3.1-RI)" icon="fas fa-exchange-alt">
+        @if ($kunjunganAsal && $kunjunganRanap)
+            <div class="alert alert-info py-1 px-2 mb-2 text-xs">
+                <i class="fas fa-link"></i>
+                Terhubung dalam 1 episode:
+                <b>IGD ({{ $kunjunganAsal->kode }})</b> &harr; <b>Rawat Inap ({{ $kunjunganRanap->kode }})</b>
+            </div>
+        @endif
+
         <div class="d-flex justify-content-between align-items-center mb-2">
             <div>
                 <span class="badge badge-info">{{ $items?->count() ?? 0 }} Catatan Hand Over</span>
@@ -56,6 +64,11 @@
                                     <div class="text-xs text-muted">{{ $row->waktu_serah_terima->format('H:i') }} WIB</div>
                                 @else
                                     -
+                                @endif
+                                @if ($row->asal_input)
+                                    <span class="badge {{ $row->asal_input === 'IGD' ? 'badge-warning' : 'badge-info' }} mt-1">
+                                        {{ $row->asal_input }}
+                                    </span>
                                 @endif
                             </td>
                             <td>{!! $row->hal_kritikal ? nl2br(e($row->hal_kritikal)) : '-' !!}</td>

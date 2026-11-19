@@ -777,10 +777,47 @@
                 <button type="button" wire:click="tutupModal" class="btn btn-sm btn-secondary">
                     <i class="fas fa-times"></i> Batal
                 </button>
-                <button type="button" wire:click="simpanAsesmen" class="btn btn-sm btn-success">
+                <button type="button" wire:click="simpanAsesmen" wire:loading.attr="disabled"
+                    wire:target="simpanAsesmen" class="btn btn-sm btn-success">
                     <i class="fas fa-save"></i> Simpan Asesmen Awal Medis
                 </button>
             </x-slot>
         </x-modal>
+    @endif
+
+    @if ($showErrorModal)
+        <div class="modal fade show d-block" tabindex="-1" role="dialog"
+            style="background: rgba(0, 0, 0, 0.6); z-index: 1060; overflow-y: auto;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content shadow-lg border-0">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title font-weight-bold">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            {{ $errorModalTitle ?: 'Gagal Menyimpan Data' }}
+                        </h5>
+                        <button type="button" class="close text-white" wire:click="tutupErrorModal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-2 font-weight-semibold text-dark">{{ $errorModalMessage }}</p>
+                        @if (!empty($errorModalDetails))
+                            <div class="alert alert-danger mb-0 py-2 px-3 text-sm" style="max-height: 240px; overflow-y: auto;">
+                                <ul class="mb-0 pl-3">
+                                    @foreach ($errorModalDetails as $detail)
+                                        <li>{{ $detail }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" wire:click="tutupErrorModal" class="btn btn-sm btn-danger">
+                            <i class="fas fa-times mr-1"></i> Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     @endif
 </div>
