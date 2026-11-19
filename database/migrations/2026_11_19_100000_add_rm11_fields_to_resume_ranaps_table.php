@@ -13,43 +13,52 @@ return new class extends Migration
     {
         Schema::table('resume_ranaps', function (Blueprint $table) {
             if (!Schema::hasColumn('resume_ranaps', 'tgl_masuk')) {
-                $table->date('tgl_masuk')->nullable()->after('tgl_resume');
+                $table->date('tgl_masuk')->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'jam_masuk')) {
-                $table->string('jam_masuk', 20)->nullable()->after('tgl_masuk');
+                $table->string('jam_masuk', 20)->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'tgl_keluar')) {
-                $table->date('tgl_keluar')->nullable()->after('jam_masuk');
+                $table->date('tgl_keluar')->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'jam_keluar')) {
-                $table->string('jam_keluar', 20)->nullable()->after('tgl_keluar');
+                $table->string('jam_keluar', 20)->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'ruang_rawat')) {
-                $table->string('ruang_rawat')->nullable()->after('jam_keluar');
+                $table->string('ruang_rawat')->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'dokter_dpjp')) {
-                $table->string('dokter_dpjp')->nullable()->after('ruang_rawat');
+                $table->string('dokter_dpjp')->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'kode_icd10_utama')) {
-                $table->string('kode_icd10_utama', 50)->nullable()->after('diagnosis_primer');
+                $table->string('kode_icd10_utama', 50)->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'diagnosis_sekunder_list')) {
-                $table->json('diagnosis_sekunder_list')->nullable()->after('diagnosis_sekunder');
+                $table->json('diagnosis_sekunder_list')->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'tindakan_list')) {
-                $table->json('tindakan_list')->nullable()->after('tindakan_operasi');
+                $table->json('tindakan_list')->nullable();
+            }
+            if (!Schema::hasColumn('resume_ranaps', 'dirujukke')) {
+                $table->string('dirujukke')->nullable();
+            }
+            if (!Schema::hasColumn('resume_ranaps', 'noSuratMeninggal')) {
+                $table->string('noSuratMeninggal')->nullable();
+            }
+            if (!Schema::hasColumn('resume_ranaps', 'di_rujuk')) {
+                $table->string('di_rujuk')->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'cara_pulang_lainnya')) {
-                $table->string('cara_pulang_lainnya')->nullable()->after('dirujukke');
+                $table->string('cara_pulang_lainnya')->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'anjuran_kontrol_poli')) {
-                $table->string('anjuran_kontrol_poli')->nullable()->after('di_rujuk');
+                $table->string('anjuran_kontrol_poli')->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'jam_kontrol')) {
-                $table->string('jam_kontrol', 20)->nullable()->after('tgl_kontrol');
+                $table->string('jam_kontrol', 20)->nullable();
             }
             if (!Schema::hasColumn('resume_ranaps', 'obat_pulang')) {
-                $table->json('obat_pulang')->nullable()->after('jam_kontrol');
+                $table->json('obat_pulang')->nullable();
             }
         });
     }
