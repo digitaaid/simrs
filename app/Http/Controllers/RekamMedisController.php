@@ -377,6 +377,25 @@ class RekamMedisController extends Controller
         return $pdf->stream('RM7-RI-Implementasi-Evaluasi-Ranap-' . $kodebooking . '.pdf');
     }
 
+    public function print_grafik_ranap($kodebooking)
+    {
+        $kunjungan = Kunjungan::with(['pasien', 'dokters', 'units', 'beds', 'grafik_ranap'])
+            ->where('kode', $kodebooking)
+            ->firstOrFail();
+
+        $items = $kunjungan->grafik_episode;
+        $sheets = \App\Services\GrafikChartService::buildSheets($items, $kunjungan);
+        foreach ($sheets as &$sheet) {
+            $sheet['chartPng'] = \App\Services\GrafikChartService::renderChartPngBase64($sheet['days'], $sheet['slotMap']);
+        }
+        unset($sheet);
+
+        $pdf = Pdf::loadView('print.pdf_grafik_ranap', compact('kunjungan', 'items', 'sheets'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->stream('RM7.22-RI-Grafik-' . $kodebooking . '.pdf');
+    }
+
     public function print_perintah_lisan_ranap($kodebooking)
     {
         $kunjungan = Kunjungan::with(['pasien', 'dokters', 'units', 'beds', 'perintah_lisan_ranap'])

@@ -337,5 +337,6 @@ Route::get('igd/berkas/print/{kodebooking}', [RekamMedisController::class, 'prin
 Route::get('ranap/spri/print/{id}', [RekamMedisController::class, 'print_spri_ranap'])->name('print.spri.ranap');
 Route::get('ranap/asesmen/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_ranap'])->name('print.asesmen.ranap');
 Route::get('ranap/implementasi-evaluasi/print/{kodebooking}', [RekamMedisController::class, 'print_implementasi_evaluasi_ranap'])->name('print.implementasi.evaluasi.ranap');
+Route::get('ranap/grafik/print/{kodebooking}', [RekamMedisController::class, 'print_grafik_ranap'])->name('print.grafik.ranap');
 Route::get('ranap/perintah-lisan/print/{kodebooking}', [RekamMedisController::class, 'print_perintah_lisan_ranap'])->name('print.perintah.lisan.ranap');
 Route::get('ranap/resume-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_resume_keperawatan_ranap'])->name('print.resume.keperawatan.ranap');

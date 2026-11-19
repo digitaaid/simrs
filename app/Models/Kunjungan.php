@@ -233,6 +233,40 @@ class Kunjungan extends Model
             ->orderBy('id')
             ->get();
     }
+    public function grafik_ranap()
+    {
+        return $this->hasMany(GrafikRanap::class)->orderBy('tanggal')->orderBy('jam_slot');
+    }
+    public function grafikAsal()
+    {
+        return $this->hasMany(GrafikRanap::class, 'kunjungan_asal_id')->orderBy('tanggal')->orderBy('jam_slot');
+    }
+    public function grafikRanap()
+    {
+        return $this->hasMany(GrafikRanap::class, 'kunjungan_ranap_id')->orderBy('tanggal')->orderBy('jam_slot');
+    }
+    public function getGrafikEpisodeAttribute()
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('grafik_ranaps')) {
+            return collect();
+        }
+
+        $ids = $this->resolveEpisodeKunjunganIds();
+        if ($ids->isEmpty()) {
+            return collect();
+        }
+
+        return GrafikRanap::query()
+            ->where(function ($q) use ($ids) {
+                $q->whereIn('kunjungan_id', $ids)
+                    ->orWhereIn('kunjungan_asal_id', $ids)
+                    ->orWhereIn('kunjungan_ranap_id', $ids);
+            })
+            ->orderBy('tanggal')
+            ->orderBy('jam_slot')
+            ->orderBy('id')
+            ->get();
+    }
     public function resume_keperawatan_ranap()
     {
         return $this->hasOne(ResumeKeperawatanRanap::class);

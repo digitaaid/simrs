@@ -38,6 +38,9 @@ class PemeriksaanRanapProses extends Component
         if (Schema::hasTable('discharge_planning_ranaps')) {
             $relations[] = 'discharge_planning_ranap';
         }
+        if (Schema::hasTable('grafik_ranaps')) {
+            $relations[] = 'grafik_ranap';
+        }
 
         $this->kunjungan = Kunjungan::with($relations)->where('kode', $kodebooking)->firstOrFail();
     }

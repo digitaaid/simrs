@@ -36,6 +36,11 @@
                         <span class="badge bg-info float-right">{{ $kunjungan?->implementasi_evaluasi_episode?->count() ?? 0 }}
                             Catatan</span>
                     </a>
+                    <a href="#grafik" class="nav-link">
+                        <i class="fas fa-chart-line"></i> Grafik (RM7.22-RI)
+                        <span class="badge bg-info float-right">{{ $kunjungan?->grafik_episode?->count() ?? 0 }}
+                            Data</span>
+                    </a>
                     <a href="#resumeranap" class="nav-link">
                         <i class="fas fa-file-medical-alt"></i> Resume Medis Rawat Inap
                         @if ($kunjungan?->resume_ranap)
@@ -122,6 +127,9 @@
         </div>
         <div id="implementasievaluasi">
             @livewire('ranap.modal-implementasi-evaluasi-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'RANAP'])
+        </div>
+        <div id="grafik">
+            @livewire('ranap.modal-grafik-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'RANAP'])
         </div>
         <div id="resumeranap">
             @livewire('ranap.modal-resume-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])

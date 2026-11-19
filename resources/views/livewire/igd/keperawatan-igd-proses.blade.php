@@ -43,6 +43,11 @@
                             <span class="badge bg-secondary float-right">Belum</span>
                         @endif
                     </a>
+                    <a href="#grafik" class="nav-link">
+                        <i class="fas fa-chart-line"></i> Grafik (RM7.22-RI)
+                        <span class="badge bg-info float-right">{{ $kunjungan?->grafik_episode?->count() ?? 0 }}
+                            Data</span>
+                    </a>
                     <a href="#implementasievaluasi" class="nav-link">
                         <i class="fas fa-user-nurse"></i> Implementasi &amp; Evaluasi
                         <span class="badge bg-info float-right">{{ $kunjungan?->implementasi_evaluasi_episode?->count() ?? 0 }}
@@ -145,6 +150,9 @@
         </div>
         <div id="observasiigd">
             @livewire('igd.modal-observasi-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="grafik">
+            @livewire('ranap.modal-grafik-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
         </div>
         <div id="implementasievaluasi">
             @livewire('ranap.modal-implementasi-evaluasi-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
