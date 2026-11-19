@@ -19,7 +19,7 @@
                     </a>
                     <a href="#perintahlisan" class="nav-link">
                         <i class="fas fa-phone-volume"></i> SBAR-TBAK / Perintah Lisan
-                        <span class="badge bg-info float-right">{{ $kunjungan?->perintah_lisan_ranap?->count() ?? 0 }} Catatan</span>
+                        <span class="badge bg-info float-right">{{ $kunjungan?->perintah_lisan_episode?->count() ?? 0 }} Catatan</span>
                     </a>
                     <a href="#cpptranap" class="nav-link">
                         <i class="fas fa-notes-medical"></i> CPPT Rawat Inap
@@ -112,7 +112,7 @@
             @livewire('ranap.modal-asesmen-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
         <div id="perintahlisan">
-            @livewire('ranap.modal-perintah-lisan-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])
+            @livewire('ranap.modal-perintah-lisan-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'RANAP'])
         </div>
         <div id="cpptranap">
             @livewire('ranap.modal-cppt-ranap', ['lazy' => true, 'kunjungan' => $kunjungan])

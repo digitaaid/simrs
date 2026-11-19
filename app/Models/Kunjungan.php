@@ -199,6 +199,40 @@ class Kunjungan extends Model
     {
         return $this->hasMany(PerintahLisanRanap::class)->orderBy('tgl_jam');
     }
+    public function perintahLisanAsal()
+    {
+        return $this->hasMany(PerintahLisanRanap::class, 'kunjungan_asal_id')->orderBy('tgl_jam');
+    }
+    public function perintahLisanRanap()
+    {
+        return $this->hasMany(PerintahLisanRanap::class, 'kunjungan_ranap_id')->orderBy('tgl_jam');
+    }
+    public function getPerintahLisanEpisodeAttribute()
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('perintah_lisan_ranaps')) {
+            return collect();
+        }
+
+        $ids = $this->resolveEpisodeKunjunganIds();
+        if ($ids->isEmpty()) {
+            return collect();
+        }
+
+        $hasEpisodeCols = \Illuminate\Support\Facades\Schema::hasColumn('perintah_lisan_ranaps', 'kunjungan_asal_id')
+            && \Illuminate\Support\Facades\Schema::hasColumn('perintah_lisan_ranaps', 'kunjungan_ranap_id');
+
+        return PerintahLisanRanap::query()
+            ->where(function ($q) use ($ids, $hasEpisodeCols) {
+                $q->whereIn('kunjungan_id', $ids);
+                if ($hasEpisodeCols) {
+                    $q->orWhereIn('kunjungan_asal_id', $ids)
+                        ->orWhereIn('kunjungan_ranap_id', $ids);
+                }
+            })
+            ->orderBy('tgl_jam')
+            ->orderBy('id')
+            ->get();
+    }
     public function resume_keperawatan_ranap()
     {
         return $this->hasOne(ResumeKeperawatanRanap::class);

@@ -77,10 +77,12 @@
                             <span class="badge bg-secondary float-right">Belum</span>
                         @endif
                     </a>
-                    {{-- <a href="#sbartbak" class="nav-link">
-                        <i class="fas fa-comment-medical"></i> SBAR TBAK
+                    <a href="#perintahlisan" class="nav-link">
+                        <i class="fas fa-phone-volume"></i> SBAR-TBAK / Perintah Lisan
+                        <span class="badge bg-info float-right">{{ $kunjungan?->perintah_lisan_episode?->count() ?? 0 }}
+                            Catatan</span>
                     </a>
-                    <a href="#soap" class="nav-link">
+                    {{-- <a href="#soap" class="nav-link">
                         <i class="fas fa-notes-medical"></i> SOAP
                     </a> --}}
                     <a href="#layanan" class="nav-link">
@@ -158,6 +160,9 @@
         </div>
         <div id="spri">
             @livewire('ranap.modal-spri', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+        </div>
+        <div id="perintahlisan">
+            @livewire('ranap.modal-perintah-lisan-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
         </div>
         <div id="layanan">
             @livewire('igd.modal-layanan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])

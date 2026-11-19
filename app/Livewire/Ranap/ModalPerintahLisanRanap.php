@@ -12,6 +12,10 @@ use Livewire\Component;
 class ModalPerintahLisanRanap extends Component
 {
     public $kunjungan;
+    public $asal;
+    public $contextMode = 'RANAP'; // IGD | RANAP
+    public $kunjunganAsal;
+    public $kunjunganRanap;
     public $items = [];
     public $dokters = [];
     public $showModal = false;
@@ -41,20 +45,122 @@ class ModalPerintahLisanRanap extends Component
 
     protected $listeners = ['refreshPage' => 'loadData'];
 
-    public function mount(Kunjungan $kunjungan)
+    public function mount(Kunjungan $kunjungan, $asal = null)
     {
         $this->kunjungan = $kunjungan;
+        $this->asal = $asal;
+
+        if ($asal) {
+            $this->contextMode = strtoupper($asal);
+        } elseif ($kunjungan->jeniskunjungan == 5) {
+            $this->contextMode = 'IGD';
+        } else {
+            $this->contextMode = 'RANAP';
+        }
+
         $this->dokters = Dokter::orderBy('nama')->pluck('nama', 'nama')->toArray();
         $this->loadData();
     }
 
+    /**
+     * Resolve pasangan kunjungan asal (IGD/Poli) dan kunjungan Ranap dalam 1 episode.
+     *
+     * @return array{0: ?Kunjungan, 1: ?Kunjungan} [$kunjunganAsal, $kunjunganRanap]
+     */
+    protected function resolveEpisodeKunjungan(): array
+    {
+        if (!$this->kunjungan) {
+            return [null, null];
+        }
+
+        if ($this->contextMode === 'RANAP') {
+            $kunjunganRanap = $this->kunjungan;
+            $kunjunganAsal = $kunjunganRanap->kode
+                ? Kunjungan::where('kode_transfer', $kunjunganRanap->kode)->first()
+                : null;
+
+            if (!$kunjunganAsal && $kunjunganRanap->norm && $kunjunganRanap->counter) {
+                $kunjunganAsal = Kunjungan::where('norm', $kunjunganRanap->norm)
+                    ->where('counter', $kunjunganRanap->counter)
+                    ->where('id', '!=', $kunjunganRanap->id)
+                    ->where('jeniskunjungan', '!=', 6)
+                    ->latest('id')
+                    ->first();
+            }
+
+            return [$kunjunganAsal, $kunjunganRanap];
+        }
+
+        $kunjunganAsal = $this->kunjungan;
+        $kunjunganRanap = $kunjunganAsal->kode_transfer
+            ? Kunjungan::where('kode', $kunjunganAsal->kode_transfer)->first()
+            : null;
+
+        if (!$kunjunganRanap && $kunjunganAsal->norm && $kunjunganAsal->counter) {
+            $kunjunganRanap = Kunjungan::where('norm', $kunjunganAsal->norm)
+                ->where('counter', $kunjunganAsal->counter)
+                ->where('jeniskunjungan', 6)
+                ->latest('id')
+                ->first();
+        }
+
+        return [$kunjunganAsal, $kunjunganRanap];
+    }
+
     public function loadData()
     {
-        $this->items = Schema::hasTable('perintah_lisan_ranaps')
-            ? PerintahLisanRanap::where('kunjungan_id', $this->kunjungan->id)
-                ->orderBy('tgl_jam')
-                ->get()
-            : collect();
+        if (!Schema::hasTable('perintah_lisan_ranaps')) {
+            $this->items = collect();
+            return;
+        }
+
+        [$kunjunganAsal, $kunjunganRanap] = $this->resolveEpisodeKunjungan();
+        $this->kunjunganAsal = $kunjunganAsal;
+        $this->kunjunganRanap = $kunjunganRanap;
+
+        $episodeIds = collect([$this->kunjungan?->id, $kunjunganAsal?->id, $kunjunganRanap?->id])
+            ->filter()
+            ->unique()
+            ->values();
+
+        if ($episodeIds->isEmpty()) {
+            $this->items = collect();
+            return;
+        }
+
+        $hasEpisodeCols = Schema::hasColumn('perintah_lisan_ranaps', 'kunjungan_asal_id')
+            && Schema::hasColumn('perintah_lisan_ranaps', 'kunjungan_ranap_id');
+
+        $rows = PerintahLisanRanap::query()
+            ->where(function ($q) use ($episodeIds, $hasEpisodeCols) {
+                $q->whereIn('kunjungan_id', $episodeIds);
+                if ($hasEpisodeCols) {
+                    $q->orWhereIn('kunjungan_asal_id', $episodeIds)
+                        ->orWhereIn('kunjungan_ranap_id', $episodeIds);
+                }
+            })
+            ->orderBy('tgl_jam')
+            ->orderBy('id')
+            ->get();
+
+        if ($hasEpisodeCols && ($kunjunganAsal || $kunjunganRanap)) {
+            foreach ($rows as $row) {
+                $sync = [];
+                if ($kunjunganAsal && !$row->kunjungan_asal_id) {
+                    $sync['kunjungan_asal_id'] = $kunjunganAsal->id;
+                    $sync['kode_kunjungan_asal'] = $kunjunganAsal->kode;
+                }
+                if ($kunjunganRanap && !$row->kunjungan_ranap_id) {
+                    $sync['kunjungan_ranap_id'] = $kunjunganRanap->id;
+                    $sync['kode_kunjungan_ranap'] = $kunjunganRanap->kode;
+                }
+                if (!empty($sync)) {
+                    $row->update($sync);
+                }
+            }
+        }
+
+        $this->items = $rows;
     }
 
     public function tambah()
@@ -119,29 +225,55 @@ class ModalPerintahLisanRanap extends Component
             'isi_perintah.required' => 'Isi perintah / hasil pemeriksaan kritis wajib diisi.',
         ]);
 
-        PerintahLisanRanap::updateOrCreate(
-            ['id' => $this->itemId],
-            [
-                'kunjungan_id' => $this->kunjungan->id,
-                'kodekunjungan' => $this->kunjungan->kode,
-                'norm' => $this->kunjungan->norm,
-                'tgl_jam' => $this->tgl_jam,
-                'jenis_komunikasi' => $this->jenis_komunikasi,
-                'situation' => $this->situation,
-                'background' => $this->background,
-                'assessment' => $this->assessment,
-                'recommendation' => $this->recommendation,
-                'isi_perintah' => $this->isi_perintah,
-                'tbak_tulis' => (bool) $this->tbak_tulis,
-                'tbak_baca' => (bool) $this->tbak_baca,
-                'tbak_konfirmasi' => (bool) $this->tbak_konfirmasi,
-                'waktu_konfirmasi' => $this->tbak_konfirmasi ? ($this->waktu_konfirmasi ?: now()) : null,
-                'pemberi_perintah' => $this->pemberi_perintah,
-                'penerima_perintah' => $this->penerima_perintah ?: Auth::user()?->name,
-                'user' => Auth::id(),
-                'pic' => Auth::user()?->name,
-            ]
-        );
+        if (!Schema::hasTable('perintah_lisan_ranaps')) {
+            return flash('Tabel perintah_lisan_ranaps belum dimigrasi. Silakan jalankan: php artisan migrate', 'danger');
+        }
+
+        [$kunjunganAsal, $kunjunganRanap] = $this->resolveEpisodeKunjungan();
+        $hasEpisodeCols = Schema::hasColumn('perintah_lisan_ranaps', 'kunjungan_asal_id')
+            && Schema::hasColumn('perintah_lisan_ranaps', 'kunjungan_ranap_id');
+
+        $payload = [
+            'tgl_jam' => $this->tgl_jam,
+            'jenis_komunikasi' => $this->jenis_komunikasi,
+            'situation' => $this->situation,
+            'background' => $this->background,
+            'assessment' => $this->assessment,
+            'recommendation' => $this->recommendation,
+            'isi_perintah' => $this->isi_perintah,
+            'tbak_tulis' => (bool) $this->tbak_tulis,
+            'tbak_baca' => (bool) $this->tbak_baca,
+            'tbak_konfirmasi' => (bool) $this->tbak_konfirmasi,
+            'waktu_konfirmasi' => $this->tbak_konfirmasi ? ($this->waktu_konfirmasi ?: now()) : null,
+            'pemberi_perintah' => $this->pemberi_perintah,
+            'penerima_perintah' => $this->penerima_perintah ?: Auth::user()?->name,
+            'user' => Auth::id(),
+            'pic' => Auth::user()?->name,
+        ];
+
+        if ($hasEpisodeCols) {
+            if ($kunjunganAsal) {
+                $payload['kunjungan_asal_id'] = $kunjunganAsal->id;
+                $payload['kode_kunjungan_asal'] = $kunjunganAsal->kode;
+            }
+            if ($kunjunganRanap) {
+                $payload['kunjungan_ranap_id'] = $kunjunganRanap->id;
+                $payload['kode_kunjungan_ranap'] = $kunjunganRanap->kode;
+            }
+        }
+
+        if ($this->itemId) {
+            $row = PerintahLisanRanap::findOrFail($this->itemId);
+            $row->update($payload);
+        } else {
+            $payload['kunjungan_id'] = $this->kunjungan->id;
+            $payload['kodekunjungan'] = $this->kunjungan->kode;
+            $payload['norm'] = $this->kunjungan->norm;
+            if ($hasEpisodeCols && Schema::hasColumn('perintah_lisan_ranaps', 'asal_input')) {
+                $payload['asal_input'] = $this->contextMode;
+            }
+            PerintahLisanRanap::create($payload);
+        }
 
         $this->showModal = false;
         $this->loadData();

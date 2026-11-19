@@ -383,7 +383,7 @@ class RekamMedisController extends Controller
             ->where('kode', $kodebooking)
             ->firstOrFail();
 
-        $items = $kunjungan->perintah_lisan_ranap;
+        $items = $kunjungan->perintah_lisan_episode;
         $pdf = Pdf::loadView('print.pdf_perintah_lisan_ranap', compact('kunjungan', 'items'))
             ->setPaper('a4', 'landscape');
 

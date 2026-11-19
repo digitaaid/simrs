@@ -1,5 +1,13 @@
 <div>
     <x-adminlte-card theme="primary" title="Catatan Perintah Lisan / Telepon / Hasil Kritis — SBAR-TBAK (RM2.1-RI)" icon="fas fa-phone-volume">
+        @if ($kunjunganAsal && $kunjunganRanap)
+            <div class="alert alert-info py-1 px-2 mb-2 text-xs">
+                <i class="fas fa-link"></i>
+                Terhubung dalam 1 episode:
+                <b>IGD ({{ $kunjunganAsal->kode }})</b> &harr; <b>Rawat Inap ({{ $kunjunganRanap->kode }})</b>
+            </div>
+        @endif
+
         <div class="d-flex justify-content-between align-items-center mb-2">
             <div>
                 <button type="button" wire:click="tambah" class="btn btn-sm btn-primary">
@@ -36,6 +44,11 @@
                                 <strong>{{ $row->tgl_jam ? $row->tgl_jam->format('d-m-Y') : '-' }}</strong><br>
                                 <span class="text-muted">{{ $row->tgl_jam ? $row->tgl_jam->format('H:i') . ' WIB' : '' }}</span><br>
                                 <span class="badge badge-info">{{ $row->jenis_komunikasi }}</span>
+                                @if ($row->asal_input)
+                                    <span class="badge {{ $row->asal_input === 'IGD' ? 'badge-warning' : 'badge-primary' }}">
+                                        {{ $row->asal_input }}
+                                    </span>
+                                @endif
                             </td>
                             <td>
                                 @if ($row->situation || $row->background || $row->assessment || $row->recommendation)
