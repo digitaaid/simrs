@@ -9,6 +9,9 @@
                     <a href="#identitas" class="nav-link">
                         <i class="fas fa-user-injured"></i> Identitas Pasien
                     </a>
+                    <a href="#berkasigd" class="nav-link">
+                        <i class="fas fa-folder-open"></i> Berkas IGD
+                    </a>
                     <a href="#asesmenranap" class="nav-link">
                         <i class="fas fa-user-md"></i> Asesmen Medis Rawat Inap
                         @if ($kunjungan?->asesmenranap)
@@ -19,7 +22,8 @@
                     </a>
                     <a href="#perintahlisan" class="nav-link">
                         <i class="fas fa-phone-volume"></i> SBAR-TBAK / Perintah Lisan
-                        <span class="badge bg-info float-right">{{ $kunjungan?->perintah_lisan_episode?->count() ?? 0 }} Catatan</span>
+                        <span class="badge bg-info float-right">{{ $kunjungan?->perintah_lisan_episode?->count() ?? 0 }}
+                            Catatan</span>
                     </a>
                     <a href="#cpptranap" class="nav-link">
                         <i class="fas fa-notes-medical"></i> CPPT Rawat Inap
@@ -33,7 +37,8 @@
                     </a>
                     <a href="#implementasievaluasi" class="nav-link">
                         <i class="fas fa-user-nurse"></i> Implementasi &amp; Evaluasi
-                        <span class="badge bg-info float-right">{{ $kunjungan?->implementasi_evaluasi_episode?->count() ?? 0 }}
+                        <span
+                            class="badge bg-info float-right">{{ $kunjungan?->implementasi_evaluasi_episode?->count() ?? 0 }}
                             Catatan</span>
                     </a>
                     <a href="#grafik" class="nav-link">
@@ -94,9 +99,7 @@
                             <span class="badge bg-warning float-right">Belum Pulang</span>
                         @endif
                     </a>
-                    <a href="#berkasigd" class="nav-link">
-                        <i class="fas fa-folder-open"></i> Berkas IGD
-                    </a>
+
                 </li>
             </ul>
             <x-slot name="footerSlot">
