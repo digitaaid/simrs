@@ -16,8 +16,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalAsesmenIgd extends Component
 {
     public $kunjungan;

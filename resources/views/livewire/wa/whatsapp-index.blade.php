@@ -57,7 +57,7 @@
                             wire:confirm="Apakah anda ingin simpan data ?" theme="success" icon="fas fa-save" />
                     </div>
                     <div class="tab-pane fade @if ($activeTab === 'tabs-integrasi') show active @endif" id="tabs-integrasi"
-                        wire:poll.1000ms>
+                        @if ($activeTab === 'tabs-integrasi') wire:poll.10s.visible @endif>
                         QR CODE <br>
                         @foreach ($qr as $item)
                             {!! QrCode::size(300)->generate($item->qr) !!} <br>
@@ -65,7 +65,7 @@
                         @endforeach
                     </div>
                     <div class="tab-pane fade @if ($activeTab === 'tabs-logs') show active @endif" id="tabs-logs"
-                        wire:poll.1000ms>
+                        @if ($activeTab === 'tabs-logs') wire:poll.10s.visible @endif>
                         LOGS WA <br>
                         @foreach ($logs as $log)
                             {{ $log->created_at }} {{ $log->type }} {{ $log->status }} <br>

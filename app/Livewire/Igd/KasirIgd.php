@@ -10,7 +10,6 @@ class KasirIgd extends Component
     public $unitType = 'igd';
     public $tanggal;
     public $search = '';
-    public $kunjungans = [];
 
     public function mount()
     {
@@ -62,7 +61,7 @@ class KasirIgd extends Component
                     ->orWhere('kode', 'like', $search)
                     ->orWhere('sep', 'like', $search)
                     ->orWhere('nomorkartu', 'like', $search);
-            });
+            })->limit(100);
         } elseif ($this->tanggal) {
             if ($this->unitType === 'rajal') {
                 $query->whereDate('tgl_masuk', $this->tanggal);
@@ -78,8 +77,8 @@ class KasirIgd extends Component
             }
         }
 
-        $this->kunjungans = $query->orderByDesc('tgl_masuk')->get();
+        $kunjungans = $query->orderByDesc('tgl_masuk')->get();
 
-        return view('livewire.igd.kasir-igd')->title($this->pageTitle);
+        return view('livewire.igd.kasir-igd', compact('kunjungans'))->title($this->pageTitle);
     }
 }

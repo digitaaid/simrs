@@ -18,7 +18,7 @@
                             <td>{{ $item->namadokter }}</td>
                             <td>{{ $item->namasubspesialis }}</td>
                             <td>{{ $item->jampraktek }}</td>
-                            <td>{{ count($antrians->where('taskid', '!=', 99)->where('jadwal_id', $item->id)) }}</td>
+                            <td>{{ $antrianCounts[$item->id] ?? 0 }}</td>
                         </tr>
                     @endforeach
                 </tbody>

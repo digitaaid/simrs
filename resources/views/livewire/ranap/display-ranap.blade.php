@@ -11,7 +11,7 @@
     $terisiBed = $beds->where('status', 1)->count();
 @endphp
 
-<div class="display-wrapper" wire:poll.5s>
+<div class="display-wrapper" wire:poll.15s.visible>
     {{-- Top Header --}}
     <header class="display-header">
         <div class="header-brand">

@@ -10,7 +10,7 @@
                         icon="fas fa-pills" />
                 </div>
                 <div class="col-lg-3 col-6">
-                    <x-adminlte-small-box title="{{ $resepfarmasidetails->sum('jumlah') }}" text="Pemakaian"
+                    <x-adminlte-small-box title="{{ $totalPemakaianJumlah ?? $resepfarmasidetails->sum('jumlah') }}" text="Pemakaian"
                         theme="warning" icon="fas fa-pills" />
                 </div>
 
@@ -154,18 +154,18 @@
                                 <td>{{ money($item->harga, 'IDR') }}</td>
                                 <td>{{ $item->jumlah }}</td>
                                 <td>{{ money($item->subtotal, 'IDR') }}</td>
-                                <td>{{ $item->resep->norm }}</td>
-                                <td>{{ $item->resep->nama }}</td>
-                                <td>{{ $item->resep->namaunit }}</td>
-                                <td>{{ $item->resep->pic  }}</td>
+                                <td>{{ $item->resep?->norm }}</td>
+                                <td>{{ $item->resep?->nama }}</td>
+                                <td>{{ $item->resep?->namaunit }}</td>
+                                <td>{{ $item->resep?->pic }}</td>
                             </tr>
                         @endforeach
                     </tbody>
                     <tfoot>
                         <tr>
                             <th colspan="5">Total</th>
-                            <th>{{ $resepfarmasidetails->sum('jumlah') }}</th>
-                            <th>{{ money($resepfarmasidetails->sum('subtotal'), 'IDR') }}</th>
+                            <th>{{ $totalPemakaianJumlah ?? $resepfarmasidetails->sum('jumlah') }}</th>
+                            <th>{{ money($totalPemakaianSubtotal ?? $resepfarmasidetails->sum('subtotal'), 'IDR') }}</th>
                             <th colspan="4"></th>
                         </tr>
                     </tfoot>

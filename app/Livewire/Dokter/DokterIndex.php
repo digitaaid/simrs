@@ -228,7 +228,6 @@ class DokterIndex extends Component
     {
         $api = new PractitionerController();
         $res = $api->practitioner_by_nik(new Request(['nik' => $nik]));
-        dd($res); // Debugging line, can be removed in production
         if (($res->metadata->code ?? 500) != 200) {
             return [
                 'ok' => false,

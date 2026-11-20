@@ -186,7 +186,7 @@
                             </option>
                         @endforeach
                     </x-adminlte-select2>
-                    <x-adminlte-input wire:model.live="diagAwal" name="diagAwal" fgroup-class="row"
+                    <x-adminlte-input wire:model.live.debounce.500ms="diagAwal" name="diagAwal" fgroup-class="row"
                         label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" label="Diag Awal">
                     </x-adminlte-input>
                     <x-search-table :isSearching="$searchingDiagnosa" :data="$diagnosas" :columns="['Kode ICD-10', 'Nama Diagnosa']"

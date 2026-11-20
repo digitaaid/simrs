@@ -4,10 +4,12 @@ namespace App\Livewire\Radiologi;
 
 use App\Models\Antrian;
 use App\Models\HasilRadiologi;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\WithFileUploads;
 use Livewire\WithPagination;
 
+#[Lazy(bundle: true)]
 class ModalRadiologi extends Component
 {
     use WithPagination;

@@ -16,9 +16,11 @@ use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
+#[Lazy(bundle: true)]
 class ModalPemulanganIgd extends Component
 {
     public $form;
@@ -28,7 +30,6 @@ class ModalPemulanganIgd extends Component
     public $jaminans, $units, $dokters, $beds = [];
     public $bed, $norm, $nohp, $nomorkartu, $nama, $nik, $tgl_lahir, $jenispeserta, $fktp, $hakkelas, $gender;
     public $kode_transfer, $kode, $counter, $tgl_transfer, $unit, $dokter, $cara_masuk, $jeniskunjungan, $penjamin, $nomorreferensi, $sep;
-    protected $listeners = ['refreshPage' => '$refresh'];
 
     /**
      * Mapping status pulang SIMRS -> kode statusPulang BPJS VClaim (SEP/2.0/updtglplg).

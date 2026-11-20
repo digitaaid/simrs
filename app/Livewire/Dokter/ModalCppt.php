@@ -5,9 +5,11 @@ namespace App\Livewire\Dokter;
 use App\Models\Antrian;
 use App\Models\Kunjungan;
 use App\Models\Pasien;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[Lazy(bundle: true)]
 class ModalCppt extends Component
 {
     use WithPagination;

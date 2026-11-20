@@ -7,8 +7,10 @@ use App\Models\Kunjungan;
 use App\Models\PerintahLisanRanap;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalPerintahLisanRanap extends Component
 {
     public $kunjungan;
@@ -42,8 +44,6 @@ class ModalPerintahLisanRanap extends Component
     // Pemberi & Penerima
     public $pemberi_perintah;
     public $penerima_perintah;
-
-    protected $listeners = ['refreshPage' => 'loadData'];
 
     public function mount(Kunjungan $kunjungan, $asal = null)
     {

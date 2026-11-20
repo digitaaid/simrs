@@ -6,8 +6,10 @@ use App\Models\ImplementasiEvaluasiRanap;
 use App\Models\Kunjungan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalImplementasiEvaluasiRanap extends Component
 {
     public $kunjungan;
@@ -21,8 +23,6 @@ class ModalImplementasiEvaluasiRanap extends Component
     public $implementasi_evaluasi;
     public $nama_perawat;
     public $showModal = false;
-
-    protected $listeners = ['refreshPage' => 'loadData'];
 
     public function mount(Kunjungan $kunjungan, $asal = null)
     {

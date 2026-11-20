@@ -13,12 +13,11 @@ use Livewire\Component;
 class PengambilanObatIgd extends Component
 {
 
-    public $tanggal, $reseps, $resepantri;
+    public $tanggal, $resepantri;
     public $resep;
     public $search = '';
     public $playAudio = true;
     public $formedit = 0;
-    public $obats = [], $frekuensiObats = [], $waktuObats = [];
     public $resepObat = [
         [
             'obat' => '',
@@ -164,20 +163,42 @@ class PengambilanObatIgd extends Component
         flash('Pelayanan farmasi atas nama pasien ' . $resep->nama . ' telah selesai.', 'success');
     }
     public function caritanggal() {}
+    public function openformEdit()
+    {
+        $this->formedit = 0;
+    }
     public function mount()
     {
         $this->tanggal = now()->format('Y-m-d');
-        $this->obats = Obat::pluck('harga_jual', 'nama');
-        $this->frekuensiObats = FrekuensiObat::pluck('nama');
-        $this->waktuObats = WaktuObat::pluck('nama');
     }
     public function render()
     {
-        if ($this->tanggal) {
-            $this->reseps = ResepObat::with(['kunjungan', 'kunjungan.layanans', 'kunjungan.resepfarmasidetails'])
+        $reseps = collect();
+        if ($this->tanggal || $this->search) {
+            $reseps = ResepObat::with(['kunjungan', 'kunjungan.layanans', 'kunjungan.resepfarmasidetails'])
                 ->where('unit', 'UGD')
-                ->orderBy('status', 'asc')->get();
+                ->when($this->tanggal && !$this->search, function ($query) {
+                    $query->where(function ($q) {
+                        $q->whereDate('waktu', $this->tanggal)
+                            ->orWhere('status', 1);
+                    });
+                })
+                ->when($this->search, function ($query) {
+                    $search = '%' . $this->search . '%';
+                    $query->where(function ($q) use ($search) {
+                        $q->where('nama', 'like', $search)
+                            ->orWhere('norm', 'like', $search)
+                            ->orWhere('kode', 'like', $search);
+                    });
+                })
+                ->orderBy('status', 'asc')
+                ->limit(200)
+                ->get();
         }
-        return view('livewire.farmasi.pengambilan-obat-igd')->title('Pengambilan Obat IGD');
+        $obats = $this->formedit ? Obat::pluck('harga_jual', 'nama') : collect();
+        $frekuensiObats = $this->formedit ? FrekuensiObat::pluck('nama') : collect();
+        $waktuObats = $this->formedit ? WaktuObat::pluck('nama') : collect();
+
+        return view('livewire.farmasi.pengambilan-obat-igd', compact('reseps', 'obats', 'frekuensiObats', 'waktuObats'))->title('Pengambilan Obat IGD');
     }
 }

@@ -11,10 +11,12 @@ use App\Models\Pasien;
 use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Livewire\Attributes\Lazy;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
+#[Lazy(bundle: true)]
 class ModalKunjunganIgd extends Component
 {
     public $kunjungan;

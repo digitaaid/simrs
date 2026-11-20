@@ -5,10 +5,12 @@ namespace App\Livewire\Laboratorium;
 use App\Models\Antrian;
 use App\Models\HasilLaboratorium;
 use App\Models\Kunjungan;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 
+#[Lazy(bundle: true)]
 class ModalLaboratorium extends Component
 {
     use WithPagination;

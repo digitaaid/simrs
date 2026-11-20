@@ -12,9 +12,11 @@ use App\Models\Pasien;
 use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
+#[Lazy(bundle: true)]
 class ModalAntrianRajal extends Component
 {
     public $antrian, $polikliniks, $dokters;

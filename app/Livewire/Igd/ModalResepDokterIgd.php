@@ -7,8 +7,10 @@ use App\Models\Obat;
 use App\Models\ResepObat;
 use App\Models\ResepObatDetail;
 use App\Models\WaktuObat;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalResepDokterIgd extends Component
 {
 

@@ -12,7 +12,7 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class StokObatIndex extends Component
 {
-    public $obat, $resepfarmasidetails, $stoks;
+    public $obat;
     public $id, $kode, $obat_id, $nama_obat, $harga_beli, $konversi_satuan;
     public $diskon_beli = 0, $pajak_ppn = 11, $jumlah_satuan = 0, $jumlah_kemasan = 0, $tgl_input, $tgl_expire;
     public $form = 0, $formedit = 0;
@@ -91,18 +91,30 @@ class StokObatIndex extends Component
     }
     public function mount(Request $request)
     {
-        $this->obat = Obat::find($request->kode);
-        $this->stoks = StokObat::where('obat_id', $request->kode)->get();
+        $this->obat = Obat::withSum('stoks', 'jumlah_satuan')
+            ->withSum('reseps', 'jumlah')
+            ->findOrFail($request->kode);
         $this->obat_id = $this->obat->id;
         $this->nama_obat = $this->obat->nama;
         $this->harga_beli = $this->obat->harga_beli;
         $this->konversi_satuan = $this->obat->konversi_satuan;
-        $this->resepfarmasidetails = ResepFarmasiDetail::with(['kunjungan', 'antrian'])
-            ->where('obat_id', $this->obat->id)
-            ->get();
     }
     public function render()
     {
-        return view('livewire.farmasi.stok-obat-index')->title('Stok Obat ' . $this->obat->nama);
+        $stoks = StokObat::where('obat_id', $this->obat_id)->get();
+        $resepfarmasidetails = ResepFarmasiDetail::with(['resep'])
+            ->where('obat_id', $this->obat_id)
+            ->latest()
+            ->limit(500)
+            ->get();
+        $totalPemakaianJumlah = (int) ResepFarmasiDetail::where('obat_id', $this->obat_id)->sum('jumlah');
+        $totalPemakaianSubtotal = (float) ResepFarmasiDetail::where('obat_id', $this->obat_id)->sum('subtotal');
+
+        return view('livewire.farmasi.stok-obat-index', compact(
+            'stoks',
+            'resepfarmasidetails',
+            'totalPemakaianJumlah',
+            'totalPemakaianSubtotal'
+        ))->title('Stok Obat ' . $this->obat->nama);
     }
 }

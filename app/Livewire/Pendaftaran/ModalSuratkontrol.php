@@ -12,8 +12,10 @@ use App\Models\Pasien;
 use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalSuratkontrol extends Component
 {
     public $daftarantrian = true;

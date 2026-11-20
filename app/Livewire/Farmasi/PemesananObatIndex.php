@@ -10,17 +10,15 @@ use App\Models\SupplierObat;
 
 class PemesananObatIndex extends Component
 {
-    public $id, $tgl_pemesanan, $pemesanans;
-    public $suppliers;
+    public $id, $tgl_pemesanan;
     public $form = 0, $formimport = 0;
-    public $obats = [], $frekuensiObats = [], $waktuObats = [];
     public $nomor, $penanggungjawab, $keterangan, $jabatan, $sipa, $supplier, $alamat_supplier, $nohp_supplier, $nama_sarana, $alamat_sarana, $no_izin_sarana, $apoteker;
     public function render()
     {
-        $this->pemesanans = PemesananObat::get();
-        $this->suppliers = SupplierObat::pluck('nama');
-        $this->obats = Obat::get(['nama', 'harga_beli', 'kemasan', 'satuan',]);
-        return view('livewire.farmasi.pemesanan-obat-index')->title('Pemesanan Obat');
+        $pemesanans = PemesananObat::get();
+        $suppliers = $this->form ? SupplierObat::pluck('nama') : collect();
+        $obats = $this->form ? Obat::get(['nama', 'harga_beli', 'kemasan', 'satuan']) : collect();
+        return view('livewire.farmasi.pemesanan-obat-index', compact('pemesanans', 'suppliers', 'obats'))->title('Pemesanan Obat');
     }
     public function mount()
     {

@@ -7,8 +7,10 @@ use App\Models\Kunjungan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalHandOverRanap extends Component
 {
     public $kunjungan;
@@ -29,8 +31,6 @@ class ModalHandOverRanap extends Component
     public $evaluasi_waktu;
     public $verifikasi_karu_ppja;
     public $status_verifikasi = false;
-
-    protected $listeners = ['refreshPage' => 'loadData'];
 
     public function mount(Kunjungan $kunjungan, $asal = null)
     {

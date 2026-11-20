@@ -5,6 +5,7 @@ namespace App\Livewire\Aplikasi;
 use App\Exports\PengaturanAplikasiExport;
 use App\Imports\PengaturanAplikasiImport;
 use App\Models\Pengaturan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
@@ -26,6 +27,7 @@ class PengaturanAplikasiIndex extends Component
                 'fileImport' => 'required|mimes:xlsx'
             ]);
             Excel::import(new PengaturanAplikasiImport, $this->fileImport->getRealPath());
+            Cache::forget('pengaturan_aplikasi_boot');
             flash('Import successfully', 'success');
             $this->formImport = false;
             $this->fileImport = null;
@@ -145,6 +147,7 @@ class PengaturanAplikasiIndex extends Component
             Pengaturan::create($data);
         }
 
+        Cache::forget('pengaturan_aplikasi_boot');
         flash('Data berhasil disimpan', 'success');
         return redirect()->route('pengaturan.aplikasi.index');
     }

@@ -12,12 +12,12 @@ class RekamMedisRajal extends Component
 {
     public $tanggalperiksa;
     public $search = '';
-    public $antrians = [];
     public function render()
     {
+        $antrians = collect();
         if ($this->tanggalperiksa) {
             $search = '%' . $this->search . '%';
-            $this->antrians = Antrian::where('tanggalperiksa', $this->tanggalperiksa)
+            $antrians = Antrian::where('tanggalperiksa', $this->tanggalperiksa)
                 ->where('taskid', '>=', 3)
                 ->where('taskid', '!=', 99)
                 ->leftJoin('asesmen_rajals', 'antrians.id', '=', 'asesmen_rajals.antrian_id')
@@ -25,26 +25,27 @@ class RekamMedisRajal extends Component
                 ->orderBy('asesmen_rajals.status_asesmen_perawat', 'asc')
                 ->select('antrians.*')
                 ->where(function ($query) use ($search) {
-                    $query->where('antrians.nama', 'like', "%{$search}%")
-                        ->orWhere('antrians.norm', 'like', "%{$search}%");
+                    $query->where('antrians.nama', 'like', $search)
+                        ->orWhere('antrians.norm', 'like', $search);
                 })
                 ->get();
         }
         if ($this->search && $this->tanggalperiksa == null) {
             $search = '%' . $this->search . '%';
-            $this->antrians = Antrian::where('taskid', '>=', 3)
+            $antrians = Antrian::where('taskid', '>=', 3)
                 ->where('taskid', '!=', 99)
                 ->leftJoin('asesmen_rajals', 'antrians.id', '=', 'asesmen_rajals.antrian_id')
                 ->with(['kunjungan', 'kunjungan.units', 'kunjungan.dokters', 'layanans', 'asesmenrajal', 'pic1'])
                 ->orderBy('asesmen_rajals.status_asesmen_perawat', 'asc')
                 ->select('antrians.*')
                 ->where(function ($query) use ($search) {
-                    $query->where('antrians.nama', 'like', "%{$search}%")
-                        ->orWhere('antrians.norm', 'like', "%{$search}%");
+                    $query->where('antrians.nama', 'like', $search)
+                        ->orWhere('antrians.norm', 'like', $search);
                 })
+                ->limit(100)
                 ->get();
         }
-        return view('livewire.rekammedis.rekam-medis-rajal')->title('Rekam Medis Rajal');
+        return view('livewire.rekammedis.rekam-medis-rajal', compact('antrians'))->title('Rekam Medis Rajal');
     }
     public function mount(Request $request)
     {

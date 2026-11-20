@@ -8,121 +8,71 @@ use Livewire\Component;
 
 class DashboardPendaftaran extends Component
 {
-    public $antrians, $arrayHariBulanIni, $jumlahAntrianPerTanggaljkn, $jumlahAntrianPerTanggalumum;
+    public $totalPasien = 0, $pasienJkn = 0, $pasienNonJkn = 0;
+    public $arrayHariBulanIni, $jumlahAntrianPerTanggaljkn, $jumlahAntrianPerTanggalumum;
     public $antrianjkn = [];
     public $antrianumum = [];
     public function mount()
     {
-        $this->antrians = Antrian::where('taskid', '>=', 3)
+        $baseQuery = Antrian::where('taskid', '>=', 3)
             ->where('taskid', '!=', 99)
-            ->has('kunjungan')
-            ->get();
+            ->has('kunjungan');
 
-        // Mengambil tahun saat ini untuk contoh, sesuaikan sesuai kebutuhan
+        $totals = (clone $baseQuery)
+            ->selectRaw("COUNT(*) as total, SUM(CASE WHEN jenispasien = 'JKN' THEN 1 ELSE 0 END) as jkn, SUM(CASE WHEN jenispasien = 'NON-JKN' THEN 1 ELSE 0 END) as non_jkn")
+            ->first();
+
+        $this->totalPasien = (int) ($totals->total ?? 0);
+        $this->pasienJkn = (int) ($totals->jkn ?? 0);
+        $this->pasienNonJkn = (int) ($totals->non_jkn ?? 0);
+
         $tahunSaatIni = now()->year;
-        $jumlahAntrianPerBulan = array_fill(0, 12, 0);
-        $antrianPerBulan = Antrian::where('taskid', '>=', 3)
-            ->where('taskid', '!=', 99)
-            ->where('jenispasien', 'NON-JKN')
-            ->has('kunjungan')
-            ->whereYear('created_at', $tahunSaatIni) // Asumsi menggunakan kolom `created_at` untuk tanggal antrian
-            ->get()
-            ->groupBy(function ($date) {
-                // Mengelompokkan berdasarkan bulan dari tanggal `created_at`
-                return Carbon::parse($date->created_at)->format('m'); // 'm' untuk format bulan dengan leading zero
-            })
-            ->map(function ($row) {
-                return $row->count(); // Menghitung jumlah antrian per bulan
-            });
-
-        foreach ($antrianPerBulan as $bulan => $jumlah) {
-            $indexBulan = (int)$bulan - 1;
-            $jumlahAntrianPerBulan[$indexBulan] = $jumlah;
-        }
-        $this->antrianumum = $jumlahAntrianPerBulan;
-        // Mengambil tahun saat ini untuk contoh, sesuaikan sesuai kebutuhan
-        $tahunSaatIni = now()->year;
-        $jumlahAntrianPerBulan = array_fill(0, 12, 0);
-        $antrianPerBulan = Antrian::where('taskid', '>=', 3)
-            ->where('taskid', '!=', 99)
-            ->where('jenispasien', 'JKN')
-            ->has('kunjungan')
-            ->whereYear('created_at', $tahunSaatIni) // Asumsi menggunakan kolom `created_at` untuk tanggal antrian
-            ->get()
-            ->groupBy(function ($date) {
-                // Mengelompokkan berdasarkan bulan dari tanggal `created_at`
-                return Carbon::parse($date->created_at)->format('m'); // 'm' untuk format bulan dengan leading zero
-            })
-            ->map(function ($row) {
-                return $row->count(); // Menghitung jumlah antrian per bulan
-            });
-        foreach ($antrianPerBulan as $bulan => $jumlah) {
-            $indexBulan = (int)$bulan - 1;
-            $jumlahAntrianPerBulan[$indexBulan] = $jumlah;
-        }
-        $this->antrianjkn = $jumlahAntrianPerBulan;
-
+        $bulanSaatIni = now()->month;
         $jumlahHari = now()->daysInMonth;
         $this->arrayHariBulanIni = range(1, $jumlahHari);
 
-
-        // Mengambil tahun dan bulan saat ini
-        $tahunSaatIni = now()->year;
-        $bulanSaatIni = now()->month;
-        $jumlahHari = now()->daysInMonth;
-        $jumlahAntrianPerTanggal = array_fill(0, $jumlahHari, 0);
-        $antrianBulanIni = Antrian::where('taskid', '>=', 3)
-            ->where('taskid', '!=', 99)
-            ->where('jenispasien', 'NON-JKN')
-            ->has('kunjungan')
-            ->whereMonth('created_at', $bulanSaatIni)
+        $bulanan = (clone $baseQuery)
             ->whereYear('created_at', $tahunSaatIni)
-            ->get()
-            ->groupBy(function ($date) {
-                // Mengelompokkan berdasarkan tanggal dari tanggal `created_at`
-                return Carbon::parse($date->created_at)->format('d'); // 'd' untuk format tanggal dengan leading zero
-            })
-            ->map(function ($row) {
-                return $row->count(); // Menghitung jumlah antrian per tanggal
-            });
-        foreach ($antrianBulanIni as $tanggal => $jumlah) {
-            // Mengubah format tanggal ke integer dan mengurangi 1 karena array dimulai dari 0
-            $indexTanggal = (int)$tanggal - 1;
-            if ($indexTanggal < count($jumlahAntrianPerTanggal)) {
-                $jumlahAntrianPerTanggal[$indexTanggal] = $jumlah;
+            ->selectRaw('MONTH(created_at) as bulan, jenispasien, COUNT(*) as jumlah')
+            ->groupByRaw('MONTH(created_at), jenispasien')
+            ->get();
+
+        $antrianUmumBulan = array_fill(0, 12, 0);
+        $antrianJknBulan = array_fill(0, 12, 0);
+        foreach ($bulanan as $row) {
+            $indexBulan = (int) $row->bulan - 1;
+            if ($indexBulan >= 0 && $indexBulan < 12) {
+                if ($row->jenispasien === 'NON-JKN') {
+                    $antrianUmumBulan[$indexBulan] = (int) $row->jumlah;
+                } elseif ($row->jenispasien === 'JKN') {
+                    $antrianJknBulan[$indexBulan] = (int) $row->jumlah;
+                }
             }
         }
-        $this->jumlahAntrianPerTanggalumum = $jumlahAntrianPerTanggal;
+        $this->antrianumum = $antrianUmumBulan;
+        $this->antrianjkn = $antrianJknBulan;
 
-
-        // Mengambil tahun dan bulan saat ini
-        $tahunSaatIni = now()->year;
-        $bulanSaatIni = now()->month;
-        $jumlahHari = now()->daysInMonth;
-        $jumlahAntrianPerTanggal = array_fill(0, $jumlahHari, 0);
-        $antrianBulanIni = Antrian::where('taskid', '>=', 3)
-            ->where('taskid', '!=', 99)
-            ->where('jenispasien', 'JKN')
-            ->has('kunjungan')
-            ->whereMonth('created_at', $bulanSaatIni)
+        $harian = (clone $baseQuery)
             ->whereYear('created_at', $tahunSaatIni)
-            ->get()
-            ->groupBy(function ($date) {
-                // Mengelompokkan berdasarkan tanggal dari tanggal `created_at`
-                return Carbon::parse($date->created_at)->format('d'); // 'd' untuk format tanggal dengan leading zero
-            })
-            ->map(function ($row) {
-                return $row->count(); // Menghitung jumlah antrian per tanggal
-            });
-        foreach ($antrianBulanIni as $tanggal => $jumlah) {
-            // Mengubah format tanggal ke integer dan mengurangi 1 karena array dimulai dari 0
-            $indexTanggal = (int)$tanggal - 1;
-            if ($indexTanggal < count($jumlahAntrianPerTanggal)) {
-                $jumlahAntrianPerTanggal[$indexTanggal] = $jumlah;
+            ->whereMonth('created_at', $bulanSaatIni)
+            ->selectRaw('DAY(created_at) as hari, jenispasien, COUNT(*) as jumlah')
+            ->groupByRaw('DAY(created_at), jenispasien')
+            ->get();
+
+        $antrianUmumHari = array_fill(0, $jumlahHari, 0);
+        $antrianJknHari = array_fill(0, $jumlahHari, 0);
+        foreach ($harian as $row) {
+            $indexTanggal = (int) $row->hari - 1;
+            if ($indexTanggal >= 0 && $indexTanggal < $jumlahHari) {
+                if ($row->jenispasien === 'NON-JKN') {
+                    $antrianUmumHari[$indexTanggal] = (int) $row->jumlah;
+                } elseif ($row->jenispasien === 'JKN') {
+                    $antrianJknHari[$indexTanggal] = (int) $row->jumlah;
+                }
             }
         }
-        $this->jumlahAntrianPerTanggaljkn = $jumlahAntrianPerTanggal;
-        // dd($this->jumlahAntrianPerTanggalumum);
+        $this->jumlahAntrianPerTanggalumum = $antrianUmumHari;
+        $this->jumlahAntrianPerTanggaljkn = $antrianJknHari;
     }
     public function render()
     {

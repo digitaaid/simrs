@@ -8,8 +8,10 @@ use App\Models\ResumeKeperawatanRanap;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalResumeKeperawatanRanap extends Component
 {
     public $kunjungan;
@@ -84,8 +86,6 @@ class ModalResumeKeperawatanRanap extends Component
     public $jam_penyerahan;
     public $perawat_bidan;
     public $penerima_keluarga;
-
-    protected $listeners = ['refreshPage' => 'loadData'];
 
     public function mount(Kunjungan $kunjungan)
     {

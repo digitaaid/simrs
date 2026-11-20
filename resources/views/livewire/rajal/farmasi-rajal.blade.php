@@ -169,7 +169,7 @@
         @endif
     </div>
     <div class="col-md-12">
-        <div wire:poll.10000ms="refreshComponent">
+        <div wire:poll.15s.visible="refreshComponent">
             @if ($antrianresep)
                 <x-adminlte-alert theme="warning" title="Perhatian !" dismissable>
                     Terdapat resep obat atas nama pasien {{ $antrianresep->nama }} belum diproses oleh
@@ -192,7 +192,7 @@
                 <div class="col-md-5">
                 </div>
                 <div class="col-md-4">
-                    <x-adminlte-input wire:model.live='search' name="search"
+                    <x-adminlte-input wire:model.live.debounce.500ms='search' name="search"
                         placeholder="Pencarian Berdasarkan Nama / No RM" igroup-size="sm">
                         <x-slot name="appendSlot">
                             <x-adminlte-button wire:click='caritanggal' theme="primary" label="Cari" />

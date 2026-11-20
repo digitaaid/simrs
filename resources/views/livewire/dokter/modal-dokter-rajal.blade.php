@@ -181,13 +181,13 @@
                 <option value="{{ $item }}"></option>
             @endforeach
         </datalist>
-        <x-adminlte-input wire:model.live="icd1" list="icdlist" name="icd1" label="ICD-10 Primer"
+        <x-adminlte-input wire:model.live.debounce.500ms="icd1" list="icdlist" name="icd1" label="ICD-10 Primer"
             igroup-size="sm" />
         <label>ICD-10 Sekunder</label>
         @foreach ($icd2 as $index => $item)
             <div class="row">
                 <div class="col-md-6">
-                    <x-adminlte-input wire:model.live="icd2.{{ $index }}" list="icdlist" name="icd2[]"
+                    <x-adminlte-input wire:model.live.debounce.500ms="icd2.{{ $index }}" list="icdlist" name="icd2[]"
                         igroup-size="sm" placeholder="ICD-10 Sekunder" />
                 </div>
                 <div class="col-md-6">
@@ -198,7 +198,7 @@
         @endforeach
         <div class="row" wire:key="icd2-field-{{ count($icd2) }}">
             <div class="col-md-6">
-                <x-adminlte-input wire:model.live="icd2.{{ count($icd2) }}" list="icdlist" name="icd2[]"
+                <x-adminlte-input wire:model.live.debounce.500ms="icd2.{{ count($icd2) }}" list="icdlist" name="icd2[]"
                     igroup-size="sm" placeholder="ICD-10 Sekunder" />
             </div>
             <div class="col-md-6">
@@ -214,7 +214,7 @@
         @foreach ($icd9 as $index => $item)
             <div class="row" wire:key="icd9-field-{{ $index }}">
                 <div class="col-md-6">
-                    <x-adminlte-input wire:model.live="icd9.{{ $index }}" list="icd9list" name="icd9[]"
+                    <x-adminlte-input wire:model.live.debounce.500ms="icd9.{{ $index }}" list="icd9list" name="icd9[]"
                         placeholder="ICD-9 Procedure" igroup-size="sm" />
                 </div>
                 <div class="col-md-6">
@@ -225,7 +225,7 @@
         @endforeach
         <div class="row" wire:key="icd9-field-{{ count($icd9) }}">
             <div class="col-md-6">
-                <x-adminlte-input wire:model.live="icd9.{{ count($icd9) }}" list="icd9list" name="icd9[]"
+                <x-adminlte-input wire:model.live.debounce.500ms="icd9.{{ count($icd9) }}" list="icd9list" name="icd9[]"
                     placeholder="ICD-9 Procedure" igroup-size="sm" />
             </div>
             <div class="col-md-6">
@@ -269,6 +269,21 @@
             </div>
         </div>
         <h6>Resep Obat</h6>
+        <datalist id="obatlist">
+            @foreach ($obats as $key => $item)
+                <option value="{{ $item }}"></option>
+            @endforeach
+        </datalist>
+        <datalist id="frekuensiobatlist">
+            @foreach ($frekuensiObats as $key => $item)
+                <option value="{{ $item }}"></option>
+            @endforeach
+        </datalist>
+        <datalist id="waktuobatlist">
+            @foreach ($waktuObats as $key => $item)
+                <option value="{{ $item }}"></option>
+            @endforeach
+        </datalist>
         @foreach ($resepObat as $index => $obat)
             <div class="row">
                 <div class="col-md-2">
@@ -277,11 +292,6 @@
                     @enderror
                     <x-adminlte-input wire:model="resepObat.{{ $index }}.obat" list="obatlist" name="obat[]"
                         igroup-size="sm" placeholder="Nama Obat" />
-                    <datalist id="obatlist">
-                        @foreach ($obats as $key => $item)
-                            <option value="{{ $item }}"></option>
-                        @endforeach
-                    </datalist>
                 </div>
                 <div class="col-md-2">
                     @error('resepObat.' . $index . '.jumlahobat')
@@ -294,20 +304,10 @@
                     <x-adminlte-input wire:model="resepObat.{{ $index }}.frekuensiobat"
                         list="frekuensiobatlist" name="frekuensiobat[]" igroup-size="sm"
                         placeholder="Frekuensi Obat" />
-                    <datalist id="frekuensiobatlist">
-                        @foreach ($frekuensiObats as $key => $item)
-                            <option value="{{ $item }}"></option>
-                        @endforeach
-                    </datalist>
                 </div>
                 <div class="col-md-2">
                     <x-adminlte-input wire:model="resepObat.{{ $index }}.waktuobat" list="waktuobatlist"
                         name="waktuobat[]" igroup-size="sm" placeholder="Waktu Obat" />
-                    <datalist id="waktuobatlist">
-                        @foreach ($waktuObats as $key => $item)
-                            <option value="{{ $item }}"></option>
-                        @endforeach
-                    </datalist>
                 </div>
                 <div class="col-md-2">
                     <x-adminlte-input wire:model="resepObat.{{ $index }}.keterangan" name="keterangan[]"

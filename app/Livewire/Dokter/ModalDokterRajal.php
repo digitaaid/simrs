@@ -14,13 +14,14 @@ use App\Models\ResepObatDetail;
 use App\Models\User;
 use App\Models\WaktuObat;
 use Illuminate\Http\Request;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalDokterRajal extends Component
 {
     public $antrian, $kodebooking, $antrian_id, $kodekunjungan, $kunjungan_id;
-    public $obats = [], $frekuensiObats = [], $waktuObats = [];
-    public $diagnosa = [], $diagnosas = [], $icd = [], $icd9s = [];
+    public $diagnosa = [], $icd = [], $icd9s = [];
     public $sumber_data, $keluhan_utama, $riwayat_pengobatan, $riwayat_penyakit, $riwayat_alergi, $pernah_berobat, $denyut_jantung, $pernapasan, $sistole, $distole, $suhu, $berat_badan, $tinggi_badan, $bsa, $pemeriksaan_fisik_perawat, $pemeriksaan_fisik_dokter, $pemeriksaan_lab, $pemeriksaan_rad, $pemeriksaan_penunjang, $icd1, $icd2 = [], $icd9 = [], $diagnosa_dokter, $diagnosa_keperawatan, $rencana_medis, $rencana_keperawatan, $tindakan_medis, $instruksi_medis;
     public function simpanAsesmen()
     {
@@ -241,7 +242,7 @@ class ModalDokterRajal extends Component
     public function removeIcd9($index)
     {
         unset($this->icd9[$index]);
-        $this->icd2 = array_values($this->icd2);
+        $this->icd9 = array_values($this->icd9);
     }
     public function addIcd2()
     {
@@ -339,10 +340,6 @@ class ModalDokterRajal extends Component
                 $this->resepObat[] = ['obat' => $value->nama, 'jumlahobat' => $value->jumlah, 'frekuensiobat' => $value->frekuensi, 'waktuobat' => $value->waktu, 'keterangan' =>  $value->keterangan,];
             }
         }
-        $this->obats = Obat::pluck('nama');
-        $this->frekuensiObats = FrekuensiObat::pluck('nama');
-        $this->waktuObats = WaktuObat::pluck('nama');
-        $this->diagnosas = DataDiagnosa::pluck('nama');
     }
     public function modalPemeriksaanDokter()
     {
@@ -350,6 +347,11 @@ class ModalDokterRajal extends Component
     }
     public function render()
     {
-        return view('livewire.dokter.modal-dokter-rajal');
+        $obats = Obat::pluck('nama');
+        $frekuensiObats = FrekuensiObat::pluck('nama');
+        $waktuObats = WaktuObat::pluck('nama');
+        $diagnosas = DataDiagnosa::pluck('nama');
+
+        return view('livewire.dokter.modal-dokter-rajal', compact('obats', 'frekuensiObats', 'waktuObats', 'diagnosas'));
     }
 }

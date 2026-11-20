@@ -23,7 +23,6 @@ class FarmasiRajal extends Component
     public $tanggalperiksa;
     public $antrianresep;
     public $playAudio = false;
-    public $antrians, $resepobats = [];
     public $resepEdit;
     public $formEdit = false;
     public $search = '';
@@ -364,16 +363,17 @@ class FarmasiRajal extends Component
     public function render()
     {
         $search = '%' . $this->search . '%';
+        $resepobats = collect();
         if ($this->tanggalperiksa) {
-            $this->resepobats = ResepObat::whereDate('waktu', $this->tanggalperiksa)
-                ->with('kunjungan', 'resepobatdetails', 'resepfarmasidetails', 'kunjungan.layanans', 'kunjungan.resepobatdetails', 'kunjungan.resepfarmasidetails', 'kunjungan.units', 'kunjungan.jaminans')
+            $resepobats = ResepObat::whereDate('waktu', $this->tanggalperiksa)
+                ->with(['kunjungan.layanans', 'kunjungan.resepfarmasidetails', 'kunjungan.units', 'kunjungan.jaminans'])
                 ->where(function ($query) use ($search) {
-                    $query->where('nama', 'like', "%{$search}%")
-                        ->orWhere('norm', 'like', "%{$search}%");
+                    $query->where('nama', 'like', $search)
+                        ->orWhere('norm', 'like', $search);
                 })
                 ->orderBy('status')
                 ->get();
         }
-        return view('livewire.rajal.farmasi-rajal')->title('Farmasi Resep Obat');
+        return view('livewire.rajal.farmasi-rajal', compact('resepobats'))->title('Farmasi Resep Obat');
     }
 }

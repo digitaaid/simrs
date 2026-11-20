@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Igd;
 
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalGeneralConsent extends Component
 {
     public $kunjungan;

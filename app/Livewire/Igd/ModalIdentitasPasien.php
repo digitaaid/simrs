@@ -3,8 +3,10 @@
 namespace App\Livewire\Igd;
 
 use App\Models\Kunjungan;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalIdentitasPasien extends Component
 {
     public $kunjungan;

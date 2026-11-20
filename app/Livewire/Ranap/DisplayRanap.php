@@ -8,14 +8,12 @@ use Livewire\Component;
 
 class DisplayRanap extends Component
 {
-    public $kamars, $beds, $ranaps;
-
     public function render()
     {
-        $this->kamars = Kamar::with('beds')->get();
-        $this->beds = Bed::get();
+        $kamars = Kamar::with('beds')->get();
+        $beds = $kamars->pluck('beds')->flatten();
 
-        return view('livewire.ranap.display-ranap')
+        return view('livewire.ranap.display-ranap', compact('kamars', 'beds'))
             ->layout('components.layouts.layout_display', [
                 'title' => 'Display Rawat Inap',
             ]);

@@ -6,14 +6,15 @@ use App\Http\Controllers\VclaimController;
 use App\Models\Kunjungan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
+#[Lazy(bundle: true)]
 class ModalPemulanganRanap extends Component
 {
     public $kunjungan;
     public $status_pulang, $kode, $counter, $noSep, $tgl_masuk, $tgl_pulang, $noLPManual, $tgl_meninggal, $noSuratMeninggal;
-    protected $listeners = ['refreshPage' => '$refresh'];
     public function render()
     {
         return view('livewire.ranap.modal-pemulangan-ranap');

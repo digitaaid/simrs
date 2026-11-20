@@ -7,8 +7,10 @@ use App\Models\Layanan;
 use App\Models\Perawat;
 use App\Models\Tindakan;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalLayananTindakan extends Component
 {
     public const EKLAIM_TARIF_RS_MAP = [

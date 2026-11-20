@@ -11,9 +11,11 @@ use Laravolt\Indonesia\Models\Kabupaten;
 use Laravolt\Indonesia\Models\Kecamatan;
 use Laravolt\Indonesia\Models\Kelurahan;
 use Laravolt\Indonesia\Models\Provinsi;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[Lazy(bundle: true)]
 class ModalPasienRajal extends Component
 {
     use WithPagination;

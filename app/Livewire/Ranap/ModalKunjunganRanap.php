@@ -16,9 +16,11 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
+#[Lazy(bundle: true)]
 class ModalKunjunganRanap extends Component
 {
     public $kunjungan;

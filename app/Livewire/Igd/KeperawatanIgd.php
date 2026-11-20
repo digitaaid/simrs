@@ -8,7 +8,6 @@ use Livewire\Component;
 class KeperawatanIgd extends Component
 {
     public $tanggal;
-    public $kunjungans = [];
     public $search = '';
     public function mount()
     {
@@ -27,7 +26,7 @@ class KeperawatanIgd extends Component
                     ->orWhere('norm', 'like', $search)
                     ->orWhere('kode', 'like', $search)
                     ->orWhere('nik', 'like', $search);
-            });
+            })->limit(100);
         } elseif ($this->tanggal) {
             $query->where(function ($q) {
                 $q->where(function ($sub) {
@@ -37,7 +36,7 @@ class KeperawatanIgd extends Component
             });
         }
 
-        $this->kunjungans = $query->orderByDesc('tgl_masuk')->get();
-        return view('livewire.igd.keperawatan-igd')->title('Keperawatan IGD');
+        $kunjungans = $query->orderByDesc('tgl_masuk')->get();
+        return view('livewire.igd.keperawatan-igd', compact('kunjungans'))->title('Keperawatan IGD');
     }
 }

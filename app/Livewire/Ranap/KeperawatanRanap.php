@@ -8,7 +8,6 @@ use Livewire\Component;
 class KeperawatanRanap extends Component
 {
     public $tanggal;
-    public $kunjungans = [];
     public $search = '';
 
     public function mount()
@@ -29,7 +28,7 @@ class KeperawatanRanap extends Component
                     ->orWhere('norm', 'like', $search)
                     ->orWhere('kode', 'like', $search)
                     ->orWhere('nik', 'like', $search);
-            });
+            })->limit(100);
         } elseif ($this->tanggal) {
             $query->where(function ($q) {
                 $q->where(function ($sub) {
@@ -39,7 +38,7 @@ class KeperawatanRanap extends Component
             });
         }
 
-        $this->kunjungans = $query->orderByDesc('tgl_masuk')->get();
-        return view('livewire.ranap.keperawatan-ranap')->title('Keperawatan Rawat Inap');
+        $kunjungans = $query->orderByDesc('tgl_masuk')->get();
+        return view('livewire.ranap.keperawatan-ranap', compact('kunjungans'))->title('Keperawatan Rawat Inap');
     }
 }

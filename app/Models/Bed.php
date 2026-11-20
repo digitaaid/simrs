@@ -26,13 +26,21 @@ class Bed extends Model
 {
     use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
-    // Tambahkan properti appends
-    protected $appends = ['terisi'];
+
+    public function kunjunganAktif()
+    {
+        return $this->hasOne(Kunjungan::class, 'bed_id', 'id')->where('status', 1);
+    }
+
     // Accessor untuk mengecek apakah bed memiliki kunjungan aktif
     public function getTerisiAttribute()
     {
-        return Kunjungan::where('bed_id', $this->id)
-            ->where('status', 1)
-            ->exists();
+        if (array_key_exists('kunjungan_aktif_exists', $this->attributes)) {
+            return (bool) $this->attributes['kunjungan_aktif_exists'];
+        }
+        if ($this->relationLoaded('kunjunganAktif')) {
+            return $this->kunjunganAktif !== null;
+        }
+        return $this->kunjunganAktif()->exists();
     }
 }

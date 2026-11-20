@@ -51,6 +51,13 @@
                         </div>
                         <div class="col-md-12">
                             <h5>Obat Yang Dipesan</h5>
+                            <datalist id="obatlist">
+                                @foreach ($obats as $key => $obatItem)
+                                    <option value="{{ $obatItem->nama }}">
+                                        Rp. {{ $obatItem->harga_beli }} / {{ $obatItem->kemasan }}
+                                    </option>
+                                @endforeach
+                            </datalist>
                             @foreach ($resepObat as $index => $obat)
                                 <div class="row">
                                     <div class="col-md-2">
@@ -60,13 +67,6 @@
                                         <x-adminlte-input wire:model.change="resepObat.{{ $index }}.obat"
                                             list="obatlist" name="obat[]" igroup-size="sm"
                                             placeholder="Nama Obat" />
-                                        <datalist id="obatlist">
-                                            @foreach ($obats as $key => $obat)
-                                                <option value="{{ $obat->nama }}">
-                                                    Rp. {{ $obat->harga_beli }} / {{ $obat->kemasan }}
-                                                </option>
-                                            @endforeach
-                                        </datalist>
                                     </div>
                                     <div class="col-md-2">
                                         <x-adminlte-input wire:model="resepObat.{{ $index }}.zat_aktif"

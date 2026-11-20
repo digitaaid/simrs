@@ -4,10 +4,12 @@ namespace App\Livewire\Penunjang;
 
 use App\Models\Antrian;
 use App\Models\HasilPenunjang;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\WithFileUploads;
 use Livewire\WithPagination;
 
+#[Lazy(bundle: true)]
 class ModalPenunjang extends Component
 {
     use WithPagination;

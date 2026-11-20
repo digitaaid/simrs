@@ -10,16 +10,16 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalResumeRanap extends Component
 {
     public $kunjungan;
     public $resume;
     public $dokters = [];
     public $showModal = false;
-
-    protected $listeners = ['refreshPage' => '$refresh'];
 
     // Header Rawat Inap
     public $tgl_masuk;

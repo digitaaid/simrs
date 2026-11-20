@@ -15,12 +15,11 @@ use Livewire\Component;
 
 class PenjualanObat extends Component
 {
-    public $tanggal, $reseps, $resepantri;
+    public $tanggal, $resepantri;
     public $resep;
     public $search = '';
     public $playAudio = true;
     public $form = 0;
-    public $obats = [], $frekuensiObats = [], $waktuObats = [];
     public $resepObat = [
         [
             'obat' => '',
@@ -52,6 +51,10 @@ class PenjualanObat extends Component
     public function tambah()
     {
         $this->form = $this->form ? 0 : 1;
+    }
+    public function openformEdit()
+    {
+        $this->form = 0;
     }
     public function cariNomorKartu()
     {
@@ -244,18 +247,29 @@ class PenjualanObat extends Component
     public function mount()
     {
         $this->tanggal = now()->format('Y-m-d');
-        $this->obats = Obat::pluck('harga_jual', 'nama');
-        $this->frekuensiObats = FrekuensiObat::pluck('nama');
-        $this->waktuObats = WaktuObat::pluck('nama');
     }
     public function render()
     {
+        $reseps = collect();
         if ($this->tanggal) {
-            $this->reseps = ResepFarmasi::with(['resepfarmasidetails'])
+            $reseps = ResepFarmasi::with(['resepfarmasidetails'])
                 ->whereDate('waktu', $this->tanggal)
                 ->where('unit', 'FAR')
-                ->orderBy('status', 'asc')->get();
+                ->when($this->search, function ($query) {
+                    $search = '%' . $this->search . '%';
+                    $query->where(function ($q) use ($search) {
+                        $q->where('nama', 'like', $search)
+                            ->orWhere('norm', 'like', $search)
+                            ->orWhere('kode', 'like', $search);
+                    });
+                })
+                ->orderBy('status', 'asc')
+                ->get();
         }
-        return view('livewire.apotek.penjualan-obat')->title('Penjualan Obat');
+        $obats = $this->form ? Obat::pluck('harga_jual', 'nama') : collect();
+        $frekuensiObats = $this->form ? FrekuensiObat::pluck('nama') : collect();
+        $waktuObats = $this->form ? WaktuObat::pluck('nama') : collect();
+
+        return view('livewire.apotek.penjualan-obat', compact('reseps', 'obats', 'frekuensiObats', 'waktuObats'))->title('Penjualan Obat');
     }
 }

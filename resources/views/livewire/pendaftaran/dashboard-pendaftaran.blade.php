@@ -4,17 +4,17 @@
             <div class="row">
                 <div class="col-lg-3 col-6">
                     <x-adminlte-small-box
-                        title="{{ count($antrians) ? $antrians->where('taskid', '!=', 99)->count() : '-' }}"
+                        title="{{ $totalPasien ?: '-' }}"
                         text="Total Pasien" theme="success" icon="fas fa-user-injured" />
                 </div>
                 <div class="col-lg-3 col-6">
                     <x-adminlte-small-box
-                        title="{{ count($antrians) ? $antrians->where('jenispasien', 'JKN')->count() : '-' }}"
+                        title="{{ $pasienJkn ?: '-' }}"
                         text="Pasien JKN" theme="warning" icon="fas fa-user-injured" />
                 </div>
                 <div class="col-lg-3 col-6">
                     <x-adminlte-small-box
-                        title="{{ count($antrians) ? $antrians->where('jenispasien', 'NON-JKN')->count() : '-' }}"
+                        title="{{ $pasienNonJkn ?: '-' }}"
                         text="Pasien NON-JKN" theme="warning" icon="fas fa-user-injured" />
                 </div>
             </div>

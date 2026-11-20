@@ -217,7 +217,8 @@ class ObatIndex extends Component
             $this->paginate = 0;
             if ($this->filter == "minus") {
                 $obats = Obat::where('nama', 'like', $search)
-                    ->with(['reseps', 'stoks'])
+                    ->withSum('stoks', 'jumlah_satuan')
+                    ->withSum('reseps', 'jumlah')
                     ->orderBy('status', 'desc')
                     ->orderBy('nama', 'asc')
                     ->get()->filter(function ($obat) {
@@ -226,7 +227,8 @@ class ObatIndex extends Component
             }
             if ($this->filter == "minimum") {
                 $obats = Obat::where('nama', 'like', $search)
-                    ->with(['reseps', 'stoks'])
+                    ->withSum('stoks', 'jumlah_satuan')
+                    ->withSum('reseps', 'jumlah')
                     ->orderBy('status', 'desc')
                     ->orderBy('nama', 'asc')
                     ->get()->filter(function ($obat) {
@@ -236,7 +238,8 @@ class ObatIndex extends Component
             }
         } else {
             $obats = Obat::where('nama', 'like', $search)
-                ->with(['reseps', 'stoks'])
+                ->withSum('stoks', 'jumlah_satuan')
+                ->withSum('reseps', 'jumlah')
                 ->orderBy('status', 'desc')
                 ->orderBy('nama', 'asc')
                 ->paginate(10);

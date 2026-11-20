@@ -7,8 +7,10 @@ use App\Models\Antrian;
 use App\Models\Integration;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalIcare extends Component
 {
     public $nomorkartu, $kodedokter, $url;

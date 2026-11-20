@@ -10,7 +10,6 @@ use Maatwebsite\Excel\Facades\Excel;
 class PendaftaranRajal extends Component
 {
     public $tanggalperiksa;
-    public $antrians;
     public $search = '';
 
     public function mount()
@@ -43,31 +42,33 @@ class PendaftaranRajal extends Component
 
     public function render()
     {
+        $antrians = collect();
         if ($this->tanggalperiksa) {
             $search = '%' . $this->search . '%';
-            $this->antrians = Antrian::where('tanggalperiksa', $this->tanggalperiksa)
+            $antrians = Antrian::where('tanggalperiksa', $this->tanggalperiksa)
                 ->where(function ($query) use ($search) {
-                    $query->where('nama', 'like', "%{$search}%")
-                        ->orWhere('norm', 'like', "%{$search}%");
+                    $query->where('nama', 'like', $search)
+                        ->orWhere('norm', 'like', $search);
                 })
-                ->with(['kunjungan', 'layanans', 'kunjungan.units', 'kunjungan.dokters', 'layanans', 'asesmenrajal', 'pic1'])
+                ->with(['kunjungan', 'kunjungan.units', 'kunjungan.dokters', 'layanans', 'asesmenrajal', 'pic1'])
                 ->orderBy('taskid', 'asc')
                 ->get();
         } elseif ($this->search) {
             $search = '%' . $this->search . '%';
-            $this->antrians = Antrian::where('taskid', '>=', 3)
+            $antrians = Antrian::where('taskid', '>=', 3)
                 ->where('taskid', '!=', 99)
                 ->leftJoin('asesmen_rajals', 'antrians.id', '=', 'asesmen_rajals.antrian_id')
-                ->with(['kunjungan', 'layanans', 'kunjungan.units', 'kunjungan.dokters', 'layanans', 'asesmenrajal', 'pic1'])
+                ->with(['kunjungan', 'kunjungan.units', 'kunjungan.dokters', 'layanans', 'asesmenrajal', 'pic1'])
                 ->orderBy('taskid', 'asc')
                 ->select('antrians.*')
                 ->where(function ($query) use ($search) {
-                    $query->where('antrians.nama', 'like', "%{$search}%")
-                        ->orWhere('antrians.norm', 'like', "%{$search}%");
+                    $query->where('antrians.nama', 'like', $search)
+                        ->orWhere('antrians.norm', 'like', $search);
                 })
+                ->limit(100)
                 ->get();
         }
 
-        return view('livewire.rajal.pendaftaran-rajal')->title('Pendaftaran Rawat Jalan');
+        return view('livewire.rajal.pendaftaran-rajal', compact('antrians'))->title('Pendaftaran Rawat Jalan');
     }
 }

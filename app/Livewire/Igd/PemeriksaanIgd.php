@@ -8,7 +8,6 @@ use Livewire\Component;
 class PemeriksaanIgd extends Component
 {
     public $tanggal;
-    public $kunjungans = [];
     public $search = '';
     public function mount()
     {
@@ -17,24 +16,28 @@ class PemeriksaanIgd extends Component
     public function render()
     {
         $this->tanggal = $this->tanggal ?? now()->format('Y-m-d');
-        $search = '%' . $this->search . '%';
-        $query = Kunjungan::where('jeniskunjungan', 5);
-        if ($this->tanggal) {
-            $query->where(function ($q) {
-                $q->whereDate('tgl_masuk', '<=', $this->tanggal)
-                    ->whereDate('tgl_pulang', '>=', $this->tanggal);
-            });
-        }
+        $query = Kunjungan::with(['units', 'dokters', 'pic1'])
+            ->where('jeniskunjungan', 5);
+
         if ($this->search) {
+            $search = '%' . $this->search . '%';
             $query->where(function ($q) use ($search) {
                 $q->where('nama', 'like', $search)
-                    ->orWhere('norm', 'like', $search);
+                    ->orWhere('norm', 'like', $search)
+                    ->orWhere('kode', 'like', $search)
+                    ->orWhere('nik', 'like', $search);
+            })->limit(100);
+        } elseif ($this->tanggal) {
+            $query->where(function ($q) {
+                $q->where(function ($sub) {
+                    $sub->whereDate('tgl_masuk', '<=', $this->tanggal)
+                        ->whereDate('tgl_pulang', '>=', $this->tanggal);
+                })->orWhere('status', 1);
             });
-        } else {
-            $query->orWhere('status', 1)->where('jeniskunjungan', 5);
         }
-        $this->kunjungans = $query->get();
-        return view('livewire.igd.pemeriksaan-igd')
+
+        $kunjungans = $query->orderByDesc('tgl_masuk')->get();
+        return view('livewire.igd.pemeriksaan-igd', compact('kunjungans'))
             ->title('Pemeriksaan IGD');
     }
 }

@@ -6,8 +6,10 @@ use App\Models\Antrian;
 use App\Models\AsesmenRajal;
 use App\Models\Kunjungan;
 use App\Models\User;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalPerawatRajal extends Component
 {
     public $antrian, $kodebooking, $antrian_id, $kodekunjungan, $kunjungan_id;

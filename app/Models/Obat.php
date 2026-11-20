@@ -49,7 +49,7 @@ class Obat extends Model
 {
     use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
-    protected $appends = ['real_stok'];
+
     public function reseps()
     {
         return $this->hasMany(ResepFarmasiDetail::class, 'obat_id', 'id');
@@ -60,15 +60,22 @@ class Obat extends Model
     }
     public function getRealStokAttribute()
     {
-        $obatmasuk = 0;
-        $resepkeluar = 0;
-        if ($this->reseps) {
-            $resepkeluar = $this->reseps->sum('jumlah');
+        if (array_key_exists('stoks_sum_jumlah_satuan', $this->attributes)) {
+            $obatmasuk = (int) ($this->attributes['stoks_sum_jumlah_satuan'] ?? 0);
+        } elseif ($this->relationLoaded('stoks')) {
+            $obatmasuk = (int) $this->stoks->sum('jumlah_satuan');
+        } else {
+            $obatmasuk = (int) $this->stoks()->sum('jumlah_satuan');
         }
-        if ($this->stoks) {
-            $obatmasuk = $this->stoks->sum('jumlah_satuan');
+
+        if (array_key_exists('reseps_sum_jumlah', $this->attributes)) {
+            $resepkeluar = (int) ($this->attributes['reseps_sum_jumlah'] ?? 0);
+        } elseif ($this->relationLoaded('reseps')) {
+            $resepkeluar = (int) $this->reseps->sum('jumlah');
+        } else {
+            $resepkeluar = (int) $this->reseps()->sum('jumlah');
         }
-        $realstok = $obatmasuk - $resepkeluar;
-        return $realstok; //or however you want to manipulate it
+
+        return $obatmasuk - $resepkeluar;
     }
 }

@@ -5,9 +5,11 @@ namespace App\Livewire\Igd;
 use App\Models\Kunjungan;
 use App\Models\SuratPerintahRawatInap;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalBerkasIgd extends Component
 {
     public $kunjungan;

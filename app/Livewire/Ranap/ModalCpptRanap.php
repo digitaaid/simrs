@@ -8,8 +8,10 @@ use App\Models\Kunjungan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalCpptRanap extends Component
 {
     public $kunjungan;
@@ -31,8 +33,6 @@ class ModalCpptRanap extends Component
     public $review_dpjp;
     public $verifikasi_dpjp_tgl;
     public $status_verifikasi = false;
-
-    protected $listeners = ['refreshPage' => 'loadData'];
 
     public function mount(Kunjungan $kunjungan)
     {

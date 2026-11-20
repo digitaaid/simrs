@@ -5,8 +5,10 @@ namespace App\Livewire\Igd;
 use App\Models\ObservasiIgd;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalObservasiIgd extends Component
 {
     public $kunjungan;

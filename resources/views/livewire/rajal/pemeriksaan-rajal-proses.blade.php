@@ -77,7 +77,7 @@
         @endcan
         @if ($antrian->pasien && $antrian->jenispasien == 'JKN')
             <div id="suratkontrol">
-                @livewire('pendaftaran.modal-suratkontrol', ['antrian' => $antrian, 'lazy' => true])
+                @livewire('pendaftaran.modal-suratkontrol', ['kunjungan' => $kunjungan, 'lazy' => true])
             </div>
         @endif
         <div id="spri">

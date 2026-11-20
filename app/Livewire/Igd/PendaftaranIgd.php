@@ -8,7 +8,6 @@ use Livewire\Component;
 class PendaftaranIgd extends Component
 {
     public $tanggal;
-    public $kunjungans = [];
     public $search = '';
     public function mount()
     {
@@ -27,7 +26,7 @@ class PendaftaranIgd extends Component
                     ->orWhere('norm', 'like', $search)
                     ->orWhere('kode', 'like', $search)
                     ->orWhere('nik', 'like', $search);
-            });
+            })->limit(100);
         } elseif ($this->tanggal) {
             $query->where(function ($q) {
                 $q->where(function ($sub) {
@@ -37,7 +36,7 @@ class PendaftaranIgd extends Component
             });
         }
 
-        $this->kunjungans = $query->orderByDesc('tgl_masuk')->get();
-        return view('livewire.igd.pendaftaran-igd')->title('Pasien IGD');
+        $kunjungans = $query->orderByDesc('tgl_masuk')->get();
+        return view('livewire.igd.pendaftaran-igd', compact('kunjungans'))->title('Pasien IGD');
     }
 }

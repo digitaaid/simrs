@@ -65,6 +65,23 @@
                     </div>
                     <div class="col-md-8">
                         <h6>Resep Obat Farmasi</h6>
+                        <datalist id="obatlist">
+                            @foreach ($obats as $nama => $harga)
+                                <option value="{{ $nama }}">
+                                    Rp. {{ $harga }}
+                                </option>
+                            @endforeach
+                        </datalist>
+                        <datalist id="frekuensiobatlist">
+                            @foreach ($frekuensiObats as $key => $item)
+                                <option value="{{ $item }}"></option>
+                            @endforeach
+                        </datalist>
+                        <datalist id="waktuobatlist">
+                            @foreach ($waktuObats as $key => $item)
+                                <option value="{{ $item }}"></option>
+                            @endforeach
+                        </datalist>
                         @foreach ($resepObat as $index => $obat)
                             <div class="row">
                                 <div class="col-md-3">
@@ -73,13 +90,6 @@
                                     @enderror
                                     <x-adminlte-input wire:model="resepObat.{{ $index }}.obat" list="obatlist"
                                         name="obat[]" igroup-size="sm" placeholder="Nama Obat" />
-                                    <datalist id="obatlist">
-                                        @foreach ($obats as $nama => $harga)
-                                            <option value="{{ $nama }}">
-                                                Rp. {{ $harga }}
-                                            </option>
-                                        @endforeach
-                                    </datalist>
                                 </div>
                                 <div class="col-md-1">
                                     @error('resepObat.' . $index . '.jumlahobat')
@@ -92,21 +102,11 @@
                                     <x-adminlte-input wire:model="resepObat.{{ $index }}.frekuensiobat"
                                         list="frekuensiobatlist" name="frekuensiobat[]" igroup-size="sm"
                                         placeholder="Frekuensi Obat" />
-                                    <datalist id="frekuensiobatlist">
-                                        @foreach ($frekuensiObats as $key => $item)
-                                            <option value="{{ $item }}"></option>
-                                        @endforeach
-                                    </datalist>
                                 </div>
                                 <div class="col-md-2">
                                     <x-adminlte-input wire:model="resepObat.{{ $index }}.waktuobat"
                                         list="waktuobatlist" name="waktuobat[]" igroup-size="sm"
                                         placeholder="Waktu Obat" />
-                                    <datalist id="waktuobatlist">
-                                        @foreach ($waktuObats as $key => $item)
-                                            <option value="{{ $item }}"></option>
-                                        @endforeach
-                                    </datalist>
                                 </div>
                                 <div class="col-md-2">
                                     <x-adminlte-input wire:model="resepObat.{{ $index }}.keterangan"
@@ -139,7 +139,7 @@
         @endif
     </div>
     <div class="col-md-12">
-        <div wire:poll.4000ms="refreshComponent">
+        <div wire:poll.15s.visible="refreshComponent">
             @if ($resepantri)
                 <x-adminlte-alert theme="warning" title="Perhatian !" dismissable>
                     Terdapat antrian resep atas nama pasien {{ $resepantri->kode }} dengan nomor antrian
@@ -164,7 +164,7 @@
                 <div class="col-md-4">
                 </div>
                 <div class="col-md-4">
-                    <x-adminlte-input wire:model.live='search' name="search"
+                    <x-adminlte-input wire:model.live.debounce.500ms='search' name="search"
                         placeholder="Pencarian Berdasarkan Nama / No RM" igroup-size="sm">
                         <x-slot name="appendSlot">
                             <x-adminlte-button wire:click='caritanggal' theme="primary" label="Cari" />
@@ -218,24 +218,24 @@
                             </td>
                             <td>
                                 @if ($resep->status == 1)
-                                    <x-adminlte-button wire:click='terimaResep({{ $resep }})' class="btn-xs"
+                                    <x-adminlte-button wire:click='terimaResep({{ $resep->id }})' class="btn-xs"
                                         label="Terima Resep" theme="success" icon="fas fa-user-nurse" />
                                 @endif
                                 @if ($resep->status == 2)
                                     <a href="#editresep">
-                                        <x-adminlte-button wire:click='edit({{ $resep }})' class="btn-xs"
+                                        <x-adminlte-button wire:click='edit({{ $resep->id }})' class="btn-xs"
                                             label="Edit" theme="warning" icon="fas fa-edit" />
                                     </a>
-                                    <x-adminlte-button wire:click='selesai({{ $resep }})' class="btn-xs"
+                                    <x-adminlte-button wire:click='selesai({{ $resep->id }})' class="btn-xs"
                                         label="Selesai" theme="success" icon="fas fa-check" />
                                 @endif
                                 @if ($resep->status == 3)
                                     <a href="#editresep">
-                                        <x-adminlte-button wire:click='edit({{ $resep }})' class="btn-xs"
+                                        <x-adminlte-button wire:click='edit({{ $resep->id }})' class="btn-xs"
                                             label="Edit" theme="warning" icon="fas fa-edit" />
                                     </a>
                                     <x-adminlte-button wire:confirm='Apakah anda yakin panggil pasien ?'
-                                        wire:click='panggil({{ $resep }})' class="btn-xs" label="Panggil"
+                                        wire:click='panggil({{ $resep->id }})' class="btn-xs" label="Panggil"
                                         theme="primary" icon="fas fa-check" />
                                     <a href="{{ route('print.resepfarmasi', $resep->kode) }}" target="_blank">
                                         <x-adminlte-button class="btn-xs" theme="success" title="Cetak Resep Farmasi"

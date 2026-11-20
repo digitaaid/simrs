@@ -8,8 +8,10 @@ use App\Models\Kunjungan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalDischargePlanningRanap extends Component
 {
     public $kunjungan;
@@ -61,8 +63,6 @@ class ModalDischargePlanningRanap extends Component
 
     public $tgl_ttd;
     public $nama_perawat;
-
-    protected $listeners = ['refreshPage' => 'loadData'];
 
     public function mount(Kunjungan $kunjungan)
     {

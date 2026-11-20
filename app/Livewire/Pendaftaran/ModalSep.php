@@ -9,8 +9,10 @@ use App\Models\Kunjungan;
 use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 
+#[Lazy(bundle: true)]
 class ModalSep extends Component
 {
     public $searchingDiagnosa = false;
@@ -37,7 +39,6 @@ class ModalSep extends Component
         $this->klsRawatHak = $kunjungan->pasien?->hakkelas;
         $this->polikliniks = Unit::where('status', 1)->where('kodejkn', '!=', null)->pluck('nama', 'kode');
         $this->dokters = Dokter::where('status', 1)->where('kodejkn', '!=', null)->pluck('nama', 'kodejkn');
-        $this->cariSEP();
     }
     public function buatSEP()
     {

@@ -9,7 +9,6 @@ class RekamMedisIgd extends Component
 {
     public $tanggal;
     public $search = '';
-    public $kunjungans = [];
 
     public function mount()
     {
@@ -41,7 +40,7 @@ class RekamMedisIgd extends Component
                     ->orWhere('norm', 'like', $search)
                     ->orWhere('kode', 'like', $search)
                     ->orWhere('nik', 'like', $search);
-            });
+            })->limit(100);
         } elseif ($this->tanggal) {
             $query->where(function ($q) {
                 $q->whereDate('tgl_masuk', '<=', $this->tanggal)
@@ -52,8 +51,8 @@ class RekamMedisIgd extends Component
             });
         }
 
-        $this->kunjungans = $query->orderByDesc('tgl_masuk')->get();
+        $kunjungans = $query->orderByDesc('tgl_masuk')->get();
 
-        return view('livewire.rekammedis.rekam-medis-igd')->title('RM IGD - Rekam Medis & Casemix');
+        return view('livewire.rekammedis.rekam-medis-igd', compact('kunjungans'))->title('RM IGD - Rekam Medis & Casemix');
     }
 }

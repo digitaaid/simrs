@@ -13,7 +13,7 @@ use Livewire\Component;
 
 class WhatsappIndex extends Component
 {
-    public $number, $message, $qr, $logs;
+    public $number, $message;
     public $pengaturan, $nama, $kode, $baseUrl;
     public $activeTab = 'tabs-kirim'; // Default tab
     public function setActiveTab($tab)
@@ -65,8 +65,12 @@ class WhatsappIndex extends Component
     }
     public function render()
     {
-        $this->qr = WhatsappQr::orderBy('created_at', 'desc')->limit(2)->get();
-        $this->logs = WhatsappLog::orderBy('created_at', 'desc')->limit(10)->get();
-        return view('livewire.wa.whatsapp-index')->title('Whatsapp');
+        $qr = $this->activeTab === 'tabs-integrasi'
+            ? WhatsappQr::orderBy('created_at', 'desc')->limit(2)->get()
+            : collect();
+        $logs = $this->activeTab === 'tabs-logs'
+            ? WhatsappLog::orderBy('created_at', 'desc')->limit(10)->get()
+            : collect();
+        return view('livewire.wa.whatsapp-index', compact('qr', 'logs'))->title('Whatsapp');
     }
 }

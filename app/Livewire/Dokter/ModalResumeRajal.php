@@ -2,10 +2,11 @@
 
 namespace App\Livewire\Dokter;
 
+use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use App\Models\Antrian;
 
-
+#[Lazy(bundle: true)]
 class ModalResumeRajal extends Component
 {
     public $antrian;
