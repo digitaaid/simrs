@@ -569,7 +569,21 @@ return [
                     'active'  => ['ranap/kasir', 'ranap/kasir/proses*'],
                     'can' => 'ranap-kasir',
                 ],
-            ]
+            ],
+            [
+                    'text' => 'Pengaturan Rawat Inap',
+                    'icon' => 'fas fa-procedures',
+                    'shift'   => 'ml-2',
+                    'submenu' => [
+                        [
+                            'text' => 'Kamar & Bed',
+                            'url' => 'kamar-bed',
+                            'icon' => 'fas fa-bed',
+                            'shift'   => 'ml-3',
+                            'can' => ['ranap-pendaftaran','perawat'] ,
+                        ],
+                    ]
+                ],
         ],
         // PELAYANAN PENUNJANG
         [
@@ -1213,20 +1227,7 @@ return [
                     'shift'   => 'ml-2',
                     'submenu' => []
                 ],
-                [
-                    'text' => 'Pengaturan Rawat Inap',
-                    'icon' => 'fas fa-procedures',
-                    'shift'   => 'ml-2',
-                    'submenu' => [
-                        [
-                            'text' => 'Kamar & Bed',
-                            'url' => 'kamar-bed',
-                            'icon' => 'fas fa-bed',
-                            'shift'   => 'ml-3',
-                            'can' => 'ranap-pendaftaran',
-                        ],
-                    ]
-                ],
+
                 [
                     'text' => 'Role & Permission',
                     'url' => 'role-permission',
