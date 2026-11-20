@@ -26,6 +26,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $pic
  * @property string $user
  * @property string|null $pelaksana
+ * @property string|null $pelaksana_type
+ * @property int|null $pelaksana_id
+ * @property int|null $pelaksana_user_id
  * @property string|null $keterangan
  * @property \Illuminate\Support\Carbon|null $tgl_input
  * @property \Illuminate\Support\Carbon|null $waktu_mulai
@@ -39,6 +42,11 @@ class Layanan extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
+    public function kunjungan()
+    {
+        return $this->belongsTo(Kunjungan::class);
+    }
+
     public function pic()
     {
         return $this->hasOne(User::class,  'id', 'user');
@@ -46,5 +54,25 @@ class Layanan extends Model
     public function jaminans()
     {
         return $this->hasOne(Jaminan::class, 'kode', 'jaminan');
+    }
+
+    public function pelaksanaUser()
+    {
+        return $this->belongsTo(User::class, 'pelaksana_user_id');
+    }
+
+    public function pelaksanaDokter()
+    {
+        return $this->belongsTo(Dokter::class, 'pelaksana_id');
+    }
+
+    public function pelaksanaPerawat()
+    {
+        return $this->belongsTo(Perawat::class, 'pelaksana_id');
+    }
+
+    public function scopeByPelaksana($query, string $type, int $id)
+    {
+        return $query->where('pelaksana_type', $type)->where('pelaksana_id', $id);
     }
 }

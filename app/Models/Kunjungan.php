@@ -119,6 +119,34 @@ class Kunjungan extends Model
 
         return $episodeIds->filter()->unique()->values();
     }
+
+    public function episodeLayanans()
+    {
+        $ids = $this->resolveEpisodeKunjunganIds();
+        if ($ids->isEmpty()) {
+            return collect();
+        }
+
+        return Layanan::with(['kunjungan.units'])
+            ->whereIn('kunjungan_id', $ids)
+            ->orderBy('tgl_input')
+            ->orderBy('id')
+            ->get();
+    }
+
+    public function episodeResepDetails()
+    {
+        $ids = $this->resolveEpisodeKunjunganIds();
+        if ($ids->isEmpty()) {
+            return collect();
+        }
+
+        return ResepFarmasiDetail::with(['kunjungan.units'])
+            ->whereIn('kunjungan_id', $ids)
+            ->orderBy('koderesep')
+            ->orderBy('id')
+            ->get();
+    }
     public function getHandOverEpisodeAttribute()
     {
         if (!\Illuminate\Support\Facades\Schema::hasTable('hand_over_ranaps')) {

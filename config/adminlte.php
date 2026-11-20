@@ -421,6 +421,7 @@ return [
                     'url' => 'rajal/kasir',
                     'icon' => 'fas fa-cash-register',
                     'shift'   => 'ml-2',
+                    'active'  => ['rajal/kasir', 'rajal/kasir/proses*'],
                     'can' => 'rajal-kasir',
                 ],
                 [
@@ -429,6 +430,43 @@ return [
                     'icon' => 'fas fa-notes-medical',
                     'shift'   => 'ml-2',
                     'can' => 'rajal-casemix',
+                ],
+                [
+                    'text' => 'Pengaturan Rawat Jalan',
+                    'icon' => 'fas fa-hand-holding-medical',
+                    'shift'   => 'ml-2',
+                    'submenu' => [
+                        [
+                            'text' => 'Data Unit',
+                            'shift'   => 'ml-3',
+                            'url' => 'unit',
+                            'icon' => 'fas fa-clinic-medical',
+                            'can' => 'data-unit',
+
+                        ],
+                        [
+                            'text' => 'Data Jadwal Dokter',
+                            'url' => 'rajal/pendaftaran/jadwaldokter',
+                            'icon' => 'fas fa-calendar',
+                            'shift'   => 'ml-3',
+                            'can' => 'data-jadwaldokter',
+                        ],
+
+                        [
+                            'text' => 'Diagnosa',
+                            'url' => 'diagnosa',
+                            'icon' => 'fas fa-diagnoses',
+                            'shift'   => 'ml-3',
+                            'can' => 'data-diagnosa',
+                        ],
+                        [
+                            'text' => 'Wilayah Indonesia',
+                            'url' => 'wilayah-indonesia',
+                            'icon' => 'fas fa-globe-asia',
+                            'shift'   => 'ml-3',
+                            'can' => 'data-wilayah-indonesia',
+                        ],
+                    ]
                 ],
             ],
         ],
@@ -474,7 +512,7 @@ return [
                     'url' => 'igd/kasir',
                     'icon' => 'fas fa-cash-register',
                     'shift'   => 'ml-2',
-                    'active'  => ['igd/kasir', 'igd/kasir/proses'],
+                    'active'  => ['igd/kasir', 'igd/kasir/proses*'],
                     'can' => 'igd-kasir',
                 ],
             ]
@@ -528,7 +566,7 @@ return [
                     'url' => 'ranap/kasir',
                     'icon' => 'fas fa-cash-register',
                     'shift'   => 'ml-2',
-                    'active'  => ['ranap/kasir', 'ranap/kasir/proses'],
+                    'active'  => ['ranap/kasir', 'ranap/kasir/proses*'],
                     'can' => 'ranap-kasir',
                 ],
             ]
@@ -1168,43 +1206,7 @@ return [
             'text'    => 'Pengaturan',
             'icon' => 'fas fa-cogs',
             'submenu' => [
-                [
-                    'text' => 'Pengaturan Rawat Jalan',
-                    'icon' => 'fas fa-hand-holding-medical',
-                    'shift'   => 'ml-2',
-                    'submenu' => [
-                        [
-                            'text' => 'Data Unit',
-                            'shift'   => 'ml-3',
-                            'url' => 'unit',
-                            'icon' => 'fas fa-clinic-medical',
-                            'can' => 'data-unit',
 
-                        ],
-                        [
-                            'text' => 'Data Jadwal Dokter',
-                            'url' => 'rajal/pendaftaran/jadwaldokter',
-                            'icon' => 'fas fa-calendar',
-                            'shift'   => 'ml-3',
-                            'can' => 'data-jadwaldokter',
-                        ],
-
-                        [
-                            'text' => 'Diagnosa',
-                            'url' => 'diagnosa',
-                            'icon' => 'fas fa-diagnoses',
-                            'shift'   => 'ml-3',
-                            'can' => 'data-diagnosa',
-                        ],
-                        [
-                            'text' => 'Wilayah Indonesia',
-                            'url' => 'wilayah-indonesia',
-                            'icon' => 'fas fa-globe-asia',
-                            'shift'   => 'ml-3',
-                            'can' => 'data-wilayah-indonesia',
-                        ],
-                    ]
-                ],
                 [
                     'text' => 'Pengaturan Gawat Darurat',
                     'icon' => 'fas fa-ambulance',

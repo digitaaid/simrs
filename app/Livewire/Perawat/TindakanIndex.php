@@ -14,44 +14,126 @@ class TindakanIndex extends Component
 {
     use WithPagination;
     use WithFileUploads;
+
+    protected $paginationTheme = 'bootstrap';
+
     public $tindakan;
-    public $id, $nama, $klasifikasi, $jenispasien, $jasa_pelayanan, $jasa_rs, $harga;
+    public $id, $nama, $klasifikasi = 'Akomodasi', $jenispasien = 'SEMUA';
+    public $jasa_pelayanan = 0, $jasa_rs = 0, $harga = 0;
+    public $kode_icd9, $nama_icd9, $kode_snomed, $status = 1;
     public $search = '';
     public $form = false;
     public $formImport = false;
     public $fileTindakanImport;
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function resetForm()
+    {
+        $this->reset([
+            'tindakan',
+            'id',
+            'nama',
+            'kode_icd9',
+            'nama_icd9',
+            'kode_snomed',
+        ]);
+        $this->klasifikasi = 'Akomodasi';
+        $this->jenispasien = 'SEMUA';
+        $this->jasa_pelayanan = 0;
+        $this->jasa_rs = 0;
+        $this->harga = 0;
+        $this->status = 1;
+        $this->resetValidation();
+    }
+
+    public function create()
+    {
+        $this->resetForm();
+        $this->form = true;
+    }
+
+    public function closeForm()
+    {
+        $this->form = false;
+        $this->resetForm();
+    }
+
     public function store()
     {
-        if ($this->tindakan) {
-            $tindakan = $this->tindakan;
-        } else {
-            $tindakan = new Tindakan();
-        }
-        $tindakan->nama = $this->nama;
+        $this->validate([
+            'nama' => 'required|string|max:255',
+            'klasifikasi' => 'required|string|max:255',
+            'jenispasien' => 'required|in:SEMUA,JKN,NON-JKN',
+            'jasa_pelayanan' => 'nullable|numeric|min:0',
+            'jasa_rs' => 'nullable|numeric|min:0',
+            'harga' => 'nullable|numeric|min:0',
+            'kode_icd9' => 'nullable|string|max:50',
+            'nama_icd9' => 'nullable|string|max:255',
+            'kode_snomed' => 'nullable|string|max:50',
+            'status' => 'required|in:0,1',
+        ]);
+
+        $tindakan = $this->tindakan ?? new Tindakan();
+        $tindakan->nama = trim($this->nama);
         $tindakan->klasifikasi = $this->klasifikasi;
         $tindakan->jenispasien = $this->jenispasien;
-        $tindakan->jasa_pelayanan = $this->jasa_pelayanan;
-        $tindakan->jasa_rs = $this->jasa_rs;
-        $tindakan->harga = $this->harga;
-        $tindakan->status =  1;
-        $tindakan->user = auth()->user()->id;
-        $tindakan->pic = auth()->user()->name;
+        $tindakan->jasa_pelayanan = is_numeric($this->jasa_pelayanan) ? $this->jasa_pelayanan : 0;
+        $tindakan->jasa_rs = is_numeric($this->jasa_rs) ? $this->jasa_rs : 0;
+        $tindakan->harga = is_numeric($this->harga) ? $this->harga : 0;
+        $tindakan->kode_icd9 = filled($this->kode_icd9) ? trim($this->kode_icd9) : null;
+        $tindakan->nama_icd9 = filled($this->nama_icd9) ? trim($this->nama_icd9) : null;
+        $tindakan->kode_snomed = filled($this->kode_snomed) ? trim($this->kode_snomed) : null;
+        $tindakan->status = (int) $this->status;
+        $tindakan->user = auth()->id();
+        $tindakan->pic = auth()->user()?->name;
         $tindakan->save();
-        $this->reset(['nama', 'klasifikasi', 'jenispasien', 'jasa_pelayanan', 'jasa_rs', 'harga']);
-        $this->openForm();
-        flash('Obat ' . $tindakan->nama . ' saved successfully', 'success');
+
+        $namaTindakan = $tindakan->nama;
+        $this->closeForm();
+        flash('Tindakan ' . $namaTindakan . ' berhasil disimpan', 'success');
     }
-    public function edit(Tindakan $tindakan)
+
+    public function edit($id)
     {
+        $tindakan = Tindakan::findOrFail($id);
+        $this->resetValidation();
         $this->tindakan = $tindakan;
+        $this->id = $tindakan->id;
         $this->nama = $tindakan->nama;
-        $this->klasifikasi = $tindakan->klasifikasi;
-        $this->jenispasien = $tindakan->jenispasien;
-        $this->jasa_pelayanan = $tindakan->jasa_pelayanan;
-        $this->jasa_rs = $tindakan->jasa_rs;
-        $this->harga = $tindakan->harga;
-        $this->openForm();
+        $this->klasifikasi = $tindakan->klasifikasi ?: 'Akomodasi';
+        $this->jenispasien = $tindakan->jenispasien ?: 'SEMUA';
+        $this->jasa_pelayanan = is_numeric($tindakan->jasa_pelayanan) ? $tindakan->jasa_pelayanan : 0;
+        $this->jasa_rs = is_numeric($tindakan->jasa_rs) ? $tindakan->jasa_rs : 0;
+        $this->harga = is_numeric($tindakan->harga) ? $tindakan->harga : 0;
+        $this->kode_icd9 = $tindakan->kode_icd9;
+        $this->nama_icd9 = $tindakan->nama_icd9;
+        $this->kode_snomed = $tindakan->kode_snomed;
+        $this->status = (int) $tindakan->status;
+        $this->form = true;
     }
+
+    public function destroy($id)
+    {
+        $tindakan = Tindakan::findOrFail($id);
+        $namaTindakan = $tindakan->nama;
+        $tindakan->delete();
+        flash('Tindakan ' . $namaTindakan . ' berhasil dihapus', 'success');
+    }
+
+    public function toggleStatus($id)
+    {
+        $tindakan = Tindakan::findOrFail($id);
+        $tindakan->status = $tindakan->status ? 0 : 1;
+        $tindakan->user = auth()->id();
+        $tindakan->pic = auth()->user()?->name;
+        $tindakan->save();
+        flash('Status tindakan ' . $tindakan->nama . ' diperbarui', 'success');
+    }
+
     public function import()
     {
         try {
@@ -67,31 +149,58 @@ class TindakanIndex extends Component
             flash('Mohon maaf ' . $th->getMessage(), 'danger');
         }
     }
+
     public function export()
     {
         try {
             $time = now()->format('Y-m-d');
             return Excel::download(new TindakanExport, 'tindakan_backup_' . $time . '.xlsx');
-            flash('Export Pasien successfully', 'success');
         } catch (\Throwable $th) {
             flash('Mohon maaf ' . $th->getMessage(), 'danger');
         }
     }
+
     public function openFormImport()
     {
-        $this->formImport =  $this->formImport ? false : true;
+        $this->formImport = !$this->formImport;
+        if (!$this->formImport) {
+            $this->fileTindakanImport = null;
+            $this->resetValidation();
+        }
     }
+
     public function openForm()
     {
-        $this->form = $this->form ? false : true;
+        if ($this->form) {
+            $this->closeForm();
+        } else {
+            $this->create();
+        }
     }
+
     public function mount()
     {
     }
+
     public function render()
     {
-        $search = '%' . $this->search . '%';
-        $tindakans = Tindakan::where('nama', 'like', $search)->paginate();
+        $keyword = trim($this->search);
+        $tindakans = Tindakan::query()
+            ->when($keyword !== '', function ($query) use ($keyword) {
+                $like = '%' . $keyword . '%';
+                $query->where(function ($q) use ($like) {
+                    $q->where('nama', 'like', $like)
+                        ->orWhere('klasifikasi', 'like', $like)
+                        ->orWhere('jenispasien', 'like', $like)
+                        ->orWhere('kode_icd9', 'like', $like)
+                        ->orWhere('nama_icd9', 'like', $like)
+                        ->orWhere('kode_snomed', 'like', $like)
+                        ->orWhere('pic', 'like', $like);
+                });
+            })
+            ->latest('updated_at')
+            ->paginate(15);
+
         return view('livewire.perawat.tindakan-index', compact('tindakans'))->title('Tindakan Pelayanan');
     }
 }

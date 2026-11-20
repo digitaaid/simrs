@@ -2,12 +2,9 @@
 
 namespace App\Livewire\Rajal;
 
-use Livewire\Component;
+use App\Livewire\Igd\KasirIgd;
 
-class KasirRajal extends Component
+class KasirRajal extends KasirIgd
 {
-    public function render()
-    {
-        return view('livewire.rajal.kasir-rajal')->title('Kasir Rawat Jalan');
-    }
+    public $unitType = 'rajal';
 }

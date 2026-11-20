@@ -687,73 +687,152 @@
             </tr>
             <tr>
                 <td colspan="3">
-                    <table class="table table-xs table-bordered" style="font-size: 8px">
-                        <tr>
-                            <th class="text-left" colspan="6">PELAYANAN RAWAT JALAN</th>
-                        </tr>
-                        <tr>
-                            <th>No</th>
-                            <th>Tindakan Pelayanan</th>
-                            <th>Jumlah</th>
-                            <th>Harga</th>
-                            <th>Diskon</th>
-                            <th>Total</th>
-                        </tr>
-                        @foreach ($kunjungan->layanans as $item)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->nama }}</td>
-                                <td>{{ $item->jumlah }}</td>
-                                <td class="text-right">{{ money($item->harga ? floatval($item->harga) : 0, 'IDR') }}</td>
-                                <td>{{ $item->diskon }}%</td>
-                                <td class="text-right">{{ money($item->subtotal ? floatval($item->subtotal) : 0, 'IDR') }}
-                                </td>
-                            </tr>
+                    @php
+                        $layanansList = $episodeLayanans ?? ($kunjungan->layanans ?? collect());
+                        $farmasiList = $episodeResepDetails ?? ($resepobatdetails ?? collect());
+                    @endphp
+                    @if (!empty($invoiceSections))
+                        @foreach ($invoiceSections as $section)
+                            <table class="table table-xs table-bordered mb-2" style="font-size: 8px">
+                                <tr style="background: #f2f2f2;">
+                                    <th class="text-center" colspan="8">RINCIAN {{ $section['title'] }}</th>
+                                </tr>
+                                <tr style="background: #e9ecef;">
+                                    <th style="width: 24px;">No</th>
+                                    <th>Nama Layanan / Item</th>
+                                    <th style="width: 60px;">Tanggal</th>
+                                    <th class="text-right" style="width: 65px;">Harga</th>
+                                    <th class="text-center" style="width: 30px;">Qty</th>
+                                    <th class="text-center" style="width: 35px;">Disc</th>
+                                    <th class="text-right" style="width: 65px;">Total</th>
+                                    <th class="text-right" style="width: 75px;">Grand Total</th>
+                                </tr>
+                                @forelse ($section['categories'] as $catIndex => $category)
+                                    <tr style="background: #d9ead3;">
+                                        <th class="text-center">{{ $catIndex + 1 }}</th>
+                                        <th colspan="6">{{ $category['name'] }}</th>
+                                        <th class="text-right">{{ money(floatval($category['total']), 'IDR') }}</th>
+                                    </tr>
+                                    @php $lastKodeResep = null; @endphp
+                                    @foreach ($category['items'] as $item)
+                                        @if (!empty($item['koderesep']) && $item['koderesep'] !== $lastKodeResep)
+                                            @php $lastKodeResep = $item['koderesep']; @endphp
+                                            <tr style="background: #fafafa;">
+                                                <td></td>
+                                                <td colspan="7"><b>Resep: {{ $item['koderesep'] }}</b></td>
+                                            </tr>
+                                        @endif
+                                        <tr>
+                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                            <td>{{ $item['nama'] }}</td>
+                                            <td class="text-center">
+                                                {{ $item['tanggal'] ? \Carbon\Carbon::parse($item['tanggal'])->format('d/m/Y') : '-' }}
+                                            </td>
+                                            <td class="text-right">{{ money($item['harga'], 'IDR') }}</td>
+                                            <td class="text-center">{{ $item['qty'] }}</td>
+                                            <td class="text-center">{{ $item['diskon'] }}%</td>
+                                            <td class="text-right">{{ money($item['subtotal'], 'IDR') }}</td>
+                                            <td></td>
+                                        </tr>
+                                    @endforeach
+                                @empty
+                                    <tr>
+                                        <td colspan="8" class="text-center">Belum ada rincian layanan.</td>
+                                    </tr>
+                                @endforelse
+                                <tr style="background: #d9e1f2;">
+                                    <th colspan="7" class="text-right">Total Tagihan {{ $section['jenis_label'] }}</th>
+                                    <th class="text-right">{{ money(floatval($section['total']), 'IDR') }}</th>
+                                </tr>
+                            </table>
                         @endforeach
-                        <tr>
-                            <th colspan="5" class="text-right">Total</th>
-                            <th class="text-right">{{ money(floatval($kunjungan->layanans->sum('subtotal')), 'IDR') }}
-                            </th>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th class="text-left" colspan="6">FARMASI RAWAT JALAN</th>
-                        </tr>
-                        @foreach ($resepobatdetails as $item)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->nama }}</td>
-                                <td>{{ $item->jumlah }}</td>
-                                <td class="text-right">{{ money(floatval($item->harga ?? 0), 'IDR') }}</td>
-                                <td class="text-right">{{ $item->diskon }}%</td>
-                                <td class="text-right">{{ money(floatval($item->subtotal ?? 0), 'IDR') }}</td>
+                        <table class="table table-xs table-bordered" style="font-size: 8px">
+                            <tr style="background: #f2f2f2;">
+                                <th class="text-left" colspan="2">TOTAL PEMBAYARAN PASIEN (1 EPISODE)</th>
                             </tr>
-                        @endforeach
-                        <tr>
-                            <th colspan="5" class="text-right">Total</th>
-                            <th class="text-right">{{ money(floatval($resepobatdetails->sum('subtotal')), 'IDR') }}</th>
-                            </th>
-                        </tr>
-                        <th class="text-left" colspan="6">TOTAL PEMBAYARAN PASIEN</th>
-                        <tr>
-                            <th colspan="5" class="text-right">Biaya Tindakan / Layanan</th>
-                            <th class="text-right">{{ money(floatval($kunjungan->layanans->sum('subtotal')), 'IDR') }}
-                            </th>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th colspan="5" class="text-right">Biaya Farmasi</th>
-                            <th class="text-right">{{ money(floatval($resepobatdetails->sum('subtotal')), 'IDR') }}</th>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th colspan="5" class="text-right">Total Biaya Pasien</th>
-                            <th class="text-right">
-                                {{ money(floatval($resepobatdetails->sum('subtotal') + $kunjungan->layanans->sum('subtotal')), 'IDR') }}
-                            </th>
-                            </th>
-                        </tr>
-                    </table>
+                            <tr>
+                                <th class="text-right">Biaya Tindakan / Layanan</th>
+                                <th class="text-right" style="width: 110px;">
+                                    {{ money(floatval($layanansList->sum('subtotal')), 'IDR') }}
+                                </th>
+                            </tr>
+                            <tr>
+                                <th class="text-right">Biaya Farmasi</th>
+                                <th class="text-right">
+                                    {{ money(floatval($farmasiList->sum('subtotal')), 'IDR') }}
+                                </th>
+                            </tr>
+                            <tr style="background: #d9e1f2;">
+                                <th class="text-right">Total Tagihan Keseluruhan</th>
+                                <th class="text-right">
+                                    {{ money(floatval($farmasiList->sum('subtotal') + $layanansList->sum('subtotal')), 'IDR') }}
+                                </th>
+                            </tr>
+                        </table>
+                    @else
+                        <table class="table table-xs table-bordered" style="font-size: 8px">
+                            <tr>
+                                <th class="text-left" colspan="6">PELAYANAN RAWAT JALAN</th>
+                            </tr>
+                            <tr>
+                                <th>No</th>
+                                <th>Tindakan Pelayanan</th>
+                                <th>Jumlah</th>
+                                <th>Harga</th>
+                                <th>Diskon</th>
+                                <th>Total</th>
+                            </tr>
+                            @foreach ($layanansList as $item)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $item->nama }}</td>
+                                    <td>{{ $item->jumlah }}</td>
+                                    <td class="text-right">{{ money($item->harga ? floatval($item->harga) : 0, 'IDR') }}</td>
+                                    <td>{{ $item->diskon }}%</td>
+                                    <td class="text-right">{{ money($item->subtotal ? floatval($item->subtotal) : 0, 'IDR') }}
+                                    </td>
+                                </tr>
+                            @endforeach
+                            <tr>
+                                <th colspan="5" class="text-right">Total</th>
+                                <th class="text-right">{{ money(floatval($layanansList->sum('subtotal')), 'IDR') }}
+                                </th>
+                            </tr>
+                            <tr>
+                                <th class="text-left" colspan="6">FARMASI RAWAT JALAN</th>
+                            </tr>
+                            @foreach ($farmasiList as $item)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $item->nama }}</td>
+                                    <td>{{ $item->jumlah }}</td>
+                                    <td class="text-right">{{ money(floatval($item->harga ?? 0), 'IDR') }}</td>
+                                    <td class="text-right">{{ $item->diskon }}%</td>
+                                    <td class="text-right">{{ money(floatval($item->subtotal ?? 0), 'IDR') }}</td>
+                                </tr>
+                            @endforeach
+                            <tr>
+                                <th colspan="5" class="text-right">Total</th>
+                                <th class="text-right">{{ money(floatval($farmasiList->sum('subtotal')), 'IDR') }}</th>
+                            </tr>
+                            <th class="text-left" colspan="6">TOTAL PEMBAYARAN PASIEN</th>
+                            <tr>
+                                <th colspan="5" class="text-right">Biaya Tindakan / Layanan</th>
+                                <th class="text-right">{{ money(floatval($layanansList->sum('subtotal')), 'IDR') }}
+                                </th>
+                            </tr>
+                            <tr>
+                                <th colspan="5" class="text-right">Biaya Farmasi</th>
+                                <th class="text-right">{{ money(floatval($farmasiList->sum('subtotal')), 'IDR') }}</th>
+                            </tr>
+                            <tr>
+                                <th colspan="5" class="text-right">Total Biaya Pasien</th>
+                                <th class="text-right">
+                                    {{ money(floatval($farmasiList->sum('subtotal') + $layanansList->sum('subtotal')), 'IDR') }}
+                                </th>
+                            </tr>
+                        </table>
+                    @endif
                 </td>
             </tr>
             <tr>
@@ -763,9 +842,14 @@
                             <td>
                                 <b>Petugas Kasir</b>
                                 <br>
-                                <img src="{{ $ttdpetugas }}" width="50px">
-                                <br>
-                                ({{ $kunjungan->pic4->name ?? auth()->user()->name }})
+                                @if (!empty($verifikatorKasir) && !empty($ttdkasir))
+                                    <img src="{{ $ttdkasir }}" width="50px">
+                                    <br>
+                                    ({{ $verifikatorKasir->name }})
+                                @else
+                                    <br><br>
+                                    ( Belum Diverifikasi Kasir )
+                                @endif
                             </td>
                             <td>
                             </td>

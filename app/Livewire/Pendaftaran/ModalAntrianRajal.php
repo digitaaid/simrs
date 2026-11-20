@@ -104,7 +104,7 @@ class ModalAntrianRajal extends Component
             if ($res->metadata->code == 200) {
                 $this->kodebooking = $res->response->kodebooking;
             } else {
-                dd($res);
+                // dd($res);
             }
         }
         // simpan antrean
