@@ -580,7 +580,6 @@ return [
                             'url' => 'kamar-bed',
                             'icon' => 'fas fa-bed',
                             'shift'   => 'ml-3',
-                            'can' => ['ranap-pendaftaran','perawat'] ,
                         ],
                     ]
                 ],
