@@ -259,7 +259,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('rekam-medis/rajal', RekamMedisRajal::class)->name('rekammedis.rajal');
         Route::get('rekam-medis/rajal/edit/{kodebooking}', RekamMedisRajalEdit::class)->name('rekammedis.rajal.edit');
     });
-    Route::middleware(['can:ranap-pendaftaran'])->get('kamar-bed', KamarBedIndex::class)->name('kamar.bed.index');
+    Route::get('kamar-bed', KamarBedIndex::class)->name('kamar.bed.index');
 
     Route::middleware(['can:satusehat'])->group(function () {
         Route::get('satusehat/pengaturan', PengaturanSatusehatIndex::class)->name('pengaturan.satusehat.index');
