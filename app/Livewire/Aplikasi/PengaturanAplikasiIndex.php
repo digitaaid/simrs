@@ -70,16 +70,7 @@ class PengaturanAplikasiIndex extends Component
     }
     public function getImageUrl(?string $filename): ?string
     {
-        if (! $filename) {
-            return null;
-        }
-        if (file_exists(public_path('pengaturan/' . $filename))) {
-            return asset('pengaturan/' . $filename);
-        }
-        if (file_exists(public_path('storage/pengaturan/' . $filename))) {
-            return asset('storage/pengaturan/' . $filename);
-        }
-        return null;
+        return Pengaturan::resolveImageUrl($filename);
     }
 
     protected function uploadImage(string $field, string $prefix, ?string $oldFilename = null): ?string
@@ -88,13 +79,14 @@ class PengaturanAplikasiIndex extends Component
         if ($value instanceof TemporaryUploadedFile) {
             $ext = strtolower($value->getClientOriginalExtension() ?: 'png');
             $filename = $prefix . '_' . time() . '.' . $ext;
-            $destinationDir = public_path('pengaturan');
-            File::ensureDirectoryExists($destinationDir);
-            File::copy($value->getRealPath(), $destinationDir . DIRECTORY_SEPARATOR . $filename);
+            $value->storeAs(Pengaturan::IMAGE_DIRECTORY, $filename, Pengaturan::IMAGE_DISK);
 
             if ($oldFilename && $oldFilename !== $filename) {
-                File::delete($destinationDir . DIRECTORY_SEPARATOR . $oldFilename);
-                Storage::disk('public')->delete('pengaturan/' . $oldFilename);
+                Storage::disk(Pengaturan::IMAGE_DISK)->delete(Pengaturan::IMAGE_DIRECTORY . '/' . $oldFilename);
+                $legacyPath = public_path(Pengaturan::IMAGE_DIRECTORY . DIRECTORY_SEPARATOR . $oldFilename);
+                if (File::exists($legacyPath)) {
+                    File::delete($legacyPath);
+                }
             }
 
             return $filename;

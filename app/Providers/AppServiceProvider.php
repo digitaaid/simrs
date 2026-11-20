@@ -39,12 +39,12 @@ class AppServiceProvider extends ServiceProvider
 
                 return [
                     'nama' => $pengaturan->nama,
-                    'logo_img' => $this->resolvePengaturanImage($pengaturan->logo_icon, 'vendor/adminlte/dist/img/AdminLTELogo.png'),
-                    'auth_img' => $this->resolvePengaturanImage($pengaturan->auth_img, 'vendor/adminlte/dist/img/AdminLTELogo.png'),
-                    'logo_karcis' => $this->resolvePengaturanImage($pengaturan->logo_karcis, 'vendor/adminlte/dist/img/AdminLTELogo.png'),
+                    'logo_img' => Pengaturan::resolveImagePath($pengaturan->logo_icon, 'vendor/adminlte/dist/img/AdminLTELogo.png'),
+                    'auth_img' => Pengaturan::resolveImagePath($pengaturan->auth_img, 'vendor/adminlte/dist/img/AdminLTELogo.png'),
+                    'logo_karcis' => Pengaturan::resolveImagePath($pengaturan->logo_karcis, 'vendor/adminlte/dist/img/AdminLTELogo.png'),
                     'anjungan_color' => $pengaturan->anjungan_color ?? 'green',
-                    'anjungan_qr' => $this->resolvePengaturanImage($pengaturan->anjungan_qr, 'img/image-placeholder.jpg'),
-                    'anjungan_img_info' => $this->resolvePengaturanImage($pengaturan->anjungan_img_info, 'img/image-placeholder.jpg'),
+                    'anjungan_qr' => Pengaturan::resolveImagePath($pengaturan->anjungan_qr, 'img/image-placeholder.jpg'),
+                    'anjungan_img_info' => Pengaturan::resolveImagePath($pengaturan->anjungan_img_info, 'img/image-placeholder.jpg'),
                 ];
             });
 
@@ -62,19 +62,5 @@ class AppServiceProvider extends ServiceProvider
         } catch (\Throwable $th) {
             //
         }
-    }
-
-    protected function resolvePengaturanImage(?string $filename, string $default): string
-    {
-        if (! $filename) {
-            return $default;
-        }
-        if (file_exists(public_path('pengaturan/' . $filename))) {
-            return 'pengaturan/' . $filename;
-        }
-        if (file_exists(public_path('storage/pengaturan/' . $filename))) {
-            return 'storage/pengaturan/' . $filename;
-        }
-        return $default;
     }
 }
