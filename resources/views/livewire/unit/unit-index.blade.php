@@ -74,7 +74,7 @@
                         icon="fas fa-file-import" />
                 </div>
                 <div class="col-md-4">
-                    <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian"
+                    <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian"
                         igroup-size="sm">
                         <x-slot name="prependSlot">
                             <div class="input-group-text text-primary">
@@ -128,12 +128,12 @@
                                 @endif
                             </td>
                             <td>
-                                <x-adminlte-button class="btn-xs" wire:click='edit({{ $item }})'
+                                <x-adminlte-button class="btn-xs" wire:click='edit({{ $item->id }})'
                                     label="Edit" theme="warning" icon="fas fa-edit" />
-                                <x-adminlte-button class="btn-xs" wire:click='destroy({{ $item }})'
+                                <x-adminlte-button class="btn-xs" wire:click='destroy({{ $item->id }})'
                                     wire:confirm="Apakah anda yakin ingin menghapus unit ?" theme="danger"
                                     icon="fas fa-trash" />
-                                <x-adminlte-button class="btn-xs" wire:click='nonaktif({{ $item }})'
+                                <x-adminlte-button class="btn-xs" wire:click='nonaktif({{ $item->id }})'
                                     wire:confirm="Apakah anda yakin ingin nonactive unit ?" label="Nonaktif"
                                     theme="danger" icon="fas fa-times" />
                             </td>

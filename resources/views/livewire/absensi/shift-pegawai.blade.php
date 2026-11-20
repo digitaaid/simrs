@@ -56,7 +56,7 @@
         <x-adminlte-card title="Jadwal Shift Kerja Pegawai" theme="secondary" icon="fas fa-calendar">
             <div class="row">
                 <div class="col-md-3">
-                    <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian Nama Pegawai"
+                    <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian Nama Pegawai"
                         igroup-size="sm">
                         <x-slot name="prependSlot">
                             <x-adminlte-button theme="primary" icon="fas fa-search" />

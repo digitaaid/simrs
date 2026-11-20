@@ -242,7 +242,7 @@ class AntrianController extends ApiController
         try {
             $url = $this->api()->base_url . "jadwaldokter/updatejadwaldokter";
             $signature = $this->signature();
-            $response = Http::withHeaders($signature)->post(
+            $response = Http::timeout(15)->withHeaders($signature)->post(
                 $url,
                 $request->all()
             );
@@ -329,7 +329,7 @@ class AntrianController extends ApiController
                 "kuotanonjkn" => $request->kuotanonjkn,
                 "keterangan" => $request->keterangan,
             ];
-            $response = Http::withHeaders($signature)->post(
+            $response = Http::timeout(15)->withHeaders($signature)->post(
                 $url,
                 $data
             );
@@ -351,7 +351,7 @@ class AntrianController extends ApiController
         }
         $url = $this->api()->base_url . "antrean/farmasi/add";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->post(
+        $response = Http::timeout(15)->withHeaders($signature)->post(
             $url,
             [
                 "kodebooking" => $request->kodebooking,
@@ -374,7 +374,7 @@ class AntrianController extends ApiController
         }
         $url =  $this->api()->base_url .  "antrean/updatewaktu";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->post(
+        $response = Http::timeout(15)->withHeaders($signature)->post(
             $url,
             [
                 "kodebooking" => $request->kodebooking,
@@ -396,7 +396,7 @@ class AntrianController extends ApiController
         }
         $url =  $this->api()->base_url .  "antrean/batal";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->post(
+        $response = Http::timeout(15)->withHeaders($signature)->post(
             $url,
             [
                 "kodebooking" => $request->kodebooking,

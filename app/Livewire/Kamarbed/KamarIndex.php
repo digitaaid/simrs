@@ -14,7 +14,6 @@ class KamarIndex extends Component
 {
     use WithFileUploads;
     public $form = 0, $formimport = 0, $fileimport;
-    public $units, $kamars;
     public $search = '';
     public $id, $unit_id, $koderuang, $nama, $kodekelas, $kapasitastotal, $kapasitaspria, $kapasitaswanita, $kapasitaspriawanita;
     public function store()
@@ -87,11 +86,17 @@ class KamarIndex extends Component
     }
     public function mount()
     {
-        $this->units = Unit::where('jenis', 'Pelayanan Rawat Inap')->get();
     }
     public function render()
     {
-        $this->kamars = Kamar::get();
-        return view('livewire.kamarbed.kamar-index');
+        $kamars = Kamar::when($this->search, function ($query) {
+            $search = '%' . $this->search . '%';
+            $query->where('namaruang', 'like', $search)
+                ->orWhere('koderuang', 'like', $search)
+                ->orWhere('kodekelas', 'like', $search);
+        })->get();
+        $units = $this->form ? Unit::where('jenis', 'Pelayanan Rawat Inap')->get() : collect();
+
+        return view('livewire.kamarbed.kamar-index', compact('kamars', 'units'));
     }
 }

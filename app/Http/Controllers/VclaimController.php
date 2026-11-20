@@ -172,7 +172,7 @@ class VclaimController extends ApiController
             }
             $url =  $this->api()->base_url . "Peserta/nokartu/" . $request->nomorkartu . "/tglSEP/" . $request->tanggal;
             $signature = $this->signature();
-            $response = Http::withHeaders($signature)->get($url);
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
             return $this->response_decrypt($response, $signature);
         } catch (\Throwable $th) {
             return $this->sendError($th->getMessage(), 400);
@@ -190,7 +190,7 @@ class VclaimController extends ApiController
             }
             $url =  $this->api()->base_url . "Peserta/nik/" . $request->nik . "/tglSEP/" . $request->tanggal;
             $signature = $this->signature();
-            $response = Http::withHeaders($signature)->get($url);
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
             return $this->response_decrypt($response, $signature);
         } catch (\Throwable $th) {
             return $this->sendError($th->getMessage(), 400);
@@ -208,7 +208,7 @@ class VclaimController extends ApiController
             }
             $url =  $this->api()->base_url . "referensi/diagnosa/" . $request->diagnosa;
             $signature = $this->signature();
-            $response = Http::withHeaders($signature)->get($url);
+            $response = Http::withHeaders($signature)->timeout(15)->get($url);
             return $this->response_decrypt($response, $signature);
         } catch (\Throwable $th) {
             //throw $th;
@@ -225,7 +225,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "referensi/procedure/" . $request->procedure;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_poliklinik(Request $request)
@@ -238,7 +238,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "referensi/poli/" . $request->poliklinik;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_faskes(Request $request)
@@ -254,7 +254,7 @@ class VclaimController extends ApiController
 
 
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_dpjp(Request $request)
@@ -269,14 +269,14 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "referensi/dokter/pelayanan/" . $request->jenispelayanan . "/tglPelayanan/" . $request->tanggal . "/Spesialis/" . $request->kodespesialis;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_provinsi(Request $request)
     {
         $url =  $this->api()->base_url . "referensi/propinsi";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_kabupaten(Request $request)
@@ -289,7 +289,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "referensi/kabupaten/propinsi/" . $request->kodeprovinsi;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_kecamatan(Request $request)
@@ -302,7 +302,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "referensi/kecamatan/kabupaten/" . $request->kodekabupaten;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_diagnosa_prb(Request $request)
@@ -343,14 +343,14 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "referensi/procedure/" . $request->tindakan;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_kelas_rawat(Request $request)
     {
         $url =  $this->api()->base_url . "referensi/kelasrawat";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_dokter(Request $request)
@@ -363,35 +363,35 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "referensi/dokter/" . $request->dokter;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_spesialistik(Request $request)
     {
         $url =  $this->api()->base_url . "referensi/spesialistik";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_ruang_rawat(Request $request)
     {
         $url =  $this->api()->base_url . "referensi/ruangrawat";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_cara_keluar(Request $request)
     {
         $url =  $this->api()->base_url . "referensi/carakeluar";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function ref_pasca_pulang(Request $request)
     {
         $url =  $this->api()->base_url . "referensi/pascapulang";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     // RENCANA KONTROL
@@ -420,7 +420,7 @@ class VclaimController extends ApiController
                 "formPRB" => $request->formPRB ?? null,
             ]
         ];
-        $response = Http::withHeaders($signature)->post($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     public function suratkontrol_update(Request $request)
@@ -450,7 +450,7 @@ class VclaimController extends ApiController
                 "formPRB" => $request->formPRB ?? null,
             ]
         ];
-        $response = Http::withHeaders($signature)->put($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     public function suratkontrol_delete(Request $request)
@@ -473,7 +473,7 @@ class VclaimController extends ApiController
                 ]
             ]
         ];
-        $response = Http::withHeaders($signature)->delete($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->delete($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     public function suratkontrol_nomor(Request $request)
@@ -486,7 +486,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "RencanaKontrol/noSuratKontrol/" . $request->noSuratKontrol;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function suratkontrol_sep(Request $request)
@@ -499,7 +499,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "RencanaKontrol/nosep/" . $request->nomorkartu;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function suratkontrol_peserta(Request $request)
@@ -520,7 +520,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "RencanaKontrol/ListRencanaKontrol/Bulan/" . sprintf("%02d", $request->bulan)  . "/Tahun/" . $request->tahun . "/Nokartu/" . $request->nomorkartu . "/filter/" . $request->formatfilter;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function suratkontrol_tanggal(Request $request)
@@ -535,7 +535,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "RencanaKontrol/ListRencanaKontrol/tglAwal/" . $request->tglawal . "/tglAkhir/" . $request->tglakhir .  "/filter/" . $request->formatfilter;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function suratkontrol_poli(Request $request)
@@ -550,7 +550,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "RencanaKontrol/ListSpesialistik/JnsKontrol/" . $request->jenisKontrol . "/nomor/" . $request->nomor . "/TglRencanaKontrol/" . $request->tglRencanaKontrol;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function suratkontrol_dokter(Request $request)
@@ -564,7 +564,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "RencanaKontrol/JadwalPraktekDokter/JnsKontrol/2/KdPoli/" . $request->kodePoli . "/TglRencanaKontrol/" . $request->tglRencanaKontrol;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     // SPRI
@@ -592,7 +592,7 @@ class VclaimController extends ApiController
                 "user" =>  $request->user,
             ]
         ];
-        $response = Http::withHeaders($signature)->post($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     public function spri_update(Request $request)
@@ -619,7 +619,7 @@ class VclaimController extends ApiController
                 "user" =>  $request->user,
             ]
         ];
-        $response = Http::withHeaders($signature)->put($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     // RUJUKAN
@@ -633,7 +633,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "Rujukan/" . $request->nomorrujukan;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function rujukan_peserta(Request $request)
@@ -646,7 +646,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "Rujukan/List/Peserta/" . $request->nomorkartu;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function rujukan_rs_nomor(Request $request)
@@ -659,7 +659,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "Rujukan/RS/" . $request->nomorrujukan;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function rujukan_rs_peserta(Request $request)
@@ -672,7 +672,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "Rujukan/RS/List/Peserta/" . $request->nomorkartu;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function rujukan_jumlah_sep(Request $request)
@@ -687,7 +687,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "Rujukan/JumlahSEP/" . $request->jenisRujukan . "/" . $request->nomorRujukan;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function list_rujukan_keluar(Request $request)
@@ -701,7 +701,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "Rujukan/Keluar/List/tglMulai/" . $request->tglMulai . "/tglAkhir/" . $request->tglAkhir;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     // SEP
@@ -801,7 +801,7 @@ class VclaimController extends ApiController
                 ]
             ]
         ];
-        $response = Http::withHeaders($signature)->post($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     public function sep_delete(Request $request)
@@ -824,7 +824,7 @@ class VclaimController extends ApiController
                 ]
             ]
         ];
-        $response = Http::withHeaders($signature)->delete($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->delete($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     public function sep_nomor(Request $request)
@@ -838,7 +838,7 @@ class VclaimController extends ApiController
 
         $url =  $this->api()->base_url . "SEP/" . $request->noSep;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function sep_update_tanggal_pulang(Request $request)
@@ -868,7 +868,7 @@ class VclaimController extends ApiController
                 ]
             ]
         ];
-        $response = Http::withHeaders($signature)->put($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     public function list_approval_sep(Request $request)
@@ -882,7 +882,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "Sep/persetujuanSEP/list/bulan/" . $request->bulan . "/tahun/" . $request->tahun;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     public function pengajuan_approval_sep(Request $request)
@@ -913,7 +913,7 @@ class VclaimController extends ApiController
                 ]
             ]
         ];
-        $response = Http::withHeaders($signature)->post($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     public function approval_sep(Request $request)
@@ -944,7 +944,7 @@ class VclaimController extends ApiController
                 ]
             ]
         ];
-        $response = Http::withHeaders($signature)->post($url, $data);
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
         return $this->response_decrypt($response, $signature);
     }
     // LPK
@@ -959,7 +959,7 @@ class VclaimController extends ApiController
         }
         $url =  $this->api()->base_url . "LPK/TglMasuk/" . $request->tanggal . "/JnsPelayanan/" . $request->jenispelayanan;
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
         return $this->response_decrypt($response, $signature);
     }
     // PRB (Program Rujuk Balik)

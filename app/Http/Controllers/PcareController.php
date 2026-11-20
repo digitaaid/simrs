@@ -77,7 +77,7 @@ class PcareController extends ApiController
     {
         $url =  $this->api()->base_url . "spesialis";
         $signature = $this->signature();
-        $response = Http::withHeaders($signature)->get($url);
+        $response = Http::timeout(15)->withHeaders($signature)->get($url);
         return $this->response_decrypt($response, $signature);
     }
 }

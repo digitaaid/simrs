@@ -81,7 +81,7 @@
                         <option value="L">Laki-laki</option>
                         <option value="P">Perempuan</option>
                     </x-adminlte-select>
-                    <x-adminlte-input wire:model.live="tempat_lahir" list="tempat_lahir_list" fgroup-class="row"
+                    <x-adminlte-input wire:model.live.debounce.400ms="tempat_lahir" list="tempat_lahir_list" fgroup-class="row"
                         label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="tempat_lahir"
                         label="Tempat Lahir *" />
                     <datalist id="tempat_lahir_list">
@@ -148,7 +148,7 @@
                                 placeholder="RW">
                         </div>
                     </div>
-                    <x-adminlte-input wire:model.live="provinsi_id" list="provinsi_id_list" fgroup-class="row"
+                    <x-adminlte-input wire:model.live.debounce.400ms="provinsi_id" list="provinsi_id_list" fgroup-class="row"
                         label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="provinsi_id"
                         label="Provinsi" />
                     <datalist id="provinsi_id_list">
@@ -156,7 +156,7 @@
                             <option value="{{ $name }}"></option>
                         @endforeach
                     </datalist>
-                    <x-adminlte-input wire:model.live="kabupaten_id" list="kabupaten_id_list" fgroup-class="row"
+                    <x-adminlte-input wire:model.live.debounce.400ms="kabupaten_id" list="kabupaten_id_list" fgroup-class="row"
                         label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="kabupaten_id"
                         label="Kabupaten" />
                     <datalist id="kabupaten_id_list">
@@ -164,7 +164,7 @@
                             <option value="{{ $name }}"></option>
                         @endforeach
                     </datalist>
-                    <x-adminlte-input wire:model.live="kecamatan_id" list="kecamatan_id_list" fgroup-class="row"
+                    <x-adminlte-input wire:model.live.debounce.400ms="kecamatan_id" list="kecamatan_id_list" fgroup-class="row"
                         label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="kecamatan_id"
                         label="Kecamatan" />
                     <datalist id="kecamatan_id_list">
@@ -172,7 +172,7 @@
                             <option value="{{ $name }}"></option>
                         @endforeach
                     </datalist>
-                    <x-adminlte-input wire:model.live="desa_id" list="desa_id_list" fgroup-class="row"
+                    <x-adminlte-input wire:model.live.debounce.400ms="desa_id" list="desa_id_list" fgroup-class="row"
                         label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="desa_id"
                         label="Desa" />
                     <datalist id="desa_id_list">

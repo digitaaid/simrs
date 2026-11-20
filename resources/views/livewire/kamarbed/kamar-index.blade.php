@@ -76,7 +76,7 @@
                     icon="fas fa-file-import" />
             </div>
             <div class="col-md-6">
-                <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian" igroup-size="sm">
+                <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian" igroup-size="sm">
                     <x-slot name="appendSlot">
                         <x-adminlte-button wire:click="cari" theme="primary" label="Cari" />
                     </x-slot>
@@ -112,9 +112,9 @@
                         <td>{{ $item->kapasitaswanita }}</td>
                         <td>{{ $item->kapasitaspriawanita }}</td>
                         <td>
-                            <x-adminlte-button wire:click='edit({{ $item }})' class="btn-xs" theme="warning"
+                            <x-adminlte-button wire:click='edit({{ $item->id }})' class="btn-xs" theme="warning"
                                 icon="fas fa-edit" />
-                            <x-adminlte-button wire:click='hapus({{ $item }})' class="btn-xs" theme="danger"
+                            <x-adminlte-button wire:click='hapus({{ $item->id }})' class="btn-xs" theme="danger"
                                 icon="fas fa-trash" />
                         </td>
                     </tr>

@@ -16,13 +16,19 @@ class BedIndex extends Component
 {
     use WithFileUploads;
     public $form = 0, $formimport = 0, $fileimport;
-    public $kamars, $beds;
     public $search = '';
     public $bed, $id, $kamar_id, $nomorbed, $bedpria, $bedwanita, $status;
     public function render()
     {
-        $this->beds = Bed::get();
-        return view('livewire.kamarbed.bed-index');
+        $beds = Bed::when($this->search, function ($query) {
+            $search = '%' . $this->search . '%';
+            $query->where('nomorbed', 'like', $search)
+                ->orWhere('namaruang', 'like', $search)
+                ->orWhere('koderuang', 'like', $search);
+        })->get();
+        $kamars = $this->form ? Kamar::get() : collect();
+
+        return view('livewire.kamarbed.bed-index', compact('beds', 'kamars'));
     }
     public function store()
     {
@@ -135,6 +141,5 @@ class BedIndex extends Component
     }
     public function mount()
     {
-        $this->kamars = Kamar::get();
     }
 }

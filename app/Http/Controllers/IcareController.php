@@ -77,7 +77,7 @@ class IcareController extends ApiController
             $url =  "https://apijkn.bpjs-kesehatan.go.id/wsihs/api/rs/validate";
             $signature = $this->signature();
             $signature['Content-Type'] = 'application/json';
-            $response = Http::withHeaders($signature)
+            $response = Http::timeout(15)->withHeaders($signature)
                 ->send('POST', $url, [
                     'body' => '{
                         "param": "' . $request->nomorkartu . '",

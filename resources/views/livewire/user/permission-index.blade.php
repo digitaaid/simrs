@@ -39,7 +39,7 @@
                     icon="fas fa-file-import" />
             </div>
             <div class="col-md-4">
-                <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian Jadwal Dokter"
+                <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian Jadwal Dokter"
                     igroup-size="sm">
                     <x-slot name="prependSlot">
                         <div class="input-group-text text-primary">

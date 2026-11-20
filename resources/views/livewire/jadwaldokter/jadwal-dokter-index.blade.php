@@ -81,7 +81,7 @@
                         icon="fas fa-file-import" />
                 </div>
                 <div class="col-md-4">
-                    <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian Jadwal Dokter"
+                    <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian Jadwal Dokter"
                         igroup-size="sm">
                         <x-slot name="prependSlot">
                             <div class="input-group-text text-primary">
@@ -117,13 +117,13 @@
                             <td>
                                 <a href="#editJadwal">
                                     <x-adminlte-button label="Edit" class="btn-xs" icon="fas fa-edit"
-                                        wire:click="edit({{ $item }})" theme="warning" />
+                                        wire:click="edit({{ $item->id }})" theme="warning" />
                                 </a>
                                 <x-adminlte-button class="btn-xs" icon="fas fa-trash"
-                                    wire:click="destroy({{ $item }})"
+                                    wire:click="destroy({{ $item->id }})"
                                     wire:confirm="Apakah anda yakin ingin menghapus jadwal ?" theme="danger" />
                                 <x-adminlte-button label="Libur" class="btn-xs" icon="fas fa-times"
-                                    wire:click="libur({{ $item }})"
+                                    wire:click="libur({{ $item->id }})"
                                     wire:confirm="Apakah anda yakin ingin meliburkan jadwal ?" theme="danger" />
                             </td>
                             <td>{{ $item->huruf }}</td>

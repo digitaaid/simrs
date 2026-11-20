@@ -19,7 +19,7 @@ class SatuSehatController extends ApiController
         }
 
         $url = rtrim($api->authUrl, '/') . '/accesstoken?grant_type=client_credentials';
-        $response = Http::asForm()->post($url, [
+        $response = Http::timeout(15)->asForm()->post($url, [
             'client_id' => $api->userKey,
             'client_secret' => $api->secretKey,
         ]);
@@ -93,7 +93,7 @@ class SatuSehatController extends ApiController
         }
 
         $execute = function (?string $token) use ($method, $url, $payload, $headers) {
-            $http = Http::withToken($token);
+            $http = Http::timeout(15)->withToken($token);
             if (!empty($headers)) {
                 $http = $http->withHeaders($headers);
             }

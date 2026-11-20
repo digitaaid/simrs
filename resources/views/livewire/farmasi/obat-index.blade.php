@@ -178,7 +178,7 @@
                         icon="fas fa-file-import" />
                 </div>
                 <div class="col-md-4">
-                    <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian"
+                    <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian"
                         igroup-size="sm">
                         <x-slot name="prependSlot">
                             <div class="input-group-text text-primary">
@@ -241,7 +241,7 @@
                                     <td>
                                         @can('farmasi')
                                             <a href="#editObat">
-                                                <x-adminlte-button wire:click='edit({{ $item }})' class="btn-xs"
+                                                <x-adminlte-button wire:click='edit({{ $item->id }})' class="btn-xs"
                                                     label="Edit" theme="warning" icon="fas fa-edit" />
                                             </a>
                                         @endcan
@@ -320,7 +320,7 @@
                                         {{ is_numeric($item->harga_bpjs) ? money(floatval($item->harga_bpjs), 'IDR') : 'Tidak Valid' }}
                                     </td>
                                     <td>
-                                        <x-adminlte-button wire:click='edit({{ $item }})' class="btn-xs"
+                                        <x-adminlte-button wire:click='edit({{ $item->id }})' class="btn-xs"
                                             label="Edit" theme="warning" icon="fas fa-edit" />
                                         <a href="{{ route('stokobat.index') }}?kode={{ $item->id }}">
                                             <x-adminlte-button class="btn-xs" label="Stok" theme="primary"

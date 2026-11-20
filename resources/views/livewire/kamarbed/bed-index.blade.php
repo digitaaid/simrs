@@ -49,7 +49,7 @@
                     icon="fas fa-file-import" />
             </div>
             <div class="col-md-6">
-                <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian" igroup-size="sm">
+                <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian" igroup-size="sm">
                     <x-slot name="prependSlot">
                         <div class="input-group-text text-primary">
                             <i class="fas fa-search"></i>
@@ -82,17 +82,17 @@
                         <td>{{ $item->bedwanita }}</td>
                         <td>
                             @if ($item->status)
-                                <x-adminlte-button wire:click='terisi({{ $item }})' class="btn-xs"
+                                <x-adminlte-button wire:click='terisi({{ $item->id }})' class="btn-xs"
                                     theme="danger" label="Terisi" />
                             @else
-                                <x-adminlte-button wire:click='terisi({{ $item }})' class="btn-xs"
+                                <x-adminlte-button wire:click='terisi({{ $item->id }})' class="btn-xs"
                                     theme="success" label="Kosong" />
                             @endif
                         </td>
                         <td>
-                            <x-adminlte-button wire:click='edit({{ $item }})' class="btn-xs" theme="warning"
+                            <x-adminlte-button wire:click='edit({{ $item->id }})' class="btn-xs" theme="warning"
                                 icon="fas fa-edit" />
-                            <x-adminlte-button wire:click='hapus({{ $item }})'
+                            <x-adminlte-button wire:click='hapus({{ $item->id }})'
                                 wire:confirm='Apakah anda yakin akan menghapus data tersebut ?' class="btn-xs"
                                 theme="danger" icon="fas fa-trash" />
                         </td>

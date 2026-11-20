@@ -98,7 +98,7 @@
                         icon="fas fa-plus" />
                 </div>
                 <div class="col-md-4">
-                    <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian Obat"
+                    <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian Obat"
                         igroup-size="sm">
                         <x-slot name="appendSlot">
                             <x-adminlte-button theme="primary" label="Cari" />

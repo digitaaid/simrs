@@ -7,7 +7,7 @@
                 </a>
             </div>
             <div class="col-md-4">
-                <x-adminlte-input wire:model.live="search" name="search" placeholder="Pencarian Pegawai"
+                <x-adminlte-input wire:model.live.debounce.500ms="search" name="search" placeholder="Pencarian Pegawai"
                     igroup-size="sm">
                     <x-slot name="appendSlot">
                         <x-adminlte-button wire:click="test" theme="primary" label="Cari" />
