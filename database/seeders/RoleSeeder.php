@@ -19,7 +19,6 @@ class RoleSeeder extends Seeder
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         $permissions = [
-            'admin',
             'data-role',
             'data-user',
             'data-aplikasi',
@@ -58,6 +57,8 @@ class RoleSeeder extends Seeder
             'ranap-farmasi',
             'ranap-kasir',
 
+            'perawat',
+            'dokter',
             'rekam-medis',
 
             'inacbg',
@@ -71,9 +72,12 @@ class RoleSeeder extends Seeder
             'radiologi',
             'kemoterapi',
             'bank-darah',
-            'kasir',
-            'keuangan',
         ];
+
+        // Hapus permission lama yang sudah tidak digunakan di aplikasi
+        Permission::where('guard_name', 'web')
+            ->whereNotIn('name', $permissions)
+            ->delete();
 
         foreach ($permissions as $item) {
             Permission::firstOrCreate([
@@ -84,7 +88,6 @@ class RoleSeeder extends Seeder
 
         $rolePermissions = [
             'Admin' => [
-                'admin',
                 'data-role',
                 'data-user',
                 'data-aplikasi',
@@ -119,6 +122,7 @@ class RoleSeeder extends Seeder
                 'bpjs-vclaim',
             ],
             'Perawat' => [
+                'perawat',
                 'rajal-keperawatan',
                 'igd-keperawatan',
                 'ranap-keperawatan',
@@ -126,6 +130,7 @@ class RoleSeeder extends Seeder
                 'data-tindakan',
             ],
             'Dokter' => [
+                'dokter',
                 'rajal-pemeriksaan',
                 'igd-pemeriksaan',
                 'ranap-pemeriksaan',
@@ -140,14 +145,13 @@ class RoleSeeder extends Seeder
                 'ranap-farmasi',
                 'data-apoteker',
             ],
-            'Apotek' => [
+            'Apoteker' => [
                 'apotek',
                 'rajal-farmasi',
                 'igd-farmasi',
                 'ranap-farmasi',
             ],
             'Kasir' => [
-                'kasir',
                 'rajal-kasir',
                 'igd-kasir',
                 'ranap-kasir',
@@ -155,8 +159,6 @@ class RoleSeeder extends Seeder
                 'data-tindakan',
             ],
             'Keuangan' => [
-                'keuangan',
-                'kasir',
                 'rajal-kasir',
                 'igd-kasir',
                 'ranap-kasir',

@@ -124,9 +124,9 @@
                             <td>{{ $item->nama }}</td>
                             <td>{{ $item->klasifikasi }}</td>
                             <td>{{ $item->jenispasien }}</td>
-                            <td>{{ $item->jasa_pelayanan ? money($item->jasa_pelayanan, 'IDR') : 'Rp 0' }} </td>
-                            <td>{{ $item->jasa_rs ? money($item->jasa_rs, 'IDR') : 'Rp 0' }}</td>
-                            <td>{{ $item->harga ? money($item->harga, 'IDR') : 'Rp 0' }}</td>
+                            <td>{{ is_numeric($item->jasa_pelayanan) && $item->jasa_pelayanan != 0 ? money((float) $item->jasa_pelayanan, 'IDR') : 'Rp 0' }}</td>
+                            <td>{{ is_numeric($item->jasa_rs) && $item->jasa_rs != 0 ? money((float) $item->jasa_rs, 'IDR') : 'Rp 0' }}</td>
+                            <td>{{ is_numeric($item->harga) && $item->harga != 0 ? money((float) $item->harga, 'IDR') : 'Rp 0' }}</td>
                             <td>
                                 <x-adminlte-button wire:click='edit({{ $item }})' class="btn-xs"
                                     label="Edit" theme="warning" icon="fas fa-edit" />
