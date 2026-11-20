@@ -77,6 +77,8 @@ use App\Livewire\Igd\PendaftaranIgd;
 use App\Livewire\Igd\PendaftaranIgdProses;
 use App\Livewire\Jaminan\JaminanIndex;
 use App\Livewire\Kamarbed\KamarBedIndex;
+use App\Livewire\Kodemedis\PengaturanKodemedisIndex;
+use App\Livewire\Kodemedis\ReferensiKodemedisIndex;
 use App\Livewire\Pasien\PasienLabel;
 use App\Livewire\Pendaftaran\DashboardPendaftaran;
 use App\Livewire\Pendaftaran\MonitoringRajal;
@@ -309,6 +311,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Route::middleware(['can:pcare'])->group(function () {
     Route::get('bpjs/vclaim/refspesialis', [PcareController::class, 'refspesialis'])->name('pcare.refspesialis');
     // });
+    Route::middleware(['can:inacbg'])->group(function () {
+        Route::get('kodemedis/referensi', ReferensiKodemedisIndex::class)->name('kodemedis.referensi.index');
+        Route::get('kodemedis/pengaturan', PengaturanKodemedisIndex::class)->name('pengaturan.kodemedis.index');
+    });
 });
 // print
 Route::get('farmasi/print_resep/{kodebooking}', [FarmasiController::class, 'print_resep'])->name('print.resep');

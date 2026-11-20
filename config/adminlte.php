@@ -1130,6 +1130,26 @@ return [
         ],
         // INACBG
         [
+            'text'    => 'Kode Medis',
+            'icon'    => 'fas fa-project-diagram',
+            'can' => ['inacbg'],
+            'submenu' => [
+                [
+                    'text' => 'Referensi Kode Medis',
+                    'icon'    => 'fas fa-key',
+                    'url'  => 'kodemedis/referensi',
+                    'shift'   => 'ml-2',
+                ],
+                [
+                    'text' => 'Pengaturan Kode Medis',
+                    'icon'    => 'fas fa-key',
+                    'url'  => 'kodemedis/pengaturan',
+                    'shift'   => 'ml-2',
+                ],
+            ],
+        ],
+        // INACBG
+        [
             'text'    => 'INACBG',
             'icon'    => 'fas fa-project-diagram',
             'can' => ['inacbg'],
