@@ -5,6 +5,14 @@
 
     RewriteEngine On
 
+    # Block Aggressive Bots & Crawlers before hitting PHP/Laravel
+    RewriteCond %{HTTP_USER_AGENT} (AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|Bytespider|GPTBot|ClaudeBot|CCBot|PetalBot|DataForSeoBot|Scrapy|python-requests) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block Common Scanner & Sensitive Paths before hitting PHP/Laravel
+    RewriteRule ^(wp-login\.php|wp-admin|wp-content|wp-includes|xmlrpc\.php) - [F,L,NC]
+    RewriteRule ^(\.env|\.git) - [F,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
