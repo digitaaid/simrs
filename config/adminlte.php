@@ -569,8 +569,7 @@ return [
                     'active'  => ['ranap/kasir', 'ranap/kasir/proses*'],
                     'can' => 'ranap-kasir',
                 ],
-            ],
-            [
+                [
                     'text' => 'Pengaturan Rawat Inap',
                     'icon' => 'fas fa-procedures',
                     'shift'   => 'ml-2',
@@ -583,6 +582,7 @@ return [
                         ],
                     ]
                 ],
+            ],
         ],
         // PELAYANAN PENUNJANG
         [
