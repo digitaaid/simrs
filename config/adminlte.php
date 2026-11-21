@@ -748,6 +748,14 @@ return [
                     'can' => 'data-pasien',
                     'active'  => ['pasien', 'pasien/create', 'pasien/edit/*'],
                 ],
+                [
+                    'text' => 'Data Kunjungan Pasien',
+                    'shift'   => 'ml-2',
+                    'url' => 'kunjungan-pasien',
+                    'icon' => 'fas fa-address-book',
+                    'can' => 'data-pasien',
+                    'active'  => ['kunjungan-pasien', 'kunjungan-pasien/create', 'kunjungan-pasien/edit/*'],
+                ],
             ]
         ],
         // PEGAWAI
