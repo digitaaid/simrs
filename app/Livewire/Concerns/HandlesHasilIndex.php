@@ -2,10 +2,14 @@
 
 namespace App\Livewire\Concerns;
 
+use App\Exports\HasilExport;
+use App\Imports\HasilImport;
 use App\Models\Pasien;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
+use Maatwebsite\Excel\Facades\Excel;
 
 trait HandlesHasilIndex
 {
@@ -18,6 +22,8 @@ trait HandlesHasilIndex
     public $sortDirection = 'desc';
 
     // Modal flags
+    public $formImport = false;
+    public $fileImport;
     public $formModal = false;
     public $deleteModal = false;
     public $lihat = false;
@@ -37,6 +43,8 @@ trait HandlesHasilIndex
     abstract protected function hasilFilePrefix(): string;
 
     abstract protected function hasilLabel(): string;
+
+    abstract protected function hasilExportSlug(): string;
 
     public function updatingSearch()
     {
@@ -218,6 +226,50 @@ trait HandlesHasilIndex
         $this->idLihat = $id;
     }
 
+    public function resolveFileUrl($item): ?string
+    {
+        $folder = $this->hasilStorageFolder();
+        $filename = ltrim(trim((string) ($item->filename ?? '')), '/');
+        $rawFileUrl = trim((string) ($item->fileurl ?? ''));
+
+        if ($filename !== '' && Storage::disk('public')->exists($folder . '/' . $filename)) {
+            return asset('storage/' . $folder . '/' . rawurlencode($filename));
+        }
+
+        if ($rawFileUrl !== '') {
+            $normalizedUrl = str_replace('/public/storage/', '/storage/', $rawFileUrl);
+            $normalizedUrl = str_replace(' ', '%20', $normalizedUrl);
+
+            if (!app()->runningInConsole() && request()) {
+                $parsed = parse_url($normalizedUrl);
+                $reqHost = preg_replace('/^www\./i', '', (string) request()->getHost());
+                $urlHost = preg_replace('/^www\./i', '', (string) ($parsed['host'] ?? ''));
+
+                if ($urlHost !== '' && strcasecmp($reqHost, $urlHost) === 0) {
+                    $path = $parsed['path'] ?? '';
+                    $query = isset($parsed['query']) ? '?' . $parsed['query'] : '';
+                    return request()->getSchemeAndHttpHost() . $path . $query;
+                }
+            }
+
+            return $normalizedUrl;
+        }
+
+        if ($filename !== '') {
+            return asset('storage/' . $folder . '/' . rawurlencode($filename));
+        }
+
+        return null;
+    }
+
+    public function isImageFile($item, ?string $url = null): bool
+    {
+        $source = (string) ($item->filename ?: parse_url((string) $url, PHP_URL_PATH));
+        $ext = strtolower(pathinfo($source, PATHINFO_EXTENSION));
+
+        return in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'], true);
+    }
+
     public function confirmDelete($id)
     {
         $modelClass = $this->hasilModelClass();
@@ -250,6 +302,46 @@ trait HandlesHasilIndex
 
         $this->closeDeleteModal();
         flash('Data ' . strtolower($this->hasilLabel()) . ' ' . $nama . ' berhasil dihapus.', 'success');
+    }
+
+    public function export()
+    {
+        try {
+            $time = now()->format('Y-m-d');
+            return Excel::download(
+                new HasilExport($this->hasilModelClass()),
+                $this->hasilExportSlug() . '_backup_' . $time . '.xlsx'
+            );
+        } catch (\Throwable $th) {
+            flash('Mohon maaf ' . $th->getMessage(), 'danger');
+        }
+    }
+
+    public function openFormImport()
+    {
+        $this->formImport = true;
+    }
+
+    public function closeFormImport()
+    {
+        $this->formImport = false;
+        $this->fileImport = null;
+        $this->resetValidation('fileImport');
+    }
+
+    public function import()
+    {
+        $this->validate([
+            'fileImport' => 'required|mimes:xlsx,xls,csv|max:10240',
+        ]);
+
+        try {
+            Excel::import(new HasilImport($this->hasilModelClass()), $this->fileImport->getRealPath());
+            $this->closeFormImport();
+            flash('Import ' . strtolower($this->hasilLabel()) . ' berhasil.', 'success');
+        } catch (\Throwable $th) {
+            flash('Mohon maaf ' . $th->getMessage(), 'danger');
+        }
     }
 
     protected function fetchPaginatedHasil()

@@ -2,6 +2,38 @@
     <x-loading-overlay />
     <x-flash-message />
     <div class="col-md-12">
+        {{-- Modal Import Data --}}
+        @if ($formImport)
+            <x-modal size="lg" title="Import {{ $label }}" icon="fas fa-file-import" theme="dark">
+                <x-adminlte-input-file wire:model="fileImport" name="fileImport"
+                    placeholder="{{ $fileImport ? $fileImport->getClientOriginalName() : 'Pilih File Import (xlsx/xls/csv)' }}"
+                    igroup-size="sm" label="File Import" />
+                @error('fileImport')
+                    <div class="text-danger small mt-1">{{ $message }}</div>
+                @enderror
+                <div wire:loading wire:target="fileImport" class="text-info small mt-1">
+                    <i class="fas fa-spinner fa-spin mr-1"></i> Mengunggah file...
+                </div>
+                <div wire:loading wire:target="import" class="text-primary small mt-1">
+                    <i class="fas fa-spinner fa-spin mr-1"></i> Sedang memproses import {{ strtolower($label) }}...
+                </div>
+                <x-slot name="footerSlot">
+                    <button type="button" class="btn btn-sm btn-success" wire:click="import"
+                        wire:confirm="Apakah anda yakin akan mengimport data {{ strtolower($label) }}?"
+                        wire:loading.attr="disabled" wire:target="import,fileImport">
+                        <span wire:loading.remove wire:target="import">
+                            <i class="fas fa-save mr-1"></i> Import
+                        </span>
+                        <span wire:loading wire:target="import">
+                            <i class="fas fa-spinner fa-spin mr-1"></i> Mengimport...
+                        </span>
+                    </button>
+                    <x-adminlte-button theme="danger" wire:click="closeFormImport" class="btn-sm" icon="fas fa-times"
+                        label="Tutup" wire:loading.attr="disabled" wire:target="import" />
+                </x-slot>
+            </x-modal>
+        @endif
+
         {{-- Modal Tambah / Edit --}}
         @if ($formModal)
             <x-modal size="xl" title="{{ $id ? 'Edit ' . $label : 'Tambah ' . $label }}"
@@ -132,7 +164,7 @@
         {{-- Tabel Data --}}
         <x-adminlte-card title="Data {{ $label }}" theme="secondary" icon="{{ $icon }}">
             <div class="row mb-2">
-                <div class="col-md-5 mb-2">
+                <div class="col-md-6 mb-2 d-flex align-items-center flex-wrap" style="gap: 4px;">
                     <button type="button" wire:click="openCreate" class="btn btn-sm btn-success"
                         wire:loading.attr="disabled" wire:target="openCreate">
                         <span wire:loading.remove wire:target="openCreate">
@@ -142,8 +174,27 @@
                             <i class="fas fa-spinner fa-spin mr-1"></i> Membuka...
                         </span>
                     </button>
+                    <button type="button" wire:click="export"
+                        wire:confirm="Apakah anda yakin akan mendownload data {{ strtolower($label) }} saat ini?"
+                        class="btn btn-sm btn-primary" wire:loading.attr="disabled" wire:target="export">
+                        <span wire:loading.remove wire:target="export">
+                            <i class="fas fa-file-export mr-1"></i> Export
+                        </span>
+                        <span wire:loading wire:target="export">
+                            <i class="fas fa-spinner fa-spin mr-1"></i> Exporting...
+                        </span>
+                    </button>
+                    <button type="button" wire:click="openFormImport" class="btn btn-sm btn-primary"
+                        wire:loading.attr="disabled" wire:target="openFormImport">
+                        <span wire:loading.remove wire:target="openFormImport">
+                            <i class="fas fa-file-import mr-1"></i> Import
+                        </span>
+                        <span wire:loading wire:target="openFormImport">
+                            <i class="fas fa-spinner fa-spin mr-1"></i> Membuka...
+                        </span>
+                    </button>
                 </div>
-                <div class="col-md-7">
+                <div class="col-md-6">
                     <div class="row">
                         <div class="col-md-4 mb-1">
                             <input type="date" wire:model.live="filterTanggal" class="form-control form-control-sm"

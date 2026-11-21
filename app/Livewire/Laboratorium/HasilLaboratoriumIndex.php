@@ -30,6 +30,11 @@ class HasilLaboratoriumIndex extends Component
         return 'Hasil Laboratorium';
     }
 
+    protected function hasilExportSlug(): string
+    {
+        return 'hasil_laboratorium';
+    }
+
     public function render()
     {
         $items = $this->fetchPaginatedHasil();

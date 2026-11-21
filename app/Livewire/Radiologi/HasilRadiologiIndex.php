@@ -30,6 +30,11 @@ class HasilRadiologiIndex extends Component
         return 'Hasil Radiologi';
     }
 
+    protected function hasilExportSlug(): string
+    {
+        return 'hasil_radiologi';
+    }
+
     public function render()
     {
         $items = $this->fetchPaginatedHasil();

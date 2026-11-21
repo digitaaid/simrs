@@ -30,6 +30,11 @@ class HasilPenunjangIndex extends Component
         return 'Hasil Penunjang';
     }
 
+    protected function hasilExportSlug(): string
+    {
+        return 'hasil_penunjang';
+    }
+
     public function render()
     {
         $items = $this->fetchPaginatedHasil();
