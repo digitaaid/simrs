@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Ranap;
 
-use App\Models\Bed;
 use App\Models\Kamar;
 use Livewire\Component;
 

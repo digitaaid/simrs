@@ -22,12 +22,10 @@ class FarmasiController extends Controller
         $qrttdpasien = QrCode::format('png')->size(150)->generate($kunjungan->nama);
         $ttdpasien = "data:image/png;base64," . base64_encode($qrttdpasien);
         // ttd petugas
-        $ttdpetugas = QrCode::format('png')->size(150)->generate($antrian->pic4->name ?? auth()->user()->name);
+        $ttdpetugas = QrCode::format('png')->size(150)->generate($kunjungan->pic4?->name ?? auth()->user()?->name ?? '-');
         $ttdpetugas = "data:image/png;base64," . base64_encode($ttdpetugas);
-        // return view('print.pdf_resep_obat', compact('resepobatdetails', 'resepobat', 'antrian', 'url'));
         $pdf = Pdf::loadView('print.pdf_resep_obat', compact('resepobatdetails', 'resepobat', 'kunjungan', 'url', 'ttdpasien', 'ttdpetugas'));
         return $pdf->stream('etiket.pdf');
-        // return view('livewire.farmasi.print_resep_obat', compact('antrian', 'resepobat', 'resepobatdetails'));
     }
     public function print_resepfarmasi($kodebooking)
     {
@@ -40,12 +38,10 @@ class FarmasiController extends Controller
         $qrttdpasien = QrCode::format('png')->size(150)->generate($kunjungan->nama);
         $ttdpasien = "data:image/png;base64," . base64_encode($qrttdpasien);
         // ttd petugas
-        $ttdpetugas = QrCode::format('png')->size(150)->generate($antrian->pic4->name ?? auth()->user()->name);
+        $ttdpetugas = QrCode::format('png')->size(150)->generate($kunjungan->pic4?->name ?? auth()->user()?->name ?? '-');
         $ttdpetugas = "data:image/png;base64," . base64_encode($ttdpetugas);
-        // return view('print.pdf_resep_obat', compact('resepobatdetails', 'resepobat', 'antrian', 'url'));
         $pdf = Pdf::loadView('print.pdf_resep_obat', compact('resepobatdetails', 'resepobat', 'kunjungan', 'url', 'ttdpasien', 'ttdpetugas'));
         return $pdf->stream('etiket.pdf');
-        // return view('livewire.farmasi.print_resep_obat', compact('antrian', 'resepobat', 'resepobatdetails'));
     }
     public function print_penjualan_obat($kode)
     {

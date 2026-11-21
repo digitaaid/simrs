@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Integration;
 use App\Models\PengaturanVclaim;
 use Carbon\Carbon;
 use Illuminate\Http\Request;

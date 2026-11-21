@@ -179,7 +179,7 @@ class PemeriksaanRajalProses extends Component
             $this->openmodalCppt = true;
         } else {
             flash('Antrian tidak ditemukan.', 'danger');
-            return redirect()->route('pendaftaran.rajal');
+            return redirect()->route('pendaftaran.rajal.index');
         }
     }
     public function render()

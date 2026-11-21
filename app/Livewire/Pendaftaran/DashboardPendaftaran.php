@@ -3,7 +3,6 @@
 namespace App\Livewire\Pendaftaran;
 
 use App\Models\Antrian;
-use Carbon\Carbon;
 use Livewire\Component;
 
 class DashboardPendaftaran extends Component

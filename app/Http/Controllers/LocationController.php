@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Integration;
 use App\Models\PengaturanSatuSehat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;

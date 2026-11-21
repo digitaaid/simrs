@@ -20,8 +20,6 @@ class UserIndex extends Component
 {
     use WithPagination, WithFileUploads;
 
-    protected $paginationTheme = 'bootstrap';
-
     #[Url]
     public $search = '';
 

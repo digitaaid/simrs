@@ -15,7 +15,7 @@ class RekamMedisRajalEdit extends Component
     public $kunjungan, $kunjunganId, $tgl_lahir, $gender, $hakkelas, $jenispeserta, $kodekunjungan, $counter, $jaminan, $unit, $dokter, $caramasuk, $diagAwal, $jenisKunjungan;
     public $antrian, $pasien, $pasiencount = 0;
     public $polikliniks, $dokters, $jaminans;
-    protected $listeners = ['modalCppt', 'modalSEP', 'modalSK', 'modalLayanan', 'formAntrian',  'formKunjungan', 'formPasien', 'refreshPage' => '$refresh'];
+    protected $listeners = ['refreshPage' => '$refresh'];
     public function render()
     {
         return view('livewire.rekammedis.rekam-medis-rajal-edit')->title('Rekam Medis Rajal ' . $this->antrian->nama);

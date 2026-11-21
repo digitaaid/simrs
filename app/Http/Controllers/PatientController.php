@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Pasien;
 use App\Models\PengaturanSatuSehat;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Laravolt\Indonesia\Models\Kabupaten;

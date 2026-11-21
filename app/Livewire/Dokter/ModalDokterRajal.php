@@ -11,7 +11,6 @@ use App\Models\Kunjungan;
 use App\Models\Obat;
 use App\Models\ResepObat;
 use App\Models\ResepObatDetail;
-use App\Models\User;
 use App\Models\WaktuObat;
 use Illuminate\Http\Request;
 use Livewire\Attributes\Lazy;

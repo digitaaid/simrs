@@ -2,12 +2,10 @@
 
 namespace App\Livewire\Antrian;
 
-use App\Http\Controllers\VclaimController;
 use App\Models\Antrian;
 use App\Models\JadwalDokter;
 use App\Models\Pasien;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 use Livewire\Component;
 
 class DaftarAntrian extends Component

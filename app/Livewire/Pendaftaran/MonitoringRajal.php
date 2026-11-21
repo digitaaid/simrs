@@ -3,7 +3,6 @@
 namespace App\Livewire\Pendaftaran;
 
 use App\Models\Antrian;
-use App\Models\Kunjungan;
 use Livewire\Component;
 
 class MonitoringRajal extends Component

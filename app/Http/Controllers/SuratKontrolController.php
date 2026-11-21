@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Dokter;
 use App\Models\Pasien;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;

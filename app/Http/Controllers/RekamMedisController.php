@@ -8,10 +8,8 @@ use App\Models\Kunjungan;
 use App\Models\AsesmenIgd;
 use App\Models\AsesmenKeperawatanIgd;
 use App\Models\DischargePlanningIgd;
-use App\Models\ResumeMedisIgd;
 use App\Models\TriaseIgd;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 

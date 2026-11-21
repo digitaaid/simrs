@@ -9,18 +9,26 @@ use App\Models\JadwalDokter;
 use App\Models\Pasien;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 
 class AnjunganAntrianCreate extends Component
 {
+    #[Url]
     public $pasienbaru;
+    #[Url]
     public $tanggalperiksa;
     public $hari;
     public $inputidentitas = 'nik';
-    public $jenispasien, $nik, $nomorkartu, $norm, $nohp, $nama, $nomorreferensi, $poliklinik, $kodepoli, $jadwaldokter, $jeniskunjungan, $estimasidilayani;
+    #[Url]
+    public $jenispasien;
+    #[Url]
+    public $jeniskunjungan;
+    #[Url]
+    public $nomorreferensi;
+    public $nik, $nomorkartu, $norm, $nohp, $nama, $poliklinik, $kodepoli, $jadwaldokter, $estimasidilayani;
     public $polikliniks = [], $jadwals = [];
     public $rujukans = [], $suratkontrols = [], $rujukanrs = [];
-    protected $queryString = ['pasienbaru', 'jenispasien', 'tanggalperiksa', 'jeniskunjungan', 'nomorreferensi'];
     public function ambilantrian($jadwal)
     {
         $jadwal = JadwalDokter::find($jadwal);

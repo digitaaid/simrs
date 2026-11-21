@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Dashboard;
 
-use App\Models\ShiftPegawai;
 use Carbon\Carbon;
 use Livewire\Attributes\Lazy;
 use Livewire\Component;

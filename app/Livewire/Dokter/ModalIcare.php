@@ -4,9 +4,7 @@ namespace App\Livewire\Dokter;
 
 use App\Http\Controllers\IcareController;
 use App\Models\Antrian;
-use App\Models\Integration;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 use Livewire\Attributes\Lazy;
 use Livewire\Component;
 

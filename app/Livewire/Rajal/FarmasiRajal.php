@@ -11,7 +11,6 @@ use App\Models\Obat;
 use App\Models\ResepFarmasi;
 use App\Models\ResepFarmasiDetail;
 use App\Models\ResepObat;
-use App\Models\ResepObatDetail;
 use App\Models\waktu;
 use App\Models\WaktuObat;
 use Illuminate\Http\Request;

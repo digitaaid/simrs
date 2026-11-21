@@ -15,8 +15,6 @@ class TindakanIndex extends Component
     use WithPagination;
     use WithFileUploads;
 
-    protected $paginationTheme = 'bootstrap';
-
     public $tindakan;
     public $id, $nama, $klasifikasi = 'Akomodasi', $jenispasien = 'SEMUA';
     public $jasa_pelayanan = 0, $jasa_rs = 0, $harga = 0;

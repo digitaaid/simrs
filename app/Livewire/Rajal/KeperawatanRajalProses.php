@@ -3,7 +3,6 @@
 namespace App\Livewire\Rajal;
 
 use App\Models\Antrian;
-use App\Models\Pasien;
 use Livewire\Component;
 
 class KeperawatanRajalProses extends Component
@@ -75,7 +74,7 @@ class KeperawatanRajalProses extends Component
             $this->kodedokter = $antrian->kodedokter;
         } else {
             flash('Antrian tidak ditemukan.', 'danger');
-            return redirect()->route('pendaftaran.rajal');
+            return redirect()->route('pendaftaran.rajal.index');
         }
     }
 }

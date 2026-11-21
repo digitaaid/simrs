@@ -2,14 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Integration;
 use App\Models\Kunjungan;
 use App\Models\Pengaturan;
 use App\Models\SatusehatLog;
-use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 

@@ -4,7 +4,6 @@ namespace App\Livewire\Pendaftaran;
 
 use App\Http\Controllers\AntrianController;
 use App\Http\Controllers\VclaimController;
-use App\Models\Antrian;
 use App\Models\Dokter;
 use App\Models\JadwalDokter;
 use App\Models\Kunjungan;

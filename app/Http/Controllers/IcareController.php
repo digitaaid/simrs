@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Integration;
 use App\Models\PengaturanVclaim;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;

@@ -15,8 +15,6 @@ class LocationIndex extends Component
 {
     use WithPagination;
 
-    protected $paginationTheme = 'bootstrap';
-
     public $search = '';
     public $filterSync = 'all';
 

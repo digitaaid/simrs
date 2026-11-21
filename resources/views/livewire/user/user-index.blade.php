@@ -11,11 +11,6 @@
                         <button wire:click="openCreate" class="btn btn-sm btn-success">
                             <i class="fas fa-plus mr-1"></i> Tambah User
                         </button>
-                        @if (\Illuminate\Support\Facades\Route::has('user_synchronize'))
-                            <a href="{{ route('user_synchronize') }}" class="btn btn-sm btn-warning">
-                                <i class="fas fa-sync mr-1"></i> Synchronize
-                            </a>
-                        @endif
                         <button type="button" wire:click="export" wire:confirm="Apakah anda yakin ingin export data User?" class="btn btn-sm btn-primary">
                             <i class="fas fa-file-export mr-1"></i> Export
                         </button>

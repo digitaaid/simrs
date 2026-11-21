@@ -1,7 +1,5 @@
 <?php
 
-use App\Models\Pengaturan;
-
 return [
 
     /*
@@ -1600,21 +1598,6 @@ return [
                     'type' => 'js',
                     'asset' => true,
                     'location' => 'vendor/bs-custom-file-input/bs-custom-file-input.min.js',
-                ],
-            ],
-        ],
-        'Chartjs' => [
-            'active' => false,
-            'files' => [
-                [
-                    'type' => 'js',
-                    'asset' => true,
-                    'location' => 'vendor/chart.js/Chart.min.js',
-                ],
-                [
-                    'type' => 'css',
-                    'asset' => true,
-                    'location' => 'vendor/chart.js/Chart.min.css',
                 ],
             ],
         ],

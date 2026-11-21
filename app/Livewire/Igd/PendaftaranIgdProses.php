@@ -3,7 +3,6 @@
 namespace App\Livewire\Igd;
 
 use App\Models\Kunjungan;
-use Illuminate\Http\Request;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 

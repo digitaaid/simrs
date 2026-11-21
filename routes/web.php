@@ -127,8 +127,6 @@ use App\Livewire\User\HomeIndex;
 use App\Livewire\User\LogAktifitas;
 use App\Livewire\User\RolePermission;
 use App\Livewire\User\UserIndex;
-// use App\Livewire\Wa\WhatsappIndex;
-use App\Models\PengaturanSatuSehat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -168,7 +166,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // admin
     Route::middleware(['can:data-role'])->get('role-permission', RolePermission::class)->name('role-permission');
     Route::middleware(['can:data-user'])->get('user', UserIndex::class)->name('user.index');
-    // Route::middleware(['can:data-whatsapp'])->get('pengaturan-whatsapp', WhatsappIndex::class)->name('pengaturan.whatsapp.index');
     Route::middleware(['can:data-aplikasi'])->get('pengaturan-aplikasi', PengaturanAplikasiIndex::class)->name('pengaturan.aplikasi.index');
     Route::middleware(['can:data-aplikasi'])->get('integration', IntegrationIndex::class)->name('integration.index');
 
@@ -230,10 +227,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:rajal-kasir'])->get('rajal/kasir/proses/{kodebooking}', KasirIgdProses::class)->name('kasir.rajal.proses');
 
     Route::middleware(['can:rajal-casemix'])->get('rajal/casemix', CasemixRajal::class)->name('casemix.rajal');
-    // Route::middleware(['can:rajal-casemix'])->get('rajal/casemix', FarmasiRajal::class)->name('farmasi.rajal.index');
-    // Route::middleware(['can:rajal-kasir'])->get('rajal/kasir', FarmasiRajal::class)->name('farmasi.rajal.index');
-    // Route::middleware(['can:rajal-kasir'])->get('rajal/kasir', FarmasiRajal::class)->name('farmasi.rajal.index');
-
 
     Route::middleware(['can:rajal-pendaftaran'])->get('rajal/monitoring', MonitoringRajal::class)->name('monitoring.rajal');
     Route::middleware(['can:data-jadwaldokter'])->get('rajal/pendaftaran/jadwaldokter', JadwalDokterIndex::class)->name('pendaftaran.rajal.jadwaldokter');

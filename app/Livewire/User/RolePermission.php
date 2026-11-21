@@ -20,8 +20,6 @@ class RolePermission extends Component
 {
     use WithPagination, WithFileUploads;
 
-    protected $paginationTheme = 'bootstrap';
-
     public $searchRole = '';
     public $searchPermission = '';
 

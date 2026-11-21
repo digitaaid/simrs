@@ -13,8 +13,6 @@ class CondititionIndex extends Component
 {
     use WithPagination;
 
-    protected $paginationTheme = 'bootstrap';
-
     public $tanggalperiksa;
     public $search = '';
 

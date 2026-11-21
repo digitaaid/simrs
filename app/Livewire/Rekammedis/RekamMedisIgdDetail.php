@@ -12,7 +12,6 @@ use App\Models\KunjunganDiagnosa;
 use App\Models\Layanan;
 use App\Models\PenunjangOrder;
 use App\Models\ResepFarmasiDetail;
-use App\Models\TriaseIgd;
 use App\Models\Unit;
 use App\Services\SatusehatIgdBundleService;
 use Carbon\Carbon;
@@ -23,7 +22,7 @@ use Livewire\Component;
 class RekamMedisIgdDetail extends Component
 {
     public $kunjungan;
-    protected $listeners = ['modalCppt', 'modalSEP', 'modalSK', 'modalLayanan', 'formKunjungan', 'formPasien', 'refreshPage' => '$refresh'];
+    protected $listeners = ['refreshPage' => '$refresh'];
     public $showBundlePreview = false;
     public $bundlePreviewJson = '';
     public $readiness = [];

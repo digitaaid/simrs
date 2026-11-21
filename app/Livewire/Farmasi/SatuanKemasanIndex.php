@@ -6,6 +6,7 @@ use App\Exports\SatuanKemasanExport;
 use App\Imports\SatuanKemasanImport;
 use App\Models\ActivityLog;
 use App\Models\SatuanKemasan;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -17,16 +18,13 @@ class SatuanKemasanIndex extends Component
     use WithFileUploads;
     use WithPagination;
 
-    public $nama, $satuanId, $search;
+    #[Validate('required|string|max:255')]
+    public $nama;
+    public $satuanId, $search;
     public $isEdit = false;
     public $form = false;
     public $formImport = false;
     public $fileImport;
-
-
-    protected $rules = [
-        'nama' => 'required|string|max:255',
-    ];
 
     public function render()
     {

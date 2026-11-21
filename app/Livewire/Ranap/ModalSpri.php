@@ -3,7 +3,6 @@
 namespace App\Livewire\Ranap;
 
 use App\Models\Dokter;
-use App\Models\Kunjungan;
 use App\Models\SuratPerintahRawatInap;
 use App\Models\Unit;
 use Carbon\Carbon;

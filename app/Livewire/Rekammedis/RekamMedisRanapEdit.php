@@ -9,7 +9,7 @@ use Livewire\Component;
 class RekamMedisRanapEdit extends Component
 {
     public $kunjungan;
-    protected $listeners = ['modalCppt', 'modalSEP', 'modalSK', 'modalLayanan', 'formKunjungan', 'formPasien', 'refreshPage' => '$refresh'];
+    protected $listeners = ['refreshPage' => '$refresh'];
 
     public function mount($kodebooking)
     {

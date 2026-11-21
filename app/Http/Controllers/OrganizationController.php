@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Integration;
 use App\Models\Pengaturan;
 use App\Models\PengaturanSatuSehat;
 use App\Models\Unit;

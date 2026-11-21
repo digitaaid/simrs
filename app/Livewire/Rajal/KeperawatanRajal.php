@@ -5,7 +5,6 @@ namespace App\Livewire\Rajal;
 use App\Models\Antrian;
 use App\Models\JadwalDokter;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 use Livewire\Component;
 
 class KeperawatanRajal extends Component

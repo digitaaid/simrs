@@ -7,7 +7,6 @@ use App\Models\Dokter;
 use App\Models\KunjunganDiagnosa;
 use App\Models\KunjunganLokasiHistory;
 use App\Models\TriaseIgd;
-use App\Models\Unit;
 use Carbon\Carbon;
 use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Database\QueryException;
