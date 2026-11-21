@@ -159,8 +159,9 @@ trait HandlesHasilUploadModal
 
     public function mount(?Antrian $antrian = null, ?Kunjungan $kunjungan = null)
     {
+        $kunjungan = $kunjungan ?? $antrian?->kunjungan;
         $source = $kunjungan ?? $antrian;
-        $pasien = $source?->pasien;
+        $pasien = $source?->pasien ?? $antrian?->pasien;
         $this->pasien = $pasien;
         if ($pasien) {
             $this->norm = $pasien->norm;
@@ -168,10 +169,10 @@ trait HandlesHasilUploadModal
             $this->nomorkartu = $pasien->nomorkartu;
             $this->nama = $pasien->nama;
         } elseif ($source) {
-            $this->norm = $source->norm ?? null;
-            $this->nik = $source->nik ?? null;
-            $this->nomorkartu = $source->nomorkartu ?? null;
-            $this->nama = $source->nama ?? null;
+            $this->norm = $source->norm ?? $antrian?->norm;
+            $this->nik = $source->nik ?? $antrian?->nik;
+            $this->nomorkartu = $source->nomorkartu ?? $antrian?->nomorkartu;
+            $this->nama = $source->nama ?? $antrian?->nama;
         }
     }
 
@@ -221,16 +222,40 @@ trait HandlesHasilUploadModal
 
     protected function fetchPaginatedHasil()
     {
-        $norm = $this->pasien?->norm ?? $this->norm;
-        if (!$norm) {
+        $norm = trim((string) ($this->pasien?->norm ?? $this->norm ?? ''));
+        $nik = trim((string) ($this->pasien?->nik ?? $this->nik ?? ''));
+        $nomorkartu = trim((string) ($this->pasien?->nomorkartu ?? $this->nomorkartu ?? ''));
+
+        $normVariants = [];
+        if ($norm !== '' && $norm !== '-') {
+            $normVariants[] = $norm;
+            if (ctype_digit($norm)) {
+                $unpadded = ltrim($norm, '0') ?: '0';
+                $normVariants[] = $unpadded;
+                $normVariants[] = str_pad($unpadded, 6, '0', STR_PAD_LEFT);
+            }
+            $normVariants = array_values(array_unique($normVariants));
+        }
+
+        if (empty($normVariants) && ($nik === '' || $nik === '-') && ($nomorkartu === '' || $nomorkartu === '-')) {
             return collect();
         }
 
         $modelClass = $this->hasilModelClass();
 
-        return $modelClass::where('norm', $norm)
+        return $modelClass::where(function ($query) use ($normVariants, $nik, $nomorkartu) {
+            if (!empty($normVariants)) {
+                $query->whereIn('norm', $normVariants);
+            }
+            if ($nik !== '' && $nik !== '-') {
+                $query->orWhere('nik', $nik);
+            }
+            if ($nomorkartu !== '' && $nomorkartu !== '-') {
+                $query->orWhere('nomorkartu', $nomorkartu);
+            }
+        })
             ->orderByDesc('tanggal')
             ->orderByDesc('id')
-            ->paginate(10);
+            ->paginate(10, ['*'], $this->hasilStorageFolder() . '_page');
     }
 }

@@ -73,7 +73,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($labs as $item)
+                @forelse ($labs as $item)
                     <tr>
                         <td>{{ $item->tanggal }}</td>
                         <td>{{ $item->pemeriksaan }}</td>
@@ -95,7 +95,13 @@
                     @if ($lihat && $idLihat == $item->id)
                         @include('livewire.partials.hasil-file-preview', ['item' => $item])
                     @endif
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">
+                            Belum ada data laboratorium untuk pasien ini.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
         @if ($labs instanceof \Illuminate\Pagination\LengthAwarePaginator)
