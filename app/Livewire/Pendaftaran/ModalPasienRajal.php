@@ -7,11 +7,13 @@ use App\Http\Controllers\VclaimController;
 use App\Models\Pasien;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Laravolt\Indonesia\Models\Kabupaten;
 use Laravolt\Indonesia\Models\Kecamatan;
 use Laravolt\Indonesia\Models\Kelurahan;
 use Laravolt\Indonesia\Models\Provinsi;
 use Livewire\Attributes\Lazy;
+use Livewire\Attributes\Renderless;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -34,11 +36,6 @@ class ModalPasienRajal extends Component
 
     public $kabupatens = [], $provinsis = [], $kecamatans = [], $desas = [], $tempatLahirList = [];
 
-    public function updatingSearch()
-    {
-        $this->resetPage();
-    }
-
     public function render()
     {
         $search = '%' . $this->search . '%';
@@ -58,6 +55,11 @@ class ModalPasienRajal extends Component
             ->paginate(10);
 
         return view('livewire.pendaftaran.modal-pasien-rajal', compact('pasiens'));
+    }
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
     }
 
     public function tambahPasien()
@@ -84,12 +86,37 @@ class ModalPasienRajal extends Component
     {
         $this->resetValidation();
         $this->reset([
-            'id', 'norm', 'nama', 'nomorkartu', 'nik', 'no_paspor', 'nik_ibu', 'idpatient',
-            'nohp', 'no_telp_rumah', 'email', 'gender', 'status_pernikahan',
-            'tempat_lahir', 'tgl_lahir', 'hakkelas', 'jenispeserta', 'fktp',
-            'desa_id', 'kecamatan_id', 'kabupaten_id', 'provinsi_id', 'alamat',
-            'rt', 'rw', 'kode_pos', 'nama_ibu_kandung', 'nama_kontak', 'no_hp_kontak',
-            'tgl_meninggal', 'keterangan',
+            'id',
+            'norm',
+            'nama',
+            'nomorkartu',
+            'nik',
+            'no_paspor',
+            'nik_ibu',
+            'idpatient',
+            'nohp',
+            'no_telp_rumah',
+            'email',
+            'gender',
+            'status_pernikahan',
+            'tempat_lahir',
+            'tgl_lahir',
+            'hakkelas',
+            'jenispeserta',
+            'fktp',
+            'desa_id',
+            'kecamatan_id',
+            'kabupaten_id',
+            'provinsi_id',
+            'alamat',
+            'rt',
+            'rw',
+            'kode_pos',
+            'nama_ibu_kandung',
+            'nama_kontak',
+            'no_hp_kontak',
+            'tgl_meninggal',
+            'keterangan',
         ]);
         $this->jenis_identitas = 'NIK';
         $this->bahasa = 'id-ID';
@@ -203,6 +230,30 @@ class ModalPasienRajal extends Component
         return Kecamatan::where('name', $value)->orWhere('code', $value)->first();
     }
 
+    private function findDesa($value, ?Kecamatan $kecamatan = null)
+    {
+        if (!$value) {
+            return null;
+        }
+
+        $byCode = Kelurahan::where('code', $value)->first();
+        if ($byCode) {
+            return $byCode;
+        }
+
+        if ($kecamatan) {
+            $scoped = Kelurahan::where('district_code', $kecamatan->code)
+                ->where('name', $value)
+                ->first();
+
+            if ($scoped) {
+                return $scoped;
+            }
+        }
+
+        return Kelurahan::where('name', $value)->first();
+    }
+
     private function loadWilayahOptions()
     {
         $this->provinsis = Provinsi::orderBy('name')->pluck('name', 'code')->toArray();
@@ -218,10 +269,7 @@ class ModalPasienRajal extends Component
             ? Kecamatan::where('city_code', $kabupaten->code)->orderBy('name')->pluck('name', 'code')->toArray()
             : [];
 
-        $kecamatan = $this->findKecamatan($this->kecamatan_id, $kabupaten);
-        $this->desas = $kecamatan
-            ? Kelurahan::where('district_code', $kecamatan->code)->orderBy('name')->pluck('name', 'code')->toArray()
-            : [];
+        $this->desas = [];
     }
 
     public function nonaktifPasien($id)
@@ -240,11 +288,18 @@ class ModalPasienRajal extends Component
             'nohp' => 'required|string|max:30',
             'email' => 'nullable|email|max:255',
             'alamat' => 'required|string',
+            'desa_id' => 'required|string|max:255',
+            'kecamatan_id' => 'required|string|max:255',
+            'kabupaten_id' => 'required|string|max:255',
             'gender' => 'required|in:L,P',
             'tempat_lahir' => 'required|string|max:255',
             'tgl_lahir' => 'required|date',
             'multiple_birth' => 'nullable|integer|min:0',
             'tgl_meninggal' => 'nullable|date',
+        ], [], [
+            'desa_id' => 'Desa',
+            'kecamatan_id' => 'Kecamatan',
+            'kabupaten_id' => 'Kabupaten',
         ]);
 
         try {
@@ -317,22 +372,29 @@ class ModalPasienRajal extends Component
         $this->dispatch('pilihPasien', norm: $norm);
     }
 
-    private function dispatchWilayahUpdated(bool $includeStatic = false)
+    private function dispatchWilayahUpdated(bool $includeStatic = false, ?string $desaCode = null)
     {
+        if ($desaCode === null && $this->desa_id) {
+            $provinsi = $this->findProvinsi($this->provinsi_id);
+            $kabupaten = $this->findKabupaten($this->kabupaten_id, $provinsi);
+            $kecamatan = $this->findKecamatan($this->kecamatan_id, $kabupaten);
+            $desaCode = $this->findDesa($this->desa_id, $kecamatan)?->code;
+        }
+
         $payload = [
             'includeStatic' => $includeStatic,
+            'provinsi_id' => $this->provinsi_id,
             'kabupaten_id' => $this->kabupaten_id,
             'kabupatens' => $this->kabupatens,
             'kecamatan_id' => $this->kecamatan_id,
             'kecamatans' => $this->kecamatans,
             'desa_id' => $this->desa_id,
-            'desas' => $this->desas,
+            'desa_code' => $desaCode,
         ];
 
         if ($includeStatic) {
             $payload['tempat_lahir'] = $this->tempat_lahir;
             $payload['tempatLahirList'] = $this->tempatLahirList;
-            $payload['provinsi_id'] = $this->provinsi_id;
             $payload['provinsis'] = $this->provinsis;
         }
 
@@ -378,13 +440,7 @@ class ModalPasienRajal extends Component
     public function updatedKecamatanId($value)
     {
         $this->desa_id = null;
-
-        $provinsi = $this->findProvinsi($this->provinsi_id);
-        $kabupaten = $this->findKabupaten($this->kabupaten_id, $provinsi);
-        $kecamatan = $this->findKecamatan($value, $kabupaten);
-        $this->desas = $kecamatan
-            ? Kelurahan::where('district_code', $kecamatan->code)->orderBy('name')->pluck('name', 'code')->toArray()
-            : [];
+        $this->desas = [];
 
         $this->dispatchWilayahUpdated(false);
     }
@@ -392,6 +448,146 @@ class ModalPasienRajal extends Component
     public function updatedDesaId()
     {
         // Select2 dikelola melalui wire:ignore
+    }
+
+    #[Renderless]
+    public function searchDesa($search = '', $page = 1): array
+    {
+        $search = trim((string) ($search ?? ''));
+        $page = max(1, (int) $page);
+        $perPage = 30;
+        $offset = ($page - 1) * $perPage;
+
+        $vTable = (new Kelurahan())->getTable();
+        $dTable = (new Kecamatan())->getTable();
+        $cTable = (new Kabupaten())->getTable();
+        $pTable = (new Provinsi())->getTable();
+
+        $provinsi = $this->findProvinsi($this->provinsi_id);
+        $kabupaten = $this->findKabupaten($this->kabupaten_id, $provinsi);
+        $kecamatan = $this->findKecamatan($this->kecamatan_id, $kabupaten);
+
+        $query = DB::table($vTable)
+            ->join($dTable, "{$dTable}.code", '=', "{$vTable}.district_code")
+            ->join($cTable, "{$cTable}.code", '=', "{$dTable}.city_code")
+            ->join($pTable, "{$pTable}.code", '=', "{$cTable}.province_code")
+            ->select([
+                "{$vTable}.code as code",
+                "{$vTable}.name as name",
+                "{$dTable}.name as district_name",
+                "{$cTable}.name as city_name",
+                "{$pTable}.name as province_name",
+            ]);
+
+        if ($search === '') {
+            if ($kecamatan) {
+                $query->where("{$vTable}.district_code", $kecamatan->code);
+            } elseif ($kabupaten) {
+                $query->where("{$dTable}.city_code", $kabupaten->code);
+            } elseif ($provinsi) {
+                $query->where("{$cTable}.province_code", $provinsi->code);
+            }
+        } else {
+            $terms = preg_split('/\s+/', $search, -1, PREG_SPLIT_NO_EMPTY);
+            foreach ($terms as $term) {
+                $like = '%' . $term . '%';
+                $query->where(function ($q) use ($like, $vTable, $dTable, $cTable, $pTable) {
+                    $q->where("{$vTable}.name", 'like', $like)
+                        ->orWhere("{$dTable}.name", 'like', $like)
+                        ->orWhere("{$cTable}.name", 'like', $like)
+                        ->orWhere("{$pTable}.name", 'like', $like);
+                });
+            }
+
+            if ($kecamatan) {
+                $query->orderByRaw("CASE WHEN {$vTable}.district_code = ? THEN 0 ELSE 1 END", [$kecamatan->code]);
+            } elseif ($kabupaten) {
+                $query->orderByRaw("CASE WHEN {$dTable}.city_code = ? THEN 0 ELSE 1 END", [$kabupaten->code]);
+            } elseif ($provinsi) {
+                $query->orderByRaw("CASE WHEN {$cTable}.province_code = ? THEN 0 ELSE 1 END", [$provinsi->code]);
+            }
+
+            $firstTerm = $terms[0] ?? $search;
+            $query->orderByRaw(
+                "CASE WHEN {$vTable}.name LIKE ? THEN 0 WHEN {$vTable}.name LIKE ? THEN 1 ELSE 2 END",
+                [$firstTerm . '%', '%' . $firstTerm . '%']
+            );
+        }
+
+        $rows = $query
+            ->orderBy("{$vTable}.name")
+            ->orderBy("{$dTable}.name")
+            ->offset($offset)
+            ->limit($perPage + 1)
+            ->get();
+
+        $hasMore = $rows->count() > $perPage;
+        $items = $rows->take($perPage)->map(function ($row) {
+            return [
+                'id' => $row->code,
+                'text' => $row->name,
+                'name' => $row->name,
+                'wilayah_text' => sprintf(
+                    'Kec. %s, %s, %s',
+                    $row->district_name,
+                    $row->city_name,
+                    $row->province_name
+                ),
+            ];
+        })->values()->all();
+
+        return [
+            'results' => $items,
+            'pagination' => [
+                'more' => $hasMore,
+            ],
+        ];
+    }
+
+    public function pilihDesa($value = null)
+    {
+        if (!$value) {
+            $this->desa_id = null;
+            return;
+        }
+
+        $provinsi = $this->findProvinsi($this->provinsi_id);
+        $kabupaten = $this->findKabupaten($this->kabupaten_id, $provinsi);
+        $kecamatan = $this->findKecamatan($this->kecamatan_id, $kabupaten);
+        $kelurahan = $this->findDesa($value, $kecamatan);
+
+        if (!$kelurahan) {
+            $this->desa_id = $value;
+            return;
+        }
+
+        $this->desa_id = $kelurahan->name;
+        $kec = Kecamatan::where('code', $kelurahan->district_code)->first();
+        $kab = $kec ? Kabupaten::where('code', $kec->city_code)->first() : null;
+        $prov = $kab ? Provinsi::where('code', $kab->province_code)->first() : null;
+
+        if ($prov) {
+            $this->provinsi_id = $prov->name;
+            $this->kabupatens = Kabupaten::where('province_code', $prov->code)
+                ->orderBy('name')
+                ->pluck('name', 'code')
+                ->toArray();
+        }
+
+        if ($kab) {
+            $this->kabupaten_id = $kab->name;
+            $this->kecamatans = Kecamatan::where('city_code', $kab->code)
+                ->orderBy('name')
+                ->pluck('name', 'code')
+                ->toArray();
+        }
+
+        if ($kec) {
+            $this->kecamatan_id = $kec->name;
+        }
+
+        $this->desas = [];
+        $this->dispatchWilayahUpdated(false, $kelurahan->code);
     }
 
     public function cariNomorKartu()

@@ -1,7 +1,7 @@
 <div id="modal-pasien-rajal-wrapper">
     @if ($form)
-        <x-modal size="xl" title="{{ $id ? 'Edit Data Pasien' : 'Tambah Data Pasien' }}"
-            icon="fas fa-user-injured" theme="{{ $id ? 'warning' : 'success' }}" closeAction="closeForm">
+        <x-modal size="xl" title="{{ $id ? 'Edit Data Pasien' : 'Tambah Data Pasien' }}" icon="fas fa-user-injured"
+            theme="{{ $id ? 'warning' : 'success' }}" closeAction="closeForm">
             @if (flash()->message)
                 <x-adminlte-alert theme="{{ flash()->class }}" title="{{ flash()->class }} !" dismissable>
                     {{ flash()->message }}
@@ -40,7 +40,8 @@
                         <x-slot name="appendSlot">
                             <button type="button" class="btn btn-primary btn-sm" wire:click='cariNIK'
                                 wire:loading.attr="disabled" wire:target="cariNIK">
-                                <span wire:loading.remove wire:target="cariNIK"><i class="fas fa-search"></i> Cari</span>
+                                <span wire:loading.remove wire:target="cariNIK"><i class="fas fa-search"></i>
+                                    Cari</span>
                                 <span wire:loading wire:target="cariNIK"><i class="fas fa-spinner fa-spin"></i></span>
                             </button>
                         </x-slot>
@@ -56,8 +57,10 @@
                         <x-slot name="appendSlot">
                             <button type="button" class="btn btn-primary btn-sm" wire:click='cariNomorKartu'
                                 wire:loading.attr="disabled" wire:target="cariNomorKartu">
-                                <span wire:loading.remove wire:target="cariNomorKartu"><i class="fas fa-search"></i> Cari</span>
-                                <span wire:loading wire:target="cariNomorKartu"><i class="fas fa-spinner fa-spin"></i></span>
+                                <span wire:loading.remove wire:target="cariNomorKartu"><i class="fas fa-search"></i>
+                                    Cari</span>
+                                <span wire:loading wire:target="cariNomorKartu"><i
+                                        class="fas fa-spinner fa-spin"></i></span>
                             </button>
                         </x-slot>
                     </x-adminlte-input>
@@ -66,8 +69,10 @@
                         <x-slot name="appendSlot">
                             <button type="button" class="btn btn-primary btn-sm" wire:click="cariIdPatient()"
                                 wire:loading.attr="disabled" wire:target="cariIdPatient">
-                                <span wire:loading.remove wire:target="cariIdPatient"><i class="fas fa-search"></i> Cari</span>
-                                <span wire:loading wire:target="cariIdPatient"><i class="fas fa-spinner fa-spin"></i></span>
+                                <span wire:loading.remove wire:target="cariIdPatient"><i class="fas fa-search"></i>
+                                    Cari</span>
+                                <span wire:loading wire:target="cariIdPatient"><i
+                                        class="fas fa-spinner fa-spin"></i></span>
                             </button>
                         </x-slot>
                     </x-adminlte-input>
@@ -98,12 +103,14 @@
                         </div>
                     </div>
                     <x-adminlte-input wire:model="tgl_lahir" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="tgl_lahir" label="Tgl Lahir *" type="date" />
+                        igroup-class="col-8" igroup-size="sm" name="tgl_lahir" label="Tgl Lahir *"
+                        type="date" />
                     <x-adminlte-input wire:model="multiple_birth" fgroup-class="row" label-class="text-left col-4"
                         igroup-class="col-8" igroup-size="sm" name="multiple_birth" label="Kelahiran Ke"
                         type="number" min="0" placeholder="0 jika bukan kembar" />
-                    <x-adminlte-select wire:model="status_pernikahan" fgroup-class="row" label-class="text-left col-4"
-                        igroup-class="col-8" igroup-size="sm" name="status_pernikahan" label="Status Nikah">
+                    <x-adminlte-select wire:model="status_pernikahan" fgroup-class="row"
+                        label-class="text-left col-4" igroup-class="col-8" igroup-size="sm" name="status_pernikahan"
+                        label="Status Nikah">
                         <option value="">Pilih Status</option>
                         <option value="U">Belum Menikah (Unmarried)</option>
                         <option value="M">Menikah (Married)</option>
@@ -129,7 +136,8 @@
                             <div class="custom-control custom-checkbox">
                                 <input type="checkbox" class="custom-control-input" id="is_meninggal_rajal_modal"
                                     wire:model.live="is_meninggal">
-                                <label class="custom-control-label" for="is_meninggal_rajal_modal">Pasien Meninggal</label>
+                                <label class="custom-control-label" for="is_meninggal_rajal_modal">Pasien
+                                    Meninggal</label>
                             </div>
                         </div>
                     </div>
@@ -143,6 +151,45 @@
                 {{-- Kolom 3: Alamat Administratif & Kontak Darurat --}}
                 <div class="col-md-4">
                     <h6 class="text-primary font-weight-bold border-bottom pb-1 mb-2">Alamat & Kontak Keluarga</h6>
+
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Desa *</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_desa" data-field="desa_id"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;">
+                                <option value="">-- Cari / Pilih Kelurahan/Desa --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Kecamatan *</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_kecamatan" data-field="kecamatan_id"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;"
+                                disabled>
+                                <option value="">-- Pilih Kecamatan --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Kabupaten *</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_kabupaten" data-field="kabupaten_id"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;"
+                                disabled>
+                                <option value="">-- Pilih Kabupaten/Kota --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="text-left col-4 col-form-label col-form-label-sm">Provinsi *</label>
+                        <div class="col-8" wire:ignore>
+                            <select id="select2_rajal_provinsi" data-field="provinsi_id"
+                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;">
+                                <option value="">-- Pilih Provinsi --</option>
+                            </select>
+                        </div>
+                    </div>
                     <x-adminlte-input wire:model="alamat" fgroup-class="row" label-class="text-left col-4"
                         igroup-class="col-8" igroup-size="sm" name="alamat" label="Alamat *" />
                     <div class="form-group row">
@@ -154,45 +201,6 @@
                         <div class="col-4">
                             <input type="text" class="form-control form-control-sm" wire:model="rw"
                                 placeholder="RW">
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="text-left col-4 col-form-label col-form-label-sm">Provinsi</label>
-                        <div class="col-8" wire:ignore>
-                            <select id="select2_rajal_provinsi" data-field="provinsi_id"
-                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;">
-                                <option value="">-- Pilih Provinsi --</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="text-left col-4 col-form-label col-form-label-sm">Kabupaten</label>
-                        <div class="col-8" wire:ignore>
-                            <select id="select2_rajal_kabupaten" data-field="kabupaten_id"
-                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;"
-                                disabled>
-                                <option value="">-- Pilih Kabupaten/Kota --</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="text-left col-4 col-form-label col-form-label-sm">Kecamatan</label>
-                        <div class="col-8" wire:ignore>
-                            <select id="select2_rajal_kecamatan" data-field="kecamatan_id"
-                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;"
-                                disabled>
-                                <option value="">-- Pilih Kecamatan --</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label class="text-left col-4 col-form-label col-form-label-sm">Desa</label>
-                        <div class="col-8" wire:ignore>
-                            <select id="select2_rajal_desa" data-field="desa_id"
-                                class="form-control form-control-sm select2-wilayah-pasien" style="width: 100%;"
-                                disabled>
-                                <option value="">-- Pilih Kelurahan/Desa --</option>
-                            </select>
                         </div>
                     </div>
                     <div class="form-group row">
@@ -296,8 +304,8 @@
                                 <x-adminlte-button wire:click="pilihPasien('{{ $item->norm }}')" theme="success"
                                     class="btn-xs" icon="fas fa-check" title="Pilih Pasien" />
                                 <button type="button" wire:click='editPasien({{ $item->id }})'
-                                    class="btn btn-xs btn-warning" title="Edit Pasien"
-                                    wire:loading.attr="disabled" wire:target="editPasien({{ $item->id }})">
+                                    class="btn btn-xs btn-warning" title="Edit Pasien" wire:loading.attr="disabled"
+                                    wire:target="editPasien({{ $item->id }})">
                                     <i class="fas fa-edit"></i>
                                 </button>
                                 <x-adminlte-button
@@ -385,7 +393,7 @@
                     const isSelected = Boolean(
                         normalizedSelected &&
                         (normalizedSelected === String(name).trim().toLowerCase() ||
-                         normalizedSelected === String(code).trim().toLowerCase())
+                            normalizedSelected === String(code).trim().toLowerCase())
                     );
                     if (isSelected) matched = true;
                     $el.append(new Option(name, name, isSelected, isSelected));
@@ -406,7 +414,149 @@
                 initSelect2Element($el, placeholder);
             };
 
-            $wire.on('wilayah-updated', ({ wilayah }) => {
+            const syncSelect2Value = ($el, selectedValue) => {
+                if (!$el.length || !$el.hasClass('select2-hidden-accessible')) return;
+
+                const normalized = selectedValue ? String(selectedValue).trim().toLowerCase() : '';
+                let matchedVal = '';
+
+                if (normalized) {
+                    $el.find('option').each(function() {
+                        const optVal = $(this).val();
+                        if (optVal && String(optVal).trim().toLowerCase() === normalized) {
+                            matchedVal = optVal;
+                            return false;
+                        }
+                    });
+
+                    if (!matchedVal) {
+                        $el.append(new Option(selectedValue, selectedValue, true, true));
+                        matchedVal = selectedValue;
+                    }
+                }
+
+                if (($el.val() || '') !== matchedVal) {
+                    $el.val(matchedVal).trigger('change.select2');
+                }
+            };
+
+            const initDesaSelect2 = ($el, placeholder) => {
+                if (!$el.length || typeof $ === 'undefined' || !$.fn.select2) return;
+
+                const $modalContent = $el.closest('.modal-content');
+                $el.select2({
+                    theme: 'bootstrap4',
+                    width: '100%',
+                    allowClear: true,
+                    placeholder: placeholder || '-- Cari / Pilih Kelurahan/Desa --',
+                    dropdownParent: $modalContent.length ? $modalContent : $el.closest('.modal'),
+                    ajax: {
+                        delay: 250,
+                        data: function(params) {
+                            return {
+                                q: params.term || '',
+                                page: params.page || 1
+                            };
+                        },
+                        transport: function(params, success, failure) {
+                            let cancelled = false;
+                            const q = (params.data && params.data.q) ? params.data.q : '';
+                            const page = (params.data && params.data.page) ? params.data.page : 1;
+
+                            $wire.searchDesa(q, page)
+                                .then((res) => {
+                                    if (!cancelled) {
+                                        success(res);
+                                    }
+                                })
+                                .catch((err) => {
+                                    if (!cancelled) {
+                                        failure(err);
+                                    }
+                                });
+
+                            return {
+                                abort: function() {
+                                    cancelled = true;
+                                }
+                            };
+                        },
+                        processResults: function(data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: (data && data.results) ? data.results : [],
+                                pagination: {
+                                    more: Boolean(data && data.pagination && data.pagination.more)
+                                }
+                            };
+                        },
+                        cache: false
+                    },
+                    templateResult: function(item) {
+                        if (item.loading || !item.id) return item.text;
+
+                        const $container = $('<div class="py-0"></div>');
+                        const $title = $('<div class="font-weight-bold" style="line-height: 1.2;"></div>')
+                            .text(item.name || item.text);
+                        $container.append($title);
+
+                        if (item.wilayah_text) {
+                            const $sub = $(
+                                    '<small class="text-muted d-block" style="line-height: 1.2;"></small>')
+                                .text(item.wilayah_text);
+                            $container.append($sub);
+                        }
+
+                        return $container;
+                    },
+                    templateSelection: function(item) {
+                        if (!item || !item.id) return item ? item.text : '';
+                        return item.name || item.text;
+                    }
+                });
+
+                $el.off('change.wilayahPasien').on('change.wilayahPasien', function() {
+                    const val = $(this).val();
+                    $wire.pilihDesa(val || null);
+                });
+
+                $el.off('select2:open.wilayahPasien').on('select2:open.wilayahPasien', function() {
+                    setTimeout(() => {
+                        const searchField = document.querySelector(
+                            '.select2-container--open .select2-search__field');
+                        if (searchField) {
+                            searchField.focus();
+                        }
+                    }, 10);
+                });
+            };
+
+            const updateDesaSelect2 = ($el, desaName, desaCode, placeholder) => {
+                if (!$el.length || typeof $ === 'undefined' || !$.fn.select2) return;
+
+                $el.prop('disabled', false).removeAttr('disabled');
+
+                if (!$el.hasClass('select2-hidden-accessible')) {
+                    initDesaSelect2($el, placeholder);
+                }
+
+                if (!desaName) {
+                    $el.find('option').not(':first').remove();
+                    $el.val('').trigger('change.select2');
+                    return;
+                }
+
+                const optVal = String(desaCode || desaName);
+                if (String($el.val() || '') !== optVal) {
+                    $el.find('option').not(':first').remove();
+                    $el.append(new Option(desaName, optVal, true, true));
+                    $el.trigger('change.select2');
+                }
+            };
+
+            $wire.on('wilayah-updated', ({
+                wilayah
+            }) => {
                 if (!wilayah) return;
                 setTimeout(() => {
                     if (typeof $ === 'undefined' || !$.fn.select2) return;
@@ -426,6 +576,8 @@
                             '-- Pilih Provinsi --',
                             false
                         );
+                    } else if (wilayah.provinsi_id !== undefined) {
+                        syncSelect2Value($('#select2_rajal_provinsi'), wilayah.provinsi_id);
                     }
 
                     updateSelect2Options(
@@ -442,12 +594,11 @@
                         '-- Pilih Kecamatan --',
                         true
                     );
-                    updateSelect2Options(
+                    updateDesaSelect2(
                         $('#select2_rajal_desa'),
-                        wilayah.desas,
                         wilayah.desa_id,
-                        '-- Pilih Kelurahan/Desa --',
-                        true
+                        wilayah.desa_code,
+                        '-- Cari / Pilih Kelurahan/Desa --'
                     );
                 }, 50);
             });
