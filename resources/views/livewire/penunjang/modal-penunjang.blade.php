@@ -24,7 +24,7 @@
                     <div class="col-md-6">
                         <div class="form-group row">
                             <label for="file" class="text-left col-4">
-                                File Radiologi
+                                File Penunjang
                             </label>
                             <div class="input-group input-group-sm col-8">
                                 <input id="file" type="file" name="file" class="form-control"
@@ -58,7 +58,7 @@
             </div>
         @endif
         <a href="#editPenunjang">
-            <x-adminlte-button wire:click='tambahLab' class="btn-sm" label="Upload Penunjangg" theme="success"
+            <x-adminlte-button wire:click='tambahLab' class="btn-sm" label="Upload Penunjang" theme="success"
                 icon="fas fa-user-plus" />
         </a>
         <br> <br>
@@ -87,21 +87,13 @@
                                 icon="fas fa-edit" />
                             <x-adminlte-button wire:click="hapus('{{ $item->id }}')" class="btn-xs"
                                 theme="danger"
-                                wire:confirm='Apakah anda yakin akan menghapus hasil Laboratorium tersebut ?'
+                                wire:confirm='Apakah anda yakin akan menghapus hasil Penunjang tersebut ?'
                                 icon="fas fa-trash" />
                         </td>
                         <td>{{ $item->pic }}</td>
                     </tr>
                     @if ($lihat && $idLihat == $item->id)
-                        <tr>
-                            <td colspan="5">
-                                <a href="{{ route('landingpage') . '/public/storage/penunjang/' . $item->filename }}"
-                                    target="_blank">{{ route('landingpage') . '/public/storage/penunjang/' . $item->filename }}</a>
-                                    <br>
-                                <a href="{{ route('landingpage') . '/public/storage/penunjang/' . $item->filename }}" target="_blank">{{ $item->fileurl }}</a>
-                                <iframe src="{{ route('landingpage') . '/public/storage/penunjang/' . $item->filename }}"
-                                    width="100%" height="500px" frameborder="0"></iframe>
-                            </td>
+                        @include('livewire.partials.hasil-file-preview', ['item' => $item])
                     @endif
                 @endforeach
             </tbody>

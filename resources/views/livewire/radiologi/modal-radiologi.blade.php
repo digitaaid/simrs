@@ -58,7 +58,7 @@
             </div>
         @endif
         <a href="#editRadiologi">
-            <x-adminlte-button wire:click='tambahLab' class="btn-sm" label="Upload Laboratorium" theme="success"
+            <x-adminlte-button wire:click='tambahLab' class="btn-sm" label="Upload Radiologi" theme="success"
                 icon="fas fa-user-plus" />
         </a>
         <br> <br>
@@ -87,21 +87,13 @@
                                 icon="fas fa-edit" />
                             <x-adminlte-button wire:click="hapus('{{ $item->id }}')" class="btn-xs"
                                 theme="danger"
-                                wire:confirm='Apakah anda yakin akan menghapus hasil Laboratorium tersebut ?'
+                                wire:confirm='Apakah anda yakin akan menghapus hasil Radiologi tersebut ?'
                                 icon="fas fa-trash" />
                         </td>
                         <td>{{ $item->pic }}</td>
                     </tr>
                     @if ($lihat && $idLihat == $item->id)
-                        <tr>
-                            <td colspan="5">
-                                <a href="{{ route('landingpage') . '/public/storage/laboratorium/' . $item->filename }}"
-                                    target="_blank">{{ route('landingpage') . '/public/storage/laboratorium/' . $item->filename }}</a>
-                                    <br>
-                                <a href="{{ route('landingpage') . '/public/storage/laboratorium/' . $item->filename }}" target="_blank">{{ $item->fileurl }}</a>
-                                <iframe src="{{ route('landingpage') . '/public/storage/laboratorium/' . $item->filename }}"
-                                    width="100%" height="500px" frameborder="0"></iframe>
-                            </td>
+                        @include('livewire.partials.hasil-file-preview', ['item' => $item])
                     @endif
                 @endforeach
             </tbody>
