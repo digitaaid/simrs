@@ -1,17 +1,14 @@
 <div class="row">
-    {{-- profile --}}
     <div class="col-md-12">
         @if (flash()->message)
             <x-adminlte-alert theme="{{ flash()->class }}" title="{{ flash()->class }} !" dismissable>
                 {{ flash()->message }}
             </x-adminlte-alert>
         @endif
-        <x-adminlte-card theme="primary" theme-mode="outline">
-            @include('livewire.pendaftaran.modal-profil-rajal')
-        </x-adminlte-card>
     </div>
     {{-- navigasi --}}
-    <div class="col-md-3">
+    <div class="col-md-3 onepage-nav">
+        <x-nav-label-pasien :antrian="$antrian" :kunjungan="$kunjungan" />
         <x-adminlte-card theme="secondary" title="Navigasi" body-class="p-0">
             <ul class="nav nav-pills flex-column">
                 <li class="nav-item">
@@ -56,6 +53,11 @@
 
                             @default
                         @endswitch
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#identitas" class="nav-link">
+                        <i class="fas fa-user-injured"></i> Identitas Pasien
                     </a>
                 </li>
                 <li class="nav-item">
@@ -121,7 +123,7 @@
                         <a href="#cppt" class="nav-link">
                             <i class="fas fa-file-medical"></i> CPPT
                             <span class="badge bg-success float-right">
-                                {{ $antrian->pasien ? $antrian->pasien->kunjungans->count() : 0 }} Kunjungan
+                                {{ $antrian->pasien?->kunjungans_count ?? 0 }} Kunjungan
                             </span>
                         </a>
                     </li>
@@ -129,7 +131,7 @@
                         <a href="#layanan" class="nav-link">
                             <i class="fas fa-hand-holding-medical"></i> Layanan & Tindakan
                             <span class="badge bg-success float-right">
-                                {{ $antrian->layanans->count() }} Layanan
+                                {{ $antrian->layanans_count ?? 0 }} Layanan
                             </span>
                         </a>
                     </li>
@@ -142,14 +144,6 @@
                 <li class="nav-item">
                     <a href="#icare" class="nav-link">
                         <i class="fas fa-file-medical"></i> I-Care JKN
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="#cppt" class="nav-link">
-                        <i class="fas fa-file-medical"></i> CPPT
-                        <span class="badge bg-success float-right">
-                            {{ $antrian->pasien ? $antrian->pasien->kunjungans->count() : 0 }} Kunjungan
-                        </span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -175,34 +169,40 @@
                         <i class="fas fa-file-medical-alt"></i> Asesmen Rawat Jalan
                     </a>
                 </li> --}}
-                @can('perawat')
-                    <li class="nav-item">
-                        <a href="#pemeriksaanperawat" class="nav-link">
-                            <i class="fas fa-user-nurse"></i> Pemeriksaan Perawat
-                            @if ($antrian->asesmenrajal?->status_asesmen_perawat)
-                                <span class="badge bg-success float-right">
-                                    {{ $antrian->asesmenrajal?->pic_perawat }}
-                                </span>
-                            @else
-                                <span class="badge bg-danger float-right">Belum Asesmen</span>
-                            @endif
-                        </a>
-                    </li>
-                @endcan
-                @can('dokter')
-                    <li class="nav-item">
-                        <a href="#pemeriksaandokter" class="nav-link">
-                            <i class="fas fa-user-md"></i> Pemeriksaan Dokter
-                            @if ($antrian->asesmenrajal?->status_asesmen_dokter)
-                                <span class="badge bg-success float-right">
-                                    {{ $antrian->asesmenrajal?->pic_dokter }}
-                                </span>
-                            @else
-                                <span class="badge bg-danger float-right">Belum Asesmen</span>
-                            @endif
-                        </a>
-                    </li>
-                @endcan
+                <li class="nav-item">
+                    <a href="#pemeriksaanperawat" class="nav-link">
+                        <i class="fas fa-user-nurse"></i> Pemeriksaan Perawat
+                        @if ($antrian->asesmenrajal?->status_asesmen_perawat)
+                            <span class="badge bg-success float-right">
+                                {{ $antrian->asesmenrajal?->pic_perawat }}
+                            </span>
+                        @else
+                            <span class="badge bg-danger float-right">Belum Asesmen</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#pemeriksaandokter" class="nav-link">
+                        <i class="fas fa-user-md"></i> Pemeriksaan Dokter
+                        @if ($antrian->asesmenrajal?->status_asesmen_dokter)
+                            <span class="badge bg-success float-right">
+                                {{ $antrian->asesmenrajal?->pic_dokter }}
+                            </span>
+                        @else
+                            <span class="badge bg-danger float-right">Belum Asesmen</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#spri" class="nav-link">
+                        <i class="fas fa-hospital-user"></i> Surat Pengantar Rawat Inap
+                        @if ($antrian->spri || $antrian->kunjungan?->spriAsal)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a href="#resumerajal" class="nav-link">
                         <i class="fas fa-file-medical-alt"></i> Resume Rawat Jalan
@@ -243,7 +243,10 @@
 
 
     {{-- form --}}
-    <div class="col-md-9" style="overflow-y: auto ;max-height: 600px ;">
+    <div class="col-md-9 onepage-content">
+        <div id="identitas">
+            @livewire('igd.modal-identitas-pasien', ['lazy' => true, 'kunjungan' => $kunjungan, 'antrian' => $antrian])
+        </div>
         <div id="datapasien">
             @livewire('pendaftaran.modal-pasien-rajal', ['lazy' => true])
         </div>
@@ -294,6 +297,9 @@
         </div>
         <div id="pemeriksaandokter">
             @livewire('dokter.modal-dokter-rajal', ['antrian' => $antrian, 'lazy' => true])
+        </div>
+        <div id="spri">
+            @livewire('ranap.modal-spri', ['kunjungan' => $kunjungan, 'antrian' => $antrian, 'asal' => 'POLIKLINIK', 'lazy' => true])
         </div>
         <div id="resumerajal">
             @livewire('dokter.modal-resume-rajal', ['antrian' => $antrian, 'lazy' => true])

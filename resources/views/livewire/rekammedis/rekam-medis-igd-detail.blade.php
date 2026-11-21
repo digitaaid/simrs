@@ -1,277 +1,312 @@
-<div>
-    @php
-        $pasien = $kunjungan->pasien;
-        $triase = $kunjungan->triaseigd;
-        $asesmen = $kunjungan->asesmenigd;
-        $askep = $kunjungan->asesmenkeperawatanigd;
-        $dp = $kunjungan->dischargeplanningigd;
-        $resume = $kunjungan->resumemedisigd;
-    @endphp
+<div class="row">
+    <x-loading-overlay />
+    <x-flash-message />
 
-    <div class="mb-3 d-flex justify-content-between align-items-center flex-wrap">
-        <div>
-            <a href="{{ route('rekammedis.igd') }}" class="btn btn-sm btn-danger">
-                <i class="fas fa-arrow-left"></i> Kembali ke Daftar RM IGD
-            </a>
-            <a href="{{ route('print.berkas.igd', $kunjungan->kode) }}" target="_blank" class="btn btn-sm btn-success ml-1">
-                <i class="fas fa-print"></i> Cetak Semua Berkas IGD (PDF)
-            </a>
-        </div>
-        <div class="mt-1">
-            <span class="badge badge-{{ $triase ? 'success' : 'secondary' }}">Triase</span>
-            <span class="badge badge-{{ ($asesmen?->jam_asesmen || $asesmen?->keluhan_utama) ? 'success' : 'secondary' }}">Asesmen Medis</span>
-            <span class="badge badge-{{ $askep ? 'success' : 'secondary' }}">Asesmen Keperawatan</span>
-            <span class="badge badge-{{ $dp ? 'success' : 'secondary' }}">Discharge Planning</span>
-            <span class="badge badge-{{ $resume ? 'success' : 'secondary' }}">Resume Medis</span>
-        </div>
+    {{-- navigasi --}}
+    <div class="col-md-3 onepage-nav">
+        <x-nav-label-pasien :kunjungan="$kunjungan" />
+        <x-adminlte-card theme="secondary" title="Navigasi RM IGD" body-class="p-0">
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a href="#datapasien" class="nav-link">
+                        <i class="fas fa-users"></i> Data Pasien (Pendaftaran)
+                        @if ($kunjungan)
+                            <span class="badge bg-success float-right">{{ $kunjungan->nama }}</span>
+                        @else
+                            <span class="badge bg-danger float-right">Belum Daftar</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#kunjunganigd" class="nav-link">
+                        <i class="fas fa-ambulance"></i> Kunjungan IGD
+                        @if ($kunjungan)
+                            @switch($kunjungan->status)
+                                @case(1)
+                                    <span class="badge bg-warning float-right">{{ $kunjungan->status }}. Aktif</span>
+                                @break
+                                @case(2)
+                                    <span class="badge bg-success float-right">{{ $kunjungan->status }}. Selesai</span>
+                                @break
+                                @case(99)
+                                    <span class="badge bg-danger float-right">{{ $kunjungan->status }}. Batal</span>
+                                @break
+                                @default
+                            @endswitch
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#suratkontrol" class="nav-link">
+                        <i class="fas fa-file-medical"></i> Surat Kontrol &amp; SPRI
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#modalsep" class="nav-link">
+                        <i class="fas fa-file-medical"></i> SEP
+                        @if ($kunjungan?->sep)
+                            <span class="badge bg-success float-right">{{ $kunjungan->sep }}</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#identitas" class="nav-link">
+                        <i class="fas fa-user-injured"></i> Identitas Pasien
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#triaseigd" class="nav-link">
+                        <i class="fas fa-ambulance"></i> Triase Gawat Darurat
+                        @if ($kunjungan?->triaseigd)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#asesmenigd" class="nav-link">
+                        <i class="fas fa-file-medical"></i> Asesmen Awal Medis IGD
+                        @if ($kunjungan?->asesmenigd?->jam_asesmen || $kunjungan?->asesmenigd?->keluhan_utama)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#asesmenkeperawatanigd" class="nav-link">
+                        <i class="fas fa-user-nurse"></i> Asesmen Keperawatan IGD
+                        @if ($kunjungan?->asesmenkeperawatanigd)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#observasiigd" class="nav-link">
+                        <i class="fas fa-clipboard-check"></i> Observasi IGD
+                        @if ($kunjungan?->observasiigd)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#grafik" class="nav-link">
+                        <i class="fas fa-chart-line"></i> Grafik (RM7.22-RI)
+                        <span class="badge bg-info float-right">{{ $kunjungan?->grafik_episode?->count() ?? 0 }} Data</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#implementasievaluasi" class="nav-link">
+                        <i class="fas fa-user-nurse"></i> Implementasi &amp; Evaluasi
+                        <span class="badge bg-info float-right">{{ $kunjungan?->implementasi_evaluasi_episode?->count() ?? 0 }} Catatan</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#handover" class="nav-link">
+                        <i class="fas fa-exchange-alt"></i> Hand Over Pasien
+                        <span class="badge bg-info float-right">{{ $kunjungan?->hand_over_episode?->count() ?? 0 }} Catatan</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#dischargeplanning" class="nav-link">
+                        <i class="fas fa-clipboard-check"></i> Discharge Planning
+                        @if ($kunjungan?->dischargeplanningigd)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#resumemedisigd" class="nav-link">
+                        <i class="fas fa-file-medical-alt"></i> Resume Medis IGD
+                        @if ($kunjungan?->resumemedisigd)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#spri" class="nav-link">
+                        <i class="fas fa-hospital-user"></i> Surat Perintah Rawat Inap
+                        @if ($kunjungan?->spri_episode)
+                            <span class="badge bg-success float-right"><i class="fas fa-check"></i> Sudah</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#perintahlisan" class="nav-link">
+                        <i class="fas fa-phone-volume"></i> SBAR-TBAK / Perintah Lisan
+                        <span class="badge bg-info float-right">{{ $kunjungan?->perintah_lisan_episode?->count() ?? 0 }} Catatan</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#layanan" class="nav-link">
+                        <i class="fas fa-hand-holding-medical"></i> Layanan &amp; Tindakan
+                        <span class="badge bg-success float-right">{{ money($kunjungan?->layanans?->sum('subtotal') ?? 0, 'IDR') }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#penunjang" class="nav-link">
+                        <i class="fas fa-x-ray"></i> Penunjang (Lab / Rad)
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#laboratorium" class="nav-link">
+                        <i class="fas fa-flask"></i> Hasil Laboratorium
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#radiologi" class="nav-link">
+                        <i class="fas fa-x-ray"></i> Hasil Radiologi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#penunjanglainnya" class="nav-link">
+                        <i class="fas fa-file-medical"></i> Penunjang Lainnya
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#resepobat" class="nav-link">
+                        <i class="fas fa-prescription-bottle-alt"></i> Resep Obat Dokter
+                        <span class="badge bg-success float-right">{{ money($kunjungan?->resepfarmasidetails?->sum('subtotal') ?? 0, 'IDR') }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#pemulanganpasien" class="nav-link">
+                        <i class="fas fa-ambulance"></i> Pemulangan Pasien
+                        @if ($kunjungan?->tgl_pulang)
+                            <span class="badge bg-success float-right">{{ $kunjungan->tgl_pulang }}</span>
+                        @else
+                            <span class="badge bg-secondary float-right">Belum Pulang</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#invoiceigd" class="nav-link">
+                        <i class="fas fa-file-invoice-dollar"></i> Invoice IGD
+                        <span class="badge bg-success float-right">{{ money(($kunjungan?->layanans?->sum('subtotal') ?? 0) + ($kunjungan?->resepfarmasidetails?->sum('subtotal') ?? 0), 'IDR') }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#berkasigd" class="nav-link">
+                        <i class="fas fa-folder-open"></i> Berkas IGD
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#satusehatigd" class="nav-link">
+                        <i class="fas fa-cloud-upload-alt"></i> SatuSehat &amp; Casemix
+                    </a>
+                </li>
+            </ul>
+            <x-slot name="footerSlot">
+                <a href="{{ route('rekammedis.igd') }}?tanggal={{ $kunjungan?->tgl_masuk ? \Carbon\Carbon::parse($kunjungan->tgl_masuk)->format('Y-m-d') : now()->format('Y-m-d') }}">
+                    <x-adminlte-button class="btn-xs mb-1" label="Kembali" theme="danger" icon="fas fa-arrow-left" />
+                </a>
+                <a href="{{ route('print.berkas.igd', $kunjungan->kode) }}" target="_blank">
+                    <x-adminlte-button class="btn-xs mb-1" label="PDF Berkas" theme="success" icon="fas fa-print" />
+                </a>
+                @if ($kunjungan && $kunjungan->status == 1)
+                    <x-adminlte-button wire:click='batal'
+                        wire:confirm='Apakah anda yakin ingin membatalkan kunjungan IGD ini ?' label="Batal"
+                        class="btn-xs mb-1" icon="fas fa-times" theme="danger" />
+                @endif
+            </x-slot>
+        </x-adminlte-card>
     </div>
 
-    {{-- 1. BAGIAN PENDAFTARAN & IDENTITAS PASIEN --}}
-    <x-adminlte-card theme="primary" title="1. Data Pendaftaran & Identitas Pasien" icon="fas fa-user-injured" collapsible>
-        <div class="row text-sm">
-            <div class="col-md-4">
-                <h6 class="font-weight-bold text-primary">Identitas Pasien</h6>
-                <table class="table table-sm table-borderless mb-0">
-                    <tr><td class="pl-0" style="width:40%;">No RM</td><td>: <strong>{{ $kunjungan->norm }}</strong></td></tr>
-                    <tr><td class="pl-0">Nama Pasien</td><td>: <strong>{{ $kunjungan->nama }}</strong></td></tr>
-                    <tr><td class="pl-0">NIK / Paspor</td><td>: {{ $pasien?->nik ?? $kunjungan->nik ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">No Kartu BPJS</td><td>: {{ $pasien?->nomorkartu ?? $kunjungan->nomorkartu ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">Tgl Lahir / JK</td><td>: {{ $pasien?->tgl_lahir?->format('d-m-Y') ?? '-' }} ({{ $kunjungan->gender }})</td></tr>
-                    <tr><td class="pl-0">Alamat</td><td>: {{ $pasien?->alamat ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">No HP</td><td>: {{ $pasien?->nohp ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">ID SatuSehat</td><td>: {{ $pasien?->idpatient ?? '-' }}</td></tr>
-                </table>
-            </div>
-            <div class="col-md-4">
-                <h6 class="font-weight-bold text-primary">Data Kunjungan IGD</h6>
-                <table class="table table-sm table-borderless mb-0">
-                    <tr><td class="pl-0" style="width:40%;">Kode Kunjungan</td><td>: <strong>{{ $kunjungan->kode }}</strong> (Counter: {{ $kunjungan->counter }})</td></tr>
-                    <tr><td class="pl-0">Tgl Masuk</td><td>: {{ $kunjungan->tgl_masuk ? \Carbon\Carbon::parse($kunjungan->tgl_masuk)->format('d-m-Y H:i') : '-' }}</td></tr>
-                    <tr><td class="pl-0">Tgl Pulang</td><td>: {{ $kunjungan->tgl_pulang ? \Carbon\Carbon::parse($kunjungan->tgl_pulang)->format('d-m-Y H:i') : '-' }}</td></tr>
-                    <tr><td class="pl-0">Unit / Dokter</td><td>: {{ $kunjungan->units?->nama ?? $kunjungan->unit }} / {{ $kunjungan->dokters?->nama ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">Penjamin / SEP</td><td>: {{ $kunjungan->jaminans?->nama ?? $kunjungan->penjamin }} / {{ $kunjungan->sep ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">Cara Masuk</td><td>: {{ $kunjungan->cara_masuk ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">ID Encounter</td><td>: {{ $kunjungan->idencounter ?? '-' }}</td></tr>
-                </table>
-            </div>
-            <div class="col-md-4">
-                <h6 class="font-weight-bold text-primary">Status, Pemulangan &amp; Petugas</h6>
-                <table class="table table-sm table-borderless mb-0">
-                    <tr><td class="pl-0" style="width:42%;">Status Kunjungan</td><td>: {{ $kunjungan->status == 1 ? 'Aktif' : ($kunjungan->status == 2 ? 'Selesai / Pulang' : ($kunjungan->status == 99 ? 'Batal' : $kunjungan->status)) }}</td></tr>
-                    <tr><td class="pl-0">Status Pulang</td><td>: {{ $kunjungan->status_pulang ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">Alasan / Tujuan</td><td>: {{ $kunjungan->alasan_pulang ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">Kode Transfer Ranap</td><td>: {{ $kunjungan->kode_transfer ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">User Pendaftaran</td><td>: {{ $kunjungan->pic1?->name ?? '-' }}</td></tr>
-                    <tr><td class="pl-0">User Pemulangan</td><td>: {{ $kunjungan->pic2?->name ?? '-' }}</td></tr>
-                </table>
-            </div>
+    {{-- form --}}
+    <div class="col-md-9 onepage-content">
+        <div id="datapasien">
+            @livewire('pendaftaran.modal-pasien-rajal', ['lazy' => true])
         </div>
-    </x-adminlte-card>
-
-    {{-- 2. BAGIAN PERAWAT (TRIASE & ASESMEN KEPERAWATAN) --}}
-    <x-adminlte-card theme="info" title="2. Isian Perawat (Triase RM2-IGD &amp; Asesmen Keperawatan)" icon="fas fa-user-nurse" collapsible>
-        <div class="row text-sm">
-            <div class="col-md-6 border-right">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="font-weight-bold text-info mb-0">A. Triase Gawat Darurat (RM2-IGD)</h6>
-                    <a href="{{ route('print.triase.igd', $kunjungan->kode) }}" target="_blank" class="btn btn-xs btn-outline-info">
-                        <i class="fas fa-print"></i> PDF Triase
-                    </a>
-                </div>
-                @if ($triase)
-                    <table class="table table-sm table-borderless mb-0">
-                        <tr><td class="pl-0" style="width:36%;">Level Triase</td><td>: <strong>Level {{ $triase->level_triase ?? '-' }}</strong></td></tr>
-                        <tr><td class="pl-0">Keluhan Utama</td><td>: {{ $triase->keluhan_utama ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Transportasi / Rujukan</td><td>: {{ $asesmen?->transportasi ?? '-' }} / {{ $asesmen?->rujukan_igd ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Kondisi Tiba</td><td>: {{ $asesmen?->kondisi_datang ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">TTV</td><td>: TD {{ $triase->tekanan_darah ?? '-' }} mmHg | N {{ $triase->nadi ?? '-' }} | RR {{ $triase->pernafasan ?? '-' }} | S {{ $triase->suhu ?? '-' }}°C | SpO2 {{ $triase->spo2 ?? '-' }}%</td></tr>
-                        <tr><td class="pl-0">GCS</td><td>: E{{ $triase->gcs_e ?? '-' }} V{{ $triase->gcs_v ?? '-' }} M{{ $triase->gcs_m ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Perawat / Dokter</td><td>: {{ $triase->perawat_igd ?? '-' }} / {{ $triase->dokter_igd ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Waktu Asesmen</td><td>: {{ $triase->waktu_asesmen?->format('d-m-Y H:i') ?? '-' }}</td></tr>
-                    </table>
-                @else
-                    <p class="text-muted mb-0">Belum ada data triase IGD.</p>
-                @endif
-            </div>
-            <div class="col-md-6">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="font-weight-bold text-info mb-0">B. Asesmen Keperawatan IGD</h6>
-                    <a href="{{ route('print.asesmen.keperawatan.igd', $kunjungan->kode) }}" target="_blank" class="btn btn-xs btn-outline-info">
-                        <i class="fas fa-print"></i> PDF Keperawatan
-                    </a>
-                </div>
-                @if ($askep)
-                    <table class="table table-sm table-borderless mb-0">
-                        <tr><td class="pl-0" style="width:36%;">Perawat Pengisi</td><td>: {{ $askep->perawat_igd ?? $askep->pic ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Jam Asesmen</td><td>: {{ $askep->jam_asesmen?->format('d-m-Y H:i') ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Skrining Gizi / BSA</td><td>: {{ $askep->skrining_gizi['hasil'] ?? '-' }} (IMT: {{ $askep->skrining_gizi['imt'] ?? '-' }}, BSA: {{ $askep->bsa_anak ?? '-' }} m²)</td></tr>
-                        <tr><td class="pl-0">Risiko Jatuh</td><td>: {{ $askep->risiko_jatuh['kesimpulan'] ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Risiko Decubitus</td><td>: {{ $askep->risiko_decubitus === null ? '-' : ($askep->risiko_decubitus ? 'Berisiko' : 'Tidak Berisiko') }}</td></tr>
-                        <tr><td class="pl-0">Nyeri</td><td>: {{ $askep->asesmen_nyeri['nyeri'] ?? '-' }} (Skala: {{ $askep->asesmen_nyeri['skala'] ?? '-' }})</td></tr>
-                        <tr><td class="pl-0">Masalah Keperawatan</td><td>: {{ !empty($askep->masalah_keperawatan) ? implode(', ', $askep->masalah_keperawatan) : '-' }}</td></tr>
-                    </table>
-                @else
-                    <p class="text-muted mb-0">Belum ada data asesmen keperawatan IGD.</p>
-                @endif
-            </div>
+        <div id="kunjunganigd">
+            @livewire('igd.modal-kunjungan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
-    </x-adminlte-card>
-
-    {{-- 3. BAGIAN DOKTER (ASESMEN MEDIS, PENUNJANG, TINDAKAN, DISCHARGE, RESUME) --}}
-    <x-adminlte-card theme="success" title="3. Isian Dokter (Asesmen Medis RM3-IGD, Penunjang, Tindakan, Discharge &amp; Resume)" icon="fas fa-user-md" collapsible>
-        <div class="d-flex justify-content-between align-items-center mb-2">
-            <h6 class="font-weight-bold text-success mb-0">A. Asesmen Awal Medis IGD (RM3-IGD)</h6>
-            <div>
-                <a href="{{ route('print.asesmen.igd', $kunjungan->kode) }}" target="_blank" class="btn btn-xs btn-outline-success">
-                    <i class="fas fa-print"></i> PDF RM3-IGD
-                </a>
-                <a href="{{ route('print.discharge.planning.igd', $kunjungan->kode) }}" target="_blank" class="btn btn-xs btn-outline-success">
-                    <i class="fas fa-print"></i> PDF Discharge
-                </a>
-                <a href="{{ route('print.resume.medis.igd', $kunjungan->kode) }}" target="_blank" class="btn btn-xs btn-outline-success">
-                    <i class="fas fa-print"></i> PDF Resume Medis
-                </a>
-            </div>
+        <div id="suratkontrol">
+            @livewire('pendaftaran.modal-suratkontrol', ['kunjungan' => $kunjungan, 'lazy' => true])
+        </div>
+        <div id="modalsep">
+            @livewire('pendaftaran.modal-sep', ['kunjungan' => $kunjungan, 'lazy' => true])
+        </div>
+        <div id="identitas">
+            @livewire('igd.modal-identitas-pasien', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="triaseigd">
+            @livewire('igd.modal-triase-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="asesmenigd">
+            @livewire('igd.modal-asesmen-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="asesmenkeperawatanigd">
+            @livewire('igd.modal-asesmen-keperawatan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="observasiigd">
+            @livewire('igd.modal-observasi-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="grafik">
+            @livewire('ranap.modal-grafik-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+        </div>
+        <div id="implementasievaluasi">
+            @livewire('ranap.modal-implementasi-evaluasi-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+        </div>
+        <div id="handover">
+            @livewire('ranap.modal-hand-over-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+        </div>
+        <div id="dischargeplanning">
+            @livewire('igd.modal-discharge-planning-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="resumemedisigd">
+            @livewire('igd.modal-resume-medis-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="spri">
+            @livewire('ranap.modal-spri', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+        </div>
+        <div id="perintahlisan">
+            @livewire('ranap.modal-perintah-lisan-ranap', ['lazy' => true, 'kunjungan' => $kunjungan, 'asal' => 'IGD'])
+        </div>
+        <div id="layanan">
+            @livewire('igd.modal-layanan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="penunjang">
+            @livewire('igd.modal-penunjang-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        @include('livewire.partials.hasil-penunjang-modals', ['kunjungan' => $kunjungan])
+        <div id="resepobat">
+            @livewire('igd.modal-resep-dokter-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="pemulanganpasien">
+            @livewire('igd.modal-pemulangan-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
+        </div>
+        <div id="invoiceigd">
+            <x-adminlte-card theme="primary" title="Nota Pembayaran Pasien">
+                <iframe src="{{ route('print.notarajalf', $kunjungan->kode) }}" width="100%" height="500"
+                    frameborder="0"></iframe>
+            </x-adminlte-card>
+        </div>
+        <div id="berkasigd">
+            @livewire('igd.modal-berkas-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
 
-        @if ($asesmen)
-            <div class="row text-sm mb-3">
-                <div class="col-md-6">
-                    <table class="table table-sm table-borderless mb-0">
-                        <tr><td class="pl-0" style="width:36%;">Dokter Jaga</td><td>: <strong>{{ $asesmen->dokter_jaga ?? '-' }}</strong></td></tr>
-                        <tr><td class="pl-0">Jenis Kasus</td><td>: {{ !empty($asesmen->jenis_kasus) ? implode(', ', $asesmen->jenis_kasus) : '-' }}</td></tr>
-                        <tr><td class="pl-0">Keluhan Utama</td><td>: {{ $asesmen->keluhan_utama ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Keluhan Penyerta</td><td>: {{ $asesmen->keluhan_penyerta ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Alergi</td><td>: {{ $asesmen->status_alergi ?? 'Tidak' }} {{ $asesmen->alergi_keterangan ? '(' . $asesmen->alergi_keterangan . ')' : '' }}</td></tr>
-                        <tr><td class="pl-0">Rasional Klinis</td><td>: {{ $asesmen->rasional_klinis ?? '-' }}</td></tr>
-                    </table>
-                </div>
-                <div class="col-md-6">
-                    <table class="table table-sm table-borderless mb-0">
-                        <tr><td class="pl-0" style="width:36%;">Diagnosa Kerja</td><td>: <strong>{{ $asesmen->diagnosa_kerja ?? '-' }}</strong></td></tr>
-                        <tr><td class="pl-0">Diagnosa Banding</td><td>: {{ $asesmen->diagnosa_banding ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Rencana Asuhan</td><td>: {{ $asesmen->rencana_asuhan ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Instruksi</td><td>: {{ $asesmen->instruksi ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Kondisi Keluar RS</td><td>: {{ $asesmen->kondisi_keluar_rs ?? '-' }}</td></tr>
-                        <tr><td class="pl-0">Tindak Lanjut</td><td>: {{ !empty($asesmen->tindak_lanjut) ? implode(', ', $asesmen->tindak_lanjut) : '-' }} {{ $asesmen->rujuk_ke ? '-> ' . $asesmen->rujuk_ke : '' }}</td></tr>
-                    </table>
-                </div>
-            </div>
-        @else
-            <p class="text-muted text-sm">Belum ada data asesmen awal medis IGD.</p>
-        @endif
-
-        @if ($kunjungan->diagnosas->isNotEmpty())
-            <h6 class="font-weight-bold text-sm">Diagnosis ICD-10 Terstruktur</h6>
-            <table class="table table-bordered table-sm text-sm mb-3">
-                <thead class="bg-light">
-                    <tr><th>Jenis</th><th>Kode ICD-10</th><th>Nama Diagnosis</th><th>Verifikasi</th></tr>
-                </thead>
-                <tbody>
-                    @foreach ($kunjungan->diagnosas as $diag)
-                        <tr>
-                            <td>{{ strtoupper($diag->jenis) }}</td>
-                            <td><strong>{{ $diag->kode_icd10 }}</strong></td>
-                            <td>{{ $diag->nama_icd10 }}</td>
-                            <td>{{ $diag->verification_status }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @endif
-
-        <div class="row text-sm">
-            <div class="col-md-6">
-                <h6 class="font-weight-bold">B. Layanan &amp; Tindakan ({{ $kunjungan->layanans->count() }})</h6>
-                <table class="table table-bordered table-sm mb-0">
-                    <thead class="bg-light">
-                        <tr><th>Tindakan (ICD-9)</th><th>Pelaksana</th><th class="text-right">Qty</th><th class="text-right">Subtotal</th></tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($kunjungan->layanans as $lay)
-                            <tr>
-                                <td>{{ $lay->nama }} @if($lay->kode_icd9)<small class="text-muted">({{ $lay->kode_icd9 }})</small>@endif</td>
-                                <td>{{ $lay->pelaksana ?? $lay->pic }}</td>
-                                <td class="text-right">{{ $lay->jumlah }}</td>
-                                <td class="text-right">{{ money($lay->subtotal, 'IDR') }}</td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="4" class="text-center text-muted">Belum ada tindakan.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-            <div class="col-md-6">
-                <h6 class="font-weight-bold">C. Order Penunjang Lab / Rad ({{ $kunjungan->penunjangOrders->count() }})</h6>
-                <table class="table table-bordered table-sm mb-0">
-                    <thead class="bg-light">
-                        <tr><th>Jenis</th><th>Pemeriksaan</th><th>Hasil</th><th>Interpretasi</th></tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($kunjungan->penunjangOrders as $ord)
-                            <tr>
-                                <td><span class="badge badge-{{ $ord->jenis === 'LAB' ? 'info' : 'purple' }}">{{ $ord->jenis }}</span></td>
-                                <td>{{ $ord->nama_pemeriksaan }}</td>
-                                <td>{{ $ord->nilai_hasil ?? '-' }}</td>
-                                <td>{{ $ord->interpretasi ?? '-' }}</td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="4" class="text-center text-muted">Belum ada order penunjang.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </x-adminlte-card>
-
-    {{-- 4. BAGIAN FARMASI --}}
-    <x-adminlte-card theme="warning" title="4. Isian Farmasi (Resep Dokter &amp; Pelayanan Obat)" icon="fas fa-pills" collapsible>
-        <div class="row text-sm">
-            <div class="col-md-6">
-                <h6 class="font-weight-bold">A. Resep Obat Dokter</h6>
-                <table class="table table-bordered table-sm mb-0">
-                    <thead class="bg-light">
-                        <tr><th>Nama Obat</th><th>Jml</th><th>Aturan Pakai</th><th>Keterangan</th></tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($kunjungan->resepobat?->resepobatdetails ?? [] as $ro)
-                            <tr>
-                                <td>{{ $ro->nama }}</td>
-                                <td>{{ $ro->jumlah }}</td>
-                                <td>{{ $ro->frekuensi }} {{ $ro->waktu }}</td>
-                                <td>{{ $ro->keterangan ?? '-' }}</td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="4" class="text-center text-muted">Belum ada resep dokter.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-            <div class="col-md-6">
-                <h6 class="font-weight-bold">B. Obat Diserahkan Farmasi (PIC: {{ $kunjungan->resepfarmasi?->pic ?? '-' }})</h6>
-                <table class="table table-bordered table-sm mb-0">
-                    <thead class="bg-light">
-                        <tr><th>Nama Obat (KFA)</th><th>Jml</th><th>Aturan Pakai</th><th class="text-right">Subtotal</th></tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($kunjungan->resepfarmasidetails as $rf)
-                            <tr>
-                                <td>{{ $rf->nama }} @if($rf->kode_kfa)<small class="text-muted">({{ $rf->kode_kfa }})</small>@endif</td>
-                                <td>{{ $rf->jumlah }}</td>
-                                <td>{{ $rf->frekuensi }} {{ $rf->waktu }}</td>
-                                <td class="text-right">{{ money($rf->subtotal ?? 0, 'IDR') }}</td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="4" class="text-center text-muted">Belum ada obat diserahkan farmasi.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </x-adminlte-card>
-
-    {{-- 5. PENGIRIMAN BUNDLE SATUSEHAT IGD --}}
-    <x-adminlte-card theme="dark" title="5. Pengiriman Bundle SatuSehat IGD (Semua Resource IGD)" icon="fas fa-cloud-upload-alt">
+        <div id="satusehatigd">
+            @php
+                $pasien = $kunjungan->pasien;
+                $triase = $kunjungan->triaseigd;
+                $asesmen = $kunjungan->asesmenigd;
+                $askep = $kunjungan->asesmenkeperawatanigd;
+                $dp = $kunjungan->dischargeplanningigd;
+                $resume = $kunjungan->resumemedisigd;
+            @endphp
+            {{-- PENGIRIMAN BUNDLE SATUSEHAT IGD --}}
+            <x-adminlte-card theme="dark" title="Pengiriman Bundle SatuSehat &amp; Casemix IGD" icon="fas fa-cloud-upload-alt" collapsible="collapsed">
         @if (flash()->message)
             <div class="alert alert-{{ flash()->class }} py-2 text-sm">
                 {{ flash()->message }}
@@ -748,5 +783,7 @@
                 </tbody>
             </table>
         </div>
-    </x-adminlte-card>
+            </x-adminlte-card>
+        </div>
+    </div>
 </div>

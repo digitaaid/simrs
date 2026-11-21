@@ -23,6 +23,7 @@ use Livewire\Component;
 class RekamMedisIgdDetail extends Component
 {
     public $kunjungan;
+    protected $listeners = ['modalCppt', 'modalSEP', 'modalSK', 'modalLayanan', 'formKunjungan', 'formPasien', 'refreshPage' => '$refresh'];
     public $showBundlePreview = false;
     public $bundlePreviewJson = '';
     public $readiness = [];
@@ -49,7 +50,7 @@ class RekamMedisIgdDetail extends Component
 
     protected function loadData(string $kodebooking): void
     {
-        $this->kunjungan = Kunjungan::with([
+        $relations = [
             'pasien',
             'jaminans',
             'units',
@@ -60,6 +61,7 @@ class RekamMedisIgdDetail extends Component
             'triaseigd',
             'asesmenigd',
             'asesmenkeperawatanigd',
+            'observasiigd',
             'dischargeplanningigd',
             'resumemedisigd',
             'diagnosas',
@@ -70,7 +72,15 @@ class RekamMedisIgdDetail extends Component
             'resepfarmasi.resepfarmasidetails',
             'resepfarmasidetails',
             'satusehatLogs',
-        ])->where('kode', $kodebooking)->firstOrFail();
+        ];
+        if (Schema::hasTable('hand_over_ranaps')) {
+            $relations[] = 'hand_over_ranap';
+        }
+        if (Schema::hasTable('grafik_ranaps')) {
+            $relations[] = 'grafik_ranap';
+        }
+
+        $this->kunjungan = Kunjungan::with($relations)->where('kode', $kodebooking)->firstOrFail();
 
         // Populate master options & editable fields
         $this->units = Unit::where('jenis', 'Pelayanan IGD')->pluck('nama', 'kode')->toArray();
@@ -326,6 +336,18 @@ class RekamMedisIgdDetail extends Component
         $this->loadData($this->kunjungan->kode);
 
         return flash($result['message'], $result['ok'] ? 'success' : 'danger');
+    }
+
+    public function batal()
+    {
+        if ($this->kunjungan) {
+            $this->kunjungan->update([
+                'status' => 99,
+                'user1' => Auth::id(),
+            ]);
+            flash('Kunjungan IGD ' . $this->kunjungan->nama . ' telah dibatalkan.', 'success');
+            return redirect()->to(route('rekammedis.igd') . '?tanggal=' . ($this->kunjungan->tgl_masuk ? Carbon::parse($this->kunjungan->tgl_masuk)->format('Y-m-d') : now()->format('Y-m-d')));
+        }
     }
 
     public function render()

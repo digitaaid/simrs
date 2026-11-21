@@ -204,7 +204,11 @@
                         <tr>
                             <td class="pl-0">Farmasi</td>
                             <td>:</td>
-                            <td>{{ $antrian->resepfarmasidetails?->count() ? $antrian->resepfarmasidetails->count() . ' Obat' : ($antrian->resepobatdetails?->count() ? $antrian->resepobatdetails->count() . ' Resep Dokter' : 'Belum Resep Obat') }}</td>
+                            @php
+                                $jmlFarmasi = $antrian->resepfarmasidetails_count ?? $antrian->resepfarmasidetails?->count() ?? 0;
+                                $jmlResep = $antrian->resepobatdetails_count ?? $antrian->resepobatdetails?->count() ?? 0;
+                            @endphp
+                            <td>{{ $jmlFarmasi ? $jmlFarmasi . ' Obat' : ($jmlResep ? $jmlResep . ' Resep Dokter' : 'Belum Resep Obat') }}</td>
                         </tr>
                     </table>
                 </div>

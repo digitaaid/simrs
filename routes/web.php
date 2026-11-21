@@ -105,6 +105,8 @@ use App\Livewire\Rekammedis\RekamMedisIgd;
 use App\Livewire\Rekammedis\RekamMedisIgdDetail;
 use App\Livewire\Rekammedis\RekamMedisRajal;
 use App\Livewire\Rekammedis\RekamMedisRajalEdit;
+use App\Livewire\Rekammedis\RekamMedisRanap;
+use App\Livewire\Rekammedis\RekamMedisRanapEdit;
 use App\Livewire\Satusehat\CondititionIndex;
 use App\Livewire\Satusehat\EncounterEdit;
 use App\Livewire\Satusehat\EncounterIndex;
@@ -258,6 +260,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('rekam-medis/igd/{kodebooking}', RekamMedisIgdDetail::class)->name('rekammedis.igd.detail');
         Route::get('rekam-medis/rajal', RekamMedisRajal::class)->name('rekammedis.rajal');
         Route::get('rekam-medis/rajal/edit/{kodebooking}', RekamMedisRajalEdit::class)->name('rekammedis.rajal.edit');
+        Route::get('rekam-medis/ranap', RekamMedisRanap::class)->name('rekammedis.ranap');
+        Route::get('rekam-medis/ranap/edit/{kodebooking}', RekamMedisRanapEdit::class)->name('rekammedis.ranap.edit');
     });
     Route::get('kamar-bed', KamarBedIndex::class)->name('kamar.bed.index');
 

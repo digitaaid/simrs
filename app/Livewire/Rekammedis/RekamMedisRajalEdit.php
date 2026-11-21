@@ -6,23 +6,32 @@ use App\Http\Controllers\AntrianController;
 use App\Models\Antrian;
 use App\Models\Pasien;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Livewire\Component;
 
 class RekamMedisRajalEdit extends Component
 {
     public $antrianId, $kodebooking, $nomorkartu, $nik, $norm, $nama, $nohp, $tanggalperiksa, $kodepoli, $kodedokter, $jenispasien;
     public $kunjungan, $kunjunganId, $tgl_lahir, $gender, $hakkelas, $jenispeserta, $kodekunjungan, $counter, $jaminan, $unit, $dokter, $caramasuk, $diagAwal, $jenisKunjungan;
-    public $antrian, $pasien;
+    public $antrian, $pasien, $pasiencount = 0;
     public $polikliniks, $dokters, $jaminans;
     protected $listeners = ['modalCppt', 'modalSEP', 'modalSK', 'modalLayanan', 'formAntrian',  'formKunjungan', 'formPasien', 'refreshPage' => '$refresh'];
     public function render()
     {
-        $pasiencount = Pasien::count();
-        return view('livewire.rekammedis.rekam-medis-rajal-edit', compact('pasiencount'))->title('Rekam Medis Rajal ' . $this->antrian->nama);
+        return view('livewire.rekammedis.rekam-medis-rajal-edit')->title('Rekam Medis Rajal ' . $this->antrian->nama);
     }
     public function mount($kodebooking)
     {
-        $antrian = Antrian::firstWhere('kodebooking', $kodebooking);
+        $this->pasiencount = Cache::remember('pasien_total_count', 300, fn () => Pasien::count());
+        $antrian = Antrian::with([
+            'kunjungan.jaminans',
+            'kunjungan.units',
+            'kunjungan.dokters',
+            'kunjungan.spriAsal',
+            'pasien' => fn ($q) => $q->withCount('kunjungans'),
+            'asesmenrajal',
+            'spri',
+        ])->withCount('layanans')->firstWhere('kodebooking', $kodebooking);
         if ($antrian) {
             $this->antrian = $antrian;
             $this->kunjungan = $antrian->kunjungan;
@@ -40,7 +49,7 @@ class RekamMedisRajalEdit extends Component
             $this->kodedokter = $antrian->kodedokter;
         } else {
             flash('Antrian tidak ditemukan.', 'danger');
-            return redirect()->route('pendaftaran.rajal');
+            return redirect()->route('rekammedis.rajal');
         }
     }
     public function batal()
@@ -77,7 +86,7 @@ class RekamMedisRajalEdit extends Component
             $antrian->user1 = auth()->user()->id;
             $antrian->update();
             flash('Nomor antrian ' . $antrian->nomorantrean . ' telah selesai pendaftaran.', 'success');
-            return redirect()->to(route('pendaftaran.rajal') . "?tanggalperiksa=" . $antrian->tanggalperiksa);
+            return redirect()->to(route('rekammedis.rajal') . "?tanggalperiksa=" . $antrian->tanggalperiksa);
         } else {
             flash('Nomor antrian ' . $antrian->nomorantrean . ' sudah mendapatkan pelayanan.', 'danger');
         }

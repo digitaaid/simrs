@@ -12,6 +12,13 @@ class ModalIdentitasPasien extends Component
     public $kunjungan, $antrian;
     public function mount($kunjungan = null, $antrian = null)
     {
+        if ($kunjungan) {
+            $kunjungan->loadMissing(['pasien', 'jaminans', 'units', 'dokters']);
+        }
+        if ($antrian) {
+            $antrian->loadMissing(['pasien', 'asesmenrajal', 'kunjungan.jaminans', 'kunjungan.units', 'kunjungan.dokters']);
+            $antrian->loadCount(['resepfarmasidetails', 'resepobatdetails']);
+        }
         $this->kunjungan = $kunjungan;
         $this->antrian = $antrian;
     }

@@ -710,6 +710,21 @@ return [
                     'shift'   => 'ml-2',
                     'can' => 'rekam-medis',
                 ],
+                [
+                    'text' => 'Rekam Medis Rawat Inap',
+                    'url' => 'rekam-medis/ranap',
+                    'active' => ['rekam-medis/ranap', 'rekam-medis/ranap/edit/*'],
+                    'icon' => 'fas fa-procedures',
+                    'shift'   => 'ml-2',
+                    'can' => 'rekam-medis',
+                ],
+                [
+                    'text' => 'Data Casemix',
+                    'url' => 'casemix',
+                    'icon' => 'fas fa-notes-medical',
+                    'shift'   => 'ml-2',
+                    'can' => ['casemix'],
+                ],
             ],
         ],
         //  PASIEN

@@ -245,9 +245,10 @@ class ModalKunjunganRajal extends Component
         $this->nomorreferensi = $antrian->kunjungan?->nomorreferensi ?? $antrian->nomorreferensi;
         $this->sep = $antrian->kunjungan?->sep;
         $this->jeniskunjungan =  $antrian->kunjungan?->jeniskunjungan ?? $antrian->jeniskunjungan;
-        $this->polikliniks = Unit::where("jenis", "Pelayanan Rawat Jalan")->pluck('nama', 'kode');
-        $this->dokters = Dokter::pluck('nama', 'kode');
-        $this->jaminans = Jaminan::pluck('nama', 'kode');
+        $antrian->loadMissing('kunjungan');
+        $this->polikliniks = \Illuminate\Support\Facades\Cache::remember('master_poli_rajal', 300, fn () => Unit::where("jenis", "Pelayanan Rawat Jalan")->pluck('nama', 'kode'));
+        $this->dokters = \Illuminate\Support\Facades\Cache::remember('master_dokters_pluck', 300, fn () => Dokter::pluck('nama', 'kode'));
+        $this->jaminans = \Illuminate\Support\Facades\Cache::remember('master_jaminans_pluck', 300, fn () => Jaminan::pluck('nama', 'kode'));
     }
     public function render()
     {

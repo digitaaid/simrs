@@ -38,21 +38,23 @@ class ModalPasienRajal extends Component
 
     public function render()
     {
-        $search = '%' . $this->search . '%';
-        $pasiens = Pasien::where(function ($query) use ($search) {
-            $query->where('nama', 'like', $search)
-                ->orWhere('nik', 'like', $search)
-                ->orWhere('norm', 'like', $search)
-                ->orWhere('nomorkartu', 'like', $search)
-                ->orWhere('alamat', 'like', $search)
-                ->orWhere('desa_id', 'like', $search)
-                ->orWhere('kecamatan_id', 'like', $search)
-                ->orWhere('kabupaten_id', 'like', $search)
-                ->orWhere('provinsi_id', 'like', $search);
-        })
-            ->where('status', 1)
-            ->orderBy('norm', 'desc')
-            ->paginate(10);
+        $query = Pasien::where('status', 1);
+        $keyword = trim((string) $this->search);
+        if ($keyword !== '') {
+            $search = '%' . $keyword . '%';
+            $query->where(function ($q) use ($search) {
+                $q->where('nama', 'like', $search)
+                    ->orWhere('nik', 'like', $search)
+                    ->orWhere('norm', 'like', $search)
+                    ->orWhere('nomorkartu', 'like', $search)
+                    ->orWhere('alamat', 'like', $search)
+                    ->orWhere('desa_id', 'like', $search)
+                    ->orWhere('kecamatan_id', 'like', $search)
+                    ->orWhere('kabupaten_id', 'like', $search)
+                    ->orWhere('provinsi_id', 'like', $search);
+            });
+        }
+        $pasiens = $query->orderBy('norm', 'desc')->paginate(10);
 
         return view('livewire.pendaftaran.modal-pasien-rajal', compact('pasiens'));
     }
