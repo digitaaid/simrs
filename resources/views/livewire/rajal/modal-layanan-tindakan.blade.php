@@ -30,7 +30,7 @@
                                     wire:click="hapus({{ $index }})" />
                             @else
                                 <span class="badge badge-secondary"
-                                    title="Hanya dapat diubah/dihapus oleh {{ $item['pic'] }}">
+                                    title="Hanya dapat diubah/dihapus oleh {{ $item['pic'] }}, Admin Super, Casemix, atau Rekam Medis">
                                     <i class="fas fa-lock"></i>
                                 </span>
                             @endif

@@ -42,10 +42,36 @@ class ModalLayananTindakan extends Component
     public $dokters = [];
     public $perawats = [];
 
+    protected function userHasPrivilegedLayananRole(): bool
+    {
+        $user = auth()->user();
+        if (!$user) {
+            return false;
+        }
+
+        $privilegedRoles = [
+            'admin super',
+            'super admin',
+            'superadmin',
+            'casemix',
+            'rekam medis',
+            'rekammedis',
+        ];
+
+        return $user->getRoleNames()
+            ->map(fn ($role) => strtolower(trim((string) $role)))
+            ->intersect($privilegedRoles)
+            ->isNotEmpty();
+    }
+
     protected function canModifyLayanan(?Layanan $layanan): bool
     {
         if (!$layanan || !auth()->check()) {
             return false;
+        }
+
+        if ($this->userHasPrivilegedLayananRole()) {
+            return true;
         }
 
         return (string) $layanan->user === (string) auth()->id();
@@ -53,8 +79,18 @@ class ModalLayananTindakan extends Component
 
     protected function denyModify(): void
     {
-        flash('Hanya user yang menambahkan layanan ini yang dapat mengubah atau menghapusnya.', 'danger');
+        flash('Hanya user yang menambahkan layanan ini (atau role Admin Super, Casemix, dan Rekam Medis) yang dapat mengubah atau menghapusnya.', 'danger');
         $this->get_layanans();
+    }
+
+    protected function assignAuditUser(Layanan $layanan): void
+    {
+        // Pertahankan pembuat asli saat diubah oleh role Admin Super/Casemix/Rekam Medis
+        if (empty($layanan->user) || (string) $layanan->user === (string) auth()->id()) {
+            $layanan->pic = auth()->user()->name;
+            $layanan->user = auth()->user()->id;
+        }
+        $layanan->tgl_input = now();
     }
 
     protected function normalizeKlasifikasi(?string $klasifikasi): string
@@ -192,9 +228,7 @@ class ModalLayananTindakan extends Component
         $layanan->jumlah = $jumlah;
         $layanan->diskon = $diskon;
         $layanan->subtotal = ($harga - ($harga * $diskon / 100)) * $jumlah;
-        $layanan->pic = auth()->user()->name;
-        $layanan->user = auth()->user()->id;
-        $layanan->tgl_input = now();
+        $this->assignAuditUser($layanan);
         $layanan->save();
 
         $this->get_layanans();
@@ -254,9 +288,7 @@ class ModalLayananTindakan extends Component
         }
         $klasifikasi = $this->layanans[$index]['klasifikasi'] ?? 'Prosedur Non Bedah';
         $layanan->klasifikasi = $this->normalizeKlasifikasi($klasifikasi);
-        $layanan->pic = auth()->user()->name;
-        $layanan->user = auth()->user()->id;
-        $layanan->tgl_input = now();
+        $this->assignAuditUser($layanan);
         $layanan->save();
 
         $this->get_layanans();
@@ -271,9 +303,7 @@ class ModalLayananTindakan extends Component
         }
         $kodeIcd9 = trim((string) ($this->layanans[$index]['kode_icd9'] ?? ''));
         $layanan->kode_icd9 = $kodeIcd9 !== '' ? $kodeIcd9 : null;
-        $layanan->pic = auth()->user()->name;
-        $layanan->user = auth()->user()->id;
-        $layanan->tgl_input = now();
+        $this->assignAuditUser($layanan);
         $layanan->save();
 
         $this->get_layanans();
@@ -319,9 +349,7 @@ class ModalLayananTindakan extends Component
             $layanan->pelaksana_id = $type ? $id : null;
             $layanan->pelaksana_user_id = $userId;
         }
-        $layanan->pic = auth()->user()->name;
-        $layanan->user = auth()->user()->id;
-        $layanan->tgl_input = now();
+        $this->assignAuditUser($layanan);
         $layanan->save();
 
         $this->get_layanans();
@@ -357,9 +385,7 @@ class ModalLayananTindakan extends Component
                     $layanan->pelaksana_user_id = $default['user_id'];
                 }
             }
-            $layanan->pic = auth()->user()->name;
-            $layanan->user = auth()->user()->id;
-            $layanan->tgl_input = now();
+            $this->assignAuditUser($layanan);
             $layanan->waktu_mulai = $layanan->waktu_mulai ?? now();
             $layanan->waktu_selesai = now();
             $layanan->save();
