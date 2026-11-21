@@ -15,6 +15,7 @@ use App\Models\ResepObatDetail;
 use App\Models\waktu;
 use App\Models\WaktuObat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Livewire\Component;
 
 
@@ -80,8 +81,16 @@ class FarmasiRajal extends Component
             $antrian->keterangan = "Pelayanan telah selesai";
             $antrian->update();
             $kunjungan = $antrian->kunjungan;
-            $kunjungan->status = 2;
-            $kunjungan->update();
+            if ($kunjungan) {
+                $kunjunganData = [
+                    'status' => 2,
+                    'tgl_pulang' => $kunjungan->tgl_pulang ?? $now,
+                ];
+                if (Schema::hasColumn('kunjungans', 'status_pulang')) {
+                    $kunjunganData['status_pulang'] = $kunjungan->status_pulang ?? '1';
+                }
+                $kunjungan->update($kunjunganData);
+            }
             if ($antrian->jenispasien != "NON-JKN") {
                 $request = new Request([
                     'kodebooking' => $antrian->kodebooking,

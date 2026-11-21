@@ -411,7 +411,7 @@ class AnjunganAntrianMandiri extends Component
         $this->sep = $res->response->sep->noSep ?? null;
         $antrian->sep = $this->sep;
         // create kunjungan
-        $counter = Kunjungan::where('norm', $antrian->norm)->first()?->counter ?? 1;
+        $counter = Kunjungan::nextCounter($antrian->norm);
         $kunjungan = new Kunjungan();
         $kunjungan->kode = $antrian->kodebooking;
         $kunjungan->counter = $counter;

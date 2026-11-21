@@ -92,32 +92,152 @@ class Kunjungan extends Model
     {
         return $this->hasMany(HandOverRanap::class, 'kunjungan_ranap_id')->orderBy('waktu_serah_terima');
     }
+    public static function nextCounter(?string $norm): int
+    {
+        if (empty($norm)) {
+            return 1;
+        }
+
+        return ((int) static::withTrashed()->where('norm', $norm)->max('counter')) + 1;
+    }
+
+    /**
+     * Resolve pasangan kunjungan asal (IGD/Rajal) dan kunjungan Rawat Inap dalam 1 episode alih rawat.
+     *
+     * @return array{0: ?self, 1: ?self} [$kunjunganAsal, $kunjunganRanap]
+     */
+    public function resolveEpisodePair(): array
+    {
+        $isRanap = (string) $this->jeniskunjungan === '6';
+
+        if ($isRanap) {
+            $kunjunganRanap = $this;
+            $kunjunganAsal = null;
+
+            // 1. Cek via kode_transfer (kunjungan asal menyimpan kode_transfer = kode ranap)
+            if (!empty($kunjunganRanap->kode)) {
+                $kunjunganAsal = static::where('kode_transfer', $kunjunganRanap->kode)->first();
+            }
+
+            // 2. Cek via SuratPerintahRawatInap
+            if (!$kunjunganAsal && \Illuminate\Support\Facades\Schema::hasTable('surat_perintah_rawat_inaps')) {
+                $spri = SuratPerintahRawatInap::where('kunjungan_ranap_id', $kunjunganRanap->id)
+                    ->whereNotNull('kunjungan_asal_id')
+                    ->first();
+                if ($spri) {
+                    $kunjunganAsal = static::find($spri->kunjungan_asal_id);
+                }
+            }
+
+            // 3. Fallback via norm & counter yang sama:
+            // Hanya ambil 1 kunjungan non-ranap terakhir sebelum Ranap (maksimal selisih 3 hari) yang belum terhubung ke kode_transfer lain
+            if (!$kunjunganAsal && $kunjunganRanap->norm && $kunjunganRanap->counter) {
+                $queryAsal = static::where('norm', $kunjunganRanap->norm)
+                    ->where('counter', $kunjunganRanap->counter)
+                    ->where('id', '!=', $kunjunganRanap->id)
+                    ->where('jeniskunjungan', '!=', 6)
+                    ->where('id', '<', $kunjunganRanap->id)
+                    ->where(function ($q) use ($kunjunganRanap) {
+                        $q->whereNull('kode_transfer')
+                            ->orWhere('kode_transfer', '')
+                            ->orWhere('kode_transfer', $kunjunganRanap->kode);
+                    });
+
+                if (!empty($kunjunganRanap->tgl_masuk)) {
+                    $ranapMasuk = \Illuminate\Support\Carbon::parse($kunjunganRanap->tgl_masuk);
+                    $queryAsal->whereBetween('tgl_masuk', [
+                        $ranapMasuk->copy()->subDays(3)->startOfDay(),
+                        $ranapMasuk->copy()->addDay()->endOfDay(),
+                    ]);
+                }
+
+                $kunjunganAsal = $queryAsal->latest('id')->first();
+            }
+
+            return [$kunjunganAsal, $kunjunganRanap];
+        }
+
+        // Kunjungan saat ini adalah IGD / Rawat Jalan (jeniskunjungan != 6)
+        $kunjunganAsal = $this;
+        $kunjunganRanap = null;
+
+        // 1. Cek via kode_transfer pada kunjungan asal
+        if (!empty($kunjunganAsal->kode_transfer)) {
+            $kunjunganRanap = static::where('kode', $kunjunganAsal->kode_transfer)->first();
+        }
+
+        // 2. Cek via SuratPerintahRawatInap
+        if (!$kunjunganRanap && \Illuminate\Support\Facades\Schema::hasTable('surat_perintah_rawat_inaps')) {
+            $spri = SuratPerintahRawatInap::where('kunjungan_asal_id', $kunjunganAsal->id)
+                ->whereNotNull('kunjungan_ranap_id')
+                ->first();
+            if ($spri) {
+                $kunjunganRanap = static::find($spri->kunjungan_ranap_id);
+            }
+        }
+
+        // 3. Fallback via norm & counter yang sama:
+        // Hanya pasangkan dengan kunjungan Ranap (jeniskunjungan = 6) jika kunjungan asal ini adalah
+        // kunjungan non-ranap terdekat tepat sebelum Ranap tersebut (maksimal selisih 3 hari) dan belum terhubung ke kunjungan asal lain.
+        if (!$kunjunganRanap && $kunjunganAsal->norm && $kunjunganAsal->counter) {
+            $queryRanap = static::where('norm', $kunjunganAsal->norm)
+                ->where('counter', $kunjunganAsal->counter)
+                ->where('jeniskunjungan', 6)
+                ->where('id', '>', $kunjunganAsal->id);
+
+            if (!empty($kunjunganAsal->tgl_masuk)) {
+                $asalMasuk = \Illuminate\Support\Carbon::parse($kunjunganAsal->tgl_masuk);
+                $queryRanap->whereBetween('tgl_masuk', [
+                    $asalMasuk->copy()->startOfDay(),
+                    $asalMasuk->copy()->addDays(3)->endOfDay(),
+                ]);
+            }
+
+            $candidateRanap = $queryRanap->orderBy('id')->first();
+
+            if ($candidateRanap) {
+                $linkedToOtherOrigin = !empty($candidateRanap->kode)
+                    && static::where('kode_transfer', $candidateRanap->kode)
+                        ->where('id', '!=', $kunjunganAsal->id)
+                        ->exists();
+
+                if (!$linkedToOtherOrigin && \Illuminate\Support\Facades\Schema::hasTable('surat_perintah_rawat_inaps')) {
+                    $linkedToOtherOrigin = SuratPerintahRawatInap::where('kunjungan_ranap_id', $candidateRanap->id)
+                        ->whereNotNull('kunjungan_asal_id')
+                        ->where('kunjungan_asal_id', '!=', $kunjunganAsal->id)
+                        ->exists();
+                }
+
+                if (!$linkedToOtherOrigin) {
+                    $closestOriginId = static::where('norm', $kunjunganAsal->norm)
+                        ->where('counter', $kunjunganAsal->counter)
+                        ->where('jeniskunjungan', '!=', 6)
+                        ->where('id', '<', $candidateRanap->id)
+                        ->where(function ($q) use ($candidateRanap) {
+                            $q->whereNull('kode_transfer')
+                                ->orWhere('kode_transfer', '')
+                                ->orWhere('kode_transfer', $candidateRanap->kode);
+                        })
+                        ->max('id');
+
+                    if ((int) $closestOriginId === (int) $kunjunganAsal->id) {
+                        $kunjunganRanap = $candidateRanap;
+                    }
+                }
+            }
+        }
+
+        return [$kunjunganAsal, $kunjunganRanap];
+    }
+
     public function resolveEpisodeKunjunganIds()
     {
-        $episodeIds = collect([$this->id]);
+        [$kunjunganAsal, $kunjunganRanap] = $this->resolveEpisodePair();
 
-        if ($this->kode_transfer) {
-            $ranap = static::where('kode', $this->kode_transfer)->first();
-            if ($ranap) {
-                $episodeIds->push($ranap->id);
-            }
-        }
-
-        if ($this->kode) {
-            $asal = static::where('kode_transfer', $this->kode)->first();
-            if ($asal) {
-                $episodeIds->push($asal->id);
-            }
-        }
-
-        if ($this->norm && $this->counter) {
-            $sameCounterIds = static::where('norm', $this->norm)
-                ->where('counter', $this->counter)
-                ->pluck('id');
-            $episodeIds = $episodeIds->merge($sameCounterIds);
-        }
-
-        return $episodeIds->filter()->unique()->values();
+        return collect([$this->id, $kunjunganAsal?->id, $kunjunganRanap?->id])
+            ->filter()
+            ->unique()
+            ->values();
     }
 
     public function episodeLayanans()
@@ -413,37 +533,12 @@ class Kunjungan extends Model
             return $this->spriAsal;
         }
 
-        if ($this->kode_transfer) {
-            $ranap = static::where('kode', $this->kode_transfer)->first();
-            if ($ranap) {
-                $spri = SuratPerintahRawatInap::where('kunjungan_ranap_id', $ranap->id)->first();
-                if ($spri) {
-                    return $spri;
-                }
-            }
-        }
-
-        if ($this->kode) {
-            $asal = static::where('kode_transfer', $this->kode)->first();
-            if ($asal) {
-                $spri = SuratPerintahRawatInap::where('kunjungan_asal_id', $asal->id)->first();
-                if ($spri) {
-                    return $spri;
-                }
-            }
-        }
-
-        if ($this->norm && $this->counter) {
-            $episodeIds = static::where('norm', $this->norm)
-                ->where('counter', $this->counter)
-                ->pluck('id');
-
-            if ($episodeIds->isNotEmpty()) {
-                return SuratPerintahRawatInap::where(function ($q) use ($episodeIds) {
-                    $q->whereIn('kunjungan_asal_id', $episodeIds)
-                        ->orWhereIn('kunjungan_ranap_id', $episodeIds);
-                })->first();
-            }
+        $episodeIds = $this->resolveEpisodeKunjunganIds();
+        if ($episodeIds->isNotEmpty()) {
+            return SuratPerintahRawatInap::where(function ($q) use ($episodeIds) {
+                $q->whereIn('kunjungan_asal_id', $episodeIds)
+                    ->orWhereIn('kunjungan_ranap_id', $episodeIds);
+            })->first();
         }
 
         return null;

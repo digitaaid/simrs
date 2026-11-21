@@ -208,8 +208,8 @@ class ModalPemulanganIgd extends Component
 
         $kunjunganRanap = Kunjungan::updateOrCreate([
             'kode' => $kodetf,
-            'counter' => $this->counter,
         ], [
+            'counter' => $this->counter,
             'tgl_masuk' => Carbon::parse($this->tgl_transfer),
             'jaminan' => $this->penjamin,
             'nomorkartu' => $this->nomorkartu,

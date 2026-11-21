@@ -5,6 +5,7 @@ namespace App\Livewire\Rajal;
 use App\Http\Controllers\AntrianController;
 use App\Models\Antrian;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -78,39 +79,14 @@ class PemeriksaanRajalProses extends Component
         }
         $this->dispatch('refreshPage');
     }
-    public function selesaiPelayanan()
+    protected function completeTask5AndCloseKunjungan(int $panggil, int $status, string $successMessage)
     {
         $now = now();
         $antrian = Antrian::firstWhere('kodebooking', $this->kodebooking);
-        if ($antrian->taskid <= 4) {
-            $antrian->taskid = 5;
-            $antrian->taskid5 = $now();
-            $antrian->panggil = 1;
-            $antrian->status = 1;
-            $antrian->user3 = auth()->user()->id;
-            if ($antrian->bridgingantrian) {
-                $request = new Request([
-                    'kodebooking' => $this->kodebooking,
-                    'waktu' => $now(),
-                    'taskid' => 5,
-                ]);
-                $api = new AntrianController();
-                $res = $api->update_antrean($request);
-                if ($res->metadata->code != 200) {
-                    return flash($res->metadata->message, 'danger');
-                }
-            }
-            $antrian->update();
-            flash('Nomor antrian ' . $antrian->nomorantrean . ' telah selesai pelayanan.', 'success');
-            return redirect()->to(route('pemeriksaan.rajal.index') . "?tanggalperiksa=" . $antrian->tanggalperiksa);
-        } else {
-            flash('Nomor antrian ' . $antrian->nomorantrean . ' sudah mendapatkan obat.', 'danger');
+        if (!$antrian) {
+            return flash('Antrian tidak ditemukan.', 'danger');
         }
-    }
-    public function lanjutFarmasi()
-    {
-        $now = now();
-        $antrian = Antrian::firstWhere('kodebooking', $this->kodebooking);
+
         if ($antrian->taskid <= 4) {
             if ($antrian->bridgingantrian) {
                 $request = new Request([
@@ -120,24 +96,46 @@ class PemeriksaanRajalProses extends Component
                 ]);
                 $api = new AntrianController();
                 $res = $api->update_antrean($request);
-                if ($res->metadata->code != 200) {
-                    if ($res->metadata->message != "TaskId=5 sudah ada") {
-                        return flash($res->metadata->message, 'danger');
-                    }
+                if ($res->metadata->code != 200 && $res->metadata->message != "TaskId=5 sudah ada") {
+                    return flash($res->metadata->message, 'danger');
                 }
             }
+
             $antrian->taskid = 5;
             $antrian->taskid5 = $now;
-            $antrian->panggil = 0;
-            $antrian->status = 0;
+            $antrian->panggil = $panggil;
+            $antrian->status = $status;
             $antrian->user3 = auth()->user()->id;
             $antrian->update();
-            flash('Nomor antrian ' . $antrian->nomorantrean . ' telah dilanjutkan ke farmasi.', 'success');
+
+            if ($antrian->kunjungan) {
+                $kunjunganData = [
+                    'status' => 2,
+                    'tgl_pulang' => $antrian->kunjungan->tgl_pulang ?? $now,
+                    'user3' => auth()->user()->id,
+                ];
+                if (Schema::hasColumn('kunjungans', 'status_pulang')) {
+                    $kunjunganData['status_pulang'] = $antrian->kunjungan->status_pulang ?? '1';
+                }
+                $antrian->kunjungan->update($kunjunganData);
+            }
+
+            flash('Nomor antrian ' . $antrian->nomorantrean . ' ' . $successMessage, 'success');
             return redirect()->to(route('pemeriksaan.rajal.index') . "?tanggalperiksa=" . $antrian->tanggalperiksa . "&jadwal=" . $antrian->jadwal_id);
-        } else {
-            flash('Nomor antrian ' . $antrian->nomorantrean . ' sudah mendapatkan obat.', 'danger');
         }
+
+        flash('Nomor antrian ' . $antrian->nomorantrean . ' sudah mendapatkan obat.', 'danger');
         $this->dispatch('refreshPage');
+    }
+
+    public function selesaiPelayanan()
+    {
+        return $this->completeTask5AndCloseKunjungan(1, 1, 'telah selesai pelayanan.');
+    }
+
+    public function lanjutFarmasi()
+    {
+        return $this->completeTask5AndCloseKunjungan(0, 0, 'telah dilanjutkan ke farmasi.');
     }
     public function modalCppt()
     {

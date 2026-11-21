@@ -77,8 +77,18 @@ class ModalKunjunganRajal extends Component
         ]);
         try {
             $antrian = Antrian::find($this->antrianId);
-            if (!$this->kode && !$this->counter) {
-                $this->counter = Kunjungan::where('norm', $antrian->norm)->count() + 1 ?? 1;
+            $normTarget = $this->norm ?: $antrian->norm;
+            $existingKunjungan = Kunjungan::where('kode', $antrian->kodebooking)->first();
+            if (!$existingKunjungan || !$this->counter) {
+                $this->counter = Kunjungan::nextCounter($normTarget);
+            } elseif ((int) $this->counter === 1) {
+                $hasOlderCounter1 = Kunjungan::where('norm', $normTarget)
+                    ->where('id', '<', $existingKunjungan->id)
+                    ->where('counter', 1)
+                    ->exists();
+                if ($hasOlderCounter1) {
+                    $this->counter = Kunjungan::nextCounter($normTarget);
+                }
             }
             // update pasien
             $pasien = Pasien::firstWhere('norm', $this->norm);

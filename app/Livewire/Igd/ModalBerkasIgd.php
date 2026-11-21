@@ -71,19 +71,12 @@ class ModalBerkasIgd extends Component
             }
         }
 
-        // 3. Cek via norm & counter yang sama (1 episode)
-        if ($current->norm && $current->counter) {
-            $kandidats = Kunjungan::with($relations)
-                ->where('norm', $current->norm)
-                ->where('counter', $current->counter)
-                ->where('id', '!=', $current->id)
-                ->orderBy('id')
-                ->get();
-
-            foreach ($kandidats as $kandidat) {
-                if ($this->isKunjunganIgd($kandidat)) {
-                    return $kandidat;
-                }
+        // 3. Cek via resolveEpisodePair (norm & counter yang sama dalam 1 episode transfer)
+        [$kunjunganAsal] = $current->resolveEpisodePair();
+        if ($kunjunganAsal && $kunjunganAsal->id !== $current->id) {
+            $asal = Kunjungan::with($relations)->find($kunjunganAsal->id);
+            if ($asal && $this->isKunjunganIgd($asal)) {
+                return $asal;
             }
         }
 

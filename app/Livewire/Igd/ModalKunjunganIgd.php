@@ -61,7 +61,7 @@ class ModalKunjunganIgd extends Component
             return flash('Pasien dengan No RM ' . $this->norm . ' belum terdaftar. Silakan daftarkan pada menu Data Pasien terlebih dahulu.', 'danger');
         }
         if (!$this->kode && !$this->counter) {
-            $this->counter = (Kunjungan::where('norm', $this->norm)->max('counter') ?? 0) + 1;
+            $this->counter = Kunjungan::nextCounter($this->norm);
             $this->kode = strtoupper(uniqid());
         }
         try {
@@ -78,8 +78,8 @@ class ModalKunjunganIgd extends Component
             ]);
             $kunjungan = Kunjungan::updateOrCreate([
                 'kode' => $this->kode,
-                'counter' => $this->counter,
             ], [
+                'counter' => $this->counter,
                 'tgl_masuk' => Carbon::parse($this->tgl_masuk),
                 'jaminan' => $this->penjamin,
                 'nomorkartu' => $this->nomorkartu ?: '-',

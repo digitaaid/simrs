@@ -1050,7 +1050,8 @@ class AntrianController extends ApiController
             // $antrian->sep = $antrian->sep;
             // create or update kunjungan
             $pasien = Pasien::firstWhere('norm', $antrian->norm);
-            $counter = Kunjungan::where('norm', $antrian->norm)->first()?->counter ?? 1;
+            $existingKunjungan = Kunjungan::where('kode', $antrian->kodebooking)->first();
+            $counter = $existingKunjungan?->counter ?: Kunjungan::nextCounter($antrian->norm);
             switch ($antrian->jeniskunjungan) {
                 case '1':
                     $caramasuk = 'gp';

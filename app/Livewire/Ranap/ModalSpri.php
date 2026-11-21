@@ -80,38 +80,7 @@ class ModalSpri extends Component
             return [null, null];
         }
 
-        if ($this->contextMode === 'RANAP') {
-            $kunjunganRanap = $this->kunjungan;
-            $kunjunganAsal = $kunjunganRanap->kode
-                ? Kunjungan::where('kode_transfer', $kunjunganRanap->kode)->first()
-                : null;
-
-            if (!$kunjunganAsal && $kunjunganRanap->norm && $kunjunganRanap->counter) {
-                $kunjunganAsal = Kunjungan::where('norm', $kunjunganRanap->norm)
-                    ->where('counter', $kunjunganRanap->counter)
-                    ->where('id', '!=', $kunjunganRanap->id)
-                    ->where('jeniskunjungan', '!=', 6)
-                    ->latest('id')
-                    ->first();
-            }
-
-            return [$kunjunganAsal, $kunjunganRanap];
-        }
-
-        $kunjunganAsal = $this->kunjungan;
-        $kunjunganRanap = $kunjunganAsal->kode_transfer
-            ? Kunjungan::where('kode', $kunjunganAsal->kode_transfer)->first()
-            : null;
-
-        if (!$kunjunganRanap && $kunjunganAsal->norm && $kunjunganAsal->counter) {
-            $kunjunganRanap = Kunjungan::where('norm', $kunjunganAsal->norm)
-                ->where('counter', $kunjunganAsal->counter)
-                ->where('jeniskunjungan', 6)
-                ->latest('id')
-                ->first();
-        }
-
-        return [$kunjunganAsal, $kunjunganRanap];
+        return $this->kunjungan->resolveEpisodePair();
     }
 
     public function loadSpri(): void

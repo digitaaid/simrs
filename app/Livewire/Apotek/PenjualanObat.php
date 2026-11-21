@@ -136,12 +136,7 @@ class PenjualanObat extends Component
         if (!$this->kode) {
             $this->kode = strtoupper(uniqid());
         }
-        $kunjungansebelumnya = Kunjungan::where('norm', $this->norm)->orderBy('created_at', 'desc')->first();
-        if ($kunjungansebelumnya) {
-            $this->counter = $kunjungansebelumnya->counter + 1;
-        } else {
-            $this->counter = 1;
-        }
+        $this->counter = Kunjungan::nextCounter($this->norm);
         $resep = ResepFarmasi::updateOrCreate([
             'kodebooking' => $this->kode,
             'kodekunjungan' => $this->kode,

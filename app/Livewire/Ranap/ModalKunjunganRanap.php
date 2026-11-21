@@ -277,15 +277,15 @@ class ModalKunjunganRanap extends Component
                 $this->kode = strtoupper(uniqid());
             }
             if (!$this->counter) {
-                $this->counter = (Kunjungan::where('norm', $this->norm)->max('counter') ?? 0) + 1;
+                $this->counter = Kunjungan::nextCounter($this->norm);
             }
 
             $kunjunganranap = Kunjungan::updateOrCreate(
                 [
                     'kode' => $this->kode,
-                    'counter' => $this->counter,
                 ],
                 [
+                    'counter' => $this->counter,
                     'tgl_masuk' => Carbon::parse($this->tgl_masuk),
                     'jaminan' => $this->penjamin,
                     'nomorkartu' => $this->nomorkartu ?: '-',
