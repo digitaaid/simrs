@@ -17,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Livewire\Attributes\Lazy;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -196,6 +197,13 @@ class ModalKunjunganRanap extends Component
         } else {
             flash($res->metadata->message ?? 'Gagal terhubung ke VClaim BPJS.', 'danger');
         }
+    }
+
+    #[On('pilihPasien')]
+    public function onPilihPasien($norm)
+    {
+        $this->norm = $norm;
+        $this->cariNoRM();
     }
 
     public function cariNoRM()

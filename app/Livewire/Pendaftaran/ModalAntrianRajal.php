@@ -13,6 +13,7 @@ use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Livewire\Attributes\Lazy;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -333,6 +334,12 @@ class ModalAntrianRajal extends Component
             return flash($res->metadata->message, 'danger');
         }
     }
+    #[On('pilihPasien')]
+    public function onPilihPasien($norm)
+    {
+        $this->norm = $norm;
+        $this->cariNoRM();
+    }
     public function cariNoRM()
     {
         $pasien = Pasien::where('norm', $this->norm)->first();
@@ -342,6 +349,9 @@ class ModalAntrianRajal extends Component
             $this->norm = $pasien->norm;
             $this->nama = $pasien->nama;
             $this->nohp = $pasien->nohp;
+            flash('Data pasien ' . $pasien->nama . ' ditemukan.', 'success');
+        } else {
+            flash('Pasien dengan No RM ' . $this->norm . ' tidak ditemukan.', 'danger');
         }
     }
     public function formAntrian()

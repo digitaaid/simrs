@@ -20,11 +20,26 @@ use Livewire\Component;
 #[Lazy(bundle: true)]
 class ModalDokterRajal extends Component
 {
-    public $antrian, $kodebooking, $antrian_id, $kodekunjungan, $kunjungan_id;
+    public $antrian, $asesmen, $kodebooking, $antrian_id, $kodekunjungan, $kunjungan_id;
+    public $showModal = false;
     public $diagnosa = [], $icd = [], $icd9s = [];
     public $sumber_data, $keluhan_utama, $riwayat_pengobatan, $riwayat_penyakit, $riwayat_alergi, $pernah_berobat, $denyut_jantung, $pernapasan, $sistole, $distole, $suhu, $berat_badan, $tinggi_badan, $bsa, $pemeriksaan_fisik_perawat, $pemeriksaan_fisik_dokter, $pemeriksaan_lab, $pemeriksaan_rad, $pemeriksaan_penunjang, $icd1, $icd2 = [], $icd9 = [], $diagnosa_dokter, $diagnosa_keperawatan, $rencana_medis, $rencana_keperawatan, $tindakan_medis, $instruksi_medis;
     public function simpanAsesmen()
     {
+        $this->diagnosa = array_values(array_filter(
+            is_array($this->diagnosa) ? $this->diagnosa : [],
+            fn ($item) => trim((string) $item) !== ''
+        ));
+
+        $this->resepObat = array_values(array_filter(
+            is_array($this->resepObat) ? $this->resepObat : [],
+            fn ($row) => trim((string) ($row['obat'] ?? '')) !== ''
+                || trim((string) ($row['jumlahobat'] ?? '')) !== ''
+                || trim((string) ($row['frekuensiobat'] ?? '')) !== ''
+                || trim((string) ($row['waktuobat'] ?? '')) !== ''
+                || trim((string) ($row['keterangan'] ?? '')) !== ''
+        ));
+
         $this->validate([
             'kodebooking' => 'required',
             'antrian_id' => 'required',
@@ -34,6 +49,8 @@ class ModalDokterRajal extends Component
             'sumber_data' => 'required',
             'keluhan_utama' => 'required',
             'pemeriksaan_fisik_dokter' => 'required',
+            'diagnosa' => 'required|array|min:1',
+            'diagnosa_dokter' => 'required',
             // resep obat
             'resepObat.*.obat' => 'required',
             'resepObat.*.jumlahobat' => 'required|numeric',
@@ -149,6 +166,8 @@ class ModalDokterRajal extends Component
                     }
                 }
             }
+            $this->asesmen = $asesmen;
+            $this->showModal = false;
             flash('Asesmen dokter saved successfully.', 'success');
             $this->dispatch('refreshPage');
             $this->dispatch('modalPemeriksaanDokter');
@@ -290,6 +309,7 @@ class ModalDokterRajal extends Component
     public function mount(Antrian $antrian)
     {
         $this->antrian = $antrian;
+        $this->asesmen = $antrian->asesmenrajal;
         $this->kodebooking = $antrian->kodebooking;
         $this->antrian_id = $antrian->id;
         $this->kodekunjungan = $antrian->kunjungan->kode;
@@ -340,6 +360,14 @@ class ModalDokterRajal extends Component
                 $this->resepObat[] = ['obat' => $value->nama, 'jumlahobat' => $value->jumlah, 'frekuensiobat' => $value->frekuensi, 'waktuobat' => $value->waktu, 'keterangan' =>  $value->keterangan,];
             }
         }
+    }
+    public function bukaModal()
+    {
+        $this->showModal = true;
+    }
+    public function tutupModal()
+    {
+        $this->showModal = false;
     }
     public function modalPemeriksaanDokter()
     {

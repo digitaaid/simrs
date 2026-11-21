@@ -9,10 +9,11 @@ use Livewire\Component;
 #[Lazy(bundle: true)]
 class ModalIdentitasPasien extends Component
 {
-    public $kunjungan;
-    public function mount($kunjungan)
+    public $kunjungan, $antrian;
+    public function mount($kunjungan = null, $antrian = null)
     {
         $this->kunjungan = $kunjungan;
+        $this->antrian = $antrian;
     }
     public function render()
     {

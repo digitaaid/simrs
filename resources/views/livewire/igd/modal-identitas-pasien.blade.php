@@ -140,7 +140,77 @@
                 </table>
             </div>
         </div>
-        @if ($kunjungan?->kode)
+        @if ($antrian)
+            <hr class="my-2">
+            <h6>Informasi Antrian &amp; Kunjungan Rawat Jalan</h6>
+            <div class="row">
+                <div class="col-md-4">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tr>
+                            <td class="pl-0" style="width: 42%;">Antrian</td>
+                            <td>:</td>
+                            <td>
+                                <b>{{ $antrian->nomorantrean ?? '-' }}</b>
+                                <span class="badge badge-{{ $antrian->status ? 'success' : 'danger' }}">{{ $antrian->kodebooking }}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="pl-0">Tgl Periksa</td>
+                            <td>:</td>
+                            <td>{{ $antrian->tanggalperiksa ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="pl-0">Penjamin / Jenis</td>
+                            <td>:</td>
+                            <td>{{ $antrian->jenispasien ?? '-' }} ({{ $antrian->pasienbaru ? 'Pasien Baru' : 'Pasien Lama' }})</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-4">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tr>
+                            <td class="pl-0" style="width: 38%;">Unit / Poli</td>
+                            <td>:</td>
+                            <td>{{ $kunjungan?->units?->nama ?? ($antrian->units?->nama ?? ($antrian->namapoli ?? '-')) }}</td>
+                        </tr>
+                        <tr>
+                            <td class="pl-0">Dokter DPJP</td>
+                            <td>:</td>
+                            <td>{{ $kunjungan?->dokters?->nama ?? ($antrian->dokters?->nama ?? ($antrian->namadokter ?? '-')) }}</td>
+                        </tr>
+                        <tr>
+                            <td class="pl-0">No SEP / Ref</td>
+                            <td>:</td>
+                            <td>{{ $kunjungan?->sep ?? $antrian->sep ?? '-' }} / {{ $antrian->nomorreferensi ?? '-' }}</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-4">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tr>
+                            <td class="pl-0" style="width: 42%;">Kunjungan</td>
+                            <td>:</td>
+                            <td>
+                                <span class="badge badge-{{ $antrian->kodekunjungan ? 'success' : 'danger' }}">
+                                    {{ $antrian->kodekunjungan ? ($kunjungan?->counter . ' / ' . $antrian->kodekunjungan) : 'Belum Kunjungan' }}
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="pl-0">Perawat</td>
+                            <td>:</td>
+                            <td>{{ $antrian->asesmenrajal?->pic_perawat ?? 'Belum Asesmen' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="pl-0">Farmasi</td>
+                            <td>:</td>
+                            <td>{{ $antrian->resepfarmasidetails?->count() ? $antrian->resepfarmasidetails->count() . ' Obat' : ($antrian->resepobatdetails?->count() ? $antrian->resepobatdetails->count() . ' Resep Dokter' : 'Belum Resep Obat') }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        @endif
+        @if ($kunjungan?->kode && !$antrian)
             <x-slot name="footerSlot">
                 <a href="{{ route('print.berkas.igd', $kunjungan->kode) }}" target="_blank" class="btn btn-success btn-sm">
                     <i class="fas fa-print"></i> Cetak Berkas IGD

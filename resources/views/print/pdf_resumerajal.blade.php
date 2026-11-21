@@ -31,8 +31,16 @@
                         <td>:</td>
                         <td>
                             <b>
-                                {{ \Carbon\Carbon::parse($antrian->kunjungan->tgl_lahir)->format('d F Y') }}
-                                ({{ \Carbon\Carbon::parse($antrian->kunjungan->tgl_lahir)->age }} tahun)
+                                @php
+                                    $tglLahir = $antrian->kunjungan?->tgl_lahir ?? $antrian->pasien?->tgl_lahir;
+                                    $gender = $antrian->kunjungan?->gender ?? $antrian->pasien?->gender;
+                                @endphp
+                                @if ($tglLahir)
+                                    {{ \Carbon\Carbon::parse($tglLahir)->format('d F Y') }}
+                                    ({{ \Carbon\Carbon::parse($tglLahir)->age }} tahun)
+                                @else
+                                    -
+                                @endif
                             </b>
                         </td>
                     </tr>
@@ -41,12 +49,12 @@
                         <td>:</td>
                         <td>
                             <b>
-                                @if ($antrian->kunjungan)
-                                    @if ($antrian->kunjungan->gender == 'P')
-                                        Perempuan
-                                    @else
-                                        Laki-laki
-                                    @endif
+                                @if ($gender == 'P')
+                                    Perempuan
+                                @elseif ($gender)
+                                    Laki-laki
+                                @else
+                                    -
                                 @endif
                             </b>
                         </td>
@@ -69,18 +77,18 @@
                         <td>Tanggal Masuk</td>
                         <td>:</td>
                         <td><b>
-                                {{ $antrian->kunjungan->tgl_masuk ? \Carbon\Carbon::parse($antrian->kunjungan->tgl_masuk)->format('d F Y H:i') : '-' }}
+                                {{ $antrian->kunjungan?->tgl_masuk ? \Carbon\Carbon::parse($antrian->kunjungan->tgl_masuk)->format('d F Y H:i') : ($antrian->tanggalperiksa ? \Carbon\Carbon::parse($antrian->tanggalperiksa)->format('d F Y') : '-') }}
                             </b></td>
                     </tr>
                     <tr>
                         <td>Unit / Ruangan</td>
                         <td>:</td>
-                        <td><b>{{ $antrian->kunjungan->units->nama ?? '-' }}</b></td>
+                        <td><b>{{ $antrian->kunjungan?->units?->nama ?? ($antrian->units?->nama ?? ($antrian->namapoli ?? '-')) }}</b></td>
                     </tr>
                     <tr>
                         <td>Dokter</td>
                         <td>:</td>
-                        <td><b>{{ $antrian->kunjungan->dokters->nama ?? '-' }}</b></td>
+                        <td><b>{{ $antrian->kunjungan?->dokters?->nama ?? ($antrian->dokters?->nama ?? ($antrian->namadokter ?? '-')) }}</b></td>
                     </tr>
                 </table>
             </td>
@@ -118,26 +126,46 @@
                     <tr>
                         <td>Keluhan Utama</td>
                         <td>:</td>
-                        <td>{{ $antrian->asesmenrajal->keluhan_utama ?? '-' }}</td>
+                        <td>{{ $antrian->asesmenrajal?->keluhan_utama ?: '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Riwayat Penyakit / Alergi</td>
+                        <td>:</td>
+                        <td>
+                            Penyakit: {{ $antrian->asesmenrajal?->riwayat_penyakit ?: '-' }} |
+                            Pengobatan: {{ $antrian->asesmenrajal?->riwayat_pengobatan ?: '-' }} |
+                            Alergi: {{ $antrian->asesmenrajal?->riwayat_alergi ?: '-' }}
+                        </td>
                     </tr>
                     <tr>
                         <td style="white-space:nowrap;">Pemeriksaan Fisik</td>
                         <td>:</td>
                         <td>
-                            {{ $antrian->asesmenrajal->pemeriksaan_fisik_perawat ?? '' }}
-                            {{ $antrian->asesmenrajal->pemeriksaan_fisik_dokter ?? '-' }}
+                            Perawat: {{ $antrian->asesmenrajal?->pemeriksaan_fisik_perawat ?: '-' }}<br>
+                            Dokter: {{ $antrian->asesmenrajal?->pemeriksaan_fisik_dokter ?: '-' }}
                         </td>
                     </tr>
                     <tr>
                         <td>Diagnosa</td>
                         <td>:</td>
                         <td>
-                            @if ($antrian->asesmenrajal?->diagnosa)
-                                @foreach (explode(';', $antrian->asesmenrajal?->diagnosa) as $item)
-                                    {{ $item }} <br>
-                                @endforeach
+                            @php
+                                $diagList = $antrian->asesmenrajal?->diagnosa
+                                    ? array_filter(explode(';', $antrian->asesmenrajal->diagnosa), fn ($v) => trim($v) !== '')
+                                    : [];
+                            @endphp
+                            @if (!empty($diagList))
+                                {{ implode('; ', $diagList) }}<br>
                             @endif
-                            {{-- {{ $antrian->asesmenrajal->diagnosa_dokter ?? '' }} --}}
+                            @if ($antrian->asesmenrajal?->diagnosa_dokter)
+                                <b>Diagnosa Dokter:</b> {{ $antrian->asesmenrajal->diagnosa_dokter }}<br>
+                            @endif
+                            @if ($antrian->asesmenrajal?->diagnosa_keperawatan)
+                                <b>Diagnosa Keperawatan:</b> {{ $antrian->asesmenrajal->diagnosa_keperawatan }}
+                            @endif
+                            @if (empty($diagList) && !$antrian->asesmenrajal?->diagnosa_dokter && !$antrian->asesmenrajal?->diagnosa_keperawatan)
+                                -
+                            @endif
                         </td>
                     </tr>
                     <tr>
@@ -263,7 +291,7 @@
             <td class="text-center">
                 Dokter DPJP, <br>
                 <img src="{{ $ttddokter }}" width="70px"> <br>
-                <b><u>{{ $antrian->kunjungan->dokters->nama }}</u></b>
+                <b><u>{{ $antrian->kunjungan?->dokters?->nama ?? ($antrian->dokters?->nama ?? ($antrian->namadokter ?? '-')) }}</u></b>
             </td>
         </tr>
     </table>

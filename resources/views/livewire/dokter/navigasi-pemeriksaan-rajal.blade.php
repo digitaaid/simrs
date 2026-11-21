@@ -1,5 +1,10 @@
 <ul class="nav nav-pills flex-column">
     <li class="nav-item">
+        <a href="#identitas" class="nav-link">
+            <i class="fas fa-user-injured"></i> Identitas Pasien
+        </a>
+    </li>
+    <li class="nav-item">
         <a href="#icare" class="nav-link">
             <i class="fas fa-file-medical"></i> I-Care JKN
         </a>

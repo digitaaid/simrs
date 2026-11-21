@@ -19,35 +19,41 @@ class RekamMedisController extends Controller
 {
     public function resumerajal($kodebooking)
     {
-        $antrian = Antrian::where('kodebooking', $kodebooking)->first();
-        if ($antrian?->asesmenrajal?->waktu_asesmen_dokter) {
-            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign ' . $antrian->kunjungan->dokters->nama . ' waktu ' . $antrian->asesmenrajal->waktu_asesmen_dokter);
+        $antrian = Antrian::with(['pasien', 'kunjungan.units', 'kunjungan.dokters', 'units', 'dokters', 'asesmenrajal', 'resepobatdetails'])
+            ->where('kodebooking', $kodebooking)
+            ->firstOrFail();
+        $namaDokter = $antrian->kunjungan?->dokters?->nama ?? $antrian->dokters?->nama ?? $antrian->namadokter ?? '-';
+        if ($antrian->asesmenrajal?->waktu_asesmen_dokter) {
+            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign ' . $namaDokter . ' waktu ' . $antrian->asesmenrajal->waktu_asesmen_dokter);
         } else {
-            $qrttddokter = QrCode::format('png')->size(150)->generate($antrian->kunjungan->dokters->nama . ' belum melakukan E-Sign pada resume rawat jalan ini');
+            $qrttddokter = QrCode::format('png')->size(150)->generate($namaDokter . ' belum melakukan E-Sign pada resume rawat jalan ini');
         }
         $ttddokter = "data:image/png;base64," . base64_encode($qrttddokter);
 
         $qrurl = QrCode::format('png')->size(150)->generate(route('resume.rajal', $antrian->kodebooking));
         $url = "data:image/png;base64," . base64_encode($qrurl);
-        $resepobatdetails = $antrian->resepobatdetails;
-        // return view('print.pdf_resumerajal',  compact('antrian','ttddokter','url'));
+        $resepobatdetails = $antrian->resepobatdetails ?? collect();
         $pdf = Pdf::loadView('print.pdf_resumerajal', compact('antrian', 'ttddokter', 'url', 'resepobatdetails'));
         return $pdf->stream('resumerajal.pdf');
     }
     public function resumerajalf($kodebooking)
     {
-        $antrian = Antrian::where('kodebooking', $kodebooking)->first();
-        if ($antrian?->asesmenrajal?->waktu_asesmen_dokter) {
-            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign ' . $antrian->kunjungan->dokters->nama . ' waktu ' . $antrian->asesmenrajal->waktu_asesmen_dokter);
+        $antrian = Antrian::with(['pasien', 'kunjungan.units', 'kunjungan.dokters', 'units', 'dokters', 'asesmenrajal', 'resepobatdetails', 'resepfarmasidetails'])
+            ->where('kodebooking', $kodebooking)
+            ->firstOrFail();
+        $namaDokter = $antrian->kunjungan?->dokters?->nama ?? $antrian->dokters?->nama ?? $antrian->namadokter ?? '-';
+        if ($antrian->asesmenrajal?->waktu_asesmen_dokter) {
+            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign ' . $namaDokter . ' waktu ' . $antrian->asesmenrajal->waktu_asesmen_dokter);
         } else {
-            $qrttddokter = QrCode::format('png')->size(150)->generate($antrian->kunjungan->dokters->nama . ' belum melakukan E-Sign pada resume rawat jalan ini');
+            $qrttddokter = QrCode::format('png')->size(150)->generate($namaDokter . ' belum melakukan E-Sign pada resume rawat jalan ini');
         }
         $ttddokter = "data:image/png;base64," . base64_encode($qrttddokter);
 
         $qrurl = QrCode::format('png')->size(150)->generate(route('resume.rajal', $antrian->kodebooking));
         $url = "data:image/png;base64," . base64_encode($qrurl);
-        $resepobatdetails = $antrian->resepfarmasidetails;
-        // return view('print.pdf_resumerajal',  compact('antrian','ttddokter','url'));
+        $resepobatdetails = ($antrian->resepfarmasidetails && $antrian->resepfarmasidetails->count())
+            ? $antrian->resepfarmasidetails
+            : ($antrian->resepobatdetails ?? collect());
         $pdf = Pdf::loadView('print.pdf_resumerajal', compact('antrian', 'ttddokter', 'url', 'resepobatdetails'));
         return $pdf->stream('resumerajal.pdf');
     }
@@ -229,6 +235,44 @@ class RekamMedisController extends Controller
         ))->setPaper('a4', 'portrait');
 
         return $pdf->stream('Asesmen-Keperawatan-IGD-' . $kunjungan->kode . '.pdf');
+    }
+
+    public function print_asesmen_keperawatan_rajal($kodebooking)
+    {
+        $antrian = Antrian::with(['pasien', 'kunjungan', 'dokters', 'units', 'asesmenrajal'])
+            ->where('kodebooking', $kodebooking)
+            ->firstOrFail();
+
+        $asesmen = $antrian->asesmenrajal;
+        $kunjungan = $antrian->kunjungan;
+
+        $pdf = Pdf::loadView('print.pdf_asesmen_keperawatan_rajal', compact(
+            'antrian',
+            'kunjungan',
+            'asesmen'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Asesmen-Keperawatan-Rajal-' . $antrian->kodebooking . '.pdf');
+    }
+
+    public function print_asesmen_medis_rajal($kodebooking)
+    {
+        $antrian = Antrian::with(['pasien', 'kunjungan', 'dokters', 'units', 'asesmenrajal', 'resepobatdetails'])
+            ->where('kodebooking', $kodebooking)
+            ->firstOrFail();
+
+        $asesmen = $antrian->asesmenrajal;
+        $kunjungan = $antrian->kunjungan;
+        $resepDetails = $antrian->resepobatdetails ?? collect();
+
+        $pdf = Pdf::loadView('print.pdf_asesmen_medis_rajal', compact(
+            'antrian',
+            'kunjungan',
+            'asesmen',
+            'resepDetails'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Asesmen-Medis-Rajal-' . $antrian->kodebooking . '.pdf');
     }
 
     public function print_observasi_igd($kodebooking)

@@ -1,19 +1,21 @@
 <div class="row">
-    {{-- profile --}}
     <div class="col-md-12">
         @if (flash()->message)
             <x-adminlte-alert theme="{{ flash()->class }}" title="{{ flash()->class }} !" dismissable>
                 {{ flash()->message }}
             </x-adminlte-alert>
         @endif
-        <x-adminlte-card theme="primary" theme-mode="outline">
-            @include('livewire.pendaftaran.modal-profil-rajal')
-        </x-adminlte-card>
     </div>
     {{-- navigasi --}}
     <div class="col-md-3 onepage-nav">
+        <x-nav-label-pasien :antrian="$antrian" :kunjungan="$kunjungan" />
         <x-adminlte-card theme="secondary" title="Navigasi" body-class="p-0">
             <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a href="#identitas" class="nav-link">
+                        <i class="fas fa-user-injured"></i> Identitas Pasien
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <i class="fas fa-info-circle"></i> Status Antrian
@@ -186,6 +188,9 @@
     </div>
     {{-- form --}}
     <div class="col-md-9 onepage-content">
+        <div id="identitas">
+            @livewire('igd.modal-identitas-pasien', ['lazy' => true, 'kunjungan' => $kunjungan, 'antrian' => $antrian])
+        </div>
         <div id="datapasien">
             @livewire('pendaftaran.modal-pasien-rajal', ['lazy' => true])
         </div>

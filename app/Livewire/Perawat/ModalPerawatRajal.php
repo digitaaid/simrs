@@ -12,7 +12,8 @@ use Livewire\Component;
 #[Lazy(bundle: true)]
 class ModalPerawatRajal extends Component
 {
-    public $antrian, $kodebooking, $antrian_id, $kodekunjungan, $kunjungan_id;
+    public $antrian, $asesmen, $kodebooking, $antrian_id, $kodekunjungan, $kunjungan_id;
+    public $showModal = false;
     public $sumber_data, $pernah_berobat, $keluhan_utama, $riwayat_pengobatan, $riwayat_penyakit, $riwayat_alergi, $denyut_jantung, $pernapasan, $sistole, $distole, $suhu, $berat_badan, $tinggi_badan, $bsa, $bmi, $tingkat_kesadaran, $pemeriksaan_fisik_perawat, $pemeriksaan_lab, $pemeriksaan_rad, $pemeriksaan_penunjang, $diagnosa_keperawatan, $rencana_keperawatan, $tindakan_keperawatan, $evaluasi_keperawatan;
     public $user_perawat;
     public $perawats = [];
@@ -39,6 +40,8 @@ class ModalPerawatRajal extends Component
             'tinggi_badan' => 'required',
             'bsa' => 'required',
             'tingkat_kesadaran' => 'required',
+            'pemeriksaan_fisik_perawat' => 'required',
+            'diagnosa_keperawatan' => 'required',
         ]);
         try {
             $kunjungan = Kunjungan::find($this->kunjungan_id);
@@ -82,8 +85,10 @@ class ModalPerawatRajal extends Component
                 'waktu_asesmen_perawat' => now(),
                 'status_asesmen_perawat' => '1',
                 'user_perawat' => $this->user_perawat,
-                'pic_perawat' => User::find($this->user_perawat)->name,
+                'pic_perawat' => User::find($this->user_perawat)?->name,
             ]);
+            $this->asesmen = $asesmen;
+            $this->showModal = false;
             flash('Asesmen perawat saved successfully.', 'success');
             $this->dispatch('refreshPage');
             $this->dispatch('modalPemeriksaanPerawat');
@@ -103,6 +108,7 @@ class ModalPerawatRajal extends Component
     public function mount(Antrian $antrian)
     {
         $this->antrian = $antrian;
+        $this->asesmen = $antrian->asesmenrajal;
         $this->kodebooking = $antrian->kodebooking;
         $this->antrian_id = $antrian->id;
         $this->kodekunjungan = $antrian->kunjungan->kode;
@@ -138,6 +144,14 @@ class ModalPerawatRajal extends Component
         $this->evaluasi_keperawatan = $antrian->asesmenrajal?->evaluasi_keperawatan ?? $antrianlast?->asesmenrajal?->evaluasi_keperawatan;
         $this->user_perawat = auth()->user()->id;
         $this->perawats = User::pluck('name', 'id');
+    }
+    public function bukaModal()
+    {
+        $this->showModal = true;
+    }
+    public function tutupModal()
+    {
+        $this->showModal = false;
     }
     public function modalPemeriksaanPerawat()
     {
