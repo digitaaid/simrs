@@ -88,4 +88,78 @@ class Pengaturan extends Model
 
         return public_path('vendor/adminlte/dist/img/AdminLTELogo.png');
     }
+
+    protected static ?string $cachedLogoBpjsSrc = null;
+
+    public static function resolveLogoBpjsSrc(): string
+    {
+        if (self::$cachedLogoBpjsSrc !== null) {
+            return self::$cachedLogoBpjsSrc;
+        }
+
+        $candidates = [
+            public_path('img/logo_bpjs_panjang.png'),
+            base_path('public/img/logo_bpjs_panjang.png'),
+        ];
+
+        $filePath = null;
+        foreach ($candidates as $candidate) {
+            if ($candidate && file_exists($candidate)) {
+                $filePath = realpath($candidate) ?: $candidate;
+                break;
+            }
+        }
+
+        if (! $filePath) {
+            return '';
+        }
+
+        $buildDataUri = static function () use ($filePath): string {
+            if (function_exists('imagecreatefrompng') && function_exists('imagepng')) {
+                $src = @imagecreatefrompng($filePath);
+                if ($src !== false) {
+                    $width = imagesx($src);
+                    $height = imagesy($src);
+                    $targetHeight = min($height, 100);
+                    $targetWidth = max(1, (int) round($width * ($targetHeight / max(1, $height))));
+
+                    $dst = imagecreatetruecolor($targetWidth, $targetHeight);
+                    if ($dst !== false) {
+                        $white = imagecolorallocate($dst, 255, 255, 255);
+                        imagefill($dst, 0, 0, $white);
+                        imagealphablending($dst, true);
+                        imagecopyresampled($dst, $src, 0, 0, 0, 0, $targetWidth, $targetHeight, $width, $height);
+
+                        ob_start();
+                        imagepng($dst);
+                        $pngBytes = ob_get_clean();
+
+                        imagedestroy($dst);
+                        imagedestroy($src);
+
+                        if (is_string($pngBytes) && $pngBytes !== '') {
+                            return 'data:image/png;base64,' . base64_encode($pngBytes);
+                        }
+                    } else {
+                        imagedestroy($src);
+                    }
+                }
+            }
+
+            $raw = @file_get_contents($filePath);
+
+            return is_string($raw) && $raw !== ''
+                ? 'data:image/png;base64,' . base64_encode($raw)
+                : '';
+        };
+
+        try {
+            $mtime = @filemtime($filePath) ?: 0;
+            self::$cachedLogoBpjsSrc = Cache::remember('pdf_logo_bpjs_data_uri_' . $mtime, 86400, $buildDataUri);
+        } catch (\Throwable $th) {
+            self::$cachedLogoBpjsSrc = $buildDataUri();
+        }
+
+        return self::$cachedLogoBpjsSrc;
+    }
 }
