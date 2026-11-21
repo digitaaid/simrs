@@ -3,6 +3,7 @@
 namespace App\Livewire\Concerns;
 
 use App\Models\Antrian;
+use App\Models\Kunjungan;
 use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -156,14 +157,21 @@ trait HandlesHasilUploadModal
         $this->form = true;
     }
 
-    public function mount(Antrian $antrian)
+    public function mount(?Antrian $antrian = null, ?Kunjungan $kunjungan = null)
     {
-        $this->pasien = $antrian->pasien;
-        if ($antrian->pasien) {
-            $this->norm = $antrian->pasien->norm;
-            $this->nik = $antrian->pasien->nik;
-            $this->nomorkartu = $antrian->pasien->nomorkartu;
-            $this->nama = $antrian->pasien->nama;
+        $source = $kunjungan ?? $antrian;
+        $pasien = $source?->pasien;
+        $this->pasien = $pasien;
+        if ($pasien) {
+            $this->norm = $pasien->norm;
+            $this->nik = $pasien->nik;
+            $this->nomorkartu = $pasien->nomorkartu;
+            $this->nama = $pasien->nama;
+        } elseif ($source) {
+            $this->norm = $source->norm ?? null;
+            $this->nik = $source->nik ?? null;
+            $this->nomorkartu = $source->nomorkartu ?? null;
+            $this->nama = $source->nama ?? null;
         }
     }
 
@@ -213,13 +221,14 @@ trait HandlesHasilUploadModal
 
     protected function fetchPaginatedHasil()
     {
-        if (!$this->pasien) {
+        $norm = $this->pasien?->norm ?? $this->norm;
+        if (!$norm) {
             return collect();
         }
 
         $modelClass = $this->hasilModelClass();
 
-        return $modelClass::where('norm', $this->pasien->norm)
+        return $modelClass::where('norm', $norm)
             ->orderByDesc('tanggal')
             ->orderByDesc('id')
             ->paginate(10);

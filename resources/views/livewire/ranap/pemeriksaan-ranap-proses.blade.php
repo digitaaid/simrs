@@ -82,6 +82,15 @@
                     <a href="#penunjang" class="nav-link">
                         <i class="fas fa-x-ray"></i> Penunjang (Lab / Rad)
                     </a>
+                    <a href="#laboratorium" class="nav-link">
+                        <i class="fas fa-flask"></i> Hasil Laboratorium
+                    </a>
+                    <a href="#radiologi" class="nav-link">
+                        <i class="fas fa-x-ray"></i> Hasil Radiologi
+                    </a>
+                    <a href="#penunjanglainnya" class="nav-link">
+                        <i class="fas fa-file-medical"></i> Penunjang Lainnya
+                    </a>
                     <a href="#resepobat" class="nav-link">
                         <i class="fas fa-prescription-bottle-alt"></i> Resep Obat Dokter
                         @if ($kunjungan?->resepfarmasidetails)
@@ -149,6 +158,7 @@
         <div id="penunjang">
             @livewire('igd.modal-penunjang-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
+        @include('livewire.partials.hasil-penunjang-modals', ['kunjungan' => $kunjungan])
         <div id="resepobat">
             @livewire('igd.modal-resep-dokter-igd', ['lazy' => true, 'kunjungan' => $kunjungan])
         </div>
