@@ -116,7 +116,7 @@
                 <table style="border-collapse: collapse;">
                     <tr>
                         <td style="padding-right: 8px; vertical-align: middle;">
-                            <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 38px;">
+                            <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 38px;">
                         </td>
                         <td style="vertical-align: middle;">
                             <div class="clinic-name">{{ strtoupper(env('APP_NAME_LONG', 'KLINIK UTAMA KITASEHAT')) }}</div>

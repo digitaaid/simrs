@@ -60,4 +60,32 @@ class Pengaturan extends Model
 
         return $path ? asset($path) : null;
     }
+
+    public static function resolveLogoKarcisPath(): string
+    {
+        $relativePath = config('adminlte.logo_karcis', 'vendor/adminlte/dist/img/AdminLTELogo.png');
+
+        if (is_string($relativePath) && $relativePath !== '') {
+            if (str_starts_with($relativePath, 'storage/')) {
+                $diskPath = substr($relativePath, strlen('storage/'));
+                if (Storage::disk(self::IMAGE_DISK)->exists($diskPath)) {
+                    $fullPath = Storage::disk(self::IMAGE_DISK)->path($diskPath);
+
+                    return realpath($fullPath) ?: $fullPath;
+                }
+            }
+
+            $publicPath = public_path($relativePath);
+            if (file_exists($publicPath)) {
+                return realpath($publicPath) ?: $publicPath;
+            }
+        }
+
+        $fallback = public_path('kitasehat/logokitasehat.png');
+        if (file_exists($fallback)) {
+            return realpath($fallback) ?: $fallback;
+        }
+
+        return public_path('vendor/adminlte/dist/img/AdminLTELogo.png');
+    }
 }

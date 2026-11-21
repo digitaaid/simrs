@@ -17,7 +17,7 @@
                         <b>E-SEP NO. {{ $sep->noSep }}</b><br>
                     </td>
                     <td width="10%" class="text-center" style="vertical-align: bottom;">
-                        <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 30px;">
+                        <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 30px;">
                     </td>
                 </tr>
             </table>
@@ -204,7 +204,7 @@
         <table class="table table-sm table-bordered" style="font-size: 11px;">
             <tr>
                 <td width="10%" class="text-center" style="vertical-align: top;">
-                    <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 30px;">
+                    <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 30px;">
                     {{-- <img src="{{ asset('kitasehat/logokitasehat.png') }}" style="height: 30px;"> --}}
                 </td>
                 <td width="50%" style="vertical-align: top;">
@@ -525,7 +525,7 @@
         <table class="table table-sm table-bordered" style="font-size: 11px;">
             <tr>
                 <td width="10%" class="text-center" style="vertical-align: top;">
-                    <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 30px;">
+                    <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 30px;">
                     {{-- <img src="{{ asset('kitasehat/logokitasehat.png') }}" style="height: 30px;"> --}}
                 </td>
                 <td width="50%" style="vertical-align: top;">

@@ -73,7 +73,7 @@
                 <table class="rm2-no-border" style="width: 100%;">
                     <tr>
                         <td width="22%" style="text-align: center;">
-                            <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 36px;">
+                            <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 36px;">
                         </td>
                         <td width="78%" style="text-align: center;">
                             <b style="font-size: 11px;">{{ strtoupper(env('APP_NAME_LONG', 'KLINIK UTAMA KITA SEHAT')) }}</b><br>

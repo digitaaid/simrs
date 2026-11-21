@@ -30,7 +30,7 @@
     <table class="table table-sm table-bordered" style="font-size: 8.5px; margin-bottom: 0; width: 100%; border-collapse: collapse;">
         <tr>
             <td width="8%" class="text-center" style="vertical-align: middle; border: 1px solid #000;">
-                <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 36px;">
+                <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 36px;">
             </td>
             <td width="47%" style="vertical-align: middle; border: 1px solid #000; padding: 3px 6px;">
                 <b style="font-size: 10px;">{{ strtoupper(env('APP_NAME_LONG', 'KLINIK UTAMA KITA SEHAT')) }}</b><br>

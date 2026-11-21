@@ -119,7 +119,7 @@
     <table class="header-box">
         <tr>
             <td width="53%" style="text-align: center; vertical-align: middle;">
-                <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 30px; margin-bottom: 2px;"><br>
+                <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 30px; margin-bottom: 2px;"><br>
                 <span style="font-size: 8px;">Jl. Merdeka Utara, Desa Ciledug Kulon, Kec. Ciledug</span><br>
                 <span style="font-size: 8px;">Email : klinikutamakitasehat@gmail.com / 0231 - 8844992</span>
             </td>

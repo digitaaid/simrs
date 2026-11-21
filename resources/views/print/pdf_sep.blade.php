@@ -16,7 +16,7 @@
                 <b>E-SEP NO. {{ $sep->noSep }}</b><br>
             </td>
             <td width="10%" class="text-center" style="vertical-align: bottom;">
-                <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 30px;">
+                <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 30px;">
             </td>
         </tr>
     </table>

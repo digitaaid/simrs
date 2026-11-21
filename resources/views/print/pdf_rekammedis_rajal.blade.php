@@ -6,7 +6,7 @@
         <table class="table table-sm table-bordered" style="font-size: 9px;">
             <tr>
                 <td width="10%" class="text-center" style="vertical-align: top;">
-                    <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 30px;">
+                    <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 30px;">
                     {{-- <img src="{{ asset('kitasehat/logokitasehat.png') }}" style="height: 30px;"> --}}
                 </td>
                 <td width="50%" style="vertical-align: top;">
@@ -272,7 +272,7 @@
         <table class="table table-sm table-bordered" style="font-size: 9px;">
             <tr>
                 <td width="10%" class="text-center" style="vertical-align: top;">
-                    <img src="{{ public_path('kitasehat/logokitasehat.png') }}" style="height: 30px;">
+                    <img src="{{ \App\Models\Pengaturan::resolveLogoKarcisPath() }}" style="height: 30px;">
                     {{-- <img src="{{ asset('kitasehat/logokitasehat.png') }}" style="height: 30px;"> --}}
                 </td>
                 <td width="50%" style="vertical-align: top;">
