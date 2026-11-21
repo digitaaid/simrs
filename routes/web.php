@@ -58,6 +58,9 @@ use App\Livewire\Integration\IntegrationIndex;
 use App\Livewire\Jadwaldokter\JadwalDokterIndex;
 use App\Livewire\Kunjungan\KunjunganForm;
 use App\Livewire\Kunjungan\KunjunganIndex;
+use App\Livewire\Laboratorium\HasilLaboratoriumIndex;
+use App\Livewire\Penunjang\HasilPenunjangIndex;
+use App\Livewire\Radiologi\HasilRadiologiIndex;
 use App\Livewire\Pasien\PasienForm;
 use App\Livewire\Pasien\PasienIndex;
 use App\Livewire\Pegawai\PegawaiForm;
@@ -192,6 +195,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:data-pasien'])->get('kunjungan-pasien', KunjunganIndex::class)->name('kunjungan-pasien.index');
     Route::middleware(['can:data-pasien'])->get('kunjungan-pasien/create', KunjunganForm::class)->name('kunjungan-pasien.create');
     Route::middleware(['can:data-pasien'])->get('kunjungan-pasien/edit/{id}', KunjunganForm::class)->name('kunjungan-pasien.edit');
+    Route::middleware(['can:laboratorium'])->get('laboratorium', HasilLaboratoriumIndex::class)->name('laboratorium.index');
+    Route::middleware(['can:radiologi'])->get('radiologi', HasilRadiologiIndex::class)->name('radiologi.index');
+    Route::get('penunjang-lainnya', HasilPenunjangIndex::class)->name('penunjang-lainnya.index');
 
     Route::middleware(['can:data-unit'])->get('unit', UnitIndex::class)->name('unit.index');
     Route::middleware(['can:data-dokter'])->get('dokter', DokterIndex::class)->name('dokter.index');
