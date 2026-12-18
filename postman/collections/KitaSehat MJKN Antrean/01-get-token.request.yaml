@@ -1,0 +1,31 @@
+$kind: http-request
+name: 01. Get Token
+order: 1000
+method: GET
+url: '{{base_url}}/api/antrian/token'
+headers:
+  - key: x-username
+    value: '{{username}}'
+  - key: x-password
+    value: '{{password}}'
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status HTTP 200', function () {
+          pm.response.to.have.status(200);
+      });
+
+      const json = pm.response.json();
+      pm.test('Metadata code 200 dan token tersedia', function () {
+          pm.expect(json.metadata).to.be.an('object');
+          pm.expect(json.metadata.code).to.eql(200);
+          pm.expect(json.response).to.be.an('object');
+          pm.expect(json.response.token).to.be.a('string').and.not.empty;
+      });
+
+      if (json && json.response && json.response.token) {
+          pm.collectionVariables.set('token', json.response.token);
+      }

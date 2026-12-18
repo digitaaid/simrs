@@ -1,0 +1,39 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    <Files .env>
+    Order allow,deny
+    Deny from all
+    </Files>
+
+    <Files .env.example>
+    Order allow,deny
+    Deny from all
+    </Files>
+
+    RewriteEngine On
+
+    # Block Aggressive Bots & Crawlers before hitting PHP/Laravel
+    RewriteCond %{HTTP_USER_AGENT} (AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|Bytespider|GPTBot|ClaudeBot|CCBot|PetalBot|DataForSeoBot|Scrapy|python-requests) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block Common Scanner & Sensitive Paths before hitting PHP/Laravel
+    RewriteRule ^(wp-login\.php|wp-admin|wp-content|wp-includes|xmlrpc\.php) - [F,L,NC]
+    RewriteRule ^(\.env|\.git) - [F,L,NC]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

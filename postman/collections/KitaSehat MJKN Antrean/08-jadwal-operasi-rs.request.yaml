@@ -1,0 +1,21 @@
+$kind: http-request
+name: 08. Jadwal Operasi RS
+order: 8000
+method: POST
+url: '{{base_url}}/api/antrian/jadwaloperasi'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "tanggalawal": "2026-11-22",
+      "tanggalakhir": "2026-11-23"
+    }

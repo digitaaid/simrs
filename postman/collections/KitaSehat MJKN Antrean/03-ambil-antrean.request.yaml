@@ -1,0 +1,29 @@
+$kind: http-request
+name: 03. Ambil Antrean
+order: 3000
+method: POST
+url: '{{base_url}}/api/antrian/ambilantrean'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nomorkartu": "0001234567890",
+      "nik": "3209010101900001",
+      "nohp": "081234567890",
+      "kodepoli": "ANA",
+      "norm": "000001",
+      "tanggalperiksa": "2026-11-22",
+      "kodedokter": 12346,
+      "jampraktek": "08:00-16:00",
+      "jeniskunjungan": 1,
+      "nomorreferensi": "0001R0040116A000001"
+    }

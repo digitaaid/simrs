@@ -1,0 +1,22 @@
+name: SIMRS Local
+values:
+  - key: base_url
+    value: 'http://localhost/simrs/public'
+    enabled: true
+    type: default
+    description: Base URL lokal Laragon SIMRS
+  - key: username
+    value: antrianbpjs
+    enabled: true
+    type: default
+    description: Username Bridging Antrian BPJS
+  - key: password
+    value: ''
+    enabled: true
+    type: secret
+    description: Password Bridging Antrian BPJS
+  - key: token
+    value: ''
+    enabled: true
+    type: secret
+    description: Token Sanctum (otomatis diisi oleh script Get Token)

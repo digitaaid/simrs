@@ -1,0 +1,21 @@
+$kind: http-request
+name: 05. Batal Antrean
+order: 5000
+method: POST
+url: '{{base_url}}/api/antrian/batalantrean'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kodebooking": "16032021A001",
+      "keterangan": "Terjadi perubahan jadwal pasien"
+    }

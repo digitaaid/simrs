@@ -1,0 +1,20 @@
+$kind: http-request
+name: 04. Sisa Antrean
+order: 4000
+method: POST
+url: '{{base_url}}/api/antrian/sisaantrean'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kodebooking": "16032021A001"
+    }

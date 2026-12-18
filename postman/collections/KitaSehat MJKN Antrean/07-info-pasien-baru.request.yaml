@@ -1,0 +1,37 @@
+$kind: http-request
+name: 07. Info Pasien Baru
+order: 7000
+method: POST
+url: '{{base_url}}/api/antrian/infopasienbaru'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nomorkartu": "0001234567890",
+      "nik": "3209010101900001",
+      "nomorkk": "3209010101100001",
+      "nama": "BUDI SANTOSO",
+      "jeniskelamin": "L",
+      "tanggallahir": "1990-01-01",
+      "nohp": "081234567890",
+      "alamat": "Jl. Merdeka No. 1",
+      "kodeprop": "32",
+      "namaprop": "JAWA BARAT",
+      "kodedati2": "3209",
+      "namadati2": "KAB. CIREBON",
+      "kodekec": "320901",
+      "namakec": "WALED",
+      "kodekel": "3209012001",
+      "namakel": "WALED KOTA",
+      "rw": "001",
+      "rt": "001"
+    }

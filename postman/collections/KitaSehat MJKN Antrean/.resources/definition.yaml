@@ -1,0 +1,16 @@
+$kind: collection
+name: SIMRS MJKN Antrean
+description: Koleksi Web Service Antrean RS (BPJS Mobile JKN) untuk SIMRS.
+variables:
+  - key: base_url
+    value: 'https://simrs.example.com'
+    description: Base URL aplikasi SIMRS
+  - key: username
+    value: antrianbpjs
+    description: Username akses MJKN (x-username)
+  - key: password
+    value: ''
+    description: Password akses MJKN (x-password)
+  - key: token
+    value: ''
+    description: Token Sanctum otomatis terisi saat menjalankan Get Token

@@ -1,0 +1,293 @@
+{
+  "info": {
+    "_postman_id": "kitasehat-mjkn-antrean-v1",
+    "name": "SIMRS MJKN Antrean",
+    "description": "Koleksi Web Service Antrean RS (BPJS Mobile JKN) untuk SIMRS.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://simrs.example.com",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "antrianbpjs",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Get Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const json = pm.response.json();",
+              "pm.test('Metadata code 200 dan token tersedia', function () {",
+              "    pm.expect(json.metadata).to.be.an('object');",
+              "    pm.expect(json.metadata.code).to.eql(200);",
+              "    pm.expect(json.response).to.be.an('object');",
+              "    pm.expect(json.response.token).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "if (json && json.response && json.response.token) {",
+              "    pm.collectionVariables.set('token', json.response.token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "x-password", "value": "{{password}}", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/antrian/token",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "token"]
+        }
+      }
+    },
+    {
+      "name": "02. Status Antrean",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kodepoli\": \"ANA\",\n  \"kodedokter\": 12346,\n  \"tanggalperiksa\": \"2026-11-22\",\n  \"jampraktek\": \"08:00-16:00\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/statusantrean",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "statusantrean"]
+        }
+      }
+    },
+    {
+      "name": "03. Ambil Antrean",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomorkartu\": \"0001234567890\",\n  \"nik\": \"3209010101900001\",\n  \"nohp\": \"081234567890\",\n  \"kodepoli\": \"ANA\",\n  \"norm\": \"000001\",\n  \"tanggalperiksa\": \"2026-11-22\",\n  \"kodedokter\": 12346,\n  \"jampraktek\": \"08:00-16:00\",\n  \"jeniskunjungan\": 1,\n  \"nomorreferensi\": \"0001R0040116A000001\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/ambilantrean",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "ambilantrean"]
+        }
+      }
+    },
+    {
+      "name": "04. Sisa Antrean",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kodebooking\": \"16032021A001\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/sisaantrean",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "sisaantrean"]
+        }
+      }
+    },
+    {
+      "name": "05. Batal Antrean",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kodebooking\": \"16032021A001\",\n  \"keterangan\": \"Terjadi perubahan jadwal pasien\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/batalantrean",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "batalantrean"]
+        }
+      }
+    },
+    {
+      "name": "06. Check-in Antrean",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kodebooking\": \"16032021A001\",\n  \"waktu\": 1616559330000\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/checkin",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "checkin"]
+        }
+      }
+    },
+    {
+      "name": "07. Info Pasien Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomorkartu\": \"0001234567890\",\n  \"nik\": \"3209010101900001\",\n  \"nomorkk\": \"3209010101100001\",\n  \"nama\": \"BUDI SANTOSO\",\n  \"jeniskelamin\": \"L\",\n  \"tanggallahir\": \"1990-01-01\",\n  \"nohp\": \"081234567890\",\n  \"alamat\": \"Jl. Merdeka No. 1\",\n  \"kodeprop\": \"32\",\n  \"namaprop\": \"JAWA BARAT\",\n  \"kodedati2\": \"3209\",\n  \"namadati2\": \"KAB. CIREBON\",\n  \"kodekec\": \"320901\",\n  \"namakec\": \"WALED\",\n  \"kodekel\": \"3209012001\",\n  \"namakel\": \"WALED KOTA\",\n  \"rw\": \"001\",\n  \"rt\": \"001\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/infopasienbaru",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "infopasienbaru"]
+        }
+      }
+    },
+    {
+      "name": "08. Jadwal Operasi RS",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tanggalawal\": \"2026-11-22\",\n  \"tanggalakhir\": \"2026-11-23\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/jadwaloperasi",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "jadwaloperasi"]
+        }
+      }
+    },
+    {
+      "name": "09. Jadwal Operasi Pasien",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nopeserta\": \"0001234567890\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/jadwaloperasipasien",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "jadwaloperasipasien"]
+        }
+      }
+    },
+    {
+      "name": "10. Ambil Antrean Farmasi",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kodebooking\": \"16032021A001\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/ambilantreanfarmasi",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "ambilantreanfarmasi"]
+        }
+      }
+    },
+    {
+      "name": "11. Status Antrean Farmasi",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-token", "value": "{{token}}", "type": "text" },
+          { "key": "x-username", "value": "{{username}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kodebooking\": \"16032021A001\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/antrian/statusantreanfarmasi",
+          "host": ["{{base_url}}"],
+          "path": ["api", "antrian", "statusantreanfarmasi"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+---
+deployment:
+  tasks:
+    - export APPPATH=$HOME/simrs
+    - export DEPLOYPATH=$HOME/public_html/
+    - mkdir -p $APPPATH $DEPLOYPATH
+    - tar -cf - --exclude='.git' --exclude='.github' --exclude='.env' --exclude='.env.*' --exclude='vendor' --exclude='storage' --exclude='node_modules' --exclude='tests' . | tar -xf - -C $APPPATH
+    - cd $APPPATH && if command -v rsync >/dev/null 2>&1; then rsync -av --exclude='index.php' --exclude='storage' public/ $DEPLOYPATH; else tar -cf - -C public --exclude='./index.php' --exclude='./storage' . | tar -xf - -C $DEPLOYPATH; fi
+    - cd $APPPATH && php artisan migrate --force
+    - cd $APPPATH && php artisan optimize:clear
+    - cd $APPPATH && php artisan config:cache
+    - cd $APPPATH && php artisan route:cache
+    - cd $APPPATH && php artisan view:cache

@@ -1,0 +1,23 @@
+$kind: http-request
+name: 02. Status Antrean
+order: 2000
+method: POST
+url: '{{base_url}}/api/antrian/statusantrean'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kodepoli": "ANA",
+      "kodedokter": 12346,
+      "tanggalperiksa": "2026-11-22",
+      "jampraktek": "08:00-16:00"
+    }

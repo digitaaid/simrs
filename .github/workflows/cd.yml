@@ -1,0 +1,99 @@
+name: CD (Build Production Branch for cPanel Git)
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [master, main]
+  workflow_dispatch:
+
+concurrency:
+  group: cd-${{ github.event.workflow_run.head_branch || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish-production:
+    name: Publish Production Branch
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch || (github.ref_name != 'production' && github.ref_name || 'master') }}
+
+      - name: Download Vite build artifact from CI
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with:
+          name: simrs-build
+          path: public/build
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup PHP 8.6 (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, gd, zip, bcmath, dom, fileinfo, curl
+          coverage: none
+
+      - name: Setup Node.js (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Get Composer cache directory (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      - name: Cache Composer dependencies (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install Composer (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --ignore-platform-req=php
+
+      - name: Install NPM & Build Vite assets (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit Vite build assets & push to production branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f public/build
+          TREE_ID=$(git write-tree)
+
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            git fetch --depth=1 origin production:refs/remotes/origin/production
+            PARENT_COMMIT=$(git rev-parse refs/remotes/origin/production)
+            PARENT_TREE=$(git rev-parse "${PARENT_COMMIT}^{tree}")
+            if [ "$TREE_ID" = "$PARENT_TREE" ]; then
+              echo "No changes to publish to production."
+              exit 0
+            fi
+            NEW_COMMIT=$(git commit-tree "$TREE_ID" -p "$PARENT_COMMIT" -m "chore: build production assets (${GITHUB_SHA::7})")
+          else
+            NEW_COMMIT=$(git commit-tree "$TREE_ID" -m "chore: build production assets (${GITHUB_SHA::7})")
+          fi
+
+          git push origin "${NEW_COMMIT}:refs/heads/production"

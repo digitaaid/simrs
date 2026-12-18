@@ -1,0 +1,20 @@
+$kind: http-request
+name: 09. Jadwal Operasi Pasien
+order: 9000
+method: POST
+url: '{{base_url}}/api/antrian/jadwaloperasipasien'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nopeserta": "0001234567890"
+    }
