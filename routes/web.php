@@ -448,6 +448,9 @@ Route::get('/rilt', function () {
 })->name('rilt.welcome');
 Route::get('/rilt/check', [RiltCheckController::class, 'index'])->name('rilt.check');
 Route::post('/rilt/check', [RiltCheckController::class, 'store'])->name('rilt.check.submit');
+Route::get('/rilt/adminlte-components', function () {
+    return Inertia::render('RiltAdminlteShowcase');
+})->name('rilt.adminlte-components');
 
 Route::middleware(['auth'])->group(function () {
     Route::post('/ui-mode/switch', [UiModeController::class, 'switch'])->name('ui-mode.switch');

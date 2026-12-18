@@ -1,5 +1,6 @@
 <?php
 
+use App\Logging\CentralizedJsonTap;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -129,7 +130,7 @@ return [
 
         'security' => [
             'driver' => 'stack',
-            'channels' => array_values(array_filter(array_map('trim', explode(',', (string) env('LOG_SECURITY_CHANNELS', 'security_daily'))))),
+            'channels' => array_values(array_filter(array_map('trim', explode(',', (string) env('LOG_SECURITY_CHANNELS', 'security_daily,centralized_json'))))),
             'ignore_exceptions' => false,
         ],
 
@@ -138,7 +139,34 @@ return [
             'path' => storage_path('logs/security.log'),
             'level' => env('LOG_LEVEL', 'info'),
             'days' => (int) env('LOG_SECURITY_DAYS', 90),
+            'tap' => [CentralizedJsonTap::class],
             'replace_placeholders' => true,
+        ],
+
+        'centralized_json' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/centralized.json.log'),
+            'level' => env('LOG_LEVEL', 'info'),
+            'days' => (int) env('LOG_CENTRALIZED_DAYS', 90),
+            'tap' => [CentralizedJsonTap::class],
+            'replace_placeholders' => true,
+        ],
+
+        'centralized_stderr' => [
+            'driver' => 'monolog',
+            'level' => env('LOG_LEVEL', 'info'),
+            'handler' => StreamHandler::class,
+            'with' => [
+                'stream' => 'php://stderr',
+            ],
+            'tap' => [CentralizedJsonTap::class],
+            'processors' => [PsrLogMessageProcessor::class],
+        ],
+
+        'api_audit' => [
+            'driver' => 'stack',
+            'channels' => array_values(array_filter(array_map('trim', explode(',', (string) env('LOG_API_CHANNELS', 'centralized_json'))))),
+            'ignore_exceptions' => false,
         ],
     ],
 

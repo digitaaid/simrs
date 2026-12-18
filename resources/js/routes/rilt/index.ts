@@ -84,7 +84,46 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:483
+ * @see routes/web.php:451
+ * @route '/rilt/adminlte-components'
+ */
+export const adminlteComponents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: adminlteComponents.url(options),
+    method: 'get',
+})
+
+adminlteComponents.definition = {
+    methods: ["get","head"],
+    url: '/rilt/adminlte-components',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+ * @see routes/web.php:451
+ * @route '/rilt/adminlte-components'
+ */
+adminlteComponents.url = (options?: RouteQueryOptions) => {
+    return adminlteComponents.definition.url + queryParams(options)
+}
+
+/**
+ * @see routes/web.php:451
+ * @route '/rilt/adminlte-components'
+ */
+adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: adminlteComponents.url(options),
+    method: 'get',
+})
+/**
+ * @see routes/web.php:451
+ * @route '/rilt/adminlte-components'
+ */
+adminlteComponents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: adminlteComponents.url(options),
+    method: 'head',
+})
+
+/**
+ * @see routes/web.php:486
  * @route '/rilt/{module}'
  */
 export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -98,7 +137,7 @@ fallback.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:483
+ * @see routes/web.php:486
  * @route '/rilt/{module}'
  */
 fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -125,7 +164,7 @@ fallback.url = (args: { module: string | number } | [module: string | number ] |
 }
 
 /**
- * @see routes/web.php:483
+ * @see routes/web.php:486
  * @route '/rilt/{module}'
  */
 fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -133,7 +172,7 @@ fallback.get = (args: { module: string | number } | [module: string | number ] |
     method: 'get',
 })
 /**
- * @see routes/web.php:483
+ * @see routes/web.php:486
  * @route '/rilt/{module}'
  */
 fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -143,6 +182,7 @@ fallback.head = (args: { module: string | number } | [module: string | number ] 
 const rilt = {
     welcome: Object.assign(welcome, welcome),
 check: Object.assign(check, check4ef2d3),
+adminlteComponents: Object.assign(adminlteComponents, adminlteComponents),
 pendaftaran: Object.assign(pendaftaran, pendaftaran),
 fallback: Object.assign(fallback, fallback),
 }
