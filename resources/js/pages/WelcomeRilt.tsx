@@ -83,7 +83,7 @@ export default function WelcomeRilt({
 
                 {/* Main Card (AdminLTE card style) */}
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                    <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/50">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/50">
                         <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                             Status Integrasi RILT &amp; AdminLTE Layout
                         </h2>
@@ -119,7 +119,7 @@ export default function WelcomeRilt({
                                 <Link
                                     href="/rilt/check"
                                     prefetch
-                                    className="inline-flex items-center gap-2 rounded-lg border border-teal-600 bg-white px-3.5 py-2 text-xs font-semibold text-teal-700 shadow-xs transition hover:bg-teal-50 dark:border-teal-500 dark:bg-slate-900 dark:text-teal-300 dark:hover:bg-slate-800"
+                                    className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-teal-600 bg-white px-3.5 py-2 text-xs font-semibold text-teal-700 shadow-xs transition hover:bg-teal-50 dark:border-teal-500 dark:bg-slate-900 dark:text-teal-300 dark:hover:bg-slate-800 sm:min-h-9 sm:py-1.5"
                                 >
                                     Buka Halaman Cek Fitur RILT
                                 </Link>
@@ -127,7 +127,7 @@ export default function WelcomeRilt({
                                 <button
                                     type="button"
                                     onClick={handleTestInteraction}
-                                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-teal-500 active:bg-teal-700"
+                                    className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-teal-500 active:bg-teal-700 sm:min-h-9 sm:py-1.5"
                                 >
                                     <span>Uji Interaksi &amp; Toast</span>
                                     <span className="rounded bg-teal-700/80 px-1.5 py-0.5 font-mono text-[11px]">

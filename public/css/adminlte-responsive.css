@@ -1,0 +1,253 @@
+/* ==========================================================================
+   SIMRS AdminLTE 3 Global Responsive Enhancements (Smartphone & Tablet)
+   - Tablet (<= 1024px) & Smartphone (< 768px): drawer sidebar, lega konten
+   - Touch-friendly targets pada layar sentuh / tablet / smartphone
+   - Mencegah overflow horizontal pada navbar, card-header, modal, dan tabel
+   ========================================================================== */
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+.wrapper,
+.content-wrapper {
+    min-width: 0;
+}
+
+/* Safe area untuk perangkat mobile modern (notch / home indicator) */
+@supports (padding: env(safe-area-inset-bottom)) {
+    .main-footer {
+        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* ==========================================================================
+   1. Tablet & Smartphone (<= 1024px): Sidebar Drawer & Full-Width Content
+   ========================================================================== */
+@media (max-width: 1024px) {
+    body.sidebar-mini.sidebar-collapse .content-wrapper,
+    body.sidebar-mini.sidebar-collapse .main-footer,
+    body.sidebar-mini.sidebar-collapse .main-header,
+    body:not(.sidebar-mini) .content-wrapper,
+    body:not(.sidebar-mini) .main-footer,
+    body:not(.sidebar-mini) .main-header {
+        margin-left: 0 !important;
+    }
+
+    body.sidebar-collapse .main-sidebar,
+    body.sidebar-collapse .main-sidebar::before {
+        margin-left: -250px !important;
+    }
+
+    body.sidebar-open .main-sidebar,
+    body.sidebar-open .main-sidebar::before {
+        margin-left: 0 !important;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28), 0 10px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    body.sidebar-open #sidebar-overlay {
+        display: block;
+    }
+
+    /* Touch target lebih nyaman di tablet & smartphone */
+    .main-header .nav-link {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+    }
+
+    .nav-sidebar .nav-link {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .nav-sidebar .nav-link > .right,
+    .nav-sidebar .nav-link > p > .right {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .btn:not(.btn-tool):not(.close):not(.btn-xs) {
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    .btn-xs {
+        min-height: 30px;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.78rem;
+        line-height: 1.3;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 3px;
+    }
+
+    .page-link {
+        min-width: 36px;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Select2 lebih mudah disentuh */
+    .select2-container .select2-selection--single {
+        min-height: 38px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 36px !important;
+    }
+
+    /* Modal tablet */
+    .modal-xl {
+        max-width: calc(100vw - 2rem);
+    }
+
+    /* Table responsive smooth scroll */
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+}
+
+/* ==========================================================================
+   2. Smartphone (< 768px): Layout, Form, Card, Modal & Anti-Zoom iOS
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    .content-wrapper > .content {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    .content-header {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .content-header h1 {
+        font-size: 1.15rem;
+    }
+
+    .content-header .breadcrumb {
+        float: none !important;
+        margin-top: 0.25rem;
+        padding: 0;
+        background: transparent;
+        flex-wrap: wrap;
+    }
+
+    /* Card header & tools tidak meluber keluar kartu */
+    .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 0.75rem;
+    }
+
+    .card-header > .card-title {
+        float: none;
+        margin-bottom: 0;
+        font-size: 0.95rem;
+    }
+
+    .card-header > .card-tools {
+        float: none;
+        margin-left: auto;
+        margin-right: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .card-body {
+        padding: 0.75rem;
+    }
+
+    /* Form controls nyaman & cegah auto-zoom iOS Safari */
+    .content-wrapper input.form-control:not([type="checkbox"]):not([type="radio"]),
+    .content-wrapper select.form-control,
+    .content-wrapper select.custom-select,
+    .content-wrapper textarea.form-control {
+        font-size: 16px;
+        min-height: 38px;
+    }
+
+    .content-wrapper .input-group-sm > .form-control,
+    .content-wrapper .input-group-sm > .custom-select,
+    .content-wrapper .input-group-sm > .input-group-prepend > .input-group-text,
+    .content-wrapper .input-group-sm > .input-group-append > .input-group-text,
+    .content-wrapper .input-group-sm > .input-group-prepend > .btn,
+    .content-wrapper .input-group-sm > .input-group-append > .btn {
+        min-height: 38px;
+        font-size: 14px;
+    }
+
+    /* SmallBox KPI lebih proporsional di HP */
+    .small-box .inner h3 {
+        font-size: 1.5rem;
+    }
+
+    .small-box .icon > i {
+        font-size: 46px;
+        top: 12px;
+    }
+
+    /* Modal nyaman di layar HP */
+    .modal-dialog {
+        margin: 0.5rem;
+        max-width: calc(100vw - 1rem);
+    }
+
+    .modal-body {
+        max-height: calc(100dvh - 10.5rem);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-footer {
+        flex-wrap: wrap;
+        gap: 0.375rem;
+    }
+
+    /* Navbar tidak memanjang keluar viewport */
+    .main-header .navbar-nav {
+        flex-wrap: nowrap;
+    }
+
+    .main-header .navbar-nav .nav-link {
+        white-space: nowrap;
+    }
+}
+
+/* ==========================================================================
+   3. Perangkat Layar Sentuh (Pointer Coarse) pada layar lebar (mis. iPad Pro)
+   ========================================================================== */
+@media (pointer: coarse) {
+    .nav-sidebar .nav-link,
+    .main-header .nav-link,
+    .dropdown-item {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-check-input {
+        width: 1.1rem;
+        height: 1.1rem;
+    }
+}

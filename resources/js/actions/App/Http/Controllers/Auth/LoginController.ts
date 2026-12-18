@@ -44,7 +44,7 @@ showLoginForm.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::login
- * @see app/Http/Controllers/Auth/LoginController.php:48
+ * @see app/Http/Controllers/Auth/LoginController.php:50
  * @route '/login'
  */
 export const login = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ login.definition = {
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::login
- * @see app/Http/Controllers/Auth/LoginController.php:48
+ * @see app/Http/Controllers/Auth/LoginController.php:50
  * @route '/login'
  */
 login.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ login.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::login
- * @see app/Http/Controllers/Auth/LoginController.php:48
+ * @see app/Http/Controllers/Auth/LoginController.php:50
  * @route '/login'
  */
 login.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -78,7 +78,7 @@ login.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::logout
- * @see app/Http/Controllers/Auth/LoginController.php:135
+ * @see app/Http/Controllers/Auth/LoginController.php:131
  * @route '/logout'
  */
 export const logout = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -93,7 +93,7 @@ logout.definition = {
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::logout
- * @see app/Http/Controllers/Auth/LoginController.php:135
+ * @see app/Http/Controllers/Auth/LoginController.php:131
  * @route '/logout'
  */
 logout.url = (options?: RouteQueryOptions) => {
@@ -102,7 +102,7 @@ logout.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::logout
- * @see app/Http/Controllers/Auth/LoginController.php:135
+ * @see app/Http/Controllers/Auth/LoginController.php:131
  * @route '/logout'
  */
 logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

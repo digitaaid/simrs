@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Auth\TwoFactorChallengeController::show
- * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:17
+ * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:16
  * @route '/two-factor-challenge'
  */
 export const show = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Auth\TwoFactorChallengeController::show
- * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:17
+ * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:16
  * @route '/two-factor-challenge'
  */
 show.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ show.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Auth\TwoFactorChallengeController::show
- * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:17
+ * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:16
  * @route '/two-factor-challenge'
  */
 show.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ show.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Auth\TwoFactorChallengeController::show
- * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:17
+ * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:16
  * @route '/two-factor-challenge'
  */
 show.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ show.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Auth\TwoFactorChallengeController::verify
- * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:27
+ * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:26
  * @route '/two-factor-challenge'
  */
 export const verify = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ verify.definition = {
 
 /**
 * @see \App\Http\Controllers\Auth\TwoFactorChallengeController::verify
- * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:27
+ * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:26
  * @route '/two-factor-challenge'
  */
 verify.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ verify.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Auth\TwoFactorChallengeController::verify
- * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:27
+ * @see app/Http/Controllers/Auth/TwoFactorChallengeController.php:26
  * @route '/two-factor-challenge'
  */
 verify.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

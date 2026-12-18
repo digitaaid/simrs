@@ -2,6 +2,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html,
+body {
+    overflow-x: clip;
+}
+
+.touch-scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 .sidebar-scrollbar::-webkit-scrollbar {
     width: 5px;
     height: 5px;

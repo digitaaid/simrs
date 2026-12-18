@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../wayfinder'
 /**
 * @see \App\Http\Controllers\AntrianController::token
- * @see app/Http/Controllers/AntrianController.php:557
+ * @see app/Http/Controllers/AntrianController.php:560
  * @route '/api/antrian/token'
  */
 export const token = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ token.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::token
- * @see app/Http/Controllers/AntrianController.php:557
+ * @see app/Http/Controllers/AntrianController.php:560
  * @route '/api/antrian/token'
  */
 token.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ token.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::token
- * @see app/Http/Controllers/AntrianController.php:557
+ * @see app/Http/Controllers/AntrianController.php:560
  * @route '/api/antrian/token'
  */
 token.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ token.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\AntrianController::token
- * @see app/Http/Controllers/AntrianController.php:557
+ * @see app/Http/Controllers/AntrianController.php:560
  * @route '/api/antrian/token'
  */
 token.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ token.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AntrianController::statusantrean
- * @see app/Http/Controllers/AntrianController.php:578
+ * @see app/Http/Controllers/AntrianController.php:581
  * @route '/api/antrian/statusantrean'
  */
 export const statusantrean = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ statusantrean.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::statusantrean
- * @see app/Http/Controllers/AntrianController.php:578
+ * @see app/Http/Controllers/AntrianController.php:581
  * @route '/api/antrian/statusantrean'
  */
 statusantrean.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ statusantrean.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::statusantrean
- * @see app/Http/Controllers/AntrianController.php:578
+ * @see app/Http/Controllers/AntrianController.php:581
  * @route '/api/antrian/statusantrean'
  */
 statusantrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -78,7 +78,7 @@ statusantrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 
 /**
 * @see \App\Http\Controllers\AntrianController::ambilantrean
- * @see app/Http/Controllers/AntrianController.php:736
+ * @see app/Http/Controllers/AntrianController.php:739
  * @route '/api/antrian/ambilantrean'
  */
 export const ambilantrean = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -93,7 +93,7 @@ ambilantrean.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::ambilantrean
- * @see app/Http/Controllers/AntrianController.php:736
+ * @see app/Http/Controllers/AntrianController.php:739
  * @route '/api/antrian/ambilantrean'
  */
 ambilantrean.url = (options?: RouteQueryOptions) => {
@@ -102,7 +102,7 @@ ambilantrean.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::ambilantrean
- * @see app/Http/Controllers/AntrianController.php:736
+ * @see app/Http/Controllers/AntrianController.php:739
  * @route '/api/antrian/ambilantrean'
  */
 ambilantrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -112,7 +112,7 @@ ambilantrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\AntrianController::sisaantrean
- * @see app/Http/Controllers/AntrianController.php:920
+ * @see app/Http/Controllers/AntrianController.php:923
  * @route '/api/antrian/sisaantrean'
  */
 export const sisaantrean = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ sisaantrean.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::sisaantrean
- * @see app/Http/Controllers/AntrianController.php:920
+ * @see app/Http/Controllers/AntrianController.php:923
  * @route '/api/antrian/sisaantrean'
  */
 sisaantrean.url = (options?: RouteQueryOptions) => {
@@ -136,7 +136,7 @@ sisaantrean.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::sisaantrean
- * @see app/Http/Controllers/AntrianController.php:920
+ * @see app/Http/Controllers/AntrianController.php:923
  * @route '/api/antrian/sisaantrean'
  */
 sisaantrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -146,7 +146,7 @@ sisaantrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\AntrianController::batalantrean
- * @see app/Http/Controllers/AntrianController.php:956
+ * @see app/Http/Controllers/AntrianController.php:959
  * @route '/api/antrian/batalantrean'
  */
 export const batalantrean = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -161,7 +161,7 @@ batalantrean.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::batalantrean
- * @see app/Http/Controllers/AntrianController.php:956
+ * @see app/Http/Controllers/AntrianController.php:959
  * @route '/api/antrian/batalantrean'
  */
 batalantrean.url = (options?: RouteQueryOptions) => {
@@ -170,7 +170,7 @@ batalantrean.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::batalantrean
- * @see app/Http/Controllers/AntrianController.php:956
+ * @see app/Http/Controllers/AntrianController.php:959
  * @route '/api/antrian/batalantrean'
  */
 batalantrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -180,7 +180,7 @@ batalantrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\AntrianController::checkin
- * @see app/Http/Controllers/AntrianController.php:1031
+ * @see app/Http/Controllers/AntrianController.php:1034
  * @route '/api/antrian/checkin'
  */
 export const checkin = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -195,7 +195,7 @@ checkin.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::checkin
- * @see app/Http/Controllers/AntrianController.php:1031
+ * @see app/Http/Controllers/AntrianController.php:1034
  * @route '/api/antrian/checkin'
  */
 checkin.url = (options?: RouteQueryOptions) => {
@@ -204,7 +204,7 @@ checkin.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::checkin
- * @see app/Http/Controllers/AntrianController.php:1031
+ * @see app/Http/Controllers/AntrianController.php:1034
  * @route '/api/antrian/checkin'
  */
 checkin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -214,7 +214,7 @@ checkin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\AntrianController::infopasienbaru
- * @see app/Http/Controllers/AntrianController.php:1093
+ * @see app/Http/Controllers/AntrianController.php:1096
  * @route '/api/antrian/infopasienbaru'
  */
 export const infopasienbaru = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -229,7 +229,7 @@ infopasienbaru.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::infopasienbaru
- * @see app/Http/Controllers/AntrianController.php:1093
+ * @see app/Http/Controllers/AntrianController.php:1096
  * @route '/api/antrian/infopasienbaru'
  */
 infopasienbaru.url = (options?: RouteQueryOptions) => {
@@ -238,7 +238,7 @@ infopasienbaru.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::infopasienbaru
- * @see app/Http/Controllers/AntrianController.php:1093
+ * @see app/Http/Controllers/AntrianController.php:1096
  * @route '/api/antrian/infopasienbaru'
  */
 infopasienbaru.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -316,7 +316,7 @@ jadwaloperasipasien.post = (options?: RouteQueryOptions): RouteDefinition<'post'
 
 /**
 * @see \App\Http\Controllers\AntrianController::ambilantreanfarmasi
- * @see app/Http/Controllers/AntrianController.php:1163
+ * @see app/Http/Controllers/AntrianController.php:1166
  * @route '/api/antrian/ambilantreanfarmasi'
  */
 export const ambilantreanfarmasi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -331,7 +331,7 @@ ambilantreanfarmasi.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::ambilantreanfarmasi
- * @see app/Http/Controllers/AntrianController.php:1163
+ * @see app/Http/Controllers/AntrianController.php:1166
  * @route '/api/antrian/ambilantreanfarmasi'
  */
 ambilantreanfarmasi.url = (options?: RouteQueryOptions) => {
@@ -340,7 +340,7 @@ ambilantreanfarmasi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::ambilantreanfarmasi
- * @see app/Http/Controllers/AntrianController.php:1163
+ * @see app/Http/Controllers/AntrianController.php:1166
  * @route '/api/antrian/ambilantreanfarmasi'
  */
 ambilantreanfarmasi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -350,7 +350,7 @@ ambilantreanfarmasi.post = (options?: RouteQueryOptions): RouteDefinition<'post'
 
 /**
 * @see \App\Http\Controllers\AntrianController::statusantreanfarmasi
- * @see app/Http/Controllers/AntrianController.php:1196
+ * @see app/Http/Controllers/AntrianController.php:1199
  * @route '/api/antrian/statusantreanfarmasi'
  */
 export const statusantreanfarmasi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -365,7 +365,7 @@ statusantreanfarmasi.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::statusantreanfarmasi
- * @see app/Http/Controllers/AntrianController.php:1196
+ * @see app/Http/Controllers/AntrianController.php:1199
  * @route '/api/antrian/statusantreanfarmasi'
  */
 statusantreanfarmasi.url = (options?: RouteQueryOptions) => {
@@ -374,7 +374,7 @@ statusantreanfarmasi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::statusantreanfarmasi
- * @see app/Http/Controllers/AntrianController.php:1196
+ * @see app/Http/Controllers/AntrianController.php:1199
  * @route '/api/antrian/statusantreanfarmasi'
  */
 statusantreanfarmasi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -427,7 +427,7 @@ login.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::logout
- * @see app/Http/Controllers/Auth/LoginController.php:135
+ * @see app/Http/Controllers/Auth/LoginController.php:131
  * @route '/logout'
  */
 export const logout = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -442,7 +442,7 @@ logout.definition = {
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::logout
- * @see app/Http/Controllers/Auth/LoginController.php:135
+ * @see app/Http/Controllers/Auth/LoginController.php:131
  * @route '/logout'
  */
 logout.url = (options?: RouteQueryOptions) => {
@@ -451,7 +451,7 @@ logout.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Auth\LoginController::logout
- * @see app/Http/Controllers/Auth/LoginController.php:135
+ * @see app/Http/Controllers/Auth/LoginController.php:131
  * @route '/logout'
  */
 logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -547,7 +547,7 @@ landingpage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrian
- * @see app/Http/Controllers/AntrianController.php:19
+ * @see app/Http/Controllers/AntrianController.php:20
  * @route '/displayantrian'
  */
 export const displayantrian = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -562,7 +562,7 @@ displayantrian.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrian
- * @see app/Http/Controllers/AntrianController.php:19
+ * @see app/Http/Controllers/AntrianController.php:20
  * @route '/displayantrian'
  */
 displayantrian.url = (options?: RouteQueryOptions) => {
@@ -571,7 +571,7 @@ displayantrian.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrian
- * @see app/Http/Controllers/AntrianController.php:19
+ * @see app/Http/Controllers/AntrianController.php:20
  * @route '/displayantrian'
  */
 displayantrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -580,7 +580,7 @@ displayantrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrian
- * @see app/Http/Controllers/AntrianController.php:19
+ * @see app/Http/Controllers/AntrianController.php:20
  * @route '/displayantrian'
  */
 displayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -590,7 +590,7 @@ displayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
 /**
 * @see \App\Http\Controllers\AntrianController::updatenomorantrean
- * @see app/Http/Controllers/AntrianController.php:107
+ * @see app/Http/Controllers/AntrianController.php:108
  * @route '/updatenomorantrean'
  */
 export const updatenomorantrean = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -605,7 +605,7 @@ updatenomorantrean.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::updatenomorantrean
- * @see app/Http/Controllers/AntrianController.php:107
+ * @see app/Http/Controllers/AntrianController.php:108
  * @route '/updatenomorantrean'
  */
 updatenomorantrean.url = (options?: RouteQueryOptions) => {
@@ -614,7 +614,7 @@ updatenomorantrean.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::updatenomorantrean
- * @see app/Http/Controllers/AntrianController.php:107
+ * @see app/Http/Controllers/AntrianController.php:108
  * @route '/updatenomorantrean'
  */
 updatenomorantrean.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -623,7 +623,7 @@ updatenomorantrean.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
 })
 /**
 * @see \App\Http\Controllers\AntrianController::updatenomorantrean
- * @see app/Http/Controllers/AntrianController.php:107
+ * @see app/Http/Controllers/AntrianController.php:108
  * @route '/updatenomorantrean'
  */
 updatenomorantrean.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -633,7 +633,7 @@ updatenomorantrean.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
 
 /**
 * @see \App\Http\Controllers\AntrianController::displaynomor
- * @see app/Http/Controllers/AntrianController.php:30
+ * @see app/Http/Controllers/AntrianController.php:31
  * @route '/displaynomor'
  */
 export const displaynomor = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -648,7 +648,7 @@ displaynomor.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::displaynomor
- * @see app/Http/Controllers/AntrianController.php:30
+ * @see app/Http/Controllers/AntrianController.php:31
  * @route '/displaynomor'
  */
 displaynomor.url = (options?: RouteQueryOptions) => {
@@ -657,7 +657,7 @@ displaynomor.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::displaynomor
- * @see app/Http/Controllers/AntrianController.php:30
+ * @see app/Http/Controllers/AntrianController.php:31
  * @route '/displaynomor'
  */
 displaynomor.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -666,7 +666,7 @@ displaynomor.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\AntrianController::displaynomor
- * @see app/Http/Controllers/AntrianController.php:30
+ * @see app/Http/Controllers/AntrianController.php:31
  * @route '/displaynomor'
  */
 displaynomor.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -719,7 +719,7 @@ getdisplayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
- * @see app/Http/Controllers/AntrianController.php:61
+ * @see app/Http/Controllers/AntrianController.php:62
  * @route '/displayantrianfarmasi'
  */
 export const displayantrianfarmasi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -734,7 +734,7 @@ displayantrianfarmasi.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
- * @see app/Http/Controllers/AntrianController.php:61
+ * @see app/Http/Controllers/AntrianController.php:62
  * @route '/displayantrianfarmasi'
  */
 displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
@@ -743,7 +743,7 @@ displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
- * @see app/Http/Controllers/AntrianController.php:61
+ * @see app/Http/Controllers/AntrianController.php:62
  * @route '/displayantrianfarmasi'
  */
 displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -752,7 +752,7 @@ displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'
 })
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
- * @see app/Http/Controllers/AntrianController.php:61
+ * @see app/Http/Controllers/AntrianController.php:62
  * @route '/displayantrianfarmasi'
  */
 displayantrianfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -762,7 +762,7 @@ displayantrianfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'hea
 
 /**
 * @see \App\Http\Controllers\AntrianController::displaynomorfarmasi
- * @see app/Http/Controllers/AntrianController.php:73
+ * @see app/Http/Controllers/AntrianController.php:74
  * @route '/displaynomorfarmasi'
  */
 export const displaynomorfarmasi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -777,7 +777,7 @@ displaynomorfarmasi.definition = {
 
 /**
 * @see \App\Http\Controllers\AntrianController::displaynomorfarmasi
- * @see app/Http/Controllers/AntrianController.php:73
+ * @see app/Http/Controllers/AntrianController.php:74
  * @route '/displaynomorfarmasi'
  */
 displaynomorfarmasi.url = (options?: RouteQueryOptions) => {
@@ -786,7 +786,7 @@ displaynomorfarmasi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AntrianController::displaynomorfarmasi
- * @see app/Http/Controllers/AntrianController.php:73
+ * @see app/Http/Controllers/AntrianController.php:74
  * @route '/displaynomorfarmasi'
  */
 displaynomorfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -795,7 +795,7 @@ displaynomorfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> 
 })
 /**
 * @see \App\Http\Controllers\AntrianController::displaynomorfarmasi
- * @see app/Http/Controllers/AntrianController.php:73
+ * @see app/Http/Controllers/AntrianController.php:74
  * @route '/displaynomorfarmasi'
  */
 displaynomorfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

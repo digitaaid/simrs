@@ -1,5 +1,12 @@
 import { Deferred, Link, router, useForm } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
+import {
+    FormField,
+    riltButtonPrimaryClass,
+    riltButtonSecondaryClass,
+    riltInputClass,
+} from '@/components/ui/FormField';
+import { PageCard } from '@/components/ui/PageCard';
 import AppLayout from '@/layouts/AppLayout';
 import { showRiltToast } from '@/lib/toast';
 
@@ -134,16 +141,15 @@ export default function RiltFeatureCheck({
                 {/* Panel Uji Fitur Inertia v3: Partial Reload & Deferred Props */}
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     {/* Partial Reload & Navigation */}
-                    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                        <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-                            <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                                1. Partial Reload &amp; Navigasi SPA
-                            </h2>
+                    <PageCard
+                        title="1. Partial Reload & Navigasi SPA"
+                        badge={
                             <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
                                 router.reload
                             </span>
-                        </div>
-                        <div className="mt-3 space-y-3 text-xs text-slate-600 dark:text-slate-300">
+                        }
+                    >
+                        <div className="space-y-3 text-xs text-slate-600 dark:text-slate-300">
                             <p>
                                 Timestamp server saat ini:{' '}
                                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-900 dark:bg-slate-800 dark:text-slate-100">
@@ -155,32 +161,31 @@ export default function RiltFeatureCheck({
                                     type="button"
                                     onClick={handlePartialReload}
                                     disabled={reloadingPing}
-                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-500 disabled:opacity-60"
+                                    className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-500 disabled:opacity-60 sm:min-h-9 sm:py-1.5"
                                 >
                                     {reloadingPing ? 'Memuat...' : 'Uji Partial Reload'}
                                 </button>
                                 <Link
                                     href="/rilt"
                                     prefetch
-                                    className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                                    className={riltButtonSecondaryClass}
                                 >
                                     Kembali ke RILT Base (&lt;Link prefetch&gt;)
                                 </Link>
                             </div>
                         </div>
-                    </div>
+                    </PageCard>
 
                     {/* Deferred Props */}
-                    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                        <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-                            <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                                2. Inertia v3 Deferred Props
-                            </h2>
+                    <PageCard
+                        title="2. Inertia v3 Deferred Props"
+                        badge={
                             <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-medium text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
                                 Inertia::defer
                             </span>
-                        </div>
-                        <div className="mt-3 text-xs text-slate-600 dark:text-slate-300">
+                        }
+                    >
+                        <div className="text-xs text-slate-600 dark:text-slate-300">
                             <Deferred
                                 data="deferredStats"
                                 fallback={
@@ -214,87 +219,72 @@ export default function RiltFeatureCheck({
                                 ) : null}
                             </Deferred>
                         </div>
-                    </div>
+                    </PageCard>
                 </div>
 
                 {/* Panel Uji Form + Validasi Laravel + Flash */}
-                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                    <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-                        <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                            3. Uji Form Inertia (useForm), Validasi Laravel &amp; Flash Message
-                        </h2>
+                <PageCard
+                    title="3. Uji Form Inertia (useForm), Validasi Laravel & Flash Message"
+                    badge={
                         <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
                             POST /rilt/check
                         </span>
-                    </div>
-
-                    <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                        <div>
-                            <label
-                                htmlFor="rilt-nama"
-                                className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
-                            >
-                                Nama Penguji <span className="text-rose-500">*</span>
-                            </label>
+                    }
+                >
+                    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <FormField
+                            label="Nama Penguji"
+                            htmlFor="rilt-nama"
+                            required
+                            error={errors.nama}
+                        >
                             <input
                                 id="rilt-nama"
                                 type="text"
                                 value={data.nama}
                                 onChange={(e) => setData('nama', e.target.value)}
                                 placeholder="Kosongkan untuk uji validasi error"
-                                className={`w-full rounded-lg border px-3 py-2 text-xs outline-none transition dark:bg-slate-800 dark:text-white ${
+                                className={`${riltInputClass} ${
                                     errors.nama
-                                        ? 'border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-                                        : 'border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700'
+                                        ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20'
+                                        : ''
                                 }`}
                             />
-                            {errors.nama && (
-                                <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">
-                                    {errors.nama}
-                                </p>
-                            )}
-                        </div>
+                        </FormField>
 
-                        <div>
-                            <label
-                                htmlFor="rilt-catatan"
-                                className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
-                            >
-                                Catatan (Opsional)
-                            </label>
+                        <FormField
+                            label="Catatan (Opsional)"
+                            htmlFor="rilt-catatan"
+                            error={errors.catatan}
+                        >
                             <input
                                 id="rilt-catatan"
                                 type="text"
                                 value={data.catatan}
                                 onChange={(e) => setData('catatan', e.target.value)}
                                 placeholder="Contoh: Cek RILT di produksi"
-                                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                className={riltInputClass}
                             />
-                            {errors.catatan && (
-                                <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">
-                                    {errors.catatan}
-                                </p>
-                            )}
-                        </div>
+                        </FormField>
 
                         <div className="flex flex-wrap items-center gap-2 md:col-span-2">
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-teal-500 disabled:opacity-60"
+                                className={riltButtonPrimaryClass}
                             >
                                 {processing ? 'Mengirim...' : 'Kirim Uji Form'}
                             </button>
                             <button
                                 type="button"
                                 onClick={() => showRiltToast('warning', 'Contoh notifikasi toast Tailwind/React.')}
-                                className="inline-flex cursor-pointer items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                                className={riltButtonSecondaryClass}
                             >
                                 Uji Toast Lokal
                             </button>
                         </div>
                     </form>
-                </div>
+                </PageCard>
             </div>
         </AppLayout>
     );

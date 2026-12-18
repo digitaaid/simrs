@@ -7,6 +7,8 @@ import StokOpnameIndex from './StokOpnameIndex'
 import MutasiObatIndex from './MutasiObatIndex'
 import LaporanPengeluaranObatIndex from './LaporanPengeluaranObatIndex'
 import RiwayatPengeluaranObatIndex from './RiwayatPengeluaranObatIndex'
+import LaporanObatPasienIndex from './LaporanObatPasienIndex'
+import LaporanResepIndex from './LaporanResepIndex'
 const Farmasi = {
     SupplierObatIndex: Object.assign(SupplierObatIndex, SupplierObatIndex),
 SatuanKemasanIndex: Object.assign(SatuanKemasanIndex, SatuanKemasanIndex),
@@ -17,6 +19,8 @@ StokOpnameIndex: Object.assign(StokOpnameIndex, StokOpnameIndex),
 MutasiObatIndex: Object.assign(MutasiObatIndex, MutasiObatIndex),
 LaporanPengeluaranObatIndex: Object.assign(LaporanPengeluaranObatIndex, LaporanPengeluaranObatIndex),
 RiwayatPengeluaranObatIndex: Object.assign(RiwayatPengeluaranObatIndex, RiwayatPengeluaranObatIndex),
+LaporanObatPasienIndex: Object.assign(LaporanObatPasienIndex, LaporanObatPasienIndex),
+LaporanResepIndex: Object.assign(LaporanResepIndex, LaporanResepIndex),
 }
 
 export default Farmasi

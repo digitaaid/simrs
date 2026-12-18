@@ -35,7 +35,7 @@ export function SidebarMenuSearchInput({
                     onKeyDown={onKeyDown}
                     placeholder="Cari Menu atau URL..."
                     aria-label="Cari Menu atau URL"
-                    className="w-full rounded-lg border border-slate-700/80 bg-slate-800/80 py-1.5 pr-7 pl-8 text-xs text-slate-100 placeholder:text-slate-400 focus:border-teal-500 focus:bg-slate-800 focus:ring-1 focus:ring-teal-500 focus:outline-none"
+                    className="min-h-10 w-full rounded-lg border border-slate-700/80 bg-slate-800/80 py-2 pr-9 pl-8 text-base text-slate-100 placeholder:text-slate-400 focus:border-teal-500 focus:bg-slate-800 focus:ring-1 focus:ring-teal-500 focus:outline-none lg:min-h-0 lg:py-1.5 lg:pr-7 lg:text-xs"
                 />
                 {value.length > 0 && (
                     <button
@@ -43,7 +43,7 @@ export function SidebarMenuSearchInput({
                         onClick={() => onChange('')}
                         aria-label="Hapus pencarian menu"
                         title="Hapus pencarian"
-                        className="absolute right-2 rounded p-0.5 text-slate-400 transition hover:bg-slate-700 hover:text-white"
+                        className="absolute right-2 rounded p-1.5 text-slate-400 transition hover:bg-slate-700 hover:text-white lg:p-0.5"
                     >
                         <XIcon className="h-3.5 w-3.5" />
                     </button>

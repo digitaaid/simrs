@@ -44,7 +44,7 @@ AbsensiProses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
 /**
 * @see \App\Livewire\Absensi\AbsensiProses::masuk
- * @see app/Livewire/Absensi/AbsensiProses.php:18
+ * @see app/Livewire/Absensi/AbsensiProses.php:26
  * @route '/absensi-masuk/{id}'
  */
 export const masuk = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -59,7 +59,7 @@ masuk.definition = {
 
 /**
 * @see \App\Livewire\Absensi\AbsensiProses::masuk
- * @see app/Livewire/Absensi/AbsensiProses.php:18
+ * @see app/Livewire/Absensi/AbsensiProses.php:26
  * @route '/absensi-masuk/{id}'
  */
 masuk.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -87,7 +87,7 @@ masuk.url = (args: { id: string | number } | [id: string | number ] | string | n
 
 /**
 * @see \App\Livewire\Absensi\AbsensiProses::masuk
- * @see app/Livewire/Absensi/AbsensiProses.php:18
+ * @see app/Livewire/Absensi/AbsensiProses.php:26
  * @route '/absensi-masuk/{id}'
  */
 masuk.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -97,7 +97,7 @@ masuk.put = (args: { id: string | number } | [id: string | number ] | string | n
 
 /**
 * @see \App\Livewire\Absensi\AbsensiProses::pulang
- * @see app/Livewire/Absensi/AbsensiProses.php:56
+ * @see app/Livewire/Absensi/AbsensiProses.php:63
  * @route '/absensi-pulang/{id}'
  */
 export const pulang = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -112,7 +112,7 @@ pulang.definition = {
 
 /**
 * @see \App\Livewire\Absensi\AbsensiProses::pulang
- * @see app/Livewire/Absensi/AbsensiProses.php:56
+ * @see app/Livewire/Absensi/AbsensiProses.php:63
  * @route '/absensi-pulang/{id}'
  */
 pulang.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -140,7 +140,7 @@ pulang.url = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Livewire\Absensi\AbsensiProses::pulang
- * @see app/Livewire/Absensi/AbsensiProses.php:56
+ * @see app/Livewire/Absensi/AbsensiProses.php:63
  * @route '/absensi-pulang/{id}'
  */
 pulang.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
