@@ -35,8 +35,18 @@ export interface AdminLteConfig {
     sidebarNavAnimationSpeed: number;
 }
 
+export interface RiltThemeConfig {
+    key: string;
+    label: string;
+    primary: string;
+    primaryDark: string;
+    vars: Record<string, string>;
+}
+
 export interface SharedProps {
     appName: string;
+    uiMode?: 'livewire' | 'rilt';
+    riltTheme?: RiltThemeConfig;
     adminlte?: AdminLteConfig;
     auth: {
         user: AuthUser | null;

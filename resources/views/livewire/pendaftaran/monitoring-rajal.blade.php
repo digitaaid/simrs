@@ -77,7 +77,7 @@
                             <td>{{ $item->kodebooking }}</td>
                             <td>{{ $item->nama }}</td>
                             <td>{{ $item->norm }}</td>
-                            <td>{{ $item->nomorkartu }}</td>
+                            <td>{{ \App\Support\DataMasker::bpjs($item->nomorkartu) ?: '-' }}</td>
                             <td>{{ $item->method }}</td>
                             <td>{{ $item->taskid }}</td>
                         </tr>

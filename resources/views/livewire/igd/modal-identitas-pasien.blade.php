@@ -31,19 +31,19 @@
                     <tr>
                         <td class="pl-0">Identitas ({{ $pasien?->jenis_identitas ?? 'NIK' }})</td>
                         <td>:</td>
-                        <td>{{ $pasien?->jenis_identitas === 'PASPOR' ? ($pasien?->no_paspor ?? '-') : ($pasien?->nik ?? $kunjungan?->nik ?? '-') }}</td>
+                        <td>{{ \App\Support\DataMasker::nik($pasien?->jenis_identitas === 'PASPOR' ? $pasien?->no_paspor : ($pasien?->nik ?? $kunjungan?->nik)) ?: '-' }}</td>
                     </tr>
                     @if ($pasien?->nik_ibu)
                         <tr>
                             <td class="pl-0">NIK Ibu (Bayi)</td>
                             <td>:</td>
-                            <td>{{ $pasien->nik_ibu }}</td>
+                            <td>{{ \App\Support\DataMasker::nik($pasien->nik_ibu) }}</td>
                         </tr>
                     @endif
                     <tr>
                         <td class="pl-0">Kartu BPJS</td>
                         <td>:</td>
-                        <td>{{ $pasien?->nomorkartu ?? $kunjungan?->nomorkartu ?? '-' }}</td>
+                        <td>{{ \App\Support\DataMasker::bpjs($pasien?->nomorkartu ?? $kunjungan?->nomorkartu) ?: '-' }}</td>
                     </tr>
                     <tr>
                         <td class="pl-0">Kelamin</td>
@@ -79,12 +79,12 @@
                     <tr>
                         <td class="pl-0">No HP</td>
                         <td>:</td>
-                        <td>{{ $pasien?->nohp ?? '-' }}</td>
+                        <td>{{ \App\Support\DataMasker::phone($pasien?->nohp) ?: '-' }}</td>
                     </tr>
                     <tr>
                         <td class="pl-0">Telp Rumah</td>
                         <td>:</td>
-                        <td>{{ $pasien?->no_telp_rumah ?? '-' }}</td>
+                        <td>{{ \App\Support\DataMasker::phone($pasien?->no_telp_rumah) ?: '-' }}</td>
                     </tr>
                     <tr>
                         <td class="pl-0">Email</td>

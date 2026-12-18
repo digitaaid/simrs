@@ -1,15 +1,22 @@
 <?php
 
-use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\AntrianController;
+use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\FarmasiController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KasirController;
+use App\Http\Controllers\KemoterapiController;
+use App\Http\Controllers\KeuanganController;
+use App\Http\Controllers\LaporanPengeluaranObatController;
 use App\Http\Controllers\PcareController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\RekamMedisController;
+use App\Http\Controllers\Rilt\PendaftaranRajalController as RiltPendaftaranRajalController;
+use App\Http\Controllers\Rilt\PendaftaranRajalProsesController as RiltPendaftaranRajalProsesController;
+use App\Http\Controllers\RiltCheckController;
 use App\Http\Controllers\SepController;
 use App\Http\Controllers\SuratKontrolController;
+use App\Http\Controllers\UiModeController;
 use App\Livewire\Absensi\AbsensiProses;
 use App\Livewire\Absensi\LaporanAbsensi;
 use App\Livewire\Absensi\LokasiAbsensi;
@@ -28,8 +35,8 @@ use App\Livewire\Antrian\AnjunganAntrianMandiri;
 use App\Livewire\Antrian\AnjunganAntrianUmum;
 use App\Livewire\Antrian\DaftarAntrian;
 use App\Livewire\Aplikasi\PengaturanAplikasiIndex;
-use App\Livewire\Apoteker\ApotekerIndex;
 use App\Livewire\Apotek\PenjualanObat;
+use App\Livewire\Apoteker\ApotekerIndex;
 use App\Livewire\Bpjs\Antrian\AntreanBelumLayani;
 use App\Livewire\Bpjs\Antrian\AntreanDokter;
 use App\Livewire\Bpjs\Antrian\AntreanKodebooking;
@@ -58,25 +65,17 @@ use App\Livewire\Bpjs\Vclaim\Rujukan;
 use App\Livewire\Bpjs\Vclaim\Sep;
 use App\Livewire\Bpjs\Vclaim\SuratKontrol;
 use App\Livewire\Dokter\DokterIndex;
-use App\Livewire\Jadwaldokter\JadwalDokterIndex;
-use App\Livewire\Kunjungan\KunjunganForm;
-use App\Livewire\Kunjungan\KunjunganIndex;
-use App\Livewire\Laboratorium\HasilLaboratoriumIndex;
-use App\Livewire\Penunjang\FileUploadPasienIndex;
-use App\Livewire\Penunjang\HasilPenunjangIndex;
-use App\Livewire\Radiologi\HasilRadiologiIndex;
-use App\Livewire\Pasien\PasienForm;
-use App\Livewire\Pasien\PasienIndex;
-use App\Livewire\Pegawai\PegawaiForm;
-use App\Livewire\Pegawai\PegawaiIndex;
+use App\Livewire\Farmasi\LaporanObatPasienIndex;
+use App\Livewire\Farmasi\LaporanPengeluaranObatIndex;
+use App\Livewire\Farmasi\LaporanResepIndex;
+use App\Livewire\Farmasi\MutasiObatIndex;
 use App\Livewire\Farmasi\ObatIndex;
 use App\Livewire\Farmasi\PemesananObatIndex;
+use App\Livewire\Farmasi\RiwayatPengeluaranObatIndex;
 use App\Livewire\Farmasi\SatuanKemasanIndex;
 use App\Livewire\Farmasi\StokObatIndex;
 use App\Livewire\Farmasi\StokOpnameIndex;
 use App\Livewire\Farmasi\SupplierObatIndex;
-use App\Livewire\Igd\FarmasiIgd;
-use App\Livewire\Igd\FarmasiIgdProses;
 use App\Livewire\Igd\KasirIgd;
 use App\Livewire\Igd\KasirIgdProses;
 use App\Livewire\Igd\KeperawatanIgd;
@@ -85,15 +84,34 @@ use App\Livewire\Igd\PemeriksaanIgd;
 use App\Livewire\Igd\PemeriksaanIgdProses;
 use App\Livewire\Igd\PendaftaranIgd;
 use App\Livewire\Igd\PendaftaranIgdProses;
+use App\Livewire\Jadwaldokter\JadwalDokterIndex;
 use App\Livewire\Jaminan\JaminanIndex;
 use App\Livewire\Kamarbed\KamarBedIndex;
+use App\Livewire\Kasir\PelayananKasir;
+use App\Livewire\Kemoterapi\KemoterapiIndex;
+use App\Livewire\Keuangan\EksekutifDashboard;
+use App\Livewire\Keuangan\LaporanKeuanganIndex;
+use App\Livewire\Keuangan\ManajemenKeuanganIndex;
+use App\Livewire\Keuangan\PayrollKepegawaianIndex;
+use App\Livewire\Keuangan\TransaksiKasirIndex;
 use App\Livewire\Kodemedis\PengaturanKodemedisIndex;
 use App\Livewire\Kodemedis\ReferensiKodemedisIndex;
+use App\Livewire\Kunjungan\KunjunganForm;
+use App\Livewire\Kunjungan\KunjunganIndex;
+use App\Livewire\Laboratorium\HasilLaboratoriumIndex;
+use App\Livewire\Pasien\PasienForm;
+use App\Livewire\Pasien\PasienIndex;
 use App\Livewire\Pasien\PasienLabel;
+use App\Livewire\Pegawai\PegawaiForm;
+use App\Livewire\Pegawai\PegawaiIndex;
 use App\Livewire\Pendaftaran\DashboardPendaftaran;
 use App\Livewire\Pendaftaran\MonitoringRajal;
+use App\Livewire\Penunjang\FileUploadPasienIndex;
+use App\Livewire\Penunjang\HasilPenunjangIndex;
+use App\Livewire\Perawat\PemakaianBmhpIndex;
 use App\Livewire\Perawat\PerawatIndex;
 use App\Livewire\Perawat\TindakanIndex;
+use App\Livewire\Radiologi\HasilRadiologiIndex;
 use App\Livewire\Rajal\CasemixRajal;
 use App\Livewire\Rajal\FarmasiRajal;
 use App\Livewire\Rajal\KasirRajal;
@@ -103,7 +121,6 @@ use App\Livewire\Rajal\PemeriksaanRajal;
 use App\Livewire\Rajal\PemeriksaanRajalProses;
 use App\Livewire\Rajal\PendaftaranRajal;
 use App\Livewire\Rajal\PendaftaranRajalProses;
-use App\Livewire\User\ProfilIndex;
 use App\Livewire\Ranap\DisplayRanap;
 use App\Livewire\Ranap\KeperawatanRanap;
 use App\Livewire\Ranap\KeperawatanRanapProses;
@@ -131,9 +148,12 @@ use App\Livewire\Terminologi\TerminologiIndex;
 use App\Livewire\Unit\UnitIndex;
 use App\Livewire\User\HomeIndex;
 use App\Livewire\User\LogAktifitas;
+use App\Livewire\User\ProfilIndex;
 use App\Livewire\User\UserIndex;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use Spatie\Permission\Middleware\PermissionMiddleware;
 
 /*
 |--------------------------------------------------------------------------
@@ -234,7 +254,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:rajal-pendaftaran'])->get('rajal/pendaftaran/proses/{kodebooking}', PendaftaranRajalProses::class)->name('pendaftaran.rajal.proses');
     Route::middleware(['can:rajal-keperawatan'])->get('rajal/keperawatan', KeperawatanRajal::class)->name('keperawatan.rajal.index');
     Route::middleware(['can:rajal-keperawatan'])->get('rajal/keperawatan/proses/{kodebooking}', KeperawatanRajalProses::class)->name('keperawatan.rajal.proses');
-    Route::middleware(['can:rajal-keperawatan'])->get('rajal/pemakaian-bmhp', \App\Livewire\Perawat\PemakaianBmhpIndex::class)->name('rajal.pemakaian-bmhp');
+    Route::middleware(['can:rajal-keperawatan'])->get('rajal/pemakaian-bmhp', PemakaianBmhpIndex::class)->name('rajal.pemakaian-bmhp');
     Route::middleware(['can:rajal-pemeriksaan'])->get('rajal/pemeriksaan', PemeriksaanRajal::class)->name('pemeriksaan.rajal.index');
     Route::middleware(['can:rajal-pemeriksaan'])->get('rajal/pemeriksaan/proses/{kodebooking}', PemeriksaanRajalProses::class)->name('pemeriksaan.rajal.proses');
     Route::middleware(['can:rajal-farmasi'])->get('rajal/farmasi', FarmasiRajal::class)->name('farmasi.rajal.index');
@@ -251,7 +271,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:igd-pendaftaran'])->get('igd/pendaftaran/proses/{kodebooking}', PendaftaranIgdProses::class)->name('pendaftaran.igd.proses');
     Route::middleware(['can:igd-keperawatan'])->get('igd/keperawatan', KeperawatanIgd::class)->name('keperawatan.igd');
     Route::middleware(['can:igd-keperawatan'])->get('igd/keperawatan/proses/{kodebooking}', KeperawatanIgdProses::class)->name('keperawatan.igd.proses');
-    Route::middleware(['can:igd-keperawatan'])->get('igd/pemakaian-bmhp', \App\Livewire\Perawat\PemakaianBmhpIndex::class)->name('igd.pemakaian-bmhp');
+    Route::middleware(['can:igd-keperawatan'])->get('igd/pemakaian-bmhp', PemakaianBmhpIndex::class)->name('igd.pemakaian-bmhp');
     Route::middleware(['can:igd-pemeriksaan'])->get('igd/pemeriksaan', PemeriksaanIgd::class)->name('pemeriksaan.igd');
     Route::middleware(['can:igd-pemeriksaan'])->get('igd/pemeriksaan/proses/{kodebooking}', PemeriksaanIgdProses::class)->name('pemeriksaan.igd.proses');
     Route::middleware(['can:igd-farmasi'])->get('igd/farmasi', FarmasiRajal::class)->name('farmasi.igd');
@@ -262,7 +282,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:ranap-pendaftaran'])->get('ranap/pendaftaran/proses/{kodebooking}', PendaftaranRanapProses::class)->name('pendaftaran.ranap.proses');
     Route::middleware(['can:ranap-keperawatan'])->get('ranap/keperawatan', KeperawatanRanap::class)->name('keperawatan.ranap');
     Route::middleware(['can:ranap-keperawatan'])->get('ranap/keperawatan/proses/{kodebooking}', KeperawatanRanapProses::class)->name('keperawatan.ranap.proses');
-    Route::middleware(['can:ranap-keperawatan'])->get('ranap/pemakaian-bmhp', \App\Livewire\Perawat\PemakaianBmhpIndex::class)->name('ranap.pemakaian-bmhp');
+    Route::middleware(['can:ranap-keperawatan'])->get('ranap/pemakaian-bmhp', PemakaianBmhpIndex::class)->name('ranap.pemakaian-bmhp');
     Route::middleware(['can:ranap-pemeriksaan'])->get('ranap/pemeriksaan', PemeriksaanRanap::class)->name('pemeriksaan.ranap');
     Route::middleware(['can:ranap-pemeriksaan'])->get('ranap/pemeriksaan/proses/{kodebooking}', PemeriksaanRanapProses::class)->name('pemeriksaan.ranap.proses');
     Route::middleware(['can:ranap-farmasi'])->get('ranap/farmasi', FarmasiRajal::class)->name('farmasi.ranap');
@@ -270,8 +290,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:ranap-kasir'])->get('ranap/kasir', KasirIgd::class)->name('kasir.ranap');
     Route::middleware(['can:ranap-kasir'])->get('ranap/kasir/proses/{kodebooking}', KasirIgdProses::class)->name('kasir.ranap.proses');
 
-    Route::middleware([\Spatie\Permission\Middleware\PermissionMiddleware::class . ':farmasi|apotek|rajal-farmasi|igd-farmasi|ranap-farmasi'])->get('farmasi/penerimaan-resep', FarmasiRajal::class)->name('farmasi.penerimaan-resep');
-    Route::middleware([\Spatie\Permission\Middleware\PermissionMiddleware::class . ':farmasi|apotek'])->group(function () {
+    Route::middleware([PermissionMiddleware::class.':farmasi|apotek|rajal-farmasi|igd-farmasi|ranap-farmasi'])->get('farmasi/penerimaan-resep', FarmasiRajal::class)->name('farmasi.penerimaan-resep');
+    Route::middleware([PermissionMiddleware::class.':farmasi|apotek'])->group(function () {
         Route::get('apotek/penjualan_obat', PenjualanObat::class)->name('apotek.penjualan.obat');
         Route::get('apotek/resep_obat_igd', FarmasiRajal::class)->name('apotek.resepobat.igd');
         Route::get('apotek/resep_obat_ranap', FarmasiRajal::class)->name('apotek.resepobat.ranap');
@@ -283,37 +303,37 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('stokobat', StokObatIndex::class)->name('stokobat.index');
         Route::get('farmasi/stok-opname', StokOpnameIndex::class)->name('stok.opname');
         Route::get('stok-opname', StokOpnameIndex::class)->name('stok.opname.alias');
-        Route::get('farmasi/mutasi-depo', \App\Livewire\Farmasi\MutasiObatIndex::class)->name('mutasi.obat.index');
-        Route::get('farmasi/laporan-pengeluaran-obat', \App\Livewire\Farmasi\LaporanPengeluaranObatIndex::class)->name('laporan.pengeluaran.obat');
-        Route::get('farmasi/laporan-pengeluaran-obat/pdf', [\App\Http\Controllers\LaporanPengeluaranObatController::class, 'print'])->name('print.laporan.pengeluaran.obat');
-        Route::get('farmasi/riwayat-pengeluaran-obat', \App\Livewire\Farmasi\RiwayatPengeluaranObatIndex::class)->name('riwayat.pengeluaran.obat');
-        Route::get('farmasi/riwayat-pengeluaran-obat/pdf', [\App\Http\Controllers\LaporanPengeluaranObatController::class, 'printRiwayat'])->name('print.riwayat.pengeluaran.obat');
-        Route::get('farmasi/laporan-obat-pasien', \App\Livewire\Farmasi\LaporanObatPasienIndex::class)->name('laporan.obat.pasien');
-        Route::get('farmasi/laporan-resep', \App\Livewire\Farmasi\LaporanResepIndex::class)->name('laporan.resep');
+        Route::get('farmasi/mutasi-depo', MutasiObatIndex::class)->name('mutasi.obat.index');
+        Route::get('farmasi/laporan-pengeluaran-obat', LaporanPengeluaranObatIndex::class)->name('laporan.pengeluaran.obat');
+        Route::get('farmasi/laporan-pengeluaran-obat/pdf', [LaporanPengeluaranObatController::class, 'print'])->name('print.laporan.pengeluaran.obat');
+        Route::get('farmasi/riwayat-pengeluaran-obat', RiwayatPengeluaranObatIndex::class)->name('riwayat.pengeluaran.obat');
+        Route::get('farmasi/riwayat-pengeluaran-obat/pdf', [LaporanPengeluaranObatController::class, 'printRiwayat'])->name('print.riwayat.pengeluaran.obat');
+        Route::get('farmasi/laporan-obat-pasien', LaporanObatPasienIndex::class)->name('laporan.obat.pasien');
+        Route::get('farmasi/laporan-resep', LaporanResepIndex::class)->name('laporan.resep');
     });
     Route::middleware(['can:kemoterapi'])->group(function () {
-        Route::get('kemoterapi', \App\Livewire\Kemoterapi\KemoterapiIndex::class)->name('kemoterapi.index');
+        Route::get('kemoterapi', KemoterapiIndex::class)->name('kemoterapi.index');
     });
-    Route::get('kemoterapi/print/{kode}', [\App\Http\Controllers\KemoterapiController::class, 'print'])->name('print.kemoterapi');
+    Route::get('kemoterapi/print/{kode}', [KemoterapiController::class, 'print'])->name('print.kemoterapi');
 
     // Pelayanan Kasir Terpadu (Rajal, Ranap & IGD) + Shift & Laporan Kasir
-    Route::middleware([\Spatie\Permission\Middleware\PermissionMiddleware::class . ':kasir|rajal-kasir|ranap-kasir|igd-kasir|keuangan'])->group(function () {
-        Route::get('pelayanan-kasir', \App\Livewire\Kasir\PelayananKasir::class)->name('pelayanan-kasir.index');
+    Route::middleware([PermissionMiddleware::class.':kasir|rajal-kasir|ranap-kasir|igd-kasir|keuangan'])->group(function () {
+        Route::get('pelayanan-kasir', PelayananKasir::class)->name('pelayanan-kasir.index');
         Route::get('pelayanan-kasir/proses/{kodebooking}', KasirIgdProses::class)->name('kasir.proses');
         Route::get('pelayanan-kasir/laporan/print/{id}', [KasirController::class, 'printLaporanKasir'])->name('kasir.laporan.print');
     });
 
     // Modul Keuangan (Standar SATUSEHAT SIMRS)
     Route::middleware(['can:keuangan'])->prefix('keuangan')->name('keuangan.')->group(function () {
-        Route::get('dashboard', \App\Livewire\Keuangan\EksekutifDashboard::class)->name('dashboard');
-        Route::get('transaksi-kasir', \App\Livewire\Keuangan\TransaksiKasirIndex::class)->name('transaksi.kasir');
-        Route::get('manajemen', \App\Livewire\Keuangan\ManajemenKeuanganIndex::class)->name('manajemen');
-        Route::get('kepegawaian', \App\Livewire\Keuangan\PayrollKepegawaianIndex::class)->name('kepegawaian');
-        Route::get('laporan', \App\Livewire\Keuangan\LaporanKeuanganIndex::class)->name('laporan');
-        Route::get('print/kwitansi/{id}', [\App\Http\Controllers\KeuanganController::class, 'printKwitansi'])->name('print.kwitansi');
-        Route::get('print/slip-gaji/{id}', [\App\Http\Controllers\KeuanganController::class, 'printSlipGaji'])->name('print.slip');
-        Route::get('print/laporan', [\App\Http\Controllers\KeuanganController::class, 'printLaporan'])->name('print.laporan');
-        Route::get('export/csv', [\App\Http\Controllers\KeuanganController::class, 'exportCsv'])->name('export.csv');
+        Route::get('dashboard', EksekutifDashboard::class)->name('dashboard');
+        Route::get('transaksi-kasir', TransaksiKasirIndex::class)->name('transaksi.kasir');
+        Route::get('manajemen', ManajemenKeuanganIndex::class)->name('manajemen');
+        Route::get('kepegawaian', PayrollKepegawaianIndex::class)->name('kepegawaian');
+        Route::get('laporan', LaporanKeuanganIndex::class)->name('laporan');
+        Route::get('print/kwitansi/{id}', [KeuanganController::class, 'printKwitansi'])->name('print.kwitansi');
+        Route::get('print/slip-gaji/{id}', [KeuanganController::class, 'printSlipGaji'])->name('print.slip');
+        Route::get('print/laporan', [KeuanganController::class, 'printLaporan'])->name('print.laporan');
+        Route::get('export/csv', [KeuanganController::class, 'exportCsv'])->name('export.csv');
     });
     // rekam medis
     Route::middleware(['can:rekam-medis'])->group(function () {
@@ -381,7 +401,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('kodemedis/referensi', ReferensiKodemedisIndex::class)->name('kodemedis.referensi.index');
         Route::get('kodemedis/pengaturan', PengaturanKodemedisIndex::class)->name('pengaturan.kodemedis.index');
     });
-    Route::middleware([\Spatie\Permission\Middleware\PermissionMiddleware::class . ':inacbg|satusehat|rekam-medis'])->group(function () {
+    Route::middleware([PermissionMiddleware::class.':inacbg|satusehat|rekam-medis'])->group(function () {
         Route::get('terminologi', TerminologiIndex::class)->name('terminologi.index');
     });
 });
@@ -393,14 +413,14 @@ Route::get('apoteker/print_penjualan_obat/{kode}', [FarmasiController::class, 'p
 Route::get('apoteker/print_nota_penjualanobat/{kode}', [KasirController::class, 'print_nota_penjualanobat'])->name('print.notapenjualanobat');
 Route::get('farmasi/print_etiket', [FarmasiController::class, 'print_etiket'])->name('print.etiket');
 Route::get('farmasi/print_gelang', [FarmasiController::class, 'print_gelang'])->name('print.gelang');
-Route::get('resumerajal/{kodebooking}',  [RekamMedisController::class, 'resumerajal'])->name('resume.rajal');
-Route::get('resumerajalf/{kodebooking}',  [RekamMedisController::class, 'resumerajalf'])->name('resume.rajalf');
-Route::get('print_cpptranap',  [RekamMedisController::class, 'print_cpptranap'])->name('print.cpptranap');
-Route::get('print_handoverranap',  [RekamMedisController::class, 'print_handover_ranap'])->name('print.handoverranap');
-Route::get('print_dischargeplanningranap',  [RekamMedisController::class, 'print_discharge_planning_ranap'])->name('print.dischargeplanningranap');
-Route::get('print_resumeranap',  [RekamMedisController::class, 'print_resumeranap'])->name('print.resumeranap');
-Route::get('rekammedis/rajal_print/{kodebooking}',  [RekamMedisController::class, 'rajal_print'])->name('rekammedis.rajal.print');
-Route::get('rekammedis/rajal_printf/{kodebooking}',  [RekamMedisController::class, 'rajal_printf'])->name('rekammedis.rajal.printf');
+Route::get('resumerajal/{kodebooking}', [RekamMedisController::class, 'resumerajal'])->name('resume.rajal');
+Route::get('resumerajalf/{kodebooking}', [RekamMedisController::class, 'resumerajalf'])->name('resume.rajalf');
+Route::get('print_cpptranap', [RekamMedisController::class, 'print_cpptranap'])->name('print.cpptranap');
+Route::get('print_handoverranap', [RekamMedisController::class, 'print_handover_ranap'])->name('print.handoverranap');
+Route::get('print_dischargeplanningranap', [RekamMedisController::class, 'print_discharge_planning_ranap'])->name('print.dischargeplanningranap');
+Route::get('print_resumeranap', [RekamMedisController::class, 'print_resumeranap'])->name('print.resumeranap');
+Route::get('rekammedis/rajal_print/{kodebooking}', [RekamMedisController::class, 'rajal_print'])->name('rekammedis.rajal.print');
+Route::get('rekammedis/rajal_printf/{kodebooking}', [RekamMedisController::class, 'rajal_printf'])->name('rekammedis.rajal.printf');
 Route::get('kasir/print_notarajal/{kodebooking}', [KasirController::class, 'print_notarajal'])->name('print.notarajal');
 Route::get('kasir/print_notarajalf/{kodebooking}', [KasirController::class, 'print_notarajalf'])->name('print.notarajalf');
 Route::get('igd/triase/print/{kodebooking}', [RekamMedisController::class, 'print_triase_igd'])->name('print.triase.igd');
@@ -421,10 +441,51 @@ Route::get('ranap/resume-keperawatan/print/{kodebooking}', [RekamMedisController
 
 // RILT (React + Inertia + Laravel + Tailwind) base route
 Route::get('/rilt', function () {
-    return \Inertia\Inertia::render('WelcomeRilt', [
+    return Inertia::render('WelcomeRilt', [
         'laravelVersion' => app()->version(),
         'phpVersion' => PHP_VERSION,
     ]);
 })->name('rilt.welcome');
-Route::get('/rilt/check', [\App\Http\Controllers\RiltCheckController::class, 'index'])->name('rilt.check');
-Route::post('/rilt/check', [\App\Http\Controllers\RiltCheckController::class, 'store'])->name('rilt.check.submit');
+Route::get('/rilt/check', [RiltCheckController::class, 'index'])->name('rilt.check');
+Route::post('/rilt/check', [RiltCheckController::class, 'store'])->name('rilt.check.submit');
+
+Route::middleware(['auth'])->group(function () {
+    Route::post('/ui-mode/switch', [UiModeController::class, 'switch'])->name('ui-mode.switch');
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::middleware(['can:rajal-pendaftaran'])
+        ->prefix('rilt/rajal/pendaftaran')
+        ->name('rilt.pendaftaran.rajal.')
+        ->group(function () {
+            Route::get('/', [RiltPendaftaranRajalController::class, 'index'])->name('index');
+            Route::patch('/kunjungan/{kunjungan}/flag', [RiltPendaftaranRajalController::class, 'toggleFlag'])->name('toggle-flag');
+            Route::get('/laporan-wa', [RiltPendaftaranRajalController::class, 'laporanWa'])->name('laporan-wa');
+            Route::get('/export', [RiltPendaftaranRajalController::class, 'export'])->name('export');
+
+            Route::get('/proses/{kodebooking}', [RiltPendaftaranRajalProsesController::class, 'show'])->name('proses');
+            Route::post('/proses/{kodebooking}/checkin', [RiltPendaftaranRajalProsesController::class, 'checkin'])->name('proses.checkin');
+            Route::post('/proses/{kodebooking}/panggil', [RiltPendaftaranRajalProsesController::class, 'panggil'])->name('proses.panggil');
+            Route::post('/proses/{kodebooking}/selesai', [RiltPendaftaranRajalProsesController::class, 'selesai'])->name('proses.selesai');
+            Route::post('/proses/{kodebooking}/batal', [RiltPendaftaranRajalProsesController::class, 'batal'])->name('proses.batal');
+            Route::post('/proses/{kodebooking}/simpan-kunjungan', [RiltPendaftaranRajalProsesController::class, 'simpanKunjungan'])->name('proses.simpan-kunjungan');
+            Route::post('/proses/{kodebooking}/tautkan-pasien', [RiltPendaftaranRajalProsesController::class, 'tautkanPasien'])->name('proses.tautkan-pasien');
+
+            Route::get('/api/pasien', [RiltPendaftaranRajalProsesController::class, 'cariPasien'])->name('api.pasien');
+            Route::post('/api/pasien', [RiltPendaftaranRajalProsesController::class, 'simpanPasienBaru'])->name('api.pasien.store');
+            Route::get('/api/jadwal-kuota', [RiltPendaftaranRajalProsesController::class, 'cekJadwalKuota'])->name('api.jadwal-kuota');
+            Route::get('/api/diagnosa', [RiltPendaftaranRajalProsesController::class, 'cariDiagnosa'])->name('api.diagnosa');
+            Route::get('/api/rujukan', [RiltPendaftaranRajalProsesController::class, 'cariRujukan'])->name('api.rujukan');
+            Route::get('/api/surat-kontrol', [RiltPendaftaranRajalProsesController::class, 'cariSuratKontrol'])->name('api.surat-kontrol');
+            Route::get('/api/peserta-bpjs', [RiltPendaftaranRajalProsesController::class, 'cekPesertaBpjs'])->name('api.peserta-bpjs');
+        });
+
+    Route::get('/rilt/{module}', function (string $module) {
+        $cleanModule = trim($module, '/');
+
+        return Inertia::render('RiltComingSoon', [
+            'modulePath' => $cleanModule,
+            'livewireUrl' => '/'.$cleanModule,
+        ]);
+    })->where('module', '.*')->name('rilt.fallback');
+});

@@ -1,7 +1,8 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../wayfinder'
 import check4ef2d3 from './check'
+import pendaftaran from './pendaftaran'
 /**
- * @see routes/web.php:423
+ * @see routes/web.php:443
  * @route '/rilt'
  */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,7 +16,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:423
+ * @see routes/web.php:443
  * @route '/rilt'
  */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -23,7 +24,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:423
+ * @see routes/web.php:443
  * @route '/rilt'
  */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -31,7 +32,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:423
+ * @see routes/web.php:443
  * @route '/rilt'
  */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -81,9 +82,69 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: check.url(options),
     method: 'head',
 })
+
+/**
+ * @see routes/web.php:483
+ * @route '/rilt/{module}'
+ */
+export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: fallback.url(args, options),
+    method: 'get',
+})
+
+fallback.definition = {
+    methods: ["get","head"],
+    url: '/rilt/{module}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+ * @see routes/web.php:483
+ * @route '/rilt/{module}'
+ */
+fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { module: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    module: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        module: args.module,
+                }
+
+    return fallback.definition.url
+            .replace('{module}', parsedArgs.module.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+ * @see routes/web.php:483
+ * @route '/rilt/{module}'
+ */
+fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: fallback.url(args, options),
+    method: 'get',
+})
+/**
+ * @see routes/web.php:483
+ * @route '/rilt/{module}'
+ */
+fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: fallback.url(args, options),
+    method: 'head',
+})
 const rilt = {
     welcome: Object.assign(welcome, welcome),
 check: Object.assign(check, check4ef2d3),
+pendaftaran: Object.assign(pendaftaran, pendaftaran),
+fallback: Object.assign(fallback, fallback),
 }
 
 export default rilt

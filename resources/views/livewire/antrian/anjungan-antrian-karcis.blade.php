@@ -45,7 +45,7 @@
                 <b>{{ $antrian->nama }}</b> <br>
             @endif
             @if ($antrian->nomorkartu)
-                {{ $antrian->nomorkartu }} <br>
+                {{ \App\Support\DataMasker::bpjs($antrian->nomorkartu) }} <br>
             @endif
             {{ $antrian->namapoli }} <br>
             {{ $antrian->namadokter }} <br>

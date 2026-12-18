@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Pengaturan;
+use App\Support\UiMode;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -36,10 +38,20 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
+        $pengaturan = Pengaturan::current();
+        $anjunganTheme = $pengaturan->anjunganTheme();
 
         return [
             ...parent::share($request),
             'appName' => config('app.name', 'SIMRS'),
+            'uiMode' => UiMode::current($request),
+            'riltTheme' => [
+                'key' => $anjunganTheme['key'] ?? 'green',
+                'label' => $anjunganTheme['label'] ?? 'Default',
+                'primary' => $anjunganTheme['primary'] ?? '#059669',
+                'primaryDark' => $anjunganTheme['primary_dark'] ?? '#047857',
+                'vars' => $pengaturan->riltCssVariables(),
+            ],
             'adminlte' => [
                 'title' => config('adminlte.title', 'SIMRS'),
                 'titlePrefix' => config('adminlte.title_prefix', ''),

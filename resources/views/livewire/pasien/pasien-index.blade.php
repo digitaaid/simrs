@@ -309,7 +309,7 @@
                     </tr>
                     <tr>
                         <th>NIK</th>
-                        <td>{{ $deleteNik ?: '-' }}</td>
+                        <td>{{ \App\Support\DataMasker::nik($deleteNik) ?: '-' }}</td>
                     </tr>
                 </table>
                 <x-slot name="footerSlot">
@@ -428,12 +428,12 @@
                                     <div>
                                         <small class="text-muted">{{ $item->jenis_identitas ?: 'NIK' }}:</small>
                                         <span class="font-weight-medium">
-                                            {{ $item->nik ?: ($item->no_paspor ?: ($item->nik_ibu ?: '-')) }}
+                                            {{ \App\Support\DataMasker::nik($item->nik ?: ($item->no_paspor ?: $item->nik_ibu)) ?: '-' }}
                                         </span>
                                     </div>
                                     <div>
                                         <small class="text-muted">BPJS:</small>
-                                        <span>{{ $item->nomorkartu ?: '-' }}</span>
+                                        <span>{{ \App\Support\DataMasker::bpjs($item->nomorkartu) ?: '-' }}</span>
                                         @if ($item->jenispeserta)
                                             <span class="badge badge-secondary">{{ $item->jenispeserta }}</span>
                                         @endif
@@ -464,7 +464,7 @@
                                 <td style="max-width: 280px;">
                                     <div>
                                         <i class="fas fa-phone-alt text-muted mr-1"></i>
-                                        <span>{{ $item->nohp ?: '-' }}</span>
+                                        <span>{{ \App\Support\DataMasker::phone($item->nohp) ?: '-' }}</span>
                                     </div>
                                     <small class="text-muted d-block mt-1" style="line-height: 1.3;">
                                         {{ $item->alamat ?: '-' }}

@@ -62,7 +62,7 @@ export default function AppLayout({
     headerActions,
     children,
 }: AppLayoutProps) {
-    const { appName, adminlte, auth, flash, errors } = usePage<SharedProps>().props;
+    const { appName, adminlte, auth, flash, errors, riltTheme } = usePage<SharedProps>().props;
     const { url } = usePage();
     const { isDark, toggleTheme } = useTheme();
 
@@ -127,6 +127,16 @@ export default function AppLayout({
     const isMiniCollapsed = Boolean(sidebarMini) && sidebarCollapsed;
     const isVisuallyCollapsed = isMiniCollapsed && !sidebarHovered;
     const isSearching = !isVisuallyCollapsed && menuSearch.trim().length > 0;
+
+    useEffect(() => {
+        if (!riltTheme?.vars || typeof document === 'undefined') {
+            return;
+        }
+        const root = document.documentElement;
+        Object.entries(riltTheme.vars).forEach(([key, value]) => {
+            root.style.setProperty(key, value);
+        });
+    }, [riltTheme]);
 
     useEffect(() => {
         if (!sidebarCollapseRemember) return;
@@ -893,6 +903,24 @@ export default function AppLayout({
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                        {auth.user && (
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    router.post('/ui-mode/switch', {
+                                        mode: 'livewire',
+                                        from: url,
+                                    })
+                                }
+                                title="Beralih ke Mode Livewire (AdminLTE)"
+                                aria-label="Beralih ke Mode Livewire"
+                                className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-700 transition hover:bg-teal-100 hover:text-teal-900 dark:border-teal-800/70 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60 dark:hover:text-teal-100 lg:min-h-0"
+                            >
+                                <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
+                                <span className="hidden sm:inline">Mode Livewire</span>
+                            </button>
+                        )}
+
                         <button
                             type="button"
                             onClick={toggleFullscreen}

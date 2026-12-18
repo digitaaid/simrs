@@ -13,6 +13,8 @@ import PcareController from './PcareController'
 import FarmasiController from './FarmasiController'
 import RekamMedisController from './RekamMedisController'
 import RiltCheckController from './RiltCheckController'
+import UiModeController from './UiModeController'
+import Rilt from './Rilt'
 const Controllers = {
     AntrianController: Object.assign(AntrianController, AntrianController),
 JadwalOperasiController: Object.assign(JadwalOperasiController, JadwalOperasiController),
@@ -29,6 +31,8 @@ PcareController: Object.assign(PcareController, PcareController),
 FarmasiController: Object.assign(FarmasiController, FarmasiController),
 RekamMedisController: Object.assign(RekamMedisController, RekamMedisController),
 RiltCheckController: Object.assign(RiltCheckController, RiltCheckController),
+UiModeController: Object.assign(UiModeController, UiModeController),
+Rilt: Object.assign(Rilt, Rilt),
 }
 
 export default Controllers

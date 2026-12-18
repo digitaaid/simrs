@@ -16,6 +16,23 @@
 
     {{-- Navbar right links --}}
     <ul class="navbar-nav ml-auto">
+        {{-- UI Mode Switcher (Livewire -> RILT) --}}
+        @auth
+            <li class="nav-item d-flex align-items-center mr-1">
+                <form method="POST" action="{{ route('ui-mode.switch') }}" class="m-0">
+                    @csrf
+                    <input type="hidden" name="mode" value="{{ \App\Support\UiMode::MODE_RILT }}">
+                    <input type="hidden" name="from" value="{{ request()->path() }}">
+                    <button type="submit"
+                        class="btn btn-sm btn-outline-primary d-inline-flex align-items-center"
+                        title="Beralih ke Mode RILT (React + Inertia)">
+                        <i class="fas fa-bolt mr-1"></i>
+                        <span class="d-none d-sm-inline">Mode RILT</span>
+                    </button>
+                </form>
+            </li>
+        @endauth
+
         {{-- Custom right links --}}
         @yield('content_top_nav_right')
 

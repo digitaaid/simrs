@@ -368,6 +368,50 @@ class Pengaturan extends Model
         return $presets['green'] + ['key' => 'green'];
     }
 
+    /**
+     * Hasilkan CSS variables Tailwind v4 (--color-teal-50..950) dari tema anjungan aktif
+     * agar seluruh komponen RILT mengikuti tema warna Pengaturan Aplikasi.
+     *
+     * @return array<string, string>
+     */
+    public function riltCssVariables(): array
+    {
+        $theme = $this->anjunganTheme();
+        $hex = ltrim((string) ($theme['primary'] ?? '#0d9488'), '#');
+        if (strlen($hex) === 3) {
+            $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+        }
+        if (strlen($hex) !== 6 || ! ctype_xdigit($hex)) {
+            $hex = '0d9488';
+        }
+
+        $r = (int) hexdec(substr($hex, 0, 2));
+        $g = (int) hexdec(substr($hex, 2, 2));
+        $b = (int) hexdec(substr($hex, 4, 2));
+
+        $mix = static function (int $r1, int $g1, int $b1, int $r2, int $g2, int $b2, float $ratio): string {
+            $nr = (int) round($r1 * (1 - $ratio) + $r2 * $ratio);
+            $ng = (int) round($g1 * (1 - $ratio) + $g2 * $ratio);
+            $nb = (int) round($b1 * (1 - $ratio) + $b2 * $ratio);
+
+            return sprintf('#%02x%02x%02x', max(0, min(255, $nr)), max(0, min(255, $ng)), max(0, min(255, $nb)));
+        };
+
+        return [
+            '--color-teal-50' => (string) ($theme['soft'] ?? $mix($r, $g, $b, 255, 255, 255, 0.93)),
+            '--color-teal-100' => $mix($r, $g, $b, 255, 255, 255, 0.85),
+            '--color-teal-200' => (string) ($theme['border'] ?? $mix($r, $g, $b, 255, 255, 255, 0.72)),
+            '--color-teal-300' => $mix($r, $g, $b, 255, 255, 255, 0.52),
+            '--color-teal-400' => $mix($r, $g, $b, 255, 255, 255, 0.28),
+            '--color-teal-500' => $mix($r, $g, $b, 255, 255, 255, 0.12),
+            '--color-teal-600' => (string) ($theme['primary'] ?? sprintf('#%02x%02x%02x', $r, $g, $b)),
+            '--color-teal-700' => (string) ($theme['primary_dark'] ?? $mix($r, $g, $b, 0, 0, 0, 0.22)),
+            '--color-teal-800' => $mix($r, $g, $b, 0, 0, 0, 0.42),
+            '--color-teal-900' => $mix($r, $g, $b, 0, 0, 0, 0.58),
+            '--color-teal-950' => $mix($r, $g, $b, 0, 0, 0, 0.74),
+        ];
+    }
+
     public function alamatBaris1(): string
     {
         return trim((string) ($this->alamat ?? ''));
