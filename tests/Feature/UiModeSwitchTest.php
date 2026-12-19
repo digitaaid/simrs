@@ -88,13 +88,13 @@ class UiModeSwitchTest extends TestCase
     {
         $user = $this->createUser();
 
-        $response = $this->actingAs($user)->get('/rilt/rajal/keperawatan');
+        $response = $this->actingAs($user)->get('/rilt/modul-belum-migrasi/contoh');
 
         $response->assertStatus(200);
         $response->assertInertia(fn (Assert $page) => $page
             ->component('RiltComingSoon')
-            ->where('modulePath', 'rajal/keperawatan')
-            ->where('livewireUrl', '/rajal/keperawatan')
+            ->where('modulePath', 'modul-belum-migrasi/contoh')
+            ->where('livewireUrl', '/modul-belum-migrasi/contoh')
         );
     }
 

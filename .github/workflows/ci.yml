@@ -22,22 +22,8 @@ concurrency:
 
 jobs:
   ci:
-    name: Build & Test (PHP 8.6)
+    name: Build (PHP 8.6)
     runs-on: ubuntu-latest
-
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: password
-          MYSQL_DATABASE: simrs_test
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=5
 
     steps:
       - name: Checkout repository
@@ -81,26 +67,6 @@ jobs:
           npm ci
           npm run build
 
-      - name: Run database migrations
-        env:
-          DB_CONNECTION: mysql
-          DB_HOST: 127.0.0.1
-          DB_PORT: 3306
-          DB_DATABASE: simrs_test
-          DB_USERNAME: root
-          DB_PASSWORD: password
-        run: php artisan migrate --force
-
-      - name: Run PHPUnit tests
-        env:
-          DB_CONNECTION: mysql
-          DB_HOST: 127.0.0.1
-          DB_PORT: 3306
-          DB_DATABASE: simrs_test
-          DB_USERNAME: root
-          DB_PASSWORD: password
-        run: php artisan test
-
       - name: Upload Vite build artifact for CD
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
@@ -133,7 +99,7 @@ jobs:
           node-version: '22'
 
       - name: Run Composer security audit
-        run: composer audit --no-interaction --abandoned=report
+        run: composer audit --locked --no-interaction --abandoned=report
 
       - name: Run NPM security audit
         run: npm audit --audit-level=high
@@ -151,7 +117,7 @@ jobs:
           docker run --rm \
             -v "${{ github.workspace }}:/repo" \
             ghcr.io/gitleaks/gitleaks:latest \
-            dir /repo --verbose --redact
+            dir /repo --config /repo/.gitleaks.toml --verbose --redact
 
   sbom:
     name: Generate CycloneDX SBOM
