@@ -11,6 +11,7 @@ use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\LaporanPengeluaranObatController;
 use App\Http\Controllers\PcareController;
 use App\Http\Controllers\PendaftaranController;
+use App\Http\Controllers\PublicStorageController;
 use App\Http\Controllers\RekamMedisController;
 use App\Http\Controllers\Rilt\KeperawatanRajalController as RiltKeperawatanRajalController;
 use App\Http\Controllers\Rilt\PemakaianBmhpRajalController;
@@ -559,3 +560,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ]);
     })->where('module', '.*')->name('rilt.fallback');
 });
+
+// Fallback untuk menyajikan file disk 'public' saat symlink public/storage tidak terbaca oleh web server
+Route::get('/storage/{path}', PublicStorageController::class)
+    ->where('path', '.*')
+    ->name('storage.public.fallback');
