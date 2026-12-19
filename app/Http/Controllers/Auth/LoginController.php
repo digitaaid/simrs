@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Services\IdleTimeoutService;
 use App\Services\SecurityMonitorService;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\JsonResponse;
@@ -92,7 +93,12 @@ class LoginController extends Controller
         if ($attempted) {
             $this->clearLoginAttempts($request);
             $request->session()->regenerate();
-            $request->session()->forget('auth.two_factor_verified');
+            $request->session()->forget([
+                'auth.two_factor_verified',
+                IdleTimeoutService::SESSION_LOCKED_AT,
+                IdleTimeoutService::SESSION_INTENDED,
+            ]);
+            $request->session()->put(IdleTimeoutService::SESSION_LAST_ACTIVITY, now()->getTimestamp());
 
             $user = Auth::user();
             activity('Login Berhasil')

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\KasirController::printLaporanKasir
- * @see app/Http/Controllers/KasirController.php:219
+ * @see app/Http/Controllers/KasirController.php:225
  * @route '/pelayanan-kasir/laporan/print/{id}'
  */
 export const printLaporanKasir = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ printLaporanKasir.definition = {
 
 /**
 * @see \App\Http\Controllers\KasirController::printLaporanKasir
- * @see app/Http/Controllers/KasirController.php:219
+ * @see app/Http/Controllers/KasirController.php:225
  * @route '/pelayanan-kasir/laporan/print/{id}'
  */
 printLaporanKasir.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ printLaporanKasir.url = (args: { id: string | number } | [id: string | number ] 
 
 /**
 * @see \App\Http\Controllers\KasirController::printLaporanKasir
- * @see app/Http/Controllers/KasirController.php:219
+ * @see app/Http/Controllers/KasirController.php:225
  * @route '/pelayanan-kasir/laporan/print/{id}'
  */
 printLaporanKasir.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ printLaporanKasir.get = (args: { id: string | number } | [id: string | number ] 
 })
 /**
 * @see \App\Http\Controllers\KasirController::printLaporanKasir
- * @see app/Http/Controllers/KasirController.php:219
+ * @see app/Http/Controllers/KasirController.php:225
  * @route '/pelayanan-kasir/laporan/print/{id}'
  */
 printLaporanKasir.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ printLaporanKasir.head = (args: { id: string | number } | [id: string | number ]
 
 /**
 * @see \App\Http\Controllers\KasirController::print_nota_penjualanobat
- * @see app/Http/Controllers/KasirController.php:208
+ * @see app/Http/Controllers/KasirController.php:213
  * @route '/apoteker/print_nota_penjualanobat/{kode}'
  */
 export const print_nota_penjualanobat = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -78,7 +78,7 @@ print_nota_penjualanobat.definition = {
 
 /**
 * @see \App\Http\Controllers\KasirController::print_nota_penjualanobat
- * @see app/Http/Controllers/KasirController.php:208
+ * @see app/Http/Controllers/KasirController.php:213
  * @route '/apoteker/print_nota_penjualanobat/{kode}'
  */
 print_nota_penjualanobat.url = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ print_nota_penjualanobat.url = (args: { kode: string | number } | [kode: string 
 
 /**
 * @see \App\Http\Controllers\KasirController::print_nota_penjualanobat
- * @see app/Http/Controllers/KasirController.php:208
+ * @see app/Http/Controllers/KasirController.php:213
  * @route '/apoteker/print_nota_penjualanobat/{kode}'
  */
 print_nota_penjualanobat.get = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +115,7 @@ print_nota_penjualanobat.get = (args: { kode: string | number } | [kode: string 
 })
 /**
 * @see \App\Http\Controllers\KasirController::print_nota_penjualanobat
- * @see app/Http/Controllers/KasirController.php:208
+ * @see app/Http/Controllers/KasirController.php:213
  * @route '/apoteker/print_nota_penjualanobat/{kode}'
  */
 print_nota_penjualanobat.head = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -125,7 +125,7 @@ print_nota_penjualanobat.head = (args: { kode: string | number } | [kode: string
 
 /**
 * @see \App\Http\Controllers\KasirController::print_notarajal
- * @see app/Http/Controllers/KasirController.php:16
+ * @see app/Http/Controllers/KasirController.php:19
  * @route '/kasir/print_notarajal/{kodebooking}'
  */
 export const print_notarajal = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -140,7 +140,7 @@ print_notarajal.definition = {
 
 /**
 * @see \App\Http\Controllers\KasirController::print_notarajal
- * @see app/Http/Controllers/KasirController.php:16
+ * @see app/Http/Controllers/KasirController.php:19
  * @route '/kasir/print_notarajal/{kodebooking}'
  */
 print_notarajal.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -168,7 +168,7 @@ print_notarajal.url = (args: { kodebooking: string | number } | [kodebooking: st
 
 /**
 * @see \App\Http\Controllers\KasirController::print_notarajal
- * @see app/Http/Controllers/KasirController.php:16
+ * @see app/Http/Controllers/KasirController.php:19
  * @route '/kasir/print_notarajal/{kodebooking}'
  */
 print_notarajal.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -177,7 +177,7 @@ print_notarajal.get = (args: { kodebooking: string | number } | [kodebooking: st
 })
 /**
 * @see \App\Http\Controllers\KasirController::print_notarajal
- * @see app/Http/Controllers/KasirController.php:16
+ * @see app/Http/Controllers/KasirController.php:19
  * @route '/kasir/print_notarajal/{kodebooking}'
  */
 print_notarajal.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -187,7 +187,7 @@ print_notarajal.head = (args: { kodebooking: string | number } | [kodebooking: s
 
 /**
 * @see \App\Http\Controllers\KasirController::print_notarajalf
- * @see app/Http/Controllers/KasirController.php:21
+ * @see app/Http/Controllers/KasirController.php:24
  * @route '/kasir/print_notarajalf/{kodebooking}'
  */
 export const print_notarajalf = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -202,7 +202,7 @@ print_notarajalf.definition = {
 
 /**
 * @see \App\Http\Controllers\KasirController::print_notarajalf
- * @see app/Http/Controllers/KasirController.php:21
+ * @see app/Http/Controllers/KasirController.php:24
  * @route '/kasir/print_notarajalf/{kodebooking}'
  */
 print_notarajalf.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -230,7 +230,7 @@ print_notarajalf.url = (args: { kodebooking: string | number } | [kodebooking: s
 
 /**
 * @see \App\Http\Controllers\KasirController::print_notarajalf
- * @see app/Http/Controllers/KasirController.php:21
+ * @see app/Http/Controllers/KasirController.php:24
  * @route '/kasir/print_notarajalf/{kodebooking}'
  */
 print_notarajalf.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -239,7 +239,7 @@ print_notarajalf.get = (args: { kodebooking: string | number } | [kodebooking: s
 })
 /**
 * @see \App\Http\Controllers\KasirController::print_notarajalf
- * @see app/Http/Controllers/KasirController.php:21
+ * @see app/Http/Controllers/KasirController.php:24
  * @route '/kasir/print_notarajalf/{kodebooking}'
  */
 print_notarajalf.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

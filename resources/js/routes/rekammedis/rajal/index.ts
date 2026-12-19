@@ -63,7 +63,7 @@ edit.head = (args: { kodebooking: string | number } | [kodebooking: string | num
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::print
- * @see app/Http/Controllers/RekamMedisController.php:58
+ * @see app/Http/Controllers/RekamMedisController.php:66
  * @route '/rekammedis/rajal_print/{kodebooking}'
  */
 export const print = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -78,7 +78,7 @@ print.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::print
- * @see app/Http/Controllers/RekamMedisController.php:58
+ * @see app/Http/Controllers/RekamMedisController.php:66
  * @route '/rekammedis/rajal_print/{kodebooking}'
  */
 print.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ print.url = (args: { kodebooking: string | number } | [kodebooking: string | num
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::print
- * @see app/Http/Controllers/RekamMedisController.php:58
+ * @see app/Http/Controllers/RekamMedisController.php:66
  * @route '/rekammedis/rajal_print/{kodebooking}'
  */
 print.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +115,7 @@ print.get = (args: { kodebooking: string | number } | [kodebooking: string | num
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::print
- * @see app/Http/Controllers/RekamMedisController.php:58
+ * @see app/Http/Controllers/RekamMedisController.php:66
  * @route '/rekammedis/rajal_print/{kodebooking}'
  */
 print.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -125,7 +125,7 @@ print.head = (args: { kodebooking: string | number } | [kodebooking: string | nu
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::printf
- * @see app/Http/Controllers/RekamMedisController.php:121
+ * @see app/Http/Controllers/RekamMedisController.php:130
  * @route '/rekammedis/rajal_printf/{kodebooking}'
  */
 export const printf = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -140,7 +140,7 @@ printf.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::printf
- * @see app/Http/Controllers/RekamMedisController.php:121
+ * @see app/Http/Controllers/RekamMedisController.php:130
  * @route '/rekammedis/rajal_printf/{kodebooking}'
  */
 printf.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -168,7 +168,7 @@ printf.url = (args: { kodebooking: string | number } | [kodebooking: string | nu
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::printf
- * @see app/Http/Controllers/RekamMedisController.php:121
+ * @see app/Http/Controllers/RekamMedisController.php:130
  * @route '/rekammedis/rajal_printf/{kodebooking}'
  */
 printf.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -177,7 +177,7 @@ printf.get = (args: { kodebooking: string | number } | [kodebooking: string | nu
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::printf
- * @see app/Http/Controllers/RekamMedisController.php:121
+ * @see app/Http/Controllers/RekamMedisController.php:130
  * @route '/rekammedis/rajal_printf/{kodebooking}'
  */
 printf.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

@@ -63,7 +63,7 @@ printKwitansi.head = (args: { id: string | number } | [id: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\KeuanganController::printSlipGaji
- * @see app/Http/Controllers/KeuanganController.php:25
+ * @see app/Http/Controllers/KeuanganController.php:26
  * @route '/keuangan/print/slip-gaji/{id}'
  */
 export const printSlipGaji = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -78,7 +78,7 @@ printSlipGaji.definition = {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::printSlipGaji
- * @see app/Http/Controllers/KeuanganController.php:25
+ * @see app/Http/Controllers/KeuanganController.php:26
  * @route '/keuangan/print/slip-gaji/{id}'
  */
 printSlipGaji.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ printSlipGaji.url = (args: { id: string | number } | [id: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\KeuanganController::printSlipGaji
- * @see app/Http/Controllers/KeuanganController.php:25
+ * @see app/Http/Controllers/KeuanganController.php:26
  * @route '/keuangan/print/slip-gaji/{id}'
  */
 printSlipGaji.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +115,7 @@ printSlipGaji.get = (args: { id: string | number } | [id: string | number ] | st
 })
 /**
 * @see \App\Http\Controllers\KeuanganController::printSlipGaji
- * @see app/Http/Controllers/KeuanganController.php:25
+ * @see app/Http/Controllers/KeuanganController.php:26
  * @route '/keuangan/print/slip-gaji/{id}'
  */
 printSlipGaji.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -125,7 +125,7 @@ printSlipGaji.head = (args: { id: string | number } | [id: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\KeuanganController::printLaporan
- * @see app/Http/Controllers/KeuanganController.php:35
+ * @see app/Http/Controllers/KeuanganController.php:37
  * @route '/keuangan/print/laporan'
  */
 export const printLaporan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -140,7 +140,7 @@ printLaporan.definition = {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::printLaporan
- * @see app/Http/Controllers/KeuanganController.php:35
+ * @see app/Http/Controllers/KeuanganController.php:37
  * @route '/keuangan/print/laporan'
  */
 printLaporan.url = (options?: RouteQueryOptions) => {
@@ -149,7 +149,7 @@ printLaporan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::printLaporan
- * @see app/Http/Controllers/KeuanganController.php:35
+ * @see app/Http/Controllers/KeuanganController.php:37
  * @route '/keuangan/print/laporan'
  */
 printLaporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -158,7 +158,7 @@ printLaporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\KeuanganController::printLaporan
- * @see app/Http/Controllers/KeuanganController.php:35
+ * @see app/Http/Controllers/KeuanganController.php:37
  * @route '/keuangan/print/laporan'
  */
 printLaporan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -168,7 +168,7 @@ printLaporan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\KeuanganController::exportCsv
- * @see app/Http/Controllers/KeuanganController.php:54
+ * @see app/Http/Controllers/KeuanganController.php:57
  * @route '/keuangan/export/csv'
  */
 export const exportCsv = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -183,7 +183,7 @@ exportCsv.definition = {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::exportCsv
- * @see app/Http/Controllers/KeuanganController.php:54
+ * @see app/Http/Controllers/KeuanganController.php:57
  * @route '/keuangan/export/csv'
  */
 exportCsv.url = (options?: RouteQueryOptions) => {
@@ -192,7 +192,7 @@ exportCsv.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::exportCsv
- * @see app/Http/Controllers/KeuanganController.php:54
+ * @see app/Http/Controllers/KeuanganController.php:57
  * @route '/keuangan/export/csv'
  */
 exportCsv.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -201,7 +201,7 @@ exportCsv.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\KeuanganController::exportCsv
- * @see app/Http/Controllers/KeuanganController.php:54
+ * @see app/Http/Controllers/KeuanganController.php:57
  * @route '/keuangan/export/csv'
  */
 exportCsv.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

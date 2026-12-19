@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\KasirController::print
- * @see app/Http/Controllers/KasirController.php:219
+ * @see app/Http/Controllers/KasirController.php:225
  * @route '/pelayanan-kasir/laporan/print/{id}'
  */
 export const print = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ print.definition = {
 
 /**
 * @see \App\Http\Controllers\KasirController::print
- * @see app/Http/Controllers/KasirController.php:219
+ * @see app/Http/Controllers/KasirController.php:225
  * @route '/pelayanan-kasir/laporan/print/{id}'
  */
 print.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ print.url = (args: { id: string | number } | [id: string | number ] | string | n
 
 /**
 * @see \App\Http\Controllers\KasirController::print
- * @see app/Http/Controllers/KasirController.php:219
+ * @see app/Http/Controllers/KasirController.php:225
  * @route '/pelayanan-kasir/laporan/print/{id}'
  */
 print.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ print.get = (args: { id: string | number } | [id: string | number ] | string | n
 })
 /**
 * @see \App\Http\Controllers\KasirController::print
- * @see app/Http/Controllers/KasirController.php:219
+ * @see app/Http/Controllers/KasirController.php:225
  * @route '/pelayanan-kasir/laporan/print/{id}'
  */
 print.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

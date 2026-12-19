@@ -7,29 +7,31 @@ use App\Models\KeuanganPembayaran;
 use App\Models\KeuanganTransaksi;
 use App\Services\KeuanganService;
 use Barryvdh\DomPDF\Facade\Pdf;
+use DefectiveCode\QrCode\Laravel\Facades\QrCode;
 use Illuminate\Http\Request;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class KeuanganController extends Controller
 {
     public function printKwitansi(int $id)
     {
         $pembayaran = KeuanganPembayaran::findOrFail($id);
-        $qrRaw = QrCode::format('png')->size(110)->generate($pembayaran->no_kwitansi . ' | Rp ' . number_format((float) $pembayaran->total_tagihan, 0, ',', '.'));
-        $qrDataUri = 'data:image/png;base64,' . base64_encode($qrRaw);
+        $qrRaw = QrCode::format('png')->size(110)->generate($pembayaran->no_kwitansi.' | Rp '.number_format((float) $pembayaran->total_tagihan, 0, ',', '.'));
+        $qrDataUri = 'data:image/png;base64,'.base64_encode($qrRaw);
 
         $pdf = Pdf::loadView('print.pdf_kwitansi_keuangan', compact('pembayaran', 'qrDataUri'));
-        return $pdf->stream('kwitansi-' . $pembayaran->no_kwitansi . '.pdf');
+
+        return $pdf->stream('kwitansi-'.$pembayaran->no_kwitansi.'.pdf');
     }
 
     public function printSlipGaji(int $id)
     {
         $slip = KeuanganPayroll::findOrFail($id);
-        $qrRaw = QrCode::format('png')->size(110)->generate($slip->no_slip . ' | ' . $slip->nama_pegawai . ' | ' . $slip->periode);
-        $qrDataUri = 'data:image/png;base64,' . base64_encode($qrRaw);
+        $qrRaw = QrCode::format('png')->size(110)->generate($slip->no_slip.' | '.$slip->nama_pegawai.' | '.$slip->periode);
+        $qrDataUri = 'data:image/png;base64,'.base64_encode($qrRaw);
 
         $pdf = Pdf::loadView('print.pdf_slip_gaji', compact('slip', 'qrDataUri'));
-        return $pdf->stream('slip-gaji-' . $slip->no_slip . '.pdf');
+
+        return $pdf->stream('slip-gaji-'.$slip->no_slip.'.pdf');
     }
 
     public function printLaporan(Request $request, KeuanganService $service)
@@ -48,7 +50,8 @@ class KeuanganController extends Controller
             ->get();
 
         $pdf = Pdf::loadView('print.pdf_laporan_keuangan', compact('tglAwal', 'tglAkhir', 'summary', 'bebanPerAkun'));
-        return $pdf->stream('laporan-keuangan-' . $tglAwal . '-sd-' . $tglAkhir . '.pdf');
+
+        return $pdf->stream('laporan-keuangan-'.$tglAwal.'-sd-'.$tglAkhir.'.pdf');
     }
 
     public function exportCsv(Request $request)

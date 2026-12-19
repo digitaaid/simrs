@@ -99,6 +99,7 @@
     {{-- Custom Scripts --}}
     @yield('adminlte_js')
     @include('sweetalert::alert')
+    @includeWhen(auth()->check(), 'partials.idle-timeout')
 
 </body>
 

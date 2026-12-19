@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use DefectiveCode\QrCode\Laravel\Facades\QrCode;
 use Illuminate\Support\Str;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class TwoFactorAuthService
 {
@@ -62,7 +62,7 @@ class TwoFactorAuthService
     {
         $codes = [];
         for ($i = 0; $i < $count; $i++) {
-            $codes[] = strtoupper(Str::random(4) . '-' . Str::random(4));
+            $codes[] = strtoupper(Str::random(4).'-'.Str::random(4));
         }
 
         return $codes;
@@ -71,7 +71,7 @@ class TwoFactorAuthService
     private function calculateTotp(string $secret, int $timeSlice): string
     {
         $key = $this->base32Decode($secret);
-        $time = pack('N*', 0) . pack('N*', $timeSlice);
+        $time = pack('N*', 0).pack('N*', $timeSlice);
         $hash = hash_hmac('sha1', $time, $key, true);
         $offset = ord(substr($hash, -1)) & 0x0F;
         $binary = (

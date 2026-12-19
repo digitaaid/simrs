@@ -3,15 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Antrian;
-use App\Models\Dokter;
-use App\Models\Kunjungan;
 use App\Models\AsesmenIgd;
 use App\Models\AsesmenKeperawatanIgd;
+use App\Models\AsesmenRanap;
 use App\Models\DischargePlanningIgd;
+use App\Models\Dokter;
+use App\Models\Kunjungan;
+use App\Models\ResumeKeperawatanRanap;
+use App\Models\SuratPerintahRawatInap;
 use App\Models\TriaseIgd;
+use App\Services\GrafikChartService;
 use Barryvdh\DomPDF\Facade\Pdf;
+use DefectiveCode\QrCode\Laravel\Facades\QrCode;
 use Illuminate\Http\Request;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class RekamMedisController extends Controller
 {
@@ -22,18 +26,20 @@ class RekamMedisController extends Controller
             ->firstOrFail();
         $namaDokter = $antrian->kunjungan?->dokters?->nama ?? $antrian->dokters?->nama ?? $antrian->namadokter ?? '-';
         if ($antrian->asesmenrajal?->waktu_asesmen_dokter) {
-            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign ' . $namaDokter . ' waktu ' . $antrian->asesmenrajal->waktu_asesmen_dokter);
+            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign '.$namaDokter.' waktu '.$antrian->asesmenrajal->waktu_asesmen_dokter);
         } else {
-            $qrttddokter = QrCode::format('png')->size(150)->generate($namaDokter . ' belum melakukan E-Sign pada resume rawat jalan ini');
+            $qrttddokter = QrCode::format('png')->size(150)->generate($namaDokter.' belum melakukan E-Sign pada resume rawat jalan ini');
         }
-        $ttddokter = "data:image/png;base64," . base64_encode($qrttddokter);
+        $ttddokter = 'data:image/png;base64,'.base64_encode($qrttddokter);
 
         $qrurl = QrCode::format('png')->size(150)->generate(route('resume.rajal', $antrian->kodebooking));
-        $url = "data:image/png;base64," . base64_encode($qrurl);
+        $url = 'data:image/png;base64,'.base64_encode($qrurl);
         $resepobatdetails = $antrian->resepobatdetails ?? collect();
         $pdf = Pdf::loadView('print.pdf_resumerajal', compact('antrian', 'ttddokter', 'url', 'resepobatdetails'));
+
         return $pdf->stream('resumerajal.pdf');
     }
+
     public function resumerajalf($kodebooking)
     {
         $antrian = Antrian::with(['pasien', 'kunjungan.units', 'kunjungan.dokters', 'units', 'dokters', 'asesmenrajal', 'resepobatdetails', 'resepfarmasidetails'])
@@ -41,20 +47,22 @@ class RekamMedisController extends Controller
             ->firstOrFail();
         $namaDokter = $antrian->kunjungan?->dokters?->nama ?? $antrian->dokters?->nama ?? $antrian->namadokter ?? '-';
         if ($antrian->asesmenrajal?->waktu_asesmen_dokter) {
-            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign ' . $namaDokter . ' waktu ' . $antrian->asesmenrajal->waktu_asesmen_dokter);
+            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign '.$namaDokter.' waktu '.$antrian->asesmenrajal->waktu_asesmen_dokter);
         } else {
-            $qrttddokter = QrCode::format('png')->size(150)->generate($namaDokter . ' belum melakukan E-Sign pada resume rawat jalan ini');
+            $qrttddokter = QrCode::format('png')->size(150)->generate($namaDokter.' belum melakukan E-Sign pada resume rawat jalan ini');
         }
-        $ttddokter = "data:image/png;base64," . base64_encode($qrttddokter);
+        $ttddokter = 'data:image/png;base64,'.base64_encode($qrttddokter);
 
         $qrurl = QrCode::format('png')->size(150)->generate(route('resume.rajal', $antrian->kodebooking));
-        $url = "data:image/png;base64," . base64_encode($qrurl);
+        $url = 'data:image/png;base64,'.base64_encode($qrurl);
         $resepobatdetails = ($antrian->resepfarmasidetails && $antrian->resepfarmasidetails->count())
             ? $antrian->resepfarmasidetails
             : ($antrian->resepobatdetails ?? collect());
         $pdf = Pdf::loadView('print.pdf_resumerajal', compact('antrian', 'ttddokter', 'url', 'resepobatdetails'));
+
         return $pdf->stream('resumerajal.pdf');
     }
+
     public function rajal_print($kodebooking)
     {
         $antrian = Antrian::with([
@@ -82,30 +90,30 @@ class RekamMedisController extends Controller
 
         // ttd dokter
         if ($antrian->asesmenrajal?->waktu_asesmen_dokter) {
-            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign ' . $namaDokter . ' waktu ' . $antrian->asesmenrajal->waktu_asesmen_dokter);
+            $qrttddokter = QrCode::format('png')->size(150)->generate('E-Sign '.$namaDokter.' waktu '.$antrian->asesmenrajal->waktu_asesmen_dokter);
         } else {
-            $qrttddokter = QrCode::format('png')->size(150)->generate($namaDokter . ' belum melakukan E-Sign pada resume rawat jalan ini');
+            $qrttddokter = QrCode::format('png')->size(150)->generate($namaDokter.' belum melakukan E-Sign pada resume rawat jalan ini');
         }
-        $ttddokter = "data:image/png;base64," . base64_encode($qrttddokter);
+        $ttddokter = 'data:image/png;base64,'.base64_encode($qrttddokter);
 
         // ttd pasien
         $qrttdpasien = QrCode::format('png')->size(150)->generate($antrian->nama ?? '-');
-        $ttdpasien = "data:image/png;base64," . base64_encode($qrttdpasien);
+        $ttdpasien = 'data:image/png;base64,'.base64_encode($qrttdpasien);
 
         // ttd petugas
         $namaPetugas = $antrian->pic4?->name ?? $kunjungan?->pic4?->name ?? auth()->user()?->name ?? '-';
         $ttdpetugas = QrCode::format('png')->size(150)->generate($namaPetugas);
-        $ttdpetugas = "data:image/png;base64," . base64_encode($ttdpetugas);
+        $ttdpetugas = 'data:image/png;base64,'.base64_encode($ttdpetugas);
 
         // url QR
         $qrurl = QrCode::format('png')->size(150)->generate(route('rekammedis.rajal.print', $antrian->kodebooking));
-        $url = "data:image/png;base64," . base64_encode($qrurl);
+        $url = 'data:image/png;base64,'.base64_encode($qrurl);
 
         // Prioritaskan realisasi resep farmasi (yang diserahkan); fallback ke resep dokter bila belum diverifikasi farmasi
         $farmasiDetails = ($kunjungan?->resepfarmasidetails && $kunjungan->resepfarmasidetails->count())
-            ? $kunjungan->resepfarmasidetails->filter(fn ($d) => !$d->isTebusLuar())->values()
+            ? $kunjungan->resepfarmasidetails->filter(fn ($d) => ! $d->isTebusLuar())->values()
             : (($antrian->resepfarmasidetails && $antrian->resepfarmasidetails->count())
-                ? $antrian->resepfarmasidetails->filter(fn ($d) => !$d->isTebusLuar())->values()
+                ? $antrian->resepfarmasidetails->filter(fn ($d) => ! $d->isTebusLuar())->values()
                 : collect());
 
         $hasFarmasi = ($kunjungan?->resepfarmasi !== null) || ($antrian->resepfarmasi !== null) || $farmasiDetails->isNotEmpty();
@@ -115,13 +123,15 @@ class RekamMedisController extends Controller
             : ($antrian->resepobatdetails ?? collect());
 
         $pdf = Pdf::loadView('print.pdf_rekammedis_rajal', compact('antrian', 'kunjungan', 'resepobat', 'resepobatdetails', 'ttddokter', 'ttdpasien', 'ttdpetugas', 'url'));
-        return $pdf->stream('rekammedis-rajal-' . $antrian->kodebooking . '.pdf');
+
+        return $pdf->stream('rekammedis-rajal-'.$antrian->kodebooking.'.pdf');
     }
 
     public function rajal_printf($kodebooking)
     {
         return $this->rajal_print($kodebooking);
     }
+
     public function print_cpptranap(Request $request)
     {
         $kunjungan = Kunjungan::with([
@@ -134,12 +144,14 @@ class RekamMedisController extends Controller
         ])->where('kode', $request->kode)->firstOrFail();
 
         $inputs = $kunjungan->cppt_ranap;
-        $qrurl = QrCode::format('png')->size(150)->generate(route('print.cpptranap') . "?kode=" . $kunjungan->kode);
-        $url = "data:image/png;base64," . base64_encode($qrurl);
+        $qrurl = QrCode::format('png')->size(150)->generate(route('print.cpptranap').'?kode='.$kunjungan->kode);
+        $url = 'data:image/png;base64,'.base64_encode($qrurl);
         $pdf = Pdf::loadView('print.pdf_cpptranap', compact('kunjungan', 'inputs', 'url'))
             ->setPaper('a4', 'portrait');
-        return $pdf->stream('CPPT-Ranap-RM6-RI-' . $kunjungan->kode . '.pdf');
+
+        return $pdf->stream('CPPT-Ranap-RM6-RI-'.$kunjungan->kode.'.pdf');
     }
+
     public function print_handover_ranap(Request $request)
     {
         $kunjungan = Kunjungan::with([
@@ -154,8 +166,10 @@ class RekamMedisController extends Controller
         $items = $kunjungan->hand_over_episode;
         $pdf = Pdf::loadView('print.pdf_handover_ranap', compact('kunjungan', 'items'))
             ->setPaper('a4', 'landscape');
-        return $pdf->stream('Hand-Over-Ranap-RM3.1-RI-' . $kunjungan->kode . '.pdf');
+
+        return $pdf->stream('Hand-Over-Ranap-RM3.1-RI-'.$kunjungan->kode.'.pdf');
     }
+
     public function print_discharge_planning_ranap(Request $request)
     {
         $kunjungan = Kunjungan::with([
@@ -170,8 +184,10 @@ class RekamMedisController extends Controller
         $planning = $kunjungan->discharge_planning_ranap;
         $pdf = Pdf::loadView('print.pdf_discharge_planning_ranap', compact('kunjungan', 'planning'))
             ->setPaper('a4', 'portrait');
-        return $pdf->stream('Discharge-Planning-Ranap-RM11-RI-' . $kunjungan->kode . '.pdf');
+
+        return $pdf->stream('Discharge-Planning-Ranap-RM11-RI-'.$kunjungan->kode.'.pdf');
     }
+
     public function print_resumeranap(Request $request)
     {
         $kunjungan = Kunjungan::with(['pasien', 'units', 'beds', 'dokters', 'resume_ranap'])
@@ -184,12 +200,14 @@ class RekamMedisController extends Controller
         }
         $dokterDpjp = $dokterDpjp ?? $kunjungan->dokters;
 
-        $qrurl = QrCode::format('png')->size(150)->generate(route('print.resumeranap') . "?kode=" . $kunjungan->kode);
-        $url = "data:image/png;base64," . base64_encode($qrurl);
+        $qrurl = QrCode::format('png')->size(150)->generate(route('print.resumeranap').'?kode='.$kunjungan->kode);
+        $url = 'data:image/png;base64,'.base64_encode($qrurl);
         $pdf = Pdf::loadView('print.pdf_resumeranap', compact('kunjungan', 'resume', 'dokterDpjp', 'url'))
             ->setPaper('a4', 'portrait');
-        return $pdf->stream('Resume-Medis-Ranap-' . $kunjungan->kode . '.pdf');
+
+        return $pdf->stream('Resume-Medis-Ranap-'.$kunjungan->kode.'.pdf');
     }
+
     public function print_triase_igd($kodebooking)
     {
         $kunjungan = Kunjungan::with(['pasien', 'dokters', 'triaseigd'])
@@ -203,7 +221,7 @@ class RekamMedisController extends Controller
         $pdf = Pdf::loadView('print.pdf_triase_igd', compact('kunjungan', 'triase', 'atsMatrix', 'levelMeta'))
             ->setPaper('a4', 'landscape');
 
-        return $pdf->stream('Triase-IGD-' . $kunjungan->kode . '.pdf');
+        return $pdf->stream('Triase-IGD-'.$kunjungan->kode.'.pdf');
     }
 
     public function print_asesmen_igd($kodebooking)
@@ -225,7 +243,7 @@ class RekamMedisController extends Controller
             'kodeGambarOptions'
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->stream('Asesmen-Awal-Medis-IGD-' . $kunjungan->kode . '.pdf');
+        return $pdf->stream('Asesmen-Awal-Medis-IGD-'.$kunjungan->kode.'.pdf');
     }
 
     public function print_asesmen_keperawatan_igd($kodebooking)
@@ -247,7 +265,7 @@ class RekamMedisController extends Controller
             'tindakanOptions'
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->stream('Asesmen-Keperawatan-IGD-' . $kunjungan->kode . '.pdf');
+        return $pdf->stream('Asesmen-Keperawatan-IGD-'.$kunjungan->kode.'.pdf');
     }
 
     public function print_asesmen_keperawatan_rajal($kodebooking)
@@ -265,7 +283,7 @@ class RekamMedisController extends Controller
             'asesmen'
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->stream('Asesmen-Keperawatan-Rajal-' . $antrian->kodebooking . '.pdf');
+        return $pdf->stream('Asesmen-Keperawatan-Rajal-'.$antrian->kodebooking.'.pdf');
     }
 
     public function print_asesmen_medis_rajal($kodebooking)
@@ -285,7 +303,7 @@ class RekamMedisController extends Controller
             'resepDetails'
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->stream('Asesmen-Medis-Rajal-' . $antrian->kodebooking . '.pdf');
+        return $pdf->stream('Asesmen-Medis-Rajal-'.$antrian->kodebooking.'.pdf');
     }
 
     public function print_observasi_igd($kodebooking)
@@ -299,7 +317,7 @@ class RekamMedisController extends Controller
         $pdf = Pdf::loadView('print.pdf_observasi_igd', compact('kunjungan', 'observasis'))
             ->setPaper('a4', 'landscape');
 
-        return $pdf->stream('Observasi-IGD-' . $kunjungan->kode . '.pdf');
+        return $pdf->stream('Observasi-IGD-'.$kunjungan->kode.'.pdf');
     }
 
     public function print_discharge_planning_igd($kodebooking)
@@ -317,7 +335,7 @@ class RekamMedisController extends Controller
             'keadaanPulangOptions'
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->stream('Discharge-Planning-IGD-' . $kunjungan->kode . '.pdf');
+        return $pdf->stream('Discharge-Planning-IGD-'.$kunjungan->kode.'.pdf');
     }
 
     public function print_resume_medis_igd($kodebooking)
@@ -331,7 +349,7 @@ class RekamMedisController extends Controller
         $pdf = Pdf::loadView('print.pdf_resume_medis_igd', compact('kunjungan', 'resume'))
             ->setPaper('a4', 'portrait');
 
-        return $pdf->stream('Resume-Medis-IGD-' . $kunjungan->kode . '.pdf');
+        return $pdf->stream('Resume-Medis-IGD-'.$kunjungan->kode.'.pdf');
     }
 
     public function print_berkas_igd($kodebooking)
@@ -387,16 +405,16 @@ class RekamMedisController extends Controller
             'resume'
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->stream('Berkas-IGD-' . $kunjungan->kode . '.pdf');
+        return $pdf->stream('Berkas-IGD-'.$kunjungan->kode.'.pdf');
     }
 
     public function print_spri_ranap($id)
     {
-        $spri = \App\Models\SuratPerintahRawatInap::findOrFail($id);
+        $spri = SuratPerintahRawatInap::findOrFail($id);
         $pdf = Pdf::loadView('print.pdf_spri_ranap', compact('spri'))
             ->setPaper('a4', 'portrait');
 
-        return $pdf->stream($spri->kode_rm . '-' . ($spri->norm ?? $spri->id) . '.pdf');
+        return $pdf->stream($spri->kode_rm.'-'.($spri->norm ?? $spri->id).'.pdf');
     }
 
     public function print_asesmen_ranap($kodebooking)
@@ -406,9 +424,9 @@ class RekamMedisController extends Controller
             ->firstOrFail();
 
         $asesmen = $kunjungan->asesmenranap;
-        $organKiri = \App\Models\AsesmenRanap::ORGAN_KIRI;
-        $organKanan = \App\Models\AsesmenRanap::ORGAN_KANAN;
-        $dischargeOptions = \App\Models\AsesmenRanap::DISCHARGE_OPTIONS;
+        $organKiri = AsesmenRanap::ORGAN_KIRI;
+        $organKanan = AsesmenRanap::ORGAN_KANAN;
+        $dischargeOptions = AsesmenRanap::DISCHARGE_OPTIONS;
 
         $pdf = Pdf::loadView('print.pdf_asesmen_ranap', compact(
             'kunjungan',
@@ -418,7 +436,7 @@ class RekamMedisController extends Controller
             'dischargeOptions'
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->stream('RM2-RI-Asesmen-Medis-Ranap-' . $kodebooking . '.pdf');
+        return $pdf->stream('RM2-RI-Asesmen-Medis-Ranap-'.$kodebooking.'.pdf');
     }
 
     public function print_implementasi_evaluasi_ranap($kodebooking)
@@ -431,7 +449,7 @@ class RekamMedisController extends Controller
         $pdf = Pdf::loadView('print.pdf_implementasi_evaluasi_ranap', compact('kunjungan', 'items'))
             ->setPaper('a4', 'landscape');
 
-        return $pdf->stream('RM7-RI-Implementasi-Evaluasi-Ranap-' . $kodebooking . '.pdf');
+        return $pdf->stream('RM7-RI-Implementasi-Evaluasi-Ranap-'.$kodebooking.'.pdf');
     }
 
     public function print_grafik_ranap($kodebooking)
@@ -441,16 +459,16 @@ class RekamMedisController extends Controller
             ->firstOrFail();
 
         $items = $kunjungan->grafik_episode;
-        $sheets = \App\Services\GrafikChartService::buildSheets($items, $kunjungan);
+        $sheets = GrafikChartService::buildSheets($items, $kunjungan);
         foreach ($sheets as &$sheet) {
-            $sheet['chartPng'] = \App\Services\GrafikChartService::renderChartPngBase64($sheet['days'], $sheet['slotMap']);
+            $sheet['chartPng'] = GrafikChartService::renderChartPngBase64($sheet['days'], $sheet['slotMap']);
         }
         unset($sheet);
 
         $pdf = Pdf::loadView('print.pdf_grafik_ranap', compact('kunjungan', 'items', 'sheets'))
             ->setPaper('a4', 'portrait');
 
-        return $pdf->stream('RM7.22-RI-Grafik-' . $kodebooking . '.pdf');
+        return $pdf->stream('RM7.22-RI-Grafik-'.$kodebooking.'.pdf');
     }
 
     public function print_perintah_lisan_ranap($kodebooking)
@@ -463,7 +481,7 @@ class RekamMedisController extends Controller
         $pdf = Pdf::loadView('print.pdf_perintah_lisan_ranap', compact('kunjungan', 'items'))
             ->setPaper('a4', 'landscape');
 
-        return $pdf->stream('RM2.1-RI-Perintah-Lisan-SBAR-TBAK-' . $kodebooking . '.pdf');
+        return $pdf->stream('RM2.1-RI-Perintah-Lisan-SBAR-TBAK-'.$kodebooking.'.pdf');
     }
 
     public function print_resume_keperawatan_ranap($kodebooking)
@@ -473,10 +491,10 @@ class RekamMedisController extends Controller
             ->firstOrFail();
 
         $resume = $kunjungan->resume_keperawatan_ranap;
-        $edukasiOptions = \App\Models\ResumeKeperawatanRanap::EDUKASI_OPTIONS;
+        $edukasiOptions = ResumeKeperawatanRanap::EDUKASI_OPTIONS;
         $pdf = Pdf::loadView('print.pdf_resume_keperawatan_ranap', compact('kunjungan', 'resume', 'edukasiOptions'))
             ->setPaper('a4', 'portrait');
 
-        return $pdf->stream('RM12-RI-Resume-Keperawatan-Ranap-' . $kodebooking . '.pdf');
+        return $pdf->stream('RM12-RI-Resume-Keperawatan-Ranap-'.$kodebooking.'.pdf');
     }
 }

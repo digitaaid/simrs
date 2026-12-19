@@ -1,0 +1,7 @@
+import React from 'react';
+import { Head, Link } from '@inertiajs/react';
+import AppLayout from '@/layouts/AppLayout';
+import { PageCard } from '@/components/ui/PageCard';
+
+interface Row {id:number;kode:string;nama:string;norm:string;unit:string|null;dokter:string|null;bed:string|null;tgl_masuk:string}
+export default function RanapQueue({title,kind,rows}:{title:string;kind:'keperawatan'|'pemeriksaan';rows:Row[]}) { const base=kind==='keperawatan'?'/ranap/keperawatan/proses/':'/ranap/pemeriksaan/proses/'; return <AppLayout title={title} subtitle="Pasien rawat inap aktif dan kunjungan hari ini" breadcrumbs={[{label:'RILT',href:'/rilt'},{label:'Rawat Inap'},{label:title}]}><Head title={title}/><PageCard title="Daftar Pasien"><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{['Pasien','Unit / Bed','Dokter','Masuk',''].map(x=><th className="border-b p-2" key={x}>{x}</th>)}</tr></thead><tbody>{rows.map(r=><tr className="border-b" key={r.id}><td className="p-2">{r.nama}<div className="text-xs text-slate-500">RM {r.norm}</div></td><td className="p-2">{r.unit||'—'} / {r.bed||'—'}</td><td className="p-2">{r.dokter||'—'}</td><td className="p-2">{r.tgl_masuk}</td><td className="p-2"><Link className="rounded bg-blue-600 px-3 py-1.5 text-white" href={base+r.kode}>Buka proses</Link></td></tr>)}{rows.length===0&&<tr><td className="p-4 text-center" colSpan={5}>Tidak ada pasien.</td></tr>}</tbody></table></div></PageCard></AppLayout>; }

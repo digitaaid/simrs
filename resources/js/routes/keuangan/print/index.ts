@@ -63,7 +63,7 @@ kwitansi.head = (args: { id: string | number } | [id: string | number ] | string
 
 /**
 * @see \App\Http\Controllers\KeuanganController::slip
- * @see app/Http/Controllers/KeuanganController.php:25
+ * @see app/Http/Controllers/KeuanganController.php:26
  * @route '/keuangan/print/slip-gaji/{id}'
  */
 export const slip = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -78,7 +78,7 @@ slip.definition = {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::slip
- * @see app/Http/Controllers/KeuanganController.php:25
+ * @see app/Http/Controllers/KeuanganController.php:26
  * @route '/keuangan/print/slip-gaji/{id}'
  */
 slip.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ slip.url = (args: { id: string | number } | [id: string | number ] | string | nu
 
 /**
 * @see \App\Http\Controllers\KeuanganController::slip
- * @see app/Http/Controllers/KeuanganController.php:25
+ * @see app/Http/Controllers/KeuanganController.php:26
  * @route '/keuangan/print/slip-gaji/{id}'
  */
 slip.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +115,7 @@ slip.get = (args: { id: string | number } | [id: string | number ] | string | nu
 })
 /**
 * @see \App\Http\Controllers\KeuanganController::slip
- * @see app/Http/Controllers/KeuanganController.php:25
+ * @see app/Http/Controllers/KeuanganController.php:26
  * @route '/keuangan/print/slip-gaji/{id}'
  */
 slip.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -125,7 +125,7 @@ slip.head = (args: { id: string | number } | [id: string | number ] | string | n
 
 /**
 * @see \App\Http\Controllers\KeuanganController::laporan
- * @see app/Http/Controllers/KeuanganController.php:35
+ * @see app/Http/Controllers/KeuanganController.php:37
  * @route '/keuangan/print/laporan'
  */
 export const laporan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -140,7 +140,7 @@ laporan.definition = {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::laporan
- * @see app/Http/Controllers/KeuanganController.php:35
+ * @see app/Http/Controllers/KeuanganController.php:37
  * @route '/keuangan/print/laporan'
  */
 laporan.url = (options?: RouteQueryOptions) => {
@@ -149,7 +149,7 @@ laporan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::laporan
- * @see app/Http/Controllers/KeuanganController.php:35
+ * @see app/Http/Controllers/KeuanganController.php:37
  * @route '/keuangan/print/laporan'
  */
 laporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -158,7 +158,7 @@ laporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\KeuanganController::laporan
- * @see app/Http/Controllers/KeuanganController.php:35
+ * @see app/Http/Controllers/KeuanganController.php:37
  * @route '/keuangan/print/laporan'
  */
 laporan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

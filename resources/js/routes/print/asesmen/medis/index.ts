@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:271
+ * @see app/Http/Controllers/RekamMedisController.php:289
  * @route '/rajal/asesmen-medis/print/{kodebooking}'
  */
 export const rajal = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ rajal.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:271
+ * @see app/Http/Controllers/RekamMedisController.php:289
  * @route '/rajal/asesmen-medis/print/{kodebooking}'
  */
 rajal.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ rajal.url = (args: { kodebooking: string | number } | [kodebooking: string | num
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:271
+ * @see app/Http/Controllers/RekamMedisController.php:289
  * @route '/rajal/asesmen-medis/print/{kodebooking}'
  */
 rajal.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ rajal.get = (args: { kodebooking: string | number } | [kodebooking: string | num
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:271
+ * @see app/Http/Controllers/RekamMedisController.php:289
  * @route '/rajal/asesmen-medis/print/{kodebooking}'
  */
 rajal.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

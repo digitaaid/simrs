@@ -39,6 +39,8 @@ class UiMode
         return [
             'rilt' => '/rilt',
             'rilt/check' => '/rilt/check',
+            'rajal/pendaftaran' => '/rilt/rajal/pendaftaran',
+            'rajal/keperawatan' => '/rilt/rajal/keperawatan',
         ];
     }
 

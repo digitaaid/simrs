@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:18
+ * @see app/Http/Controllers/RekamMedisController.php:22
  * @route '/resumerajal/{kodebooking}'
  */
 export const rajal = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ rajal.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:18
+ * @see app/Http/Controllers/RekamMedisController.php:22
  * @route '/resumerajal/{kodebooking}'
  */
 rajal.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ rajal.url = (args: { kodebooking: string | number } | [kodebooking: string | num
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:18
+ * @see app/Http/Controllers/RekamMedisController.php:22
  * @route '/resumerajal/{kodebooking}'
  */
 rajal.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ rajal.get = (args: { kodebooking: string | number } | [kodebooking: string | num
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:18
+ * @see app/Http/Controllers/RekamMedisController.php:22
  * @route '/resumerajal/{kodebooking}'
  */
 rajal.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ rajal.head = (args: { kodebooking: string | number } | [kodebooking: string | nu
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajalf
- * @see app/Http/Controllers/RekamMedisController.php:37
+ * @see app/Http/Controllers/RekamMedisController.php:43
  * @route '/resumerajalf/{kodebooking}'
  */
 export const rajalf = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -78,7 +78,7 @@ rajalf.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajalf
- * @see app/Http/Controllers/RekamMedisController.php:37
+ * @see app/Http/Controllers/RekamMedisController.php:43
  * @route '/resumerajalf/{kodebooking}'
  */
 rajalf.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ rajalf.url = (args: { kodebooking: string | number } | [kodebooking: string | nu
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajalf
- * @see app/Http/Controllers/RekamMedisController.php:37
+ * @see app/Http/Controllers/RekamMedisController.php:43
  * @route '/resumerajalf/{kodebooking}'
  */
 rajalf.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +115,7 @@ rajalf.get = (args: { kodebooking: string | number } | [kodebooking: string | nu
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajalf
- * @see app/Http/Controllers/RekamMedisController.php:37
+ * @see app/Http/Controllers/RekamMedisController.php:43
  * @route '/resumerajalf/{kodebooking}'
  */
 rajalf.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

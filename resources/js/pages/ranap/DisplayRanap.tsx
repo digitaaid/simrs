@@ -1,0 +1,7 @@
+import React from 'react';
+import { Head, usePoll } from '@inertiajs/react';
+import AppLayout from '@/layouts/AppLayout';
+import { PageCard } from '@/components/ui/PageCard';
+
+type Bed={nomor:string;status:number;terisi:string|null};type Room={nama:string;kelas:string;beds:Bed[]};
+export default function DisplayRanap({rooms,totalBed,updatedAt}:{rooms:Room[];totalBed:number;updatedAt:string}) { usePoll(15000,{only:['rooms','totalBed','updatedAt']}); const occupied=rooms.reduce((n,r)=>n+r.beds.filter(b=>!!b.terisi||b.status===1).length,0); return <AppLayout title="Display Rawat Inap" subtitle={`Pembaruan otomatis · ${new Date(updatedAt).toLocaleTimeString('id-ID')}`} breadcrumbs={[{label:'RILT',href:'/rilt'},{label:'Display Rawat Inap'}]}><Head title="Display Rawat Inap"/><div className="grid gap-3 sm:grid-cols-3"><PageCard title="Total Bed">{totalBed}</PageCard><PageCard title="Terisi">{occupied}</PageCard><PageCard title="Tersedia">{totalBed-occupied}</PageCard></div><div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">{rooms.map((r,i)=><PageCard key={`${r.nama}-${i}`} title={r.nama} badge={<span className="text-xs">Kelas {r.kelas}</span>}><div className="grid grid-cols-2 gap-2">{r.beds.map((b,j)=><div key={`${b.nomor}-${j}`} className={`rounded-lg border p-3 ${b.terisi||b.status===1?'border-rose-200 bg-rose-50':'border-emerald-200 bg-emerald-50'}`}><strong>Bed {b.nomor}</strong><div className="text-xs">{b.terisi||b.status===1?(b.terisi||'Terisi'):'Tersedia'}</div></div>)}</div></PageCard>)}</div></AppLayout>; }

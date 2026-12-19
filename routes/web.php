@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AntrianController;
+use App\Http\Controllers\Auth\IdleTimeoutController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\FarmasiController;
 use App\Http\Controllers\HomeController;
@@ -11,8 +12,13 @@ use App\Http\Controllers\LaporanPengeluaranObatController;
 use App\Http\Controllers\PcareController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\RekamMedisController;
+use App\Http\Controllers\Rilt\KeperawatanRajalController as RiltKeperawatanRajalController;
+use App\Http\Controllers\Rilt\PemakaianBmhpRajalController;
 use App\Http\Controllers\Rilt\PendaftaranRajalController as RiltPendaftaranRajalController;
 use App\Http\Controllers\Rilt\PendaftaranRajalProsesController as RiltPendaftaranRajalProsesController;
+use App\Http\Controllers\Rilt\PendaftaranRanapController;
+use App\Http\Controllers\Rilt\RajalMasterController;
+use App\Http\Controllers\Rilt\RanapWorkflowController;
 use App\Http\Controllers\RiltCheckController;
 use App\Http\Controllers\SepController;
 use App\Http\Controllers\SuratKontrolController;
@@ -183,10 +189,15 @@ Route::get('displayranap', DisplayRanap::class)->name('displayranap');
 // daftar online
 Route::get('daftarantrian', DaftarAntrian::class)->name('daftarantrian');
 Route::get('antrianonline/{kodebooking}', [PendaftaranController::class, 'antrianonline'])->name('antrianonline');
-// 2FA Challenge
+// 2FA Challenge & Idle Lock Screen
 Route::middleware(['auth'])->group(function () {
     Route::get('two-factor-challenge', [TwoFactorChallengeController::class, 'show'])->name('two-factor.challenge');
     Route::post('two-factor-challenge', [TwoFactorChallengeController::class, 'verify'])->name('two-factor.verify');
+
+    Route::get('idle/lock-screen', [IdleTimeoutController::class, 'showLockScreen'])->name('idle.lock-screen');
+    Route::post('idle/heartbeat', [IdleTimeoutController::class, 'heartbeat'])->name('idle.heartbeat');
+    Route::post('idle/lock', [IdleTimeoutController::class, 'lock'])->name('idle.lock');
+    Route::post('idle/unlock', [IdleTimeoutController::class, 'unlock'])->name('idle.unlock');
 });
 
 // login
@@ -482,6 +493,62 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/api/surat-kontrol', [RiltPendaftaranRajalProsesController::class, 'cariSuratKontrol'])->name('api.surat-kontrol');
             Route::get('/api/peserta-bpjs', [RiltPendaftaranRajalProsesController::class, 'cekPesertaBpjs'])->name('api.peserta-bpjs');
         });
+
+    Route::middleware(['can:rajal-keperawatan'])
+        ->prefix('rilt/rajal/keperawatan')
+        ->name('rilt.keperawatan.rajal.')
+        ->group(function () {
+            Route::get('/', [RiltKeperawatanRajalController::class, 'index'])->name('index');
+            Route::get('/proses/{kodebooking}', [RiltKeperawatanRajalController::class, 'proses'])->name('proses');
+            Route::post('/proses/{kodebooking}/selesai', [RiltKeperawatanRajalController::class, 'selesaiPerawat'])->name('proses.selesai');
+        });
+
+    Route::middleware(['can:rajal-pemeriksaan'])->get('/rilt/rajal/pemeriksaan', [RajalMasterController::class, 'pemeriksaan'])->name('rilt.pemeriksaan.rajal.index');
+    Route::middleware(['can:data-unit'])->prefix('/rilt/unit')->name('rilt.unit.')->group(function () {
+        Route::get('/', [RajalMasterController::class, 'units'])->name('index');
+        Route::post('/', [RajalMasterController::class, 'saveUnit'])->name('store');
+        Route::delete('/{unit}', [RajalMasterController::class, 'deleteUnit'])->name('destroy');
+    });
+    Route::middleware(['can:data-jadwaldokter'])->prefix('/rilt/rajal/pendaftaran/jadwaldokter')->name('rilt.jadwaldokter.rajal.')->group(function () {
+        Route::get('/', [RajalMasterController::class, 'schedules'])->name('index');
+        Route::post('/', [RajalMasterController::class, 'saveSchedule'])->name('store');
+        Route::delete('/{jadwal}', [RajalMasterController::class, 'deleteSchedule'])->name('destroy');
+    });
+
+    Route::middleware(['can:rajal-keperawatan'])
+        ->prefix('rilt/rajal/pemakaian-bmhp')
+        ->name('rilt.rajal.pemakaian-bmhp.')
+        ->group(function () {
+            Route::get('/', [PemakaianBmhpRajalController::class, 'index'])->name('index');
+            Route::post('/', [PemakaianBmhpRajalController::class, 'store'])->name('store');
+            Route::delete('/{id}', [PemakaianBmhpRajalController::class, 'destroy'])->whereNumber('id')->name('destroy');
+        });
+
+    Route::middleware(['can:ranap-pendaftaran'])
+        ->prefix('rilt/ranap/pendaftaran')
+        ->name('rilt.pendaftaran.ranap.')
+        ->group(function () {
+            Route::get('/', [PendaftaranRanapController::class, 'index'])->name('index');
+            Route::get('/proses/{kodebooking}', [PendaftaranRanapController::class, 'show'])->name('proses');
+            Route::post('/proses/{kodebooking}', [PendaftaranRanapController::class, 'store'])->name('store');
+            Route::post('/proses/{kodebooking}/batal', [PendaftaranRanapController::class, 'cancel'])->name('cancel');
+            Route::get('/api/beds/{unit}', [PendaftaranRanapController::class, 'beds'])->name('beds');
+        });
+
+    Route::middleware(['can:ranap-keperawatan'])->get('/rilt/ranap/keperawatan', [RanapWorkflowController::class, 'keperawatan'])->name('rilt.keperawatan.ranap.index');
+    Route::middleware(['can:ranap-keperawatan'])->prefix('/rilt/ranap/pemakaian-bmhp')->name('rilt.bmhp.ranap.')->group(function () {
+        Route::get('/', [RanapWorkflowController::class, 'bmhp'])->name('index');
+        Route::post('/', [RanapWorkflowController::class, 'storeBmhp'])->name('store');
+        Route::delete('/{id}', [RanapWorkflowController::class, 'destroyBmhp'])->whereNumber('id')->name('destroy');
+    });
+    Route::middleware(['can:ranap-pemeriksaan'])->get('/rilt/ranap/pemeriksaan', [RanapWorkflowController::class, 'pemeriksaan'])->name('rilt.pemeriksaan.ranap.index');
+    Route::get('/rilt/displayranap', [RanapWorkflowController::class, 'display'])->name('rilt.displayranap');
+    Route::middleware(['can:ranap-bed'])->prefix('/rilt/kamar-bed')->name('rilt.kamar-bed.')->group(function () {
+        Route::get('/', [RanapWorkflowController::class, 'beds'])->name('index');
+        Route::post('/kamar', [RanapWorkflowController::class, 'storeRoom'])->name('room.store');
+        Route::post('/bed', [RanapWorkflowController::class, 'storeBed'])->name('bed.store');
+        Route::delete('/bed/{bed}', [RanapWorkflowController::class, 'deleteBed'])->name('bed.destroy');
+    });
 
     Route::get('/rilt/{module}', function (string $module) {
         $cleanModule = trim($module, '/');

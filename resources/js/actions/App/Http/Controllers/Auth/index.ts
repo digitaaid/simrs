@@ -5,6 +5,7 @@ import ResetPasswordController from './ResetPasswordController'
 import ConfirmPasswordController from './ConfirmPasswordController'
 import VerificationController from './VerificationController'
 import TwoFactorChallengeController from './TwoFactorChallengeController'
+import IdleTimeoutController from './IdleTimeoutController'
 const Auth = {
     LoginController: Object.assign(LoginController, LoginController),
 RegisterController: Object.assign(RegisterController, RegisterController),
@@ -13,6 +14,7 @@ ResetPasswordController: Object.assign(ResetPasswordController, ResetPasswordCon
 ConfirmPasswordController: Object.assign(ConfirmPasswordController, ConfirmPasswordController),
 VerificationController: Object.assign(VerificationController, VerificationController),
 TwoFactorChallengeController: Object.assign(TwoFactorChallengeController, TwoFactorChallengeController),
+IdleTimeoutController: Object.assign(IdleTimeoutController, IdleTimeoutController),
 }
 
 export default Auth

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\RekamMedisController::igd
- * @see app/Http/Controllers/RekamMedisController.php:231
+ * @see app/Http/Controllers/RekamMedisController.php:249
  * @route '/igd/asesmen-keperawatan/print/{kodebooking}'
  */
 export const igd = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ igd.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::igd
- * @see app/Http/Controllers/RekamMedisController.php:231
+ * @see app/Http/Controllers/RekamMedisController.php:249
  * @route '/igd/asesmen-keperawatan/print/{kodebooking}'
  */
 igd.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ igd.url = (args: { kodebooking: string | number } | [kodebooking: string | numbe
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::igd
- * @see app/Http/Controllers/RekamMedisController.php:231
+ * @see app/Http/Controllers/RekamMedisController.php:249
  * @route '/igd/asesmen-keperawatan/print/{kodebooking}'
  */
 igd.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ igd.get = (args: { kodebooking: string | number } | [kodebooking: string | numbe
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::igd
- * @see app/Http/Controllers/RekamMedisController.php:231
+ * @see app/Http/Controllers/RekamMedisController.php:249
  * @route '/igd/asesmen-keperawatan/print/{kodebooking}'
  */
 igd.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ igd.head = (args: { kodebooking: string | number } | [kodebooking: string | numb
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:253
+ * @see app/Http/Controllers/RekamMedisController.php:271
  * @route '/rajal/asesmen-keperawatan/print/{kodebooking}'
  */
 export const rajal = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -78,7 +78,7 @@ rajal.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:253
+ * @see app/Http/Controllers/RekamMedisController.php:271
  * @route '/rajal/asesmen-keperawatan/print/{kodebooking}'
  */
 rajal.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ rajal.url = (args: { kodebooking: string | number } | [kodebooking: string | num
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:253
+ * @see app/Http/Controllers/RekamMedisController.php:271
  * @route '/rajal/asesmen-keperawatan/print/{kodebooking}'
  */
 rajal.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +115,7 @@ rajal.get = (args: { kodebooking: string | number } | [kodebooking: string | num
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::rajal
- * @see app/Http/Controllers/RekamMedisController.php:253
+ * @see app/Http/Controllers/RekamMedisController.php:271
  * @route '/rajal/asesmen-keperawatan/print/{kodebooking}'
  */
 rajal.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

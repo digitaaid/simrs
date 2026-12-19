@@ -76,7 +76,7 @@ kemoterapi.head = (args: { kode: string | number } | [kode: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\FarmasiController::resep
- * @see app/Http/Controllers/FarmasiController.php:14
+ * @see app/Http/Controllers/FarmasiController.php:15
  * @route '/farmasi/print_resep/{kodebooking}'
  */
 export const resep = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -91,7 +91,7 @@ resep.definition = {
 
 /**
 * @see \App\Http\Controllers\FarmasiController::resep
- * @see app/Http/Controllers/FarmasiController.php:14
+ * @see app/Http/Controllers/FarmasiController.php:15
  * @route '/farmasi/print_resep/{kodebooking}'
  */
 resep.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -119,7 +119,7 @@ resep.url = (args: { kodebooking: string | number } | [kodebooking: string | num
 
 /**
 * @see \App\Http\Controllers\FarmasiController::resep
- * @see app/Http/Controllers/FarmasiController.php:14
+ * @see app/Http/Controllers/FarmasiController.php:15
  * @route '/farmasi/print_resep/{kodebooking}'
  */
 resep.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -128,7 +128,7 @@ resep.get = (args: { kodebooking: string | number } | [kodebooking: string | num
 })
 /**
 * @see \App\Http\Controllers\FarmasiController::resep
- * @see app/Http/Controllers/FarmasiController.php:14
+ * @see app/Http/Controllers/FarmasiController.php:15
  * @route '/farmasi/print_resep/{kodebooking}'
  */
 resep.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -138,7 +138,7 @@ resep.head = (args: { kodebooking: string | number } | [kodebooking: string | nu
 
 /**
 * @see \App\Http\Controllers\FarmasiController::resepfarmasi
- * @see app/Http/Controllers/FarmasiController.php:19
+ * @see app/Http/Controllers/FarmasiController.php:20
  * @route '/farmasi/print_resepfarmasi/{kodebooking}'
  */
 export const resepfarmasi = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -153,7 +153,7 @@ resepfarmasi.definition = {
 
 /**
 * @see \App\Http\Controllers\FarmasiController::resepfarmasi
- * @see app/Http/Controllers/FarmasiController.php:19
+ * @see app/Http/Controllers/FarmasiController.php:20
  * @route '/farmasi/print_resepfarmasi/{kodebooking}'
  */
 resepfarmasi.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -181,7 +181,7 @@ resepfarmasi.url = (args: { kodebooking: string | number } | [kodebooking: strin
 
 /**
 * @see \App\Http\Controllers\FarmasiController::resepfarmasi
- * @see app/Http/Controllers/FarmasiController.php:19
+ * @see app/Http/Controllers/FarmasiController.php:20
  * @route '/farmasi/print_resepfarmasi/{kodebooking}'
  */
 resepfarmasi.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -190,7 +190,7 @@ resepfarmasi.get = (args: { kodebooking: string | number } | [kodebooking: strin
 })
 /**
 * @see \App\Http\Controllers\FarmasiController::resepfarmasi
- * @see app/Http/Controllers/FarmasiController.php:19
+ * @see app/Http/Controllers/FarmasiController.php:20
  * @route '/farmasi/print_resepfarmasi/{kodebooking}'
  */
 resepfarmasi.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -200,7 +200,7 @@ resepfarmasi.head = (args: { kodebooking: string | number } | [kodebooking: stri
 
 /**
 * @see \App\Http\Controllers\FarmasiController::copy_resep
- * @see app/Http/Controllers/FarmasiController.php:24
+ * @see app/Http/Controllers/FarmasiController.php:25
  * @route '/farmasi/print_copy_resep/{kodebooking}'
  */
 export const copy_resep = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -215,7 +215,7 @@ copy_resep.definition = {
 
 /**
 * @see \App\Http\Controllers\FarmasiController::copy_resep
- * @see app/Http/Controllers/FarmasiController.php:24
+ * @see app/Http/Controllers/FarmasiController.php:25
  * @route '/farmasi/print_copy_resep/{kodebooking}'
  */
 copy_resep.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -243,7 +243,7 @@ copy_resep.url = (args: { kodebooking: string | number } | [kodebooking: string 
 
 /**
 * @see \App\Http\Controllers\FarmasiController::copy_resep
- * @see app/Http/Controllers/FarmasiController.php:24
+ * @see app/Http/Controllers/FarmasiController.php:25
  * @route '/farmasi/print_copy_resep/{kodebooking}'
  */
 copy_resep.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -252,7 +252,7 @@ copy_resep.get = (args: { kodebooking: string | number } | [kodebooking: string 
 })
 /**
 * @see \App\Http\Controllers\FarmasiController::copy_resep
- * @see app/Http/Controllers/FarmasiController.php:24
+ * @see app/Http/Controllers/FarmasiController.php:25
  * @route '/farmasi/print_copy_resep/{kodebooking}'
  */
 copy_resep.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -262,7 +262,7 @@ copy_resep.head = (args: { kodebooking: string | number } | [kodebooking: string
 
 /**
 * @see \App\Http\Controllers\FarmasiController::penjualanobat
- * @see app/Http/Controllers/FarmasiController.php:142
+ * @see app/Http/Controllers/FarmasiController.php:144
  * @route '/apoteker/print_penjualan_obat/{kode}'
  */
 export const penjualanobat = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -277,7 +277,7 @@ penjualanobat.definition = {
 
 /**
 * @see \App\Http\Controllers\FarmasiController::penjualanobat
- * @see app/Http/Controllers/FarmasiController.php:142
+ * @see app/Http/Controllers/FarmasiController.php:144
  * @route '/apoteker/print_penjualan_obat/{kode}'
  */
 penjualanobat.url = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -305,7 +305,7 @@ penjualanobat.url = (args: { kode: string | number } | [kode: string | number ] 
 
 /**
 * @see \App\Http\Controllers\FarmasiController::penjualanobat
- * @see app/Http/Controllers/FarmasiController.php:142
+ * @see app/Http/Controllers/FarmasiController.php:144
  * @route '/apoteker/print_penjualan_obat/{kode}'
  */
 penjualanobat.get = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -314,7 +314,7 @@ penjualanobat.get = (args: { kode: string | number } | [kode: string | number ] 
 })
 /**
 * @see \App\Http\Controllers\FarmasiController::penjualanobat
- * @see app/Http/Controllers/FarmasiController.php:142
+ * @see app/Http/Controllers/FarmasiController.php:144
  * @route '/apoteker/print_penjualan_obat/{kode}'
  */
 penjualanobat.head = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -324,7 +324,7 @@ penjualanobat.head = (args: { kode: string | number } | [kode: string | number ]
 
 /**
 * @see \App\Http\Controllers\KasirController::notapenjualanobat
- * @see app/Http/Controllers/KasirController.php:208
+ * @see app/Http/Controllers/KasirController.php:213
  * @route '/apoteker/print_nota_penjualanobat/{kode}'
  */
 export const notapenjualanobat = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -339,7 +339,7 @@ notapenjualanobat.definition = {
 
 /**
 * @see \App\Http\Controllers\KasirController::notapenjualanobat
- * @see app/Http/Controllers/KasirController.php:208
+ * @see app/Http/Controllers/KasirController.php:213
  * @route '/apoteker/print_nota_penjualanobat/{kode}'
  */
 notapenjualanobat.url = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -367,7 +367,7 @@ notapenjualanobat.url = (args: { kode: string | number } | [kode: string | numbe
 
 /**
 * @see \App\Http\Controllers\KasirController::notapenjualanobat
- * @see app/Http/Controllers/KasirController.php:208
+ * @see app/Http/Controllers/KasirController.php:213
  * @route '/apoteker/print_nota_penjualanobat/{kode}'
  */
 notapenjualanobat.get = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -376,7 +376,7 @@ notapenjualanobat.get = (args: { kode: string | number } | [kode: string | numbe
 })
 /**
 * @see \App\Http\Controllers\KasirController::notapenjualanobat
- * @see app/Http/Controllers/KasirController.php:208
+ * @see app/Http/Controllers/KasirController.php:213
  * @route '/apoteker/print_nota_penjualanobat/{kode}'
  */
 notapenjualanobat.head = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -386,7 +386,7 @@ notapenjualanobat.head = (args: { kode: string | number } | [kode: string | numb
 
 /**
 * @see \App\Http\Controllers\FarmasiController::etiket
- * @see app/Http/Controllers/FarmasiController.php:153
+ * @see app/Http/Controllers/FarmasiController.php:157
  * @route '/farmasi/print_etiket'
  */
 export const etiket = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -401,7 +401,7 @@ etiket.definition = {
 
 /**
 * @see \App\Http\Controllers\FarmasiController::etiket
- * @see app/Http/Controllers/FarmasiController.php:153
+ * @see app/Http/Controllers/FarmasiController.php:157
  * @route '/farmasi/print_etiket'
  */
 etiket.url = (options?: RouteQueryOptions) => {
@@ -410,7 +410,7 @@ etiket.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\FarmasiController::etiket
- * @see app/Http/Controllers/FarmasiController.php:153
+ * @see app/Http/Controllers/FarmasiController.php:157
  * @route '/farmasi/print_etiket'
  */
 etiket.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -419,7 +419,7 @@ etiket.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\FarmasiController::etiket
- * @see app/Http/Controllers/FarmasiController.php:153
+ * @see app/Http/Controllers/FarmasiController.php:157
  * @route '/farmasi/print_etiket'
  */
 etiket.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -429,7 +429,7 @@ etiket.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\FarmasiController::gelang
- * @see app/Http/Controllers/FarmasiController.php:215
+ * @see app/Http/Controllers/FarmasiController.php:221
  * @route '/farmasi/print_gelang'
  */
 export const gelang = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -444,7 +444,7 @@ gelang.definition = {
 
 /**
 * @see \App\Http\Controllers\FarmasiController::gelang
- * @see app/Http/Controllers/FarmasiController.php:215
+ * @see app/Http/Controllers/FarmasiController.php:221
  * @route '/farmasi/print_gelang'
  */
 gelang.url = (options?: RouteQueryOptions) => {
@@ -453,7 +453,7 @@ gelang.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\FarmasiController::gelang
- * @see app/Http/Controllers/FarmasiController.php:215
+ * @see app/Http/Controllers/FarmasiController.php:221
  * @route '/farmasi/print_gelang'
  */
 gelang.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -462,7 +462,7 @@ gelang.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\FarmasiController::gelang
- * @see app/Http/Controllers/FarmasiController.php:215
+ * @see app/Http/Controllers/FarmasiController.php:221
  * @route '/farmasi/print_gelang'
  */
 gelang.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -472,7 +472,7 @@ gelang.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::cpptranap
- * @see app/Http/Controllers/RekamMedisController.php:125
+ * @see app/Http/Controllers/RekamMedisController.php:135
  * @route '/print_cpptranap'
  */
 export const cpptranap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -487,7 +487,7 @@ cpptranap.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::cpptranap
- * @see app/Http/Controllers/RekamMedisController.php:125
+ * @see app/Http/Controllers/RekamMedisController.php:135
  * @route '/print_cpptranap'
  */
 cpptranap.url = (options?: RouteQueryOptions) => {
@@ -496,7 +496,7 @@ cpptranap.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::cpptranap
- * @see app/Http/Controllers/RekamMedisController.php:125
+ * @see app/Http/Controllers/RekamMedisController.php:135
  * @route '/print_cpptranap'
  */
 cpptranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -505,7 +505,7 @@ cpptranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::cpptranap
- * @see app/Http/Controllers/RekamMedisController.php:125
+ * @see app/Http/Controllers/RekamMedisController.php:135
  * @route '/print_cpptranap'
  */
 cpptranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -515,7 +515,7 @@ cpptranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::handoverranap
- * @see app/Http/Controllers/RekamMedisController.php:143
+ * @see app/Http/Controllers/RekamMedisController.php:155
  * @route '/print_handoverranap'
  */
 export const handoverranap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -530,7 +530,7 @@ handoverranap.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::handoverranap
- * @see app/Http/Controllers/RekamMedisController.php:143
+ * @see app/Http/Controllers/RekamMedisController.php:155
  * @route '/print_handoverranap'
  */
 handoverranap.url = (options?: RouteQueryOptions) => {
@@ -539,7 +539,7 @@ handoverranap.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::handoverranap
- * @see app/Http/Controllers/RekamMedisController.php:143
+ * @see app/Http/Controllers/RekamMedisController.php:155
  * @route '/print_handoverranap'
  */
 handoverranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -548,7 +548,7 @@ handoverranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::handoverranap
- * @see app/Http/Controllers/RekamMedisController.php:143
+ * @see app/Http/Controllers/RekamMedisController.php:155
  * @route '/print_handoverranap'
  */
 handoverranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -558,7 +558,7 @@ handoverranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::dischargeplanningranap
- * @see app/Http/Controllers/RekamMedisController.php:159
+ * @see app/Http/Controllers/RekamMedisController.php:173
  * @route '/print_dischargeplanningranap'
  */
 export const dischargeplanningranap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -573,7 +573,7 @@ dischargeplanningranap.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::dischargeplanningranap
- * @see app/Http/Controllers/RekamMedisController.php:159
+ * @see app/Http/Controllers/RekamMedisController.php:173
  * @route '/print_dischargeplanningranap'
  */
 dischargeplanningranap.url = (options?: RouteQueryOptions) => {
@@ -582,7 +582,7 @@ dischargeplanningranap.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::dischargeplanningranap
- * @see app/Http/Controllers/RekamMedisController.php:159
+ * @see app/Http/Controllers/RekamMedisController.php:173
  * @route '/print_dischargeplanningranap'
  */
 dischargeplanningranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -591,7 +591,7 @@ dischargeplanningranap.get = (options?: RouteQueryOptions): RouteDefinition<'get
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::dischargeplanningranap
- * @see app/Http/Controllers/RekamMedisController.php:159
+ * @see app/Http/Controllers/RekamMedisController.php:173
  * @route '/print_dischargeplanningranap'
  */
 dischargeplanningranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -601,7 +601,7 @@ dischargeplanningranap.head = (options?: RouteQueryOptions): RouteDefinition<'he
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::resumeranap
- * @see app/Http/Controllers/RekamMedisController.php:175
+ * @see app/Http/Controllers/RekamMedisController.php:191
  * @route '/print_resumeranap'
  */
 export const resumeranap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -616,7 +616,7 @@ resumeranap.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::resumeranap
- * @see app/Http/Controllers/RekamMedisController.php:175
+ * @see app/Http/Controllers/RekamMedisController.php:191
  * @route '/print_resumeranap'
  */
 resumeranap.url = (options?: RouteQueryOptions) => {
@@ -625,7 +625,7 @@ resumeranap.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::resumeranap
- * @see app/Http/Controllers/RekamMedisController.php:175
+ * @see app/Http/Controllers/RekamMedisController.php:191
  * @route '/print_resumeranap'
  */
 resumeranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -634,7 +634,7 @@ resumeranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::resumeranap
- * @see app/Http/Controllers/RekamMedisController.php:175
+ * @see app/Http/Controllers/RekamMedisController.php:191
  * @route '/print_resumeranap'
  */
 resumeranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -644,7 +644,7 @@ resumeranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\KasirController::notarajal
- * @see app/Http/Controllers/KasirController.php:16
+ * @see app/Http/Controllers/KasirController.php:19
  * @route '/kasir/print_notarajal/{kodebooking}'
  */
 export const notarajal = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -659,7 +659,7 @@ notarajal.definition = {
 
 /**
 * @see \App\Http\Controllers\KasirController::notarajal
- * @see app/Http/Controllers/KasirController.php:16
+ * @see app/Http/Controllers/KasirController.php:19
  * @route '/kasir/print_notarajal/{kodebooking}'
  */
 notarajal.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -687,7 +687,7 @@ notarajal.url = (args: { kodebooking: string | number } | [kodebooking: string |
 
 /**
 * @see \App\Http\Controllers\KasirController::notarajal
- * @see app/Http/Controllers/KasirController.php:16
+ * @see app/Http/Controllers/KasirController.php:19
  * @route '/kasir/print_notarajal/{kodebooking}'
  */
 notarajal.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -696,7 +696,7 @@ notarajal.get = (args: { kodebooking: string | number } | [kodebooking: string |
 })
 /**
 * @see \App\Http\Controllers\KasirController::notarajal
- * @see app/Http/Controllers/KasirController.php:16
+ * @see app/Http/Controllers/KasirController.php:19
  * @route '/kasir/print_notarajal/{kodebooking}'
  */
 notarajal.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -706,7 +706,7 @@ notarajal.head = (args: { kodebooking: string | number } | [kodebooking: string 
 
 /**
 * @see \App\Http\Controllers\KasirController::notarajalf
- * @see app/Http/Controllers/KasirController.php:21
+ * @see app/Http/Controllers/KasirController.php:24
  * @route '/kasir/print_notarajalf/{kodebooking}'
  */
 export const notarajalf = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -721,7 +721,7 @@ notarajalf.definition = {
 
 /**
 * @see \App\Http\Controllers\KasirController::notarajalf
- * @see app/Http/Controllers/KasirController.php:21
+ * @see app/Http/Controllers/KasirController.php:24
  * @route '/kasir/print_notarajalf/{kodebooking}'
  */
 notarajalf.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -749,7 +749,7 @@ notarajalf.url = (args: { kodebooking: string | number } | [kodebooking: string 
 
 /**
 * @see \App\Http\Controllers\KasirController::notarajalf
- * @see app/Http/Controllers/KasirController.php:21
+ * @see app/Http/Controllers/KasirController.php:24
  * @route '/kasir/print_notarajalf/{kodebooking}'
  */
 notarajalf.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -758,7 +758,7 @@ notarajalf.get = (args: { kodebooking: string | number } | [kodebooking: string 
 })
 /**
 * @see \App\Http\Controllers\KasirController::notarajalf
- * @see app/Http/Controllers/KasirController.php:21
+ * @see app/Http/Controllers/KasirController.php:24
  * @route '/kasir/print_notarajalf/{kodebooking}'
  */
 notarajalf.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

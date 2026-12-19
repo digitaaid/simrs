@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\KeuanganController::csv
- * @see app/Http/Controllers/KeuanganController.php:54
+ * @see app/Http/Controllers/KeuanganController.php:57
  * @route '/keuangan/export/csv'
  */
 export const csv = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ csv.definition = {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::csv
- * @see app/Http/Controllers/KeuanganController.php:54
+ * @see app/Http/Controllers/KeuanganController.php:57
  * @route '/keuangan/export/csv'
  */
 csv.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ csv.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\KeuanganController::csv
- * @see app/Http/Controllers/KeuanganController.php:54
+ * @see app/Http/Controllers/KeuanganController.php:57
  * @route '/keuangan/export/csv'
  */
 csv.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ csv.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\KeuanganController::csv
- * @see app/Http/Controllers/KeuanganController.php:54
+ * @see app/Http/Controllers/KeuanganController.php:57
  * @route '/keuangan/export/csv'
  */
 csv.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

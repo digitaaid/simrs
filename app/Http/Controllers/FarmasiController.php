@@ -5,9 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Antrian;
 use App\Models\Kunjungan;
 use App\Models\ResepFarmasi;
+use App\Models\ResepObat;
 use Barryvdh\DomPDF\Facade\Pdf;
+use DefectiveCode\QrCode\Laravel\Facades\QrCode;
 use Illuminate\Http\Request;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class FarmasiController extends Controller
 {
@@ -23,7 +24,7 @@ class FarmasiController extends Controller
 
     public function print_copy_resep(string $kodebooking)
     {
-        $resepDokter = \App\Models\ResepObat::with('resepobatdetails')->where('kode', $kodebooking)->first();
+        $resepDokter = ResepObat::with('resepobatdetails')->where('kode', $kodebooking)->first();
         $resepFarmasi = ResepFarmasi::with('resepfarmasidetails')->where('kode', $kodebooking)->first();
 
         $kunjungan = $resepDokter?->kunjungan
@@ -43,14 +44,14 @@ class FarmasiController extends Controller
 
         $kodeCetak = $resepDokter?->kode ?? $resepFarmasi?->kode ?? $kunjungan->kode;
         $qrurl = QrCode::format('png')->size(130)->generate(route('print.copy_resep', $kodeCetak));
-        $url = 'data:image/png;base64,' . base64_encode($qrurl);
+        $url = 'data:image/png;base64,'.base64_encode($qrurl);
 
         $namaApoteker = $resepFarmasi?->nama_apoteker ?? auth()->user()?->name ?? '-';
         $apotekerModel = $resepFarmasi?->apoteker;
         $sipaApoteker = $apotekerModel?->sipa ?? $apotekerModel?->sip ?? null;
 
-        $qrApoteker = QrCode::format('png')->size(130)->generate('PCC: ' . $namaApoteker . ' | ' . $kodeCetak);
-        $ttdApoteker = 'data:image/png;base64,' . base64_encode($qrApoteker);
+        $qrApoteker = QrCode::format('png')->size(130)->generate('PCC: '.$namaApoteker.' | '.$kodeCetak);
+        $ttdApoteker = 'data:image/png;base64,'.base64_encode($qrApoteker);
 
         $pdf = Pdf::loadView('print.pdf_copy_resep', compact(
             'resepDokter',
@@ -65,12 +66,12 @@ class FarmasiController extends Controller
             'ttdApoteker'
         ));
 
-        return $pdf->stream('copy-resep-' . $kodeCetak . '.pdf');
+        return $pdf->stream('copy-resep-'.$kodeCetak.'.pdf');
     }
 
     protected function renderResepGabungan(string $kodebooking, bool $hanyaResepDokter = false)
     {
-        $resepDokter = \App\Models\ResepObat::with('resepobatdetails')->where('kode', $kodebooking)->first();
+        $resepDokter = ResepObat::with('resepobatdetails')->where('kode', $kodebooking)->first();
         $resepFarmasi = ResepFarmasi::with('resepfarmasidetails')->where('kode', $kodebooking)->first();
 
         $kunjungan = $resepDokter?->kunjungan
@@ -102,15 +103,15 @@ class FarmasiController extends Controller
 
         $kodeCetak = $resepDokter?->kode ?? $resepFarmasi?->kode ?? $kunjungan->kode;
         $qrurl = QrCode::format('png')->size(150)->generate(route('print.resep', $kodeCetak));
-        $url = 'data:image/png;base64,' . base64_encode($qrurl);
+        $url = 'data:image/png;base64,'.base64_encode($qrurl);
 
         $penerimaObat = $resepFarmasi?->penerima_obat ?: $kunjungan->nama;
         $qrttdpasien = QrCode::format('png')->size(150)->generate($penerimaObat);
-        $ttdpasien = 'data:image/png;base64,' . base64_encode($qrttdpasien);
+        $ttdpasien = 'data:image/png;base64,'.base64_encode($qrttdpasien);
 
         $namaPetugas = $resepFarmasi?->nama_apoteker ?? $kunjungan->pic4?->name ?? auth()->user()?->name ?? '-';
         $ttdpetugas = QrCode::format('png')->size(150)->generate($namaPetugas);
-        $ttdpetugas = 'data:image/png;base64,' . base64_encode($ttdpetugas);
+        $ttdpetugas = 'data:image/png;base64,'.base64_encode($ttdpetugas);
 
         $pdf = Pdf::loadView('print.pdf_resep_obat', compact(
             'resepDokter',
@@ -134,22 +135,25 @@ class FarmasiController extends Controller
         $safeNoSep = $noSep !== '' ? str_replace(['/', '\\'], '-', $noSep) : '';
 
         $filename = $safeNoSep !== ''
-            ? $safeNoSep . '.pdf'
-            : ($hanyaResepDokter ? 'resep-obat-dokter-' : 'resep-obat-farmasi-') . $kodeCetak . '.pdf';
+            ? $safeNoSep.'.pdf'
+            : ($hanyaResepDokter ? 'resep-obat-dokter-' : 'resep-obat-farmasi-').$kodeCetak.'.pdf';
 
         return $pdf->stream($filename);
     }
+
     public function print_penjualan_obat($kode)
     {
         $resep = ResepFarmasi::firstWhere('kode', $kode);
         $resepobatdetails = $resep->resepfarmasidetails;
         $qrurl = QrCode::format('png')->size(150)->generate(route('print.penjualanobat', $resep->kode));
-        $url = "data:image/png;base64," . base64_encode($qrurl);
+        $url = 'data:image/png;base64,'.base64_encode($qrurl);
         // return view('print.pdf_penjualan_obat', compact('resepobatdetails', 'resep', 'url'));
-        $pdf = Pdf::loadView('print.pdf_penjualan_obat', compact('resepobatdetails', 'resep',  'url'));
+        $pdf = Pdf::loadView('print.pdf_penjualan_obat', compact('resepobatdetails', 'resep', 'url'));
+
         return $pdf->stream('etiket.pdf');
         // return view('livewire.farmasi.print_resep_obat', compact('antrian', 'resepobat', 'resepobatdetails'));
     }
+
     public function print_etiket(Request $request)
     {
         $sumberEtiket = match ($request->query('sumber')) {
@@ -159,7 +163,7 @@ class FarmasiController extends Controller
         };
 
         $resepFarmasi = ResepFarmasi::with('resepfarmasidetails')->where('kode', $request->kode)->first();
-        $resepDokter = \App\Models\ResepObat::with('resepobatdetails')->where('kode', $request->kode)->first();
+        $resepDokter = ResepObat::with('resepobatdetails')->where('kode', $request->kode)->first();
         $antrian = Antrian::where('kodebooking', $request->kode)->first();
         $kunjungan = $resepFarmasi?->kunjungan
             ?? $resepDokter?->kunjungan
@@ -172,19 +176,19 @@ class FarmasiController extends Controller
                 : ($kunjungan?->resepobatdetails ?? collect());
         } elseif ($sumberEtiket === 'farmasi') {
             $resepobatdetails = $resepFarmasi?->resepfarmasidetails?->count()
-                ? $resepFarmasi->resepfarmasidetails->filter(fn ($d) => !$d->isTebusLuar())->values()
+                ? $resepFarmasi->resepfarmasidetails->filter(fn ($d) => ! $d->isTebusLuar())->values()
                 : ($kunjungan?->resepfarmasidetails?->count()
-                    ? $kunjungan->resepfarmasidetails->filter(fn ($d) => !$d->isTebusLuar())->values()
+                    ? $kunjungan->resepfarmasidetails->filter(fn ($d) => ! $d->isTebusLuar())->values()
                     : collect());
         } elseif ($resepFarmasi && $resepFarmasi->resepfarmasidetails->count()) {
             $resepobatdetails = $resepFarmasi->resepfarmasidetails
-                ->filter(fn ($d) => !$d->isTebusLuar())
+                ->filter(fn ($d) => ! $d->isTebusLuar())
                 ->values();
         } elseif ($resepDokter && $resepDokter->resepobatdetails->count()) {
             $resepobatdetails = $resepDokter->resepobatdetails;
         } else {
             $resepobatdetails = $kunjungan?->resepfarmasidetails?->count()
-                ? $kunjungan->resepfarmasidetails->filter(fn ($d) => !$d->isTebusLuar())->values()
+                ? $kunjungan->resepfarmasidetails->filter(fn ($d) => ! $d->isTebusLuar())->values()
                 : ($kunjungan?->resepobatdetails ?? collect());
         }
 
@@ -195,9 +199,9 @@ class FarmasiController extends Controller
 
             return response(
                 '<div style="font-family:Arial,sans-serif;padding:24px;text-align:center;">'
-                . '<h3>Tidak ada obat untuk dicetak etiketnya</h3>'
-                . $pesanKosong
-                . '</div>',
+                .'<h3>Tidak ada obat untuk dicetak etiketnya</h3>'
+                .$pesanKosong
+                .'</div>',
                 200
             );
         }
@@ -206,15 +210,18 @@ class FarmasiController extends Controller
         $pdf = Pdf::loadView('livewire.farmasi.etiket-obat', compact('resepobatdetails', 'kunjungan', 'resepFarmasi', 'sumberEtiket'))
             ->setPaper([0, 0, 170.08, 113.39]);
         $filename = match ($sumberEtiket) {
-            'dokter' => 'etiket-resep-dokter-' . $request->kode . '.pdf',
-            'farmasi' => 'etiket-resep-farmasi-' . $request->kode . '.pdf',
+            'dokter' => 'etiket-resep-dokter-'.$request->kode.'.pdf',
+            'farmasi' => 'etiket-resep-farmasi-'.$request->kode.'.pdf',
             default => 'etiket.pdf',
         };
+
         return $pdf->stream($filename);
     }
+
     public function print_gelang()
     {
         $pdf = Pdf::loadView('livewire.farmasi.etiket-obat');
+
         return $pdf->stream('etiket.pdf');
     }
 }

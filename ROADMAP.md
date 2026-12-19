@@ -42,7 +42,7 @@ Referensi regulasi & standar utama:
 - [x] Otorisasi berbasis role & permission menggunakan `spatie/laravel-permission`.
 - [x] Dukungan TOTP 2FA (`EnsureTwoFactorVerified`), IP allowlist (`IpAllowlistMiddleware`), dan deteksi anomali di `config/security.php`.
 - [ ] Kewajiban 2FA/MFA aktif di production (`SECURITY_MFA_ENFORCE_ADMIN=true`) untuk role administratif dan akses ekspor data massal.
-- [ ] Penerapan *session idle timeout* otomatis pada workstation klinis (IGD, Rajal, Ranap, Farmasi).
+- [x] Penerapan *session idle timeout* / kunci layar otomatis pada workstation klinis (IGD, Rajal, Ranap, Farmasi) melalui `EnforceIdleTimeout` dan `IdleTimeoutService`.
 - [ ] Peninjauan berkala pembatasan akses RM lintas unit (*least privilege*).
 
 ---
