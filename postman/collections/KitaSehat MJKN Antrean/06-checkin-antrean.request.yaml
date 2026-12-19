@@ -1,0 +1,21 @@
+$kind: http-request
+name: 06. Check-in Antrean
+order: 6000
+method: POST
+url: '{{base_url}}/api/antrian/checkin'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kodebooking": "16032021A001",
+      "waktu": 1616559330000
+    }

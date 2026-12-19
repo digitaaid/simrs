@@ -1,0 +1,818 @@
+{
+  "info": {
+    "_postman_id": "eklaim-ws-5-10-x-collection",
+    "name": "Web Service E-Klaim (Build 5.10.x)",
+    "description": "Koleksi lengkap 33 method Web Service E-Klaim Build 5.10.x (Kemenkes RI).\n\nMendukung:\n- Mode Debug (?mode=debug) dengan set collection variable `mode_debug = true`\n- Mode Terenkripsi (AES-256-CBC + HMAC-SHA256) otomatis via Pre-request & Test Script jika `mode_debug = false` dan `encryption_key` diisi.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/E-Klaim/ws.php",
+      "type": "string"
+    },
+    {
+      "key": "mode_debug",
+      "value": "true",
+      "type": "string"
+    },
+    {
+      "key": "encryption_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "nomor_sep",
+      "value": "0001R0016120507422",
+      "type": "string"
+    },
+    {
+      "key": "nomor_rm",
+      "value": "123-45-67",
+      "type": "string"
+    },
+    {
+      "key": "nomor_kartu",
+      "value": "0000668870001",
+      "type": "string"
+    },
+    {
+      "key": "coder_nik",
+      "value": "123123123123",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const modeDebug = (pm.variables.get('mode_debug') || 'true').toString().toLowerCase() === 'true';",
+          "const encKeyHex = (pm.variables.get('encryption_key') || '').trim();",
+          "",
+          "if (modeDebug) {",
+          "    if (!pm.request.url.query.has('mode')) {",
+          "        pm.request.url.addQueryParams('mode=debug');",
+          "    }",
+          "} else if (encKeyHex && pm.request.body && pm.request.body.raw) {",
+          "    const CryptoJS = require('crypto-js');",
+          "    const key = CryptoJS.enc.Hex.parse(encKeyHex);",
+          "    const iv = CryptoJS.lib.WordArray.random(16);",
+          "    const rawBody = pm.variables.replaceIn(pm.request.body.raw);",
+          "    const encrypted = CryptoJS.AES.encrypt(rawBody, key, {",
+          "        iv: iv,",
+          "        mode: CryptoJS.mode.CBC,",
+          "        padding: CryptoJS.pad.Pkcs7",
+          "    });",
+          "    const hmac = CryptoJS.HmacSHA256(encrypted.ciphertext, key);",
+          "    const signature10 = CryptoJS.lib.WordArray.create(hmac.words.slice(0, 3), 10);",
+          "    const combined = signature10.clone().concat(iv).concat(encrypted.ciphertext);",
+          "    pm.request.body.raw = CryptoJS.enc.Base64.stringify(combined);",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Status HTTP 200', function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "",
+          "const text = pm.response.text();",
+          "const encKeyHex = (pm.variables.get('encryption_key') || '').trim();",
+          "if (text.includes('----BEGIN ENCRYPTED DATA----') && encKeyHex) {",
+          "    const CryptoJS = require('crypto-js');",
+          "    const clean = text.replace(/----BEGIN ENCRYPTED DATA----|----END ENCRYPTED DATA----/g, '').replace(/\\s+/g, '');",
+          "    const rawBytes = CryptoJS.enc.Base64.parse(clean);",
+          "    const iv = CryptoJS.lib.WordArray.create(rawBytes.words.slice(2, 7).map((w, i, arr) => i === 0 ? ((rawBytes.words[2] & 0xffff) << 16) | ((rawBytes.words[3] >>> 16) & 0xffff) : 0), 16);",
+          "    // Fallback word-exact slicing via Hex string:",
+          "    const hex = CryptoJS.enc.Hex.stringify(rawBytes);",
+          "    const ivHex = hex.substr(20, 32);",
+          "    const cipherHex = hex.substr(52);",
+          "    const key = CryptoJS.enc.Hex.parse(encKeyHex);",
+          "    const decrypted = CryptoJS.AES.decrypt(",
+          "        { ciphertext: CryptoJS.enc.Hex.parse(cipherHex) },",
+          "        key,",
+          "        { iv: CryptoJS.enc.Hex.parse(ivHex), mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 }",
+          "    );",
+          "    console.log('Decrypted E-Klaim Response:', decrypted.toString(CryptoJS.enc.Utf8));",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Pasien & Klaim Dasar",
+      "item": [
+        {
+          "name": "31. Generate Nomor Pengajuan Klaim (generate_claim_number)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"generate_claim_number\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            },
+            "description": "Digunakan sebelum `new_claim` untuk pasien Jaminan COVID-19, KIPI, Bayi Baru Lahir, dan Co-Insidense."
+          }
+        },
+        {
+          "name": "01. Buat Klaim Baru (new_claim)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"new_claim\"\n  },\n  \"data\": {\n    \"nomor_kartu\": \"{{nomor_kartu}}\",\n    \"nomor_sep\": \"{{nomor_sep}}\",\n    \"nomor_rm\": \"{{nomor_rm}}\",\n    \"nama_pasien\": \"NAMA TEST PASIEN\",\n    \"tgl_lahir\": \"1940-01-01 02:00:00\",\n    \"gender\": 2\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "02. Update Data Pasien (update_patient)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"update_patient\",\n    \"nomor_rm\": \"{{nomor_rm}}\"\n  },\n  \"data\": {\n    \"nomor_kartu\": \"{{nomor_kartu}}\",\n    \"nomor_rm\": \"{{nomor_rm}}\",\n    \"nama_pasien\": \"NAMA TEST PASIEN\",\n    \"tgl_lahir\": \"1940-01-01 02:00:00\",\n    \"gender\": 2\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "03. Hapus Data Pasien (delete_patient)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"delete_patient\"\n  },\n  \"data\": {\n    \"nomor_rm\": \"{{nomor_rm}}\",\n    \"coder_nik\": \"{{coder_nik}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Isi / Update Data Klaim (set_claim_data)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"set_claim_data\",\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\",\n    \"nomor_kartu\": \"{{nomor_kartu}}\",\n    \"tgl_masuk\": \"2023-01-25 12:55:00\",\n    \"tgl_pulang\": \"2023-01-31 09:55:00\",\n    \"cara_masuk\": \"gp\",\n    \"jenis_rawat\": \"1\",\n    \"kelas_rawat\": \"1\",\n    \"adl_sub_acute\": \"15\",\n    \"adl_chronic\": \"12\",\n    \"icu_indikator\": \"1\",\n    \"icu_los\": \"2\",\n    \"ventilator_hour\": \"5\",\n    \"ventilator\": {\n      \"use_ind\": \"1\",\n      \"start_dttm\": \"2023-01-26 12:55:00\",\n      \"stop_dttm\": \"2023-02-26 17:50:00\"\n    },\n    \"upgrade_class_ind\": \"1\",\n    \"upgrade_class_class\": \"vip\",\n    \"upgrade_class_los\": \"5\",\n    \"upgrade_class_payor\": \"peserta\",\n    \"add_payment_pct\": \"35\",\n    \"birth_weight\": \"0\",\n    \"sistole\": 120,\n    \"diastole\": 70,\n    \"discharge_status\": \"1\",\n    \"tarif_rs\": {\n      \"prosedur_non_bedah\": \"300000\",\n      \"prosedur_bedah\": \"20000000\",\n      \"konsultasi\": \"300000\",\n      \"tenaga_ahli\": \"200000\",\n      \"keperawatan\": \"80000\",\n      \"penunjang\": \"1000000\",\n      \"radiologi\": \"500000\",\n      \"laboratorium\": \"600000\",\n      \"pelayanan_darah\": \"150000\",\n      \"rehabilitasi\": \"100000\",\n      \"kamar\": \"6000000\",\n      \"rawat_intensif\": \"2500000\",\n      \"obat\": \"100000\",\n      \"obat_kronis\": \"1000000\",\n      \"obat_kemoterapi\": \"5000000\",\n      \"alkes\": \"500000\",\n      \"bmhp\": \"400000\",\n      \"sewa_alat\": \"210000\"\n    },\n    \"nomor_kartu_t\": \"nik\",\n    \"bayi_lahir_status_cd\": 1,\n    \"dializer_single_use\": 0,\n    \"kantong_darah\": 1,\n    \"alteplase_ind\": 0,\n    \"apgar\": {\n      \"menit_1\": {\n        \"appearance\": 1,\n        \"pulse\": 2,\n        \"grimace\": 1,\n        \"activity\": 1,\n        \"respiration\": 1\n      },\n      \"menit_5\": {\n        \"appearance\": 2,\n        \"pulse\": 2,\n        \"grimace\": 2,\n        \"activity\": 2,\n        \"respiration\": 2\n      }\n    },\n    \"persalinan\": {\n      \"usia_kehamilan\": \"22\",\n      \"gravida\": \"2\",\n      \"partus\": \"4\",\n      \"abortus\": \"2\",\n      \"onset_kontraksi\": \"induksi\",\n      \"delivery\": [\n        {\n          \"delivery_sequence\": \"1\",\n          \"delivery_method\": \"vaginal\",\n          \"delivery_dttm\": \"2023-01-21 17:01:33\",\n          \"letak_janin\": \"kepala\",\n          \"kondisi\": \"livebirth\",\n          \"use_manual\": \"1\",\n          \"use_forcep\": \"0\",\n          \"use_vacuum\": \"1\",\n          \"shk_spesimen_ambil\": \"ya\",\n          \"shk_lokasi\": \"tumit\",\n          \"shk_spesimen_dttm\": \"2023-11-21 18:11:33\"\n        },\n        {\n          \"delivery_sequence\": \"2\",\n          \"delivery_method\": \"vaginal\",\n          \"delivery_dttm\": \"2023-01-21 17:03:49\",\n          \"letak_janin\": \"lintang\",\n          \"kondisi\": \"livebirth\",\n          \"use_manual\": \"1\",\n          \"use_forcep\": \"0\",\n          \"use_vacuum\": \"0\",\n          \"shk_spesimen_ambil\": \"tidak\",\n          \"shk_alasan\": \"akses-sulit\"\n        }\n      ]\n    },\n    \"tarif_poli_eks\": \"100000\",\n    \"nama_dokter\": \"RUDY, DR\",\n    \"kode_tarif\": \"AP\",\n    \"payor_id\": \"3\",\n    \"payor_cd\": \"JKN\",\n    \"cob_cd\": \"0001\",\n    \"coder_nik\": \"{{coder_nik}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "23. Get Data Detail Klaim (get_claim_data)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"get_claim_data\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "25. Hapus Klaim (delete_claim)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"delete_claim\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\",\n    \"coder_nik\": \"{{coder_nik}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Coding & Grouping iDRG",
+      "item": [
+        {
+          "name": "27. Pencarian Diagnosa iDRG (search_diagnosis_inagrouper)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"search_diagnosis_inagrouper\"\n  },\n  \"data\": {\n    \"keyword\": \"D63\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "28. Pencarian Prosedur iDRG (search_procedures_inagrouper)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"search_procedures_inagrouper\"\n  },\n  \"data\": {\n    \"keyword\": \"990\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "05. Set Diagnosa iDRG (idrg_diagnosa_set)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"idrg_diagnosa_set\",\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  },\n  \"data\": {\n    \"diagnosa\": \"S71.0#S87.9#E11.9\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "06. Get Diagnosa iDRG (idrg_diagnosa_get)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"idrg_diagnosa_get\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "07. Set Prosedur iDRG (idrg_procedure_set)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"idrg_procedure_set\",\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  },\n  \"data\": {\n    \"procedure\": \"81.51#86.28+2#91.799\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "07b. Hapus Semua Prosedur iDRG (idrg_procedure_set #)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"idrg_procedure_set\",\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  },\n  \"data\": {\n    \"procedure\": \"#\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "08. Get Prosedur iDRG (inacbg_procedure_get)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"inacbg_procedure_get\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            },
+            "description": "Sesuai contoh pada PDF hal. 27-28 menggunakan `inacbg_procedure_get` (di changelog juga tercantum `idrg_procedure_get`)."
+          }
+        },
+        {
+          "name": "09. Grouping iDRG Stage 1 (grouper)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"grouper\",\n    \"stage\": 1,\n    \"grouper\": \"idrg\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "10. Finalisasi iDRG (idrg_grouper_final)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"idrg_grouper_final\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "11. Re-edit Coding iDRG (idrg_grouper_reedit)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"idrg_grouper_reedit\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Coding & Grouping INACBG",
+      "item": [
+        {
+          "name": "12. Import Coding iDRG ke INACBG (idrg_to_inacbg_import)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"idrg_to_inacbg_import\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "29. Pencarian Diagnosa INACBG (search_diagnosis)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"search_diagnosis\"\n  },\n  \"data\": {\n    \"keyword\": \"D63\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "30. Pencarian Prosedur INACBG (search_procedures)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"search_procedures\"\n  },\n  \"data\": {\n    \"keyword\": \"990\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "13. Set Diagnosa INACBG (inacbg_diagnosa_set)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"inacbg_diagnosa_set\",\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  },\n  \"data\": {\n    \"diagnosa\": \"S71.0#S87.0#E11.9\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "14. Set Prosedur INACBG (inacbg_procedure_set)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"inacbg_procedure_set\",\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  },\n  \"data\": {\n    \"procedure\": \"81.51#86.28#91.79\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "15. Grouping INACBG Stage 1 (grouper)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"grouper\",\n    \"stage\": 1,\n    \"grouper\": \"inacbg\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "16. Grouping INACBG Stage 2 (grouper)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"grouper\",\n    \"stage\": \"2\",\n    \"grouper\": \"inacbg\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\",\n    \"special_cmg\": \"RR04#YY01\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "17. Finalisasi INACBG (inacbg_grouper_final)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"inacbg_grouper_final\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "18. Re-edit Coding INACBG (inacbg_grouper_reedit)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"inacbg_grouper_reedit\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Validasi SITB (TB)",
+      "item": [
+        {
+          "name": "32. Validasi Nomor Register SITB (sitb_validate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"sitb_validate\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\",\n    \"nomor_register_sitb\": \"00000001\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "33. Batalkan Validasi Nomor Register SITB (sitb_invalidate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"sitb_invalidate\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Finalisasi, Kirim & Cetak",
+      "item": [
+        {
+          "name": "19. Finalisasi Klaim (claim_final)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"claim_final\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\",\n    \"coder_nik\": \"{{coder_nik}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "20. Re-edit Klaim (reedit_claim)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"reedit_claim\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "21. Kirim Online Klaim Kolektif (send_claim)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"send_claim\"\n  },\n  \"data\": {\n    \"start_dt\": \"2016-01-07\",\n    \"stop_dt\": \"2016-01-07\",\n    \"jenis_rawat\": \"1\",\n    \"date_type\": \"2\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "22. Kirim Online Klaim Individual (send_claim_individual)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"send_claim_individual\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "24. Ambil Status Per Klaim (get_claim_status)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"get_claim_status\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "26. Cetak Klaim (claim_print)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"method\": \"claim_print\"\n  },\n  \"data\": {\n    \"nomor_sep\": \"{{nomor_sep}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}",
+              "host": ["{{base_url}}"]
+            },
+            "description": "Response `data` berisi base64 PDF."
+          }
+        }
+      ]
+    }
+  ]
+}

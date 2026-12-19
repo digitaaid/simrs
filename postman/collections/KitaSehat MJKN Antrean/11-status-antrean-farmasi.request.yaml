@@ -1,0 +1,20 @@
+$kind: http-request
+name: 11. Status Antrean Farmasi
+order: 11000
+method: POST
+url: '{{base_url}}/api/antrian/statusantreanfarmasi'
+headers:
+  - key: x-token
+    value: '{{token}}'
+  - key: x-username
+    value: '{{username}}'
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kodebooking": "16032021A001"
+    }
