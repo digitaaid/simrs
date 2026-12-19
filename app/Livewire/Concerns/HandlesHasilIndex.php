@@ -5,6 +5,7 @@ namespace App\Livewire\Concerns;
 use App\Exports\HasilExport;
 use App\Imports\HasilImport;
 use App\Models\Pasien;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
@@ -13,27 +14,64 @@ use Maatwebsite\Excel\Facades\Excel;
 
 trait HandlesHasilIndex
 {
-    use WithPagination;
     use WithFileUploads;
+    use WithPagination;
 
     public $search = '';
+
     public $filterTanggal = '';
+
     public $sortBy = 'tanggal';
+
     public $sortDirection = 'desc';
 
     // Modal flags
     public $formImport = false;
+
     public $fileImport;
+
     public $formModal = false;
+
     public $deleteModal = false;
+
     public $lihat = false;
+
     public $idLihat = null;
 
     // Delete target
-    public $deleteId, $deleteNama, $deleteNorm, $deletePemeriksaan, $deleteTanggal;
+    public $deleteId;
+
+    public $deleteNama;
+
+    public $deleteNorm;
+
+    public $deletePemeriksaan;
+
+    public $deleteTanggal;
 
     // Form fields
-    public $id, $norm, $nama, $nik, $nomorkartu, $tanggal, $pemeriksaan, $hasil, $file, $filename, $fileurl;
+    public $id;
+
+    public $norm;
+
+    public $nama;
+
+    public $nik;
+
+    public $nomorkartu;
+
+    public $tanggal;
+
+    public $pemeriksaan;
+
+    public $hasil;
+
+    public $file;
+
+    public $filename;
+
+    public $fileurl;
+
     public $searchPasienResults = [];
 
     abstract protected function hasilModelClass(): string;
@@ -89,7 +127,7 @@ trait HandlesHasilIndex
         $this->nama = $record->nama;
         $this->nik = $record->nik;
         $this->nomorkartu = $record->nomorkartu;
-        $this->tanggal = $record->tanggal ? \Carbon\Carbon::parse($record->tanggal)->format('Y-m-d') : null;
+        $this->tanggal = $record->tanggal ? Carbon::parse($record->tanggal)->format('Y-m-d') : null;
         $this->pemeriksaan = $record->pemeriksaan;
         $this->hasil = $record->hasil;
         $this->filename = $record->filename;
@@ -127,32 +165,34 @@ trait HandlesHasilIndex
         $keyword = trim((string) $this->norm);
         if ($keyword === '') {
             flash('Masukkan No RM, NIK, atau Nama pasien terlebih dahulu.', 'warning');
+
             return;
         }
 
         $pasien = Pasien::where('norm', $keyword)->first();
         if ($pasien) {
             $this->pilihPasien($pasien->id);
+
             return;
         }
 
-        $this->searchPasienResults = Pasien::where('norm', 'like', '%' . $keyword . '%')
-            ->orWhere('nama', 'like', '%' . $keyword . '%')
-            ->orWhere('nik', 'like', '%' . $keyword . '%')
-            ->orWhere('nomorkartu', 'like', '%' . $keyword . '%')
+        $this->searchPasienResults = Pasien::where('norm', 'like', '%'.$keyword.'%')
+            ->orWhere('nama', 'like', '%'.$keyword.'%')
+            ->orWhere('nik', 'like', '%'.$keyword.'%')
+            ->orWhere('nomorkartu', 'like', '%'.$keyword.'%')
             ->limit(10)
             ->get(['id', 'norm', 'nama', 'nik', 'nomorkartu'])
             ->toArray();
 
         if (empty($this->searchPasienResults)) {
-            flash('Pasien dengan kata kunci "' . $keyword . '" tidak ditemukan.', 'danger');
+            flash('Pasien dengan kata kunci "'.$keyword.'" tidak ditemukan.', 'danger');
         }
     }
 
     public function pilihPasien($pasienId)
     {
         $pasien = Pasien::find($pasienId);
-        if (!$pasien) {
+        if (! $pasien) {
             return;
         }
 
@@ -182,10 +222,10 @@ trait HandlesHasilIndex
         if ($this->file && is_object($this->file)) {
             $safeNama = str_replace(['/', '\\', '?', '#', '%'], '_', (string) $this->nama);
             $ext = $this->file->getClientOriginalExtension();
-            $filename = $this->norm . '_' . $safeNama . '_' . $prefix . '_' . $this->tanggal . now()->format('dmY_His') . ($ext ? '.' . $ext : '');
-            $this->file->storeAs('public/' . $folder, $filename);
+            $filename = $this->norm.'_'.$safeNama.'_'.$prefix.'_'.$this->tanggal.now()->format('dmY_His').($ext ? '.'.$ext : '');
+            $this->file->storeAs($folder, $filename, 'public');
             $this->filename = $filename;
-            $this->fileurl = asset('storage/' . $folder . '/' . rawurlencode($filename));
+            $this->fileurl = asset('storage/'.$folder.'/'.rawurlencode($filename));
         }
 
         $payload = [
@@ -211,7 +251,7 @@ trait HandlesHasilIndex
         }
 
         $this->closeFormModal();
-        flash('Data ' . strtolower($this->hasilLabel()) . ' ' . $record->nama . ' berhasil disimpan.', 'success');
+        flash('Data '.strtolower($this->hasilLabel()).' '.$record->nama.' berhasil disimpan.', 'success');
     }
 
     public function lihatFile($id)
@@ -219,6 +259,7 @@ trait HandlesHasilIndex
         if ($this->lihat && (string) $this->idLihat === (string) $id) {
             $this->lihat = false;
             $this->idLihat = null;
+
             return;
         }
 
@@ -232,23 +273,28 @@ trait HandlesHasilIndex
         $filename = ltrim(trim((string) ($item->filename ?? '')), '/');
         $rawFileUrl = trim((string) ($item->fileurl ?? ''));
 
-        if ($filename !== '' && Storage::disk('public')->exists($folder . '/' . $filename)) {
-            return asset('storage/' . $folder . '/' . rawurlencode($filename));
+        if ($filename !== '' && Storage::disk('public')->exists($folder.'/'.$filename)) {
+            return asset('storage/'.$folder.'/'.rawurlencode($filename));
+        }
+
+        if ($filename !== '' && Storage::disk('public')->exists('public/'.$folder.'/'.$filename)) {
+            return asset('storage/public/'.$folder.'/'.rawurlencode($filename));
         }
 
         if ($rawFileUrl !== '') {
             $normalizedUrl = str_replace('/public/storage/', '/storage/', $rawFileUrl);
             $normalizedUrl = str_replace(' ', '%20', $normalizedUrl);
 
-            if (!app()->runningInConsole() && request()) {
+            if (! app()->runningInConsole() && request()) {
                 $parsed = parse_url($normalizedUrl);
                 $reqHost = preg_replace('/^www\./i', '', (string) request()->getHost());
                 $urlHost = preg_replace('/^www\./i', '', (string) ($parsed['host'] ?? ''));
 
                 if ($urlHost !== '' && strcasecmp($reqHost, $urlHost) === 0) {
                     $path = $parsed['path'] ?? '';
-                    $query = isset($parsed['query']) ? '?' . $parsed['query'] : '';
-                    return request()->getSchemeAndHttpHost() . $path . $query;
+                    $query = isset($parsed['query']) ? '?'.$parsed['query'] : '';
+
+                    return request()->getSchemeAndHttpHost().$path.$query;
                 }
             }
 
@@ -256,7 +302,7 @@ trait HandlesHasilIndex
         }
 
         if ($filename !== '') {
-            return asset('storage/' . $folder . '/' . rawurlencode($filename));
+            return asset('storage/'.$folder.'/'.rawurlencode($filename));
         }
 
         return null;
@@ -301,19 +347,20 @@ trait HandlesHasilIndex
         }
 
         $this->closeDeleteModal();
-        flash('Data ' . strtolower($this->hasilLabel()) . ' ' . $nama . ' berhasil dihapus.', 'success');
+        flash('Data '.strtolower($this->hasilLabel()).' '.$nama.' berhasil dihapus.', 'success');
     }
 
     public function export()
     {
         try {
             $time = now()->format('Y-m-d');
+
             return Excel::download(
                 new HasilExport($this->hasilModelClass()),
-                $this->hasilExportSlug() . '_backup_' . $time . '.xlsx'
+                $this->hasilExportSlug().'_backup_'.$time.'.xlsx'
             );
         } catch (\Throwable $th) {
-            flash('Mohon maaf ' . $th->getMessage(), 'danger');
+            flash('Mohon maaf '.$th->getMessage(), 'danger');
         }
     }
 
@@ -338,16 +385,16 @@ trait HandlesHasilIndex
         try {
             Excel::import(new HasilImport($this->hasilModelClass()), $this->fileImport->getRealPath());
             $this->closeFormImport();
-            flash('Import ' . strtolower($this->hasilLabel()) . ' berhasil.', 'success');
+            flash('Import '.strtolower($this->hasilLabel()).' berhasil.', 'success');
         } catch (\Throwable $th) {
-            flash('Mohon maaf ' . $th->getMessage(), 'danger');
+            flash('Mohon maaf '.$th->getMessage(), 'danger');
         }
     }
 
     protected function fetchPaginatedHasil()
     {
         $modelClass = $this->hasilModelClass();
-        $search = '%' . trim($this->search) . '%';
+        $search = '%'.trim($this->search).'%';
 
         return $modelClass::when(trim($this->search) !== '', function ($q) use ($search) {
             $q->where(function ($sub) use ($search) {

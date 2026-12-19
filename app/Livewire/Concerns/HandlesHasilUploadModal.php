@@ -10,14 +10,43 @@ use Livewire\WithPagination;
 
 trait HandlesHasilUploadModal
 {
-    use WithPagination;
     use WithFileUploads;
+    use WithPagination;
 
     public $pasien;
-    public $id, $nik, $nama, $nomorkartu, $norm, $tanggal, $pemeriksaan, $hasil, $pic, $user, $file, $fileurl, $filename;
+
+    public $id;
+
+    public $nik;
+
+    public $nama;
+
+    public $nomorkartu;
+
+    public $norm;
+
+    public $tanggal;
+
+    public $pemeriksaan;
+
+    public $hasil;
+
+    public $pic;
+
+    public $user;
+
+    public $file;
+
+    public $fileurl;
+
+    public $filename;
+
     public $form = false;
+
     public $lihat = false;
+
     public $idLihat = false;
+
     public bool $embedded = false;
 
     abstract protected function hasilModelClass(): string;
@@ -43,7 +72,7 @@ trait HandlesHasilUploadModal
     {
         $modelClass = $this->hasilModelClass();
         $record = $modelClass::find($id);
-        if (!$record) {
+        if (! $record) {
             flash('Data tidak ditemukan.', 'danger');
 
             return;
@@ -67,7 +96,7 @@ trait HandlesHasilUploadModal
 
         $modelClass = $this->hasilModelClass();
         $record = $modelClass::find($id);
-        if (!$record) {
+        if (! $record) {
             flash('Data tidak ditemukan.', 'danger');
 
             return;
@@ -105,10 +134,10 @@ trait HandlesHasilUploadModal
             if ($this->file && is_object($this->file)) {
                 $safeNama = str_replace(['/', '\\', '?', '#', '%'], '_', (string) $this->nama);
                 $ext = $this->file->getClientOriginalExtension();
-                $filename = $this->norm . '_' . $safeNama . '_' . $prefix . '_' . $this->tanggal . now()->format('dmY_His') . ($ext ? '.' . $ext : '');
-                $this->file->storeAs('public/' . $folder, $filename);
+                $filename = $this->norm.'_'.$safeNama.'_'.$prefix.'_'.$this->tanggal.now()->format('dmY_His').($ext ? '.'.$ext : '');
+                $this->file->storeAs($folder, $filename, 'public');
                 $this->filename = $filename;
-                $this->fileurl = asset('storage/' . $folder . '/' . rawurlencode($filename));
+                $this->fileurl = asset('storage/'.$folder.'/'.rawurlencode($filename));
             }
 
             $payload = [
@@ -126,11 +155,11 @@ trait HandlesHasilUploadModal
             ];
 
             $modelClass = $this->hasilModelClass();
-            if (!$this->id) {
+            if (! $this->id) {
                 $modelClass::create($payload);
             } else {
                 $record = $modelClass::find($this->id);
-                if (!$record) {
+                if (! $record) {
                     flash('Data tidak ditemukan.', 'danger');
 
                     return;
@@ -140,9 +169,9 @@ trait HandlesHasilUploadModal
 
             $this->file = null;
             $this->form = false;
-            flash('Data Berhasil Disimpan ' . $this->fileurl, 'success');
+            flash('Data Berhasil Disimpan '.$this->fileurl, 'success');
         } catch (\Throwable $th) {
-            flash('Mohon maaf ! ' . $th->getMessage(), 'danger');
+            flash('Mohon maaf ! '.$th->getMessage(), 'danger');
         }
     }
 
@@ -183,23 +212,28 @@ trait HandlesHasilUploadModal
         $filename = ltrim(trim((string) ($item->filename ?? '')), '/');
         $rawFileUrl = trim((string) ($item->fileurl ?? ''));
 
-        if ($filename !== '' && Storage::disk('public')->exists($folder . '/' . $filename)) {
-            return asset('storage/' . $folder . '/' . rawurlencode($filename));
+        if ($filename !== '' && Storage::disk('public')->exists($folder.'/'.$filename)) {
+            return asset('storage/'.$folder.'/'.rawurlencode($filename));
+        }
+
+        if ($filename !== '' && Storage::disk('public')->exists('public/'.$folder.'/'.$filename)) {
+            return asset('storage/public/'.$folder.'/'.rawurlencode($filename));
         }
 
         if ($rawFileUrl !== '') {
             $normalizedUrl = str_replace('/public/storage/', '/storage/', $rawFileUrl);
             $normalizedUrl = str_replace(' ', '%20', $normalizedUrl);
 
-            if (!app()->runningInConsole() && request()) {
+            if (! app()->runningInConsole() && request()) {
                 $parsed = parse_url($normalizedUrl);
                 $reqHost = preg_replace('/^www\./i', '', (string) request()->getHost());
                 $urlHost = preg_replace('/^www\./i', '', (string) ($parsed['host'] ?? ''));
 
                 if ($urlHost !== '' && strcasecmp($reqHost, $urlHost) === 0) {
                     $path = $parsed['path'] ?? '';
-                    $query = isset($parsed['query']) ? '?' . $parsed['query'] : '';
-                    return request()->getSchemeAndHttpHost() . $path . $query;
+                    $query = isset($parsed['query']) ? '?'.$parsed['query'] : '';
+
+                    return request()->getSchemeAndHttpHost().$path.$query;
                 }
             }
 
@@ -207,7 +241,7 @@ trait HandlesHasilUploadModal
         }
 
         if ($filename !== '') {
-            return asset('storage/' . $folder . '/' . rawurlencode($filename));
+            return asset('storage/'.$folder.'/'.rawurlencode($filename));
         }
 
         return null;
@@ -245,7 +279,7 @@ trait HandlesHasilUploadModal
         $modelClass = $this->hasilModelClass();
 
         return $modelClass::where(function ($query) use ($normVariants, $nik, $nomorkartu) {
-            if (!empty($normVariants)) {
+            if (! empty($normVariants)) {
                 $query->whereIn('norm', $normVariants);
             }
             if ($nik !== '' && $nik !== '-') {
@@ -257,6 +291,6 @@ trait HandlesHasilUploadModal
         })
             ->orderByDesc('tanggal')
             ->orderByDesc('id')
-            ->paginate(10, ['*'], $this->hasilStorageFolder() . '_page');
+            ->paginate(10, ['*'], $this->hasilStorageFolder().'_page');
     }
 }
