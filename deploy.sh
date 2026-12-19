@@ -50,6 +50,11 @@ php artisan migrate --force
 if [[ -n "${PUBLIC_HTML_DIR:-}" ]]; then
     echo ">> Menyinkronkan aset public ke ${PUBLIC_HTML_DIR}..."
     rsync -av --exclude='index.php' --exclude='storage' "$APP_DIR/public/" "$PUBLIC_HTML_DIR/"
+
+    if [[ ! -e "${PUBLIC_HTML_DIR}/storage" ]]; then
+        echo ">> Membuat symlink storage di ${PUBLIC_HTML_DIR}..."
+        ln -s "$APP_DIR/storage/app/public" "${PUBLIC_HTML_DIR}/storage"
+    fi
 fi
 
 if [[ ! -e "public/storage" ]]; then
