@@ -31,6 +31,9 @@ use App\Livewire\Absensi\LokasiSaya;
 use App\Livewire\Absensi\ShiftAbsensi;
 use App\Livewire\Absensi\ShiftPegawai;
 use App\Livewire\Absensi\ShiftPegawaiEdit;
+use App\Livewire\Admin\BackupManagerIndex;
+use App\Livewire\Admin\HealthCheckIndex;
+use App\Livewire\Admin\LaravelSettingsIndex;
 use App\Livewire\Admin\MonitoringPerforma;
 use App\Livewire\Admin\PengetesanAplikasi;
 use App\Livewire\Admin\PengetesanDatabase;
@@ -160,6 +163,7 @@ use App\Livewire\User\UserIndex;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Spatie\Honeypot\ProtectAgainstSpam;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 
 /*
@@ -176,7 +180,9 @@ use Spatie\Permission\Middleware\PermissionMiddleware;
 Route::get('/refresh-captcha', function () {
     return response()->json(['captcha' => captcha_img()]);
 });
-Auth::routes(['verify' => true]);
+Route::middleware(ProtectAgainstSpam::class)->group(function () {
+    Auth::routes(['verify' => true]);
+});
 Route::get('/', [HomeController::class, 'landingpage'])->name('landingpage');
 // display antrian
 Route::get('anjunganantrian', AnjunganAntrian::class)->name('anjunganantrian.index');
@@ -210,6 +216,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:admin', 'ip.allowlist:admin'])->group(function () {
         Route::get('log-aktifitas', LogAktifitas::class)->name('log-aktifitas');
         Route::get('monitoring-performa', MonitoringPerforma::class)->name('monitoring-performa');
+        Route::get('health-check', HealthCheckIndex::class)->name('health-check');
+        Route::get('backup-sistem', BackupManagerIndex::class)->name('backup-sistem');
+        Route::get('pengaturan-spatie', LaravelSettingsIndex::class)->name('pengaturan.spatie.index');
         Route::get('pengetesan-aplikasi', PengetesanAplikasi::class)->name('pengetesan-aplikasi');
         Route::get('pengetesan-database', PengetesanDatabase::class)->name('pengetesan-database');
         Route::get('user', UserIndex::class)->name('user.index');

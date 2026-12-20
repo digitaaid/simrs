@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\AccountStatusNotification;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -44,6 +45,9 @@ class RegisterController extends Controller
 
         // Buat pengguna baru
         $user = $this->create($request->all());
+
+        // Kirim notifikasi email pendaftaran berhasil (menunggu verifikasi admin)
+        $user->notify(new AccountStatusNotification(AccountStatusNotification::STATUS_REGISTERED));
 
         // Log aktivitas registrasi berhasil
         activity('Register Berhasil')

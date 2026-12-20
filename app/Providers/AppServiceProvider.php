@@ -4,12 +4,22 @@ namespace App\Providers;
 
 use App\Models\Pengaturan;
 use App\Services\LivewirePerformanceTracker;
+use App\Support\Health\DiskSpaceCheck;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Livewire\Livewire;
+use Spatie\Health\Checks\Checks\BackupsCheck;
+use Spatie\Health\Checks\Checks\CacheCheck;
+use Spatie\Health\Checks\Checks\DatabaseCheck;
+use Spatie\Health\Checks\Checks\DatabaseConnectionCountCheck;
+use Spatie\Health\Checks\Checks\DebugModeCheck;
+use Spatie\Health\Checks\Checks\EnvironmentCheck;
+use Spatie\Health\Checks\Checks\OptimizedAppCheck;
+use Spatie\Health\Checks\Checks\QueueCheck;
+use Spatie\Health\Facades\Health;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->registerLivewirePerformanceHooks();
+        $this->registerHealthChecks();
 
         Password::defaults(function () {
             return Password::min(8)
@@ -121,5 +132,32 @@ class AppServiceProvider extends ServiceProvider
                 $tracker->endComponent((string) $component->getId(), $memo);
             }
         });
+    }
+
+    private function registerHealthChecks(): void
+    {
+        Health::checks([
+            DatabaseCheck::new()->label('Database Utama'),
+            DatabaseConnectionCountCheck::new()
+                ->label('Koneksi Database')
+                ->warnWhenMoreConnectionsThan(100)
+                ->failWhenMoreConnectionsThan(200),
+            CacheCheck::new()->label('Cache Sistem'),
+            DiskSpaceCheck::new()
+                ->label('Kapasitas Disk')
+                ->warnWhenUsedSpaceIsAbovePercentage(75)
+                ->failWhenUsedSpaceIsAbovePercentage(90),
+            DebugModeCheck::new()->label('Mode Debug'),
+            EnvironmentCheck::new()->label('Environment Aplikasi'),
+            OptimizedAppCheck::new()->label('Optimasi Aplikasi'),
+            QueueCheck::new()
+                ->label('Antrean (Queue)')
+                ->failWhenHealthJobTakesLongerThanMinutes(5),
+            BackupsCheck::new()
+                ->label('Backup Aplikasi')
+                ->onDisk((string) (config('backup.backup.destination.disks')[0] ?? 'local'))
+                ->locatedAt(config('backup.backup.name', 'laravel-backup').'/*.zip')
+                ->youngestBackShouldHaveBeenMadeBefore(now()->subDay()),
+        ]);
     }
 }

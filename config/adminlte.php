@@ -1391,6 +1391,20 @@ return [
                     'can' => 'admin',
                 ],
                 [
+                    'text' => 'Health Check',
+                    'url' => 'health-check',
+                    'icon' => 'fas fa-heartbeat',
+                    'shift' => 'ml-2',
+                    'can' => 'admin',
+                ],
+                [
+                    'text' => 'Backup Sistem',
+                    'url' => 'backup-sistem',
+                    'icon' => 'fas fa-file-archive',
+                    'shift' => 'ml-2',
+                    'can' => 'admin',
+                ],
+                [
                     'text' => 'Pengetesan Aplikasi',
                     'url' => 'pengetesan-aplikasi',
                     'icon' => 'fas fa-vial',

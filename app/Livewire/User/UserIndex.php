@@ -5,6 +5,7 @@ namespace App\Livewire\User;
 use App\Exports\UserExport;
 use App\Imports\UserImport;
 use App\Models\User;
+use App\Notifications\AccountStatusNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -187,19 +188,23 @@ class UserIndex extends Component
     public function toggleVerify($id)
     {
         $user = User::findOrFail($id);
+        $actorName = Auth::user()->name;
+
         if ($user->email_verified_at) {
             $user->email_verified_at = null;
             $user->user_verify = null;
-            $user->pic = Auth::user()->name;
+            $user->pic = $actorName;
             $user->save();
-            activity('Verify User')->log(Auth::user()->name.' membatalkan verifikasi user '.$user->name);
+            $user->notify(new AccountStatusNotification(AccountStatusNotification::STATUS_DEACTIVATED, $actorName));
+            activity('Verify User')->log($actorName.' membatalkan verifikasi user '.$user->name);
             flash("Akun {$user->name} dinonaktifkan.", 'warning');
         } else {
             $user->email_verified_at = Carbon::now();
-            $user->user_verify = Auth::user()->name;
-            $user->pic = Auth::user()->name;
+            $user->user_verify = $actorName;
+            $user->pic = $actorName;
             $user->save();
-            activity('Verify User')->log(Auth::user()->name.' memverifikasi user '.$user->name);
+            $user->notify(new AccountStatusNotification(AccountStatusNotification::STATUS_VERIFIED, $actorName));
+            activity('Verify User')->log($actorName.' memverifikasi user '.$user->name);
             flash("Akun {$user->name} berhasil diverifikasi.", 'success');
         }
     }

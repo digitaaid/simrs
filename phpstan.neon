@@ -1,0 +1,12 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app/Livewire/Admin/BackupManagerIndex.php
+        - app/Livewire/Admin/HealthCheckIndex.php
+        - app/Livewire/Admin/LaravelSettingsIndex.php
+        - app/Settings
+        - app/Support/Health
+
+    level: 5
