@@ -6,7 +6,8 @@
 
     @if(session('resent'))
         <div class="alert alert-success" role="alert">
-            {{ __('adminlte::adminlte.verify_email_sent') }}
+            <div>{{ __('adminlte::adminlte.verify_email_sent') }}</div>
+            <small class="d-block mt-1">Silakan tunggu 1 menit berikutnya lalu periksa kotak masuk atau folder Spam email Anda.</small>
         </div>
     @endif
 
@@ -19,6 +20,13 @@
             {{ __('adminlte::adminlte.verify_request_another') }}
         </button>.
     </form>
+
+    <div class="mt-3">
+        <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+            <i class="fas fa-envelope mr-1"></i>
+            Buka Gmail
+        </a>
+    </div>
 
 @stop
 

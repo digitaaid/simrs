@@ -37,6 +37,11 @@
                             <i class="fas fa-desktop mr-1"></i> Anjungan
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a wire:ignore.self class="nav-link" data-toggle="pill" href="#tabs-sistem" role="tab">
+                            <i class="fas fa-sliders-h mr-1"></i> Sistem (Laravel Settings)
+                        </a>
+                    </li>
                 </ul>
             </div>
 
@@ -345,6 +350,10 @@
                                 </div>
                             </div>
                         </div>
+
+                    {{-- TAB 4: SISTEM (SPATIE LARAVEL SETTINGS) --}}
+                    <div wire:ignore.self class="tab-pane fade" id="tabs-sistem" role="tabpanel">
+                        <livewire:admin.laravel-settings-index />
                     </div>
                 </div>
             </div>

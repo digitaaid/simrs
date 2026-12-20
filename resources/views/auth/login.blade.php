@@ -20,6 +20,7 @@
 @section('auth_body')
     <form action="{{ $login_url }}" method="post" autocomplete="on">
         @csrf
+        <x-honeypot />
 
         <div class="input-group mb-2">
             <input type="text" name="email" value="{{ old('email') }}"
