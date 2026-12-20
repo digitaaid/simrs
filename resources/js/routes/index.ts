@@ -1167,6 +1167,92 @@ monitoringPerforma.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
 })
 
 /**
+* @see \App\Livewire\Admin\HealthCheckIndex::__invoke
+ * @see app/Livewire/Admin/HealthCheckIndex.php:7
+ * @route '/health-check'
+ */
+export const healthCheck = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: healthCheck.url(options),
+    method: 'get',
+})
+
+healthCheck.definition = {
+    methods: ["get","head"],
+    url: '/health-check',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Livewire\Admin\HealthCheckIndex::__invoke
+ * @see app/Livewire/Admin/HealthCheckIndex.php:7
+ * @route '/health-check'
+ */
+healthCheck.url = (options?: RouteQueryOptions) => {
+    return healthCheck.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Livewire\Admin\HealthCheckIndex::__invoke
+ * @see app/Livewire/Admin/HealthCheckIndex.php:7
+ * @route '/health-check'
+ */
+healthCheck.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: healthCheck.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Livewire\Admin\HealthCheckIndex::__invoke
+ * @see app/Livewire/Admin/HealthCheckIndex.php:7
+ * @route '/health-check'
+ */
+healthCheck.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: healthCheck.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Livewire\Admin\BackupManagerIndex::__invoke
+ * @see app/Livewire/Admin/BackupManagerIndex.php:7
+ * @route '/backup-sistem'
+ */
+export const backupSistem = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: backupSistem.url(options),
+    method: 'get',
+})
+
+backupSistem.definition = {
+    methods: ["get","head"],
+    url: '/backup-sistem',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Livewire\Admin\BackupManagerIndex::__invoke
+ * @see app/Livewire/Admin/BackupManagerIndex.php:7
+ * @route '/backup-sistem'
+ */
+backupSistem.url = (options?: RouteQueryOptions) => {
+    return backupSistem.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Livewire\Admin\BackupManagerIndex::__invoke
+ * @see app/Livewire/Admin/BackupManagerIndex.php:7
+ * @route '/backup-sistem'
+ */
+backupSistem.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: backupSistem.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Livewire\Admin\BackupManagerIndex::__invoke
+ * @see app/Livewire/Admin/BackupManagerIndex.php:7
+ * @route '/backup-sistem'
+ */
+backupSistem.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: backupSistem.url(options),
+    method: 'head',
+})
+
+/**
 * @see \App\Livewire\Admin\PengetesanAplikasi::__invoke
  * @see app/Livewire/Admin/PengetesanAplikasi.php:7
  * @route '/pengetesan-aplikasi'

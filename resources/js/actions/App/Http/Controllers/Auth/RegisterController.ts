@@ -44,7 +44,7 @@ showRegistrationForm.head = (options?: RouteQueryOptions): RouteDefinition<'head
 
 /**
 * @see \App\Http\Controllers\Auth\RegisterController::register
- * @see app/Http/Controllers/Auth/RegisterController.php:26
+ * @see app/Http/Controllers/Auth/RegisterController.php:27
  * @route '/register'
  */
 export const register = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ register.definition = {
 
 /**
 * @see \App\Http\Controllers\Auth\RegisterController::register
- * @see app/Http/Controllers/Auth/RegisterController.php:26
+ * @see app/Http/Controllers/Auth/RegisterController.php:27
  * @route '/register'
  */
 register.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ register.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Auth\RegisterController::register
- * @see app/Http/Controllers/Auth/RegisterController.php:26
+ * @see app/Http/Controllers/Auth/RegisterController.php:27
  * @route '/register'
  */
 register.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

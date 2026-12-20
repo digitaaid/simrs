@@ -1027,6 +1027,18 @@ export const sidebarMenu: SidebarMenuEntry[] = [
                 permission: 'admin',
             },
             {
+                label: 'Health Check',
+                href: '/rilt/health-check',
+                icon: ActivityIcon,
+                permission: 'admin',
+            },
+            {
+                label: 'Backup Sistem',
+                href: '/rilt/backup-sistem',
+                icon: FileHeartIcon,
+                permission: 'admin',
+            },
+            {
                 label: 'Pengetesan Aplikasi',
                 href: '/rilt/pengetesan-aplikasi',
                 icon: FlaskConicalIcon,

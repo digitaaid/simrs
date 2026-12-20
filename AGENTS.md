@@ -41,5 +41,5 @@ Aktifkan skill yang relevan sebelum mulai mengedit agar tidak mengulang pola sec
 - **Testing (PHPUnit)**:
   - Buat test dengan `php artisan make:test --phpunit {Name}` (tanpa prefix direktori suite).
   - Dalam test, `User::factory()->create()` memerlukan `username` dan `phone` karena tidak memiliki default value di tabel `users`.
-  - Jalankan test tertarget pada area yang diubah: `php artisan test --compact <path_atau_--filter=...>`.
+  - **Scope Test Ketat (Hemat Token)**: Untuk setiap fitur baru, halaman baru, atau perubahan kode, buat/perbarui dan jalankan test **hanya pada konteks halaman/fitur yang disentuh** (`php artisan test --compact <path_atau_--filter=...>`). **Jangan** menjalankan seluruh test suite (`php artisan test` tanpa filter/path) kecuali diminta eksplisit oleh pengguna.
 - Jangan membuat file dokumentasi baru kecuali diminta eksplisit oleh pengguna.

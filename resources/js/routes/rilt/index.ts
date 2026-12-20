@@ -8,8 +8,16 @@ import jadwaldokter from './jadwaldokter'
 import rajal from './rajal'
 import bmhp from './bmhp'
 import kamarBed from './kamar-bed'
+import user from './user'
+import pengaturanAplikasi from './pengaturan-aplikasi'
+import logAktifitas from './log-aktifitas'
+import logViewer from './log-viewer'
+import monitoringPerforma from './monitoring-performa'
+import healthCheck from './health-check'
+import backupSistem from './backup-sistem'
+import profilE0c6b8 from './profil'
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:464
  * @route '/rilt'
  */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -23,7 +31,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:464
  * @route '/rilt'
  */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -31,7 +39,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:464
  * @route '/rilt'
  */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -39,7 +47,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:464
  * @route '/rilt'
  */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -91,7 +99,7 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:472
  * @route '/rilt/adminlte-components'
  */
 export const adminlteComponents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -105,7 +113,7 @@ adminlteComponents.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:472
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.url = (options?: RouteQueryOptions) => {
@@ -113,7 +121,7 @@ adminlteComponents.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:472
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -121,7 +129,7 @@ adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:472
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -173,7 +181,50 @@ displayranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:553
+* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
+ * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
+ * @route '/rilt/profil'
+ */
+export const profil = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: profil.url(options),
+    method: 'get',
+})
+
+profil.definition = {
+    methods: ["get","head"],
+    url: '/rilt/profil',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
+ * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
+ * @route '/rilt/profil'
+ */
+profil.url = (options?: RouteQueryOptions) => {
+    return profil.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
+ * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
+ * @route '/rilt/profil'
+ */
+profil.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: profil.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
+ * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
+ * @route '/rilt/profil'
+ */
+profil.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: profil.url(options),
+    method: 'head',
+})
+
+/**
+ * @see routes/web.php:572
  * @route '/rilt/{module}'
  */
 export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -187,7 +238,7 @@ fallback.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:553
+ * @see routes/web.php:572
  * @route '/rilt/{module}'
  */
 fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -214,7 +265,7 @@ fallback.url = (args: { module: string | number } | [module: string | number ] |
 }
 
 /**
- * @see routes/web.php:553
+ * @see routes/web.php:572
  * @route '/rilt/{module}'
  */
 fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -222,7 +273,7 @@ fallback.get = (args: { module: string | number } | [module: string | number ] |
     method: 'get',
 })
 /**
- * @see routes/web.php:553
+ * @see routes/web.php:572
  * @route '/rilt/{module}'
  */
 fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -242,6 +293,14 @@ rajal: Object.assign(rajal, rajal),
 bmhp: Object.assign(bmhp, bmhp),
 displayranap: Object.assign(displayranap, displayranap),
 kamarBed: Object.assign(kamarBed, kamarBed),
+user: Object.assign(user, user),
+pengaturanAplikasi: Object.assign(pengaturanAplikasi, pengaturanAplikasi),
+logAktifitas: Object.assign(logAktifitas, logAktifitas),
+logViewer: Object.assign(logViewer, logViewer),
+monitoringPerforma: Object.assign(monitoringPerforma, monitoringPerforma),
+healthCheck: Object.assign(healthCheck, healthCheck),
+backupSistem: Object.assign(backupSistem, backupSistem),
+profil: Object.assign(profil, profilE0c6b8),
 fallback: Object.assign(fallback, fallback),
 }
 

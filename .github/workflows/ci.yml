@@ -22,8 +22,22 @@ concurrency:
 
 jobs:
   ci:
-    name: Build (PHP 8.6)
+    name: Build, Test & Static Analysis (PHP 8.6)
     runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: simrs_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
 
     steps:
       - name: Checkout repository
@@ -78,6 +92,29 @@ jobs:
       - name: Check code style with Pint (advisory)
         continue-on-error: true
         run: ./vendor/bin/pint --test
+
+      - name: Run database migrations
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: simrs_test
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: php artisan migrate --force
+
+      - name: Run PHPStan static analysis
+        run: ./vendor/bin/phpstan analyse --no-progress
+
+      - name: Run full PHPUnit test suite
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: simrs_test
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: php artisan test --compact
 
   dependency-audit:
     name: Dependency Audit (Composer & NPM)

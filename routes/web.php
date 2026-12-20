@@ -560,6 +560,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/bed/{bed}', [RanapWorkflowController::class, 'deleteBed'])->name('bed.destroy');
     });
 
+    // RILT: menu Pengaturan (admin) + Profil. Masing-masing file didefinisikan di routes/rilt/*.php
+    Route::middleware(['can:admin', 'ip.allowlist:admin'])->group(function () {
+        require base_path('routes/rilt/user.php');
+        require base_path('routes/rilt/pengaturan-log.php');
+        require base_path('routes/rilt/monitoring.php');
+        require base_path('routes/rilt/pengetesan.php');
+    });
+    require base_path('routes/rilt/profil.php');
+
     Route::get('/rilt/{module}', function (string $module) {
         $cleanModule = trim($module, '/');
 
