@@ -15,6 +15,7 @@ import RekamMedisController from './RekamMedisController'
 import RiltCheckController from './RiltCheckController'
 import UiModeController from './UiModeController'
 import Rilt from './Rilt'
+import PublicStorageController from './PublicStorageController'
 const Controllers = {
     AntrianController: Object.assign(AntrianController, AntrianController),
 JadwalOperasiController: Object.assign(JadwalOperasiController, JadwalOperasiController),
@@ -33,6 +34,7 @@ RekamMedisController: Object.assign(RekamMedisController, RekamMedisController),
 RiltCheckController: Object.assign(RiltCheckController, RiltCheckController),
 UiModeController: Object.assign(UiModeController, UiModeController),
 Rilt: Object.assign(Rilt, Rilt),
+PublicStorageController: Object.assign(PublicStorageController, PublicStorageController),
 }
 
 export default Controllers
