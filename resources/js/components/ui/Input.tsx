@@ -1,7 +1,7 @@
 import React from 'react';
 
 const BASE_CONTROL_CLASS =
-    'min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 dark:bg-slate-800 dark:text-slate-100 dark:disabled:bg-slate-900 sm:min-h-9 sm:py-1.5 sm:text-xs';
+    'min-h-8 w-full rounded-lg border bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 dark:bg-slate-800 dark:text-slate-100 dark:disabled:bg-slate-900 sm:min-h-7 sm:py-1';
 
 const NORMAL_BORDER =
     'border-slate-300 focus:border-brand focus:ring-brand-ring dark:border-slate-700';

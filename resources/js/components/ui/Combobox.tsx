@@ -116,7 +116,7 @@ export function Combobox({
     return (
         <div ref={containerRef} className={`relative ${className}`}>
             <div
-                className={`flex min-h-11 w-full items-center rounded-lg border bg-white pr-2 pl-3 transition focus-within:ring-1 dark:bg-slate-800 sm:min-h-9 ${borderClass} ${
+                className={`flex min-h-8 w-full items-center rounded-lg border bg-white pr-2 pl-2.5 transition focus-within:ring-1 dark:bg-slate-800 sm:min-h-7 ${borderClass} ${
                     disabled ? 'cursor-not-allowed bg-slate-100 opacity-70 dark:bg-slate-900' : ''
                 }`}
             >
@@ -126,7 +126,7 @@ export function Combobox({
                     disabled={disabled}
                     aria-expanded={open}
                     onClick={() => setOpen((prev) => !prev)}
-                    className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 py-1.5 text-left text-base text-slate-900 focus:outline-none disabled:cursor-not-allowed dark:text-slate-100 sm:text-xs"
+                    className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 py-1 text-left text-xs text-slate-900 focus:outline-none disabled:cursor-not-allowed dark:text-slate-100"
                 >
                     <span
                         className={

@@ -1,5 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useMemo, useState } from 'react';
+import { Combobox } from '@/components/ui/Combobox';
+import { DateInput } from '@/components/ui/DateInput';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonSecondaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
@@ -28,6 +30,31 @@ type Props = {
 export default function LogAktifitasIndex({ logs, activityList, userList, filters }: Props) {
     const [form, setForm] = useState(filters);
     const set = (key: keyof typeof filters, value: string | number) => setForm((current) => ({ ...current, [key]: value }));
+    const userOptions = useMemo(
+        () => [
+            { value: '0', label: 'Sistem / Anonim' },
+            ...userList.map((user) => ({ value: String(user.id), label: `${user.name} (${user.username})` })),
+        ],
+        [userList],
+    );
+    const activityOptions = useMemo(
+        () => [
+            { value: 'AUTH', label: 'Autentikasi' },
+            { value: 'DB', label: 'Database' },
+            { value: 'MJKN', label: 'MJKN' },
+            ...activityList
+                .filter((item) => !['AUTH', 'DB', 'MJKN'].includes(item))
+                .map((item) => ({ value: item, label: item })),
+        ],
+        [activityList],
+    );
+    const statusOptions = useMemo(
+        () => [
+            { value: 'berhasil', label: 'Berhasil' },
+            { value: 'gagal', label: 'Gagal' },
+        ],
+        [],
+    );
     const submit = (event: FormEvent) => {
         event.preventDefault();
         router.get('/rilt/log-aktifitas', form, { preserveState: true, preserveScroll: true, replace: true });
@@ -43,11 +70,11 @@ export default function LogAktifitasIndex({ logs, activityList, userList, filter
         <PageCard title="Log Aktifitas" subtitle="Filter berdasarkan pengguna, kategori, status, atau rentang tanggal" badge={<span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{logs.total.toLocaleString('id-ID')} catatan</span>}>
             <form onSubmit={submit} className="mb-4 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/40 sm:grid-cols-2 lg:grid-cols-4">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">Cari<input className={`${riltInputClass} mt-1`} value={form.search} placeholder="Deskripsi, pengguna, IP..." onChange={(e) => set('search', e.target.value)} /></label>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">Pengguna<select className={`${riltInputClass} mt-1`} value={form.user} onChange={(e) => set('user', e.target.value)}><option value="">Semua pengguna</option><option value="0">Sistem / Anonim</option>{userList.map((user) => <option key={user.id} value={user.id}>{user.name} ({user.username})</option>)}</select></label>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">Kategori<select className={`${riltInputClass} mt-1`} value={form.activity} onChange={(e) => set('activity', e.target.value)}><option value="">Semua kategori</option><option value="AUTH">Autentikasi</option><option value="DB">Database</option><option value="MJKN">MJKN</option>{activityList.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">Status<select className={`${riltInputClass} mt-1`} value={form.status} onChange={(e) => set('status', e.target.value)}><option value="">Semua status</option><option value="berhasil">Berhasil</option><option value="gagal">Gagal</option></select></label>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">Tanggal mulai<input type="date" className={`${riltInputClass} mt-1`} value={form.mulai} onChange={(e) => set('mulai', e.target.value)} /></label>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">Tanggal akhir<input type="date" className={`${riltInputClass} mt-1`} value={form.akhir} onChange={(e) => set('akhir', e.target.value)} /></label>
+                <div className="text-xs font-semibold text-slate-700 dark:text-slate-200"><label htmlFor="log-user">Pengguna</label><Combobox id="log-user" className="mt-1 font-normal" value={form.user} options={userOptions} onChange={(value) => set('user', value)} placeholder="Semua pengguna" searchPlaceholder="Cari nama atau username..." emptyText="Pengguna tidak ditemukan." /></div>
+                <div className="text-xs font-semibold text-slate-700 dark:text-slate-200"><label htmlFor="log-activity">Kategori</label><Combobox id="log-activity" className="mt-1 font-normal" value={form.activity} options={activityOptions} onChange={(value) => set('activity', value)} placeholder="Semua kategori" searchPlaceholder="Cari kategori..." emptyText="Kategori tidak ditemukan." /></div>
+                <div className="text-xs font-semibold text-slate-700 dark:text-slate-200"><label htmlFor="log-status">Status</label><Combobox id="log-status" className="mt-1 font-normal" value={form.status} options={statusOptions} onChange={(value) => set('status', value)} placeholder="Semua status" searchPlaceholder="Cari status..." emptyText="Status tidak ditemukan." /></div>
+                <div className="text-xs font-semibold text-slate-700 dark:text-slate-200"><label htmlFor="log-mulai">Tanggal mulai</label><DateInput id="log-mulai" className="mt-1 font-normal" value={form.mulai} max={form.akhir || undefined} onChange={(value) => set('mulai', value)} placeholder="Pilih tanggal mulai" /></div>
+                <div className="text-xs font-semibold text-slate-700 dark:text-slate-200"><label htmlFor="log-akhir">Tanggal akhir</label><DateInput id="log-akhir" className="mt-1 font-normal" value={form.akhir} min={form.mulai || undefined} onChange={(value) => set('akhir', value)} placeholder="Pilih tanggal akhir" /></div>
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">Baris per halaman<select className={`${riltInputClass} mt-1`} value={form.per_page} onChange={(e) => set('per_page', Number(e.target.value))}>{[10, 20, 50, 100].map((count) => <option key={count} value={count}>{count}</option>)}</select></label>
                 <div className="flex items-end gap-2"><button type="submit" className={riltButtonSecondaryClass}>Terapkan Filter</button><button type="button" onClick={reset} className={riltButtonSecondaryClass}>Reset</button></div>
             </form>
