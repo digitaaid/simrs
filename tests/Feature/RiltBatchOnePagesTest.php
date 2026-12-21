@@ -37,22 +37,22 @@ class RiltBatchOnePagesTest extends TestCase
         $admin = $this->makeUserWithPermissions(['admin']);
 
         $this->actingAs($admin)
-            ->get('/rilt/log-viewer')
+            ->get('/log-viewer')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('admin/LogViewerIndex'));
 
         $this->actingAs($admin)
-            ->get('/rilt/backup-sistem')
+            ->get('/backup-sistem')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('admin/BackupManager'));
 
         $this->actingAs($admin)
-            ->get('/rilt/pengetesan-aplikasi')
+            ->get('/pengetesan-aplikasi')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('admin/PengetesanAplikasi'));
 
         $this->actingAs($admin)
-            ->get('/rilt/pengetesan-database')
+            ->get('/pengetesan-database')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('admin/PengetesanDatabase'));
     }
