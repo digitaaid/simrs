@@ -1,9 +1,12 @@
 import { router } from '@inertiajs/react';
 import React, { useMemo, useState } from 'react';
+import { PencilIcon, Trash2Icon } from '@/components/layout/Icons';
 import {
     FormField,
     riltButtonPrimaryClass,
     riltButtonSecondaryClass,
+    riltIconDangerClass,
+    riltIconEditClass,
     riltInputClass,
 } from '@/components/ui/FormField';
 import { Modal } from '@/components/ui/Modal';
@@ -290,7 +293,7 @@ export function RolePermissionModals({
                                     <th className="w-16 border-b border-slate-200 px-3 py-2 text-center dark:border-slate-800">
                                         Users
                                     </th>
-                                    <th className="w-32 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+                                    <th className="w-20 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
                                         Aksi
                                     </th>
                                 </tr>
@@ -329,20 +332,24 @@ export function RolePermissionModals({
                                             </td>
                                             <td className="px-3 py-2 text-center">{r.users_count}</td>
                                             <td className="whitespace-nowrap px-3 py-2">
-                                                <div className="flex gap-1">
+                                                <div className="flex items-center gap-1">
                                                     <button
                                                         type="button"
-                                                        className={riltButtonSecondaryClass}
+                                                        title="Edit role"
+                                                        aria-label={`Edit role ${r.name}`}
+                                                        className={riltIconEditClass}
                                                         onClick={() => openEditRole(r)}
                                                     >
-                                                        Edit
+                                                        <PencilIcon className="h-3.5 w-3.5" />
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        className={`${riltButtonSecondaryClass} text-rose-600`}
+                                                        title="Hapus role"
+                                                        aria-label={`Hapus role ${r.name}`}
+                                                        className={riltIconDangerClass}
                                                         onClick={() => deleteRole(r)}
                                                     >
-                                                        Hapus
+                                                        <Trash2Icon className="h-3.5 w-3.5" />
                                                     </button>
                                                 </div>
                                             </td>
@@ -585,7 +592,7 @@ export function RolePermissionModals({
                                     <th className="w-20 border-b border-slate-200 px-3 py-2 text-center dark:border-slate-800">
                                         Roles
                                     </th>
-                                    <th className="w-32 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+                                    <th className="w-20 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
                                         Aksi
                                     </th>
                                 </tr>
@@ -610,20 +617,24 @@ export function RolePermissionModals({
                                             </td>
                                             <td className="px-3 py-2 text-center">{p.roles_count}</td>
                                             <td className="whitespace-nowrap px-3 py-2">
-                                                <div className="flex gap-1">
+                                                <div className="flex items-center gap-1">
                                                     <button
                                                         type="button"
-                                                        className={riltButtonSecondaryClass}
+                                                        title="Edit permission"
+                                                        aria-label={`Edit permission ${p.name}`}
+                                                        className={riltIconEditClass}
                                                         onClick={() => openEditPermission(p)}
                                                     >
-                                                        Edit
+                                                        <PencilIcon className="h-3.5 w-3.5" />
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        className={`${riltButtonSecondaryClass} text-rose-600`}
+                                                        title="Hapus permission"
+                                                        aria-label={`Hapus permission ${p.name}`}
+                                                        className={riltIconDangerClass}
                                                         onClick={() => deletePermission(p)}
                                                     >
-                                                        Hapus
+                                                        <Trash2Icon className="h-3.5 w-3.5" />
                                                     </button>
                                                 </div>
                                             </td>

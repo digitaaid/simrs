@@ -15,6 +15,10 @@ import {
     FormField,
     riltButtonPrimaryClass,
     riltButtonSecondaryClass,
+    riltIconDangerClass,
+    riltIconEditClass,
+    riltIconSuccessClass,
+    riltIconWarningClass,
     riltInputClass,
 } from '@/components/ui/FormField';
 import { Modal } from '@/components/ui/Modal';
@@ -486,16 +490,13 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
     );
 
     function actions(u: UserRow) {
-        const iconBtnBase =
-            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-none';
-
         return (
             <div className="flex items-center gap-1 whitespace-nowrap">
                 <button
                     type="button"
                     title="Edit user"
                     aria-label={`Edit ${u.name}`}
-                    className={`${iconBtnBase} border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 focus-visible:ring-sky-500 dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300 dark:hover:bg-sky-900/60`}
+                    className={riltIconEditClass}
                     onClick={() => openEdit(u)}
                 >
                     <PencilIcon className="h-3.5 w-3.5" />
@@ -504,11 +505,7 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
                     type="button"
                     title={u.verified ? 'Batalkan verifikasi' : 'Verifikasi user'}
                     aria-label={u.verified ? `Batalkan verifikasi ${u.name}` : `Verifikasi ${u.name}`}
-                    className={
-                        u.verified
-                            ? `${iconBtnBase} border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 focus-visible:ring-amber-500 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-300 dark:hover:bg-amber-900/60`
-                            : `${iconBtnBase} border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 focus-visible:ring-emerald-500 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60`
-                    }
+                    className={u.verified ? riltIconWarningClass : riltIconSuccessClass}
                     onClick={() => toggleVerify(u)}
                 >
                     {u.verified ? (
@@ -522,7 +519,7 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
                         type="button"
                         title="Hapus user"
                         aria-label={`Hapus ${u.name}`}
-                        className={`${iconBtnBase} border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 focus-visible:ring-rose-500 dark:border-rose-800/70 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/60`}
+                        className={riltIconDangerClass}
                         onClick={() => remove(u)}
                     >
                         <Trash2Icon className="h-3.5 w-3.5" />
