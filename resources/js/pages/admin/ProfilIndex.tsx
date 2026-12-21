@@ -1,5 +1,6 @@
 import { router, usePage } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import {
     FormField,
     riltButtonPrimaryClass,
@@ -38,6 +39,7 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
     const [code, setCode] = useState('');
     const [disablePassword, setDisablePassword] = useState('');
     const [busy, setBusy] = useState(false);
+    const [confirmAction, setConfirmAction] = useState<'save' | 'disable2fa' | null>(null);
 
     const opts = {
         preserveScroll: true,
@@ -47,13 +49,7 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
 
     const save = (e: FormEvent) => {
         e.preventDefault();
-        if (!window.confirm(`Apakah anda ingin menyimpan data profil ${profile.name} ?`)) {
-            return;
-        }
-        router.put('/rilt/profil', form, {
-            ...opts,
-            onSuccess: () => setForm((f) => ({ ...f, password: '' })),
-        });
+        setConfirmAction('save');
     };
 
     const confirm2fa = (e: FormEvent) => {
@@ -63,14 +59,33 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
 
     const disable2fa = (e: FormEvent) => {
         e.preventDefault();
-        if (!window.confirm('Yakin ingin menonaktifkan 2FA pada akun ini?')) {
-            return;
+        setConfirmAction('disable2fa');
+    };
+
+    const executeConfirm = () => {
+        if (confirmAction === 'save') {
+            router.put('/rilt/profil', form, {
+                ...opts,
+                onSuccess: () => setForm((f) => ({ ...f, password: '' })),
+                onFinish: () => {
+                    setBusy(false);
+                    setConfirmAction(null);
+                },
+            });
+        } else if (confirmAction === 'disable2fa') {
+            router.post(
+                '/rilt/profil/2fa/disable',
+                { password: disablePassword },
+                {
+                    ...opts,
+                    onSuccess: () => setDisablePassword(''),
+                    onFinish: () => {
+                        setBusy(false);
+                        setConfirmAction(null);
+                    },
+                },
+            );
         }
-        router.post(
-            '/rilt/profil/2fa/disable',
-            { password: disablePassword },
-            { ...opts, onSuccess: () => setDisablePassword('') },
-        );
     };
 
     const tabClass = (active: boolean) =>
@@ -285,6 +300,21 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
                     </div>
                 )}
             </PageCard>
+
+            <ConfirmDialog
+                open={Boolean(confirmAction)}
+                onClose={() => setConfirmAction(null)}
+                onConfirm={executeConfirm}
+                title={confirmAction === 'disable2fa' ? 'Nonaktifkan 2FA' : 'Simpan Profil'}
+                message={
+                    confirmAction === 'disable2fa'
+                        ? 'Yakin ingin menonaktifkan 2FA pada akun ini?'
+                        : `Apakah anda ingin menyimpan data profil ${profile.name} ?`
+                }
+                confirmLabel={confirmAction === 'disable2fa' ? 'Ya, Nonaktifkan' : 'Ya, Simpan'}
+                variant={confirmAction === 'disable2fa' ? 'danger' : 'primary'}
+                loading={busy}
+            />
         </AppLayout>
     );
 }

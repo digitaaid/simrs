@@ -1,5 +1,6 @@
 import { Link, router, useForm } from '@inertiajs/react';
 import React, { FormEvent, useEffect, useMemo, useState } from 'react';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import {
     FormField,
     riltButtonPrimaryClass,
@@ -168,6 +169,7 @@ export default function PendaftaranRajalProses({
     // Batal modal state
     const [batalModalOpen, setBatalModalOpen] = useState(false);
     const [alasanBatal, setAlasanBatal] = useState('Dibatalkan admin pendaftaran');
+    const [selesaiConfirmOpen, setSelesaiConfirmOpen] = useState(false);
 
     // VClaim helper states
     const [pesertaBpjs, setPesertaBpjs] = useState<Record<string, string> | null>(null);
@@ -602,14 +604,7 @@ export default function PendaftaranRajalProses({
                                 {antrian.taskid === 2 && kunjungan && (
                                     <button
                                         type="button"
-                                        onClick={() => {
-                                            if (window.confirm('Selesaikan pendaftaran dan kirim Task ID 3?')) {
-                                                handleActionPost(
-                                                    `/rilt/rajal/pendaftaran/proses/${antrian.kodebooking}/selesai`,
-                                                    'Selesai Pendaftaran',
-                                                );
-                                            }
-                                        }}
+                                        onClick={() => setSelesaiConfirmOpen(true)}
                                         className="inline-flex flex-1 cursor-pointer items-center justify-center rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-medium text-white transition hover:bg-emerald-500"
                                     >
                                         Selesai
@@ -1433,14 +1428,7 @@ export default function PendaftaranRajalProses({
                 {antrian.taskid === 2 && kunjungan && (
                     <button
                         type="button"
-                        onClick={() => {
-                            if (window.confirm('Selesaikan pendaftaran dan kirim Task ID 3?')) {
-                                handleActionPost(
-                                    `/rilt/rajal/pendaftaran/proses/${antrian.kodebooking}/selesai`,
-                                    'Selesai Pendaftaran',
-                                );
-                            }
-                        }}
+                        onClick={() => setSelesaiConfirmOpen(true)}
                         className="inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-lg bg-emerald-600 px-3 text-xs font-medium text-white"
                     >
                         Selesai
@@ -1615,6 +1603,22 @@ export default function PendaftaranRajalProses({
                     </FormField>
                 </div>
             </Modal>
+
+            <ConfirmDialog
+                open={selesaiConfirmOpen}
+                onClose={() => setSelesaiConfirmOpen(false)}
+                onConfirm={() => {
+                    setSelesaiConfirmOpen(false);
+                    handleActionPost(
+                        `/rilt/rajal/pendaftaran/proses/${antrian.kodebooking}/selesai`,
+                        'Selesai Pendaftaran',
+                    );
+                }}
+                title="Selesaikan Pendaftaran"
+                message="Selesaikan pendaftaran dan kirim Task ID 3 ke Antrean BPJS?"
+                confirmLabel="Ya, Selesaikan"
+                variant="primary"
+            />
         </AppLayout>
     );
 }
