@@ -1289,7 +1289,7 @@ return [
                 ],
             ],
         ],
-        // INACBG
+        // Kode Medis
         [
             'text' => 'Kode Medis',
             'icon' => 'fas fa-project-diagram',

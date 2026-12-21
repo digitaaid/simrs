@@ -570,6 +570,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         require base_path('routes/rilt/pengetesan.php');
     });
     require base_path('routes/rilt/profil.php');
+    require base_path('routes/rilt/terminologi.php');
+    require base_path('routes/rilt/kodemedis.php');
+    require base_path('routes/rilt/inacbg.php');
+    require base_path('routes/rilt/bpjs.php');
+    require base_path('routes/rilt/vclaim.php');
+    require base_path('routes/rilt/satusehat.php');
+    require base_path('routes/rilt/kepegawaian.php');
+    require base_path('routes/rilt/absensi.php');
 
     Route::get('/rilt/{module}', function (string $module) {
         $cleanModule = trim($module, '/');

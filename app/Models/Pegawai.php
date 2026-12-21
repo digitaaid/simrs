@@ -2,16 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsSimrsActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
  * @property string $user_id
  * @property string|null $nik
  * @property string $nohp
- * @property \Illuminate\Support\Carbon|null $awal_kerja
+ * @property Carbon|null $awal_kerja
  * @property string|null $avatar
  * @property string|null $avatar_original
  * @property string|null $alamat
@@ -30,13 +32,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $status
  * @property string $user
  * @property string $pic
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  */
 class Pegawai extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, LogsSimrsActivity, SoftDeletes;
 
     protected $guarded = ['id'];
 
