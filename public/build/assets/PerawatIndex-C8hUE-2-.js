@@ -1,0 +1,1 @@
+import{t as e}from"./TenagaMedisManager-Ba45eC2-.js";import{t}from"./rilt-DWTpmzI9.js";var n=t();function r(t){return n.jsx(e,{...t,config:{title:`Data Perawat`,singular:`Perawat`,baseUrl:`/rilt/perawat`}})}export{r as default};
