@@ -46,7 +46,7 @@ export default function BackupManager({
     const runBackup = (onlyDb: boolean) => {
         const key = onlyDb ? 'db' : 'full';
         router.post(
-            '/rilt/backup-sistem/run',
+            '/backup-sistem/run',
             { only_db: onlyDb },
             {
                 preserveScroll: true,
@@ -63,7 +63,7 @@ export default function BackupManager({
             confirmLabel: 'Ya, Bersihkan',
             onConfirm: () => {
                 router.post(
-                    '/rilt/backup-sistem/cleanup',
+                    '/backup-sistem/cleanup',
                     {},
                     {
                         preserveScroll: true,
@@ -84,7 +84,7 @@ export default function BackupManager({
             message: `Hapus file backup "${file.name}"?`,
             confirmLabel: 'Ya, Hapus',
             onConfirm: () => {
-                router.delete('/rilt/backup-sistem', {
+                router.delete('/backup-sistem', {
                     data: { path: file.path },
                     preserveScroll: true,
                     onStart: () => setBusyAction(file.path),
@@ -198,7 +198,7 @@ export default function BackupManager({
                                     <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-center dark:border-slate-800">
                                         <div className="inline-flex gap-2">
                                             <a
-                                                href={`/rilt/backup-sistem/download?path=${encodeURIComponent(file.path)}`}
+                                                href={`/backup-sistem/download?path=${encodeURIComponent(file.path)}`}
                                                 className={riltButtonSecondaryClass}
                                             >
                                                 Unduh

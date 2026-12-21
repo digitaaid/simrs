@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::index
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:20
- * @route '/rilt/backup-sistem'
+ * @route '/backup-sistem'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/backup-sistem',
+    url: '/backup-sistem',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::index
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:20
- * @route '/rilt/backup-sistem'
+ * @route '/backup-sistem'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::index
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:20
- * @route '/rilt/backup-sistem'
+ * @route '/backup-sistem'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::index
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:20
- * @route '/rilt/backup-sistem'
+ * @route '/backup-sistem'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::run
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:59
- * @route '/rilt/backup-sistem/run'
+ * @route '/backup-sistem/run'
  */
 export const run = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: run.url(options),
@@ -54,13 +54,13 @@ export const run = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 run.definition = {
     methods: ["post"],
-    url: '/rilt/backup-sistem/run',
+    url: '/backup-sistem/run',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::run
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:59
- * @route '/rilt/backup-sistem/run'
+ * @route '/backup-sistem/run'
  */
 run.url = (options?: RouteQueryOptions) => {
     return run.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ run.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::run
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:59
- * @route '/rilt/backup-sistem/run'
+ * @route '/backup-sistem/run'
  */
 run.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: run.url(options),
@@ -79,7 +79,7 @@ run.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::cleanup
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:88
- * @route '/rilt/backup-sistem/cleanup'
+ * @route '/backup-sistem/cleanup'
  */
 export const cleanup = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cleanup.url(options),
@@ -88,13 +88,13 @@ export const cleanup = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
 cleanup.definition = {
     methods: ["post"],
-    url: '/rilt/backup-sistem/cleanup',
+    url: '/backup-sistem/cleanup',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::cleanup
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:88
- * @route '/rilt/backup-sistem/cleanup'
+ * @route '/backup-sistem/cleanup'
  */
 cleanup.url = (options?: RouteQueryOptions) => {
     return cleanup.definition.url + queryParams(options)
@@ -103,7 +103,7 @@ cleanup.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::cleanup
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:88
- * @route '/rilt/backup-sistem/cleanup'
+ * @route '/backup-sistem/cleanup'
  */
 cleanup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cleanup.url(options),
@@ -113,7 +113,7 @@ cleanup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::download
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:109
- * @route '/rilt/backup-sistem/download'
+ * @route '/backup-sistem/download'
  */
 export const download = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: download.url(options),
@@ -122,13 +122,13 @@ export const download = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
 
 download.definition = {
     methods: ["get","head"],
-    url: '/rilt/backup-sistem/download',
+    url: '/backup-sistem/download',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::download
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:109
- * @route '/rilt/backup-sistem/download'
+ * @route '/backup-sistem/download'
  */
 download.url = (options?: RouteQueryOptions) => {
     return download.definition.url + queryParams(options)
@@ -137,7 +137,7 @@ download.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::download
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:109
- * @route '/rilt/backup-sistem/download'
+ * @route '/backup-sistem/download'
  */
 download.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: download.url(options),
@@ -146,7 +146,7 @@ download.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::download
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:109
- * @route '/rilt/backup-sistem/download'
+ * @route '/backup-sistem/download'
  */
 download.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: download.url(options),
@@ -156,7 +156,7 @@ download.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::destroy
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:127
- * @route '/rilt/backup-sistem'
+ * @route '/backup-sistem'
  */
 export const destroy = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(options),
@@ -165,13 +165,13 @@ export const destroy = (options?: RouteQueryOptions): RouteDefinition<'delete'> 
 
 destroy.definition = {
     methods: ["delete"],
-    url: '/rilt/backup-sistem',
+    url: '/backup-sistem',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::destroy
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:127
- * @route '/rilt/backup-sistem'
+ * @route '/backup-sistem'
  */
 destroy.url = (options?: RouteQueryOptions) => {
     return destroy.definition.url + queryParams(options)
@@ -180,7 +180,7 @@ destroy.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\BackupManagerController::destroy
  * @see app/Http/Controllers/Rilt/Admin/BackupManagerController.php:127
- * @route '/rilt/backup-sistem'
+ * @route '/backup-sistem'
  */
 destroy.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(options),

@@ -57,12 +57,12 @@ export default function LogAktifitasIndex({ logs, activityList, userList, filter
     );
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        router.get('/rilt/log-aktifitas', form, { preserveState: true, preserveScroll: true, replace: true });
+        router.get('/log-aktifitas', form, { preserveState: true, preserveScroll: true, replace: true });
     };
     const reset = () => {
         const empty = { search: '', user: '', activity: '', status: '', mulai: '', akhir: '', per_page: 20 };
         setForm(empty);
-        router.get('/rilt/log-aktifitas', empty, { replace: true });
+        router.get('/log-aktifitas', empty, { replace: true });
     };
 
     return <AppLayout title="Log Aktifitas" subtitle="Riwayat aktivitas pengguna dan sistem" breadcrumbs={[{ label: 'RILT', href: '/rilt' }, { label: 'Pengaturan' }, { label: 'Log Aktifitas' }]}>

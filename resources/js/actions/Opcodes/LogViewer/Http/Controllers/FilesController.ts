@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:15
- * @route '/log-viewer/api/files'
+ * @route '/log-viewer-opcodes/api/files'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/files',
+    url: '/log-viewer-opcodes/api/files',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:15
- * @route '/log-viewer/api/files'
+ * @route '/log-viewer-opcodes/api/files'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:15
- * @route '/log-viewer/api/files'
+ * @route '/log-viewer-opcodes/api/files'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:15
- * @route '/log-viewer/api/files'
+ * @route '/log-viewer-opcodes/api/files'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::requestDownload
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:35
- * @route '/log-viewer/api/files/{fileIdentifier}/download/request'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/download/request'
  */
 export const requestDownload = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: requestDownload.url(args, options),
@@ -54,13 +54,13 @@ export const requestDownload = (args: { fileIdentifier: string | number } | [fil
 
 requestDownload.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/files/{fileIdentifier}/download/request',
+    url: '/log-viewer-opcodes/api/files/{fileIdentifier}/download/request',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::requestDownload
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:35
- * @route '/log-viewer/api/files/{fileIdentifier}/download/request'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/download/request'
  */
 requestDownload.url = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -88,7 +88,7 @@ requestDownload.url = (args: { fileIdentifier: string | number } | [fileIdentifi
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::requestDownload
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:35
- * @route '/log-viewer/api/files/{fileIdentifier}/download/request'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/download/request'
  */
 requestDownload.get = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: requestDownload.url(args, options),
@@ -97,7 +97,7 @@ requestDownload.get = (args: { fileIdentifier: string | number } | [fileIdentifi
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::requestDownload
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:35
- * @route '/log-viewer/api/files/{fileIdentifier}/download/request'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/download/request'
  */
 requestDownload.head = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: requestDownload.url(args, options),
@@ -107,7 +107,7 @@ requestDownload.head = (args: { fileIdentifier: string | number } | [fileIdentif
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::clearCache
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:59
- * @route '/log-viewer/api/files/{fileIdentifier}/clear-cache'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/clear-cache'
  */
 export const clearCache = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: clearCache.url(args, options),
@@ -116,13 +116,13 @@ export const clearCache = (args: { fileIdentifier: string | number } | [fileIden
 
 clearCache.definition = {
     methods: ["post"],
-    url: '/log-viewer/api/files/{fileIdentifier}/clear-cache',
+    url: '/log-viewer-opcodes/api/files/{fileIdentifier}/clear-cache',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::clearCache
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:59
- * @route '/log-viewer/api/files/{fileIdentifier}/clear-cache'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/clear-cache'
  */
 clearCache.url = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -150,7 +150,7 @@ clearCache.url = (args: { fileIdentifier: string | number } | [fileIdentifier: s
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::clearCache
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:59
- * @route '/log-viewer/api/files/{fileIdentifier}/clear-cache'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/clear-cache'
  */
 clearCache.post = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: clearCache.url(args, options),
@@ -160,7 +160,7 @@ clearCache.post = (args: { fileIdentifier: string | number } | [fileIdentifier: 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::deleteMethod
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:81
- * @route '/log-viewer/api/files/{fileIdentifier}'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}'
  */
 export const deleteMethod = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: deleteMethod.url(args, options),
@@ -169,13 +169,13 @@ export const deleteMethod = (args: { fileIdentifier: string | number } | [fileId
 
 deleteMethod.definition = {
     methods: ["delete"],
-    url: '/log-viewer/api/files/{fileIdentifier}',
+    url: '/log-viewer-opcodes/api/files/{fileIdentifier}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::deleteMethod
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:81
- * @route '/log-viewer/api/files/{fileIdentifier}'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}'
  */
 deleteMethod.url = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -203,7 +203,7 @@ deleteMethod.url = (args: { fileIdentifier: string | number } | [fileIdentifier:
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::deleteMethod
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:81
- * @route '/log-viewer/api/files/{fileIdentifier}'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}'
  */
 deleteMethod.delete = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: deleteMethod.url(args, options),
@@ -213,7 +213,7 @@ deleteMethod.delete = (args: { fileIdentifier: string | number } | [fileIdentifi
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::clearCacheAll
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:72
- * @route '/log-viewer/api/clear-cache-all'
+ * @route '/log-viewer-opcodes/api/clear-cache-all'
  */
 export const clearCacheAll = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: clearCacheAll.url(options),
@@ -222,13 +222,13 @@ export const clearCacheAll = (options?: RouteQueryOptions): RouteDefinition<'pos
 
 clearCacheAll.definition = {
     methods: ["post"],
-    url: '/log-viewer/api/clear-cache-all',
+    url: '/log-viewer-opcodes/api/clear-cache-all',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::clearCacheAll
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:72
- * @route '/log-viewer/api/clear-cache-all'
+ * @route '/log-viewer-opcodes/api/clear-cache-all'
  */
 clearCacheAll.url = (options?: RouteQueryOptions) => {
     return clearCacheAll.definition.url + queryParams(options)
@@ -237,7 +237,7 @@ clearCacheAll.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::clearCacheAll
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:72
- * @route '/log-viewer/api/clear-cache-all'
+ * @route '/log-viewer-opcodes/api/clear-cache-all'
  */
 clearCacheAll.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: clearCacheAll.url(options),
@@ -247,7 +247,7 @@ clearCacheAll.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::deleteMultipleFiles
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:98
- * @route '/log-viewer/api/delete-multiple-files'
+ * @route '/log-viewer-opcodes/api/delete-multiple-files'
  */
 export const deleteMultipleFiles = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: deleteMultipleFiles.url(options),
@@ -256,13 +256,13 @@ export const deleteMultipleFiles = (options?: RouteQueryOptions): RouteDefinitio
 
 deleteMultipleFiles.definition = {
     methods: ["post"],
-    url: '/log-viewer/api/delete-multiple-files',
+    url: '/log-viewer-opcodes/api/delete-multiple-files',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::deleteMultipleFiles
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:98
- * @route '/log-viewer/api/delete-multiple-files'
+ * @route '/log-viewer-opcodes/api/delete-multiple-files'
  */
 deleteMultipleFiles.url = (options?: RouteQueryOptions) => {
     return deleteMultipleFiles.definition.url + queryParams(options)
@@ -271,7 +271,7 @@ deleteMultipleFiles.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::deleteMultipleFiles
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:98
- * @route '/log-viewer/api/delete-multiple-files'
+ * @route '/log-viewer-opcodes/api/delete-multiple-files'
  */
 deleteMultipleFiles.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: deleteMultipleFiles.url(options),
@@ -281,7 +281,7 @@ deleteMultipleFiles.post = (options?: RouteQueryOptions): RouteDefinition<'post'
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::download
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:52
- * @route '/log-viewer/api/files/{fileIdentifier}/download'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/download'
  */
 export const download = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: download.url(args, options),
@@ -290,13 +290,13 @@ export const download = (args: { fileIdentifier: string | number } | [fileIdenti
 
 download.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/files/{fileIdentifier}/download',
+    url: '/log-viewer-opcodes/api/files/{fileIdentifier}/download',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::download
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:52
- * @route '/log-viewer/api/files/{fileIdentifier}/download'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/download'
  */
 download.url = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -324,7 +324,7 @@ download.url = (args: { fileIdentifier: string | number } | [fileIdentifier: str
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::download
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:52
- * @route '/log-viewer/api/files/{fileIdentifier}/download'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/download'
  */
 download.get = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: download.url(args, options),
@@ -333,7 +333,7 @@ download.get = (args: { fileIdentifier: string | number } | [fileIdentifier: str
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::download
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:52
- * @route '/log-viewer/api/files/{fileIdentifier}/download'
+ * @route '/log-viewer-opcodes/api/files/{fileIdentifier}/download'
  */
 download.head = (args: { fileIdentifier: string | number } | [fileIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: download.url(args, options),

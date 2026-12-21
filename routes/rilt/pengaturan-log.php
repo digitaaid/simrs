@@ -7,13 +7,17 @@ use App\Http\Controllers\Rilt\Admin\LogViewerController;
 use App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('rilt/pengaturan-aplikasi', [PengaturanAplikasiController::class, 'index'])->name('rilt.pengaturan-aplikasi.index');
-Route::post('rilt/pengaturan-aplikasi', [PengaturanAplikasiController::class, 'update'])->name('rilt.pengaturan-aplikasi.update');
-Route::post('rilt/pengaturan-aplikasi/settings', [PengaturanAplikasiController::class, 'updateSettings'])->name('rilt.pengaturan-aplikasi.settings.update');
-Route::post('rilt/pengaturan-aplikasi/import', [PengaturanAplikasiController::class, 'import'])->name('rilt.pengaturan-aplikasi.import');
-Route::get('rilt/pengaturan-aplikasi/export', [PengaturanAplikasiController::class, 'export'])->name('rilt.pengaturan-aplikasi.export');
+Route::get('pengaturan-aplikasi', [PengaturanAplikasiController::class, 'index'])->name('rilt.pengaturan-aplikasi.index');
+Route::post('pengaturan-aplikasi', [PengaturanAplikasiController::class, 'update'])->name('rilt.pengaturan-aplikasi.update');
+Route::post('pengaturan-aplikasi/settings', [PengaturanAplikasiController::class, 'updateSettings'])->name('rilt.pengaturan-aplikasi.settings.update');
+Route::post('pengaturan-aplikasi/import', [PengaturanAplikasiController::class, 'import'])->name('rilt.pengaturan-aplikasi.import');
+Route::get('pengaturan-aplikasi/export', [PengaturanAplikasiController::class, 'export'])->name('rilt.pengaturan-aplikasi.export');
 
-Route::get('rilt/log-aktifitas', [LogAktifitasController::class, 'index'])->name('rilt.log-aktifitas.index');
+Route::get('log-aktifitas', [LogAktifitasController::class, 'index'])->name('rilt.log-aktifitas.index');
 
-Route::get('rilt/log-viewer', [LogViewerController::class, 'index'])->name('rilt.log-viewer.index');
-Route::get('rilt/log-viewer/download', [LogViewerController::class, 'download'])->name('rilt.log-viewer.download');
+Route::get('log-viewer', [LogViewerController::class, 'index'])->name('rilt.log-viewer.index');
+Route::get('log-viewer/download', [LogViewerController::class, 'download'])->name('rilt.log-viewer.download');
+
+Route::redirect('rilt/pengaturan-aplikasi', '/pengaturan-aplikasi');
+Route::redirect('rilt/log-aktifitas', '/log-aktifitas');
+Route::redirect('rilt/log-viewer', '/log-viewer');

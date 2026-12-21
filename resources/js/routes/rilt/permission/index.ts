@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::save
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:297
- * @route '/rilt/permission'
+ * @route '/permission'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -11,13 +11,13 @@ export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 save.definition = {
     methods: ["post"],
-    url: '/rilt/permission',
+    url: '/permission',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::save
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:297
- * @route '/rilt/permission'
+ * @route '/permission'
  */
 save.url = (options?: RouteQueryOptions) => {
     return save.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ save.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::save
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:297
- * @route '/rilt/permission'
+ * @route '/permission'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -36,7 +36,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::destroy
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:318
- * @route '/rilt/permission/{permission}'
+ * @route '/permission/{permission}'
  */
 export const destroy = (args: { permission: number | { id: number } } | [permission: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
@@ -45,13 +45,13 @@ export const destroy = (args: { permission: number | { id: number } } | [permiss
 
 destroy.definition = {
     methods: ["delete"],
-    url: '/rilt/permission/{permission}',
+    url: '/permission/{permission}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::destroy
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:318
- * @route '/rilt/permission/{permission}'
+ * @route '/permission/{permission}'
  */
 destroy.url = (args: { permission: number | { id: number } } | [permission: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -84,7 +84,7 @@ destroy.url = (args: { permission: number | { id: number } } | [permission: numb
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::destroy
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:318
- * @route '/rilt/permission/{permission}'
+ * @route '/permission/{permission}'
  */
 destroy.delete = (args: { permission: number | { id: number } } | [permission: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
@@ -94,7 +94,7 @@ destroy.delete = (args: { permission: number | { id: number } } | [permission: n
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::exportMethod
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:335
- * @route '/rilt/permission/export'
+ * @route '/permission/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportMethod.url(options),
@@ -103,13 +103,13 @@ export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'
 
 exportMethod.definition = {
     methods: ["get","head"],
-    url: '/rilt/permission/export',
+    url: '/permission/export',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::exportMethod
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:335
- * @route '/rilt/permission/export'
+ * @route '/permission/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
     return exportMethod.definition.url + queryParams(options)
@@ -118,7 +118,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::exportMethod
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:335
- * @route '/rilt/permission/export'
+ * @route '/permission/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportMethod.url(options),
@@ -127,7 +127,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::exportMethod
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:335
- * @route '/rilt/permission/export'
+ * @route '/permission/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: exportMethod.url(options),
@@ -137,7 +137,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::importMethod
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:346
- * @route '/rilt/permission/import'
+ * @route '/permission/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importMethod.url(options),
@@ -146,13 +146,13 @@ export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post
 
 importMethod.definition = {
     methods: ["post"],
-    url: '/rilt/permission/import',
+    url: '/permission/import',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::importMethod
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:346
- * @route '/rilt/permission/import'
+ * @route '/permission/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
     return importMethod.definition.url + queryParams(options)
@@ -161,7 +161,7 @@ importMethod.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::importMethod
  * @see app/Http/Controllers/Rilt/Admin/UserController.php:346
- * @route '/rilt/permission/import'
+ * @route '/permission/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importMethod.url(options),

@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::index
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:35
- * @route '/rilt/pengaturan-aplikasi'
+ * @route '/pengaturan-aplikasi'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/pengaturan-aplikasi',
+    url: '/pengaturan-aplikasi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::index
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:35
- * @route '/rilt/pengaturan-aplikasi'
+ * @route '/pengaturan-aplikasi'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::index
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:35
- * @route '/rilt/pengaturan-aplikasi'
+ * @route '/pengaturan-aplikasi'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::index
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:35
- * @route '/rilt/pengaturan-aplikasi'
+ * @route '/pengaturan-aplikasi'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::update
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:139
- * @route '/rilt/pengaturan-aplikasi'
+ * @route '/pengaturan-aplikasi'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: update.url(options),
@@ -54,13 +54,13 @@ export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 update.definition = {
     methods: ["post"],
-    url: '/rilt/pengaturan-aplikasi',
+    url: '/pengaturan-aplikasi',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::update
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:139
- * @route '/rilt/pengaturan-aplikasi'
+ * @route '/pengaturan-aplikasi'
  */
 update.url = (options?: RouteQueryOptions) => {
     return update.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ update.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::update
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:139
- * @route '/rilt/pengaturan-aplikasi'
+ * @route '/pengaturan-aplikasi'
  */
 update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: update.url(options),
@@ -79,7 +79,7 @@ update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::updateSettings
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:93
- * @route '/rilt/pengaturan-aplikasi/settings'
+ * @route '/pengaturan-aplikasi/settings'
  */
 export const updateSettings = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: updateSettings.url(options),
@@ -88,13 +88,13 @@ export const updateSettings = (options?: RouteQueryOptions): RouteDefinition<'po
 
 updateSettings.definition = {
     methods: ["post"],
-    url: '/rilt/pengaturan-aplikasi/settings',
+    url: '/pengaturan-aplikasi/settings',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::updateSettings
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:93
- * @route '/rilt/pengaturan-aplikasi/settings'
+ * @route '/pengaturan-aplikasi/settings'
  */
 updateSettings.url = (options?: RouteQueryOptions) => {
     return updateSettings.definition.url + queryParams(options)
@@ -103,7 +103,7 @@ updateSettings.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::updateSettings
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:93
- * @route '/rilt/pengaturan-aplikasi/settings'
+ * @route '/pengaturan-aplikasi/settings'
  */
 updateSettings.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: updateSettings.url(options),
@@ -113,7 +113,7 @@ updateSettings.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::importMethod
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:207
- * @route '/rilt/pengaturan-aplikasi/import'
+ * @route '/pengaturan-aplikasi/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importMethod.url(options),
@@ -122,13 +122,13 @@ export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post
 
 importMethod.definition = {
     methods: ["post"],
-    url: '/rilt/pengaturan-aplikasi/import',
+    url: '/pengaturan-aplikasi/import',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::importMethod
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:207
- * @route '/rilt/pengaturan-aplikasi/import'
+ * @route '/pengaturan-aplikasi/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
     return importMethod.definition.url + queryParams(options)
@@ -137,7 +137,7 @@ importMethod.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::importMethod
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:207
- * @route '/rilt/pengaturan-aplikasi/import'
+ * @route '/pengaturan-aplikasi/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importMethod.url(options),
@@ -147,7 +147,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::exportMethod
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:223
- * @route '/rilt/pengaturan-aplikasi/export'
+ * @route '/pengaturan-aplikasi/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportMethod.url(options),
@@ -156,13 +156,13 @@ export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'
 
 exportMethod.definition = {
     methods: ["get","head"],
-    url: '/rilt/pengaturan-aplikasi/export',
+    url: '/pengaturan-aplikasi/export',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::exportMethod
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:223
- * @route '/rilt/pengaturan-aplikasi/export'
+ * @route '/pengaturan-aplikasi/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
     return exportMethod.definition.url + queryParams(options)
@@ -171,7 +171,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::exportMethod
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:223
- * @route '/rilt/pengaturan-aplikasi/export'
+ * @route '/pengaturan-aplikasi/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportMethod.url(options),
@@ -180,7 +180,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::exportMethod
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:223
- * @route '/rilt/pengaturan-aplikasi/export'
+ * @route '/pengaturan-aplikasi/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: exportMethod.url(options),

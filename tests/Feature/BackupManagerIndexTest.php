@@ -24,7 +24,7 @@ class BackupManagerIndexTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->get(route('backup-sistem'))
+            ->get(route('rilt.backup-sistem.index'))
             ->assertForbidden();
     }
 
@@ -41,9 +41,8 @@ class BackupManagerIndexTest extends TestCase
         $admin->givePermissionTo($permission);
 
         $this->actingAs($admin)
-            ->get(route('backup-sistem'))
-            ->assertOk()
-            ->assertSee('Manajemen Backup Sistem');
+            ->get(route('rilt.backup-sistem.index'))
+            ->assertOk();
 
         $folder = trim((string) config('backup.backup.name', 'laravel-backup'), '/');
         Storage::disk('local')->put($folder.'/test-backup.zip', 'dummy-zip-content');

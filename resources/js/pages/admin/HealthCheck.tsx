@@ -25,9 +25,9 @@ export default function HealthCheck({ filters, lastRanAt, summary, checkResults,
     const [form, setForm] = useState(filters);
     const [running, setRunning] = useState(false);
     const set = (key: keyof typeof filters, value: string | number) => setForm((current) => ({ ...current, [key]: value }));
-    const apply = (event: FormEvent) => { event.preventDefault(); router.get('/rilt/health-check', form, { preserveState: true, preserveScroll: true, replace: true }); };
-    const reset = () => { const empty = { filterStatus: '', filterCheck: '', perPage: 15 }; setForm(empty); router.get('/rilt/health-check', empty, { replace: true }); };
-    const run = () => router.post('/rilt/health-check/run', {}, { preserveScroll: true, onStart: () => setRunning(true), onFinish: () => setRunning(false) });
+    const apply = (event: FormEvent) => { event.preventDefault(); router.get('/health-check', form, { preserveState: true, preserveScroll: true, replace: true }); };
+    const reset = () => { const empty = { filterStatus: '', filterCheck: '', perPage: 15 }; setForm(empty); router.get('/health-check', empty, { replace: true }); };
+    const run = () => router.post('/health-check/run', {}, { preserveScroll: true, onStart: () => setRunning(true), onFinish: () => setRunning(false) });
 
     return <AppLayout title="Health Check Sistem" subtitle="Status layanan, infrastruktur, dan pemeriksaan sistem" breadcrumbs={[{ label: 'RILT', href: '/rilt' }, { label: 'Pengaturan' }, { label: 'Health Check' }]}>
         <Head title="Health Check Sistem" />

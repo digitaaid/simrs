@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::index
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:19
- * @route '/rilt/monitoring-performa'
+ * @route '/monitoring-performa'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/monitoring-performa',
+    url: '/monitoring-performa',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::index
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:19
- * @route '/rilt/monitoring-performa'
+ * @route '/monitoring-performa'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::index
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:19
- * @route '/rilt/monitoring-performa'
+ * @route '/monitoring-performa'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::index
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:19
- * @route '/rilt/monitoring-performa'
+ * @route '/monitoring-performa'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::show
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:97
- * @route '/rilt/monitoring-performa/log/{log}'
+ * @route '/monitoring-performa/log/{log}'
  */
 export const show = (args: { log: string | number } | [log: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
@@ -54,13 +54,13 @@ export const show = (args: { log: string | number } | [log: string | number ] | 
 
 show.definition = {
     methods: ["get","head"],
-    url: '/rilt/monitoring-performa/log/{log}',
+    url: '/monitoring-performa/log/{log}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::show
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:97
- * @route '/rilt/monitoring-performa/log/{log}'
+ * @route '/monitoring-performa/log/{log}'
  */
 show.url = (args: { log: string | number } | [log: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -88,7 +88,7 @@ show.url = (args: { log: string | number } | [log: string | number ] | string | 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::show
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:97
- * @route '/rilt/monitoring-performa/log/{log}'
+ * @route '/monitoring-performa/log/{log}'
  */
 show.get = (args: { log: string | number } | [log: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
@@ -97,7 +97,7 @@ show.get = (args: { log: string | number } | [log: string | number ] | string | 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::show
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:97
- * @route '/rilt/monitoring-performa/log/{log}'
+ * @route '/monitoring-performa/log/{log}'
  */
 show.head = (args: { log: string | number } | [log: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
@@ -107,7 +107,7 @@ show.head = (args: { log: string | number } | [log: string | number ] | string |
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::prune
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:127
- * @route '/rilt/monitoring-performa/prune'
+ * @route '/monitoring-performa/prune'
  */
 export const prune = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: prune.url(options),
@@ -116,13 +116,13 @@ export const prune = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 
 prune.definition = {
     methods: ["post"],
-    url: '/rilt/monitoring-performa/prune',
+    url: '/monitoring-performa/prune',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::prune
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:127
- * @route '/rilt/monitoring-performa/prune'
+ * @route '/monitoring-performa/prune'
  */
 prune.url = (options?: RouteQueryOptions) => {
     return prune.definition.url + queryParams(options)
@@ -131,7 +131,7 @@ prune.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::prune
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:127
- * @route '/rilt/monitoring-performa/prune'
+ * @route '/monitoring-performa/prune'
  */
 prune.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: prune.url(options),
@@ -141,7 +141,7 @@ prune.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::clear
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:149
- * @route '/rilt/monitoring-performa/clear'
+ * @route '/monitoring-performa/clear'
  */
 export const clear = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: clear.url(options),
@@ -150,13 +150,13 @@ export const clear = (options?: RouteQueryOptions): RouteDefinition<'delete'> =>
 
 clear.definition = {
     methods: ["delete"],
-    url: '/rilt/monitoring-performa/clear',
+    url: '/monitoring-performa/clear',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::clear
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:149
- * @route '/rilt/monitoring-performa/clear'
+ * @route '/monitoring-performa/clear'
  */
 clear.url = (options?: RouteQueryOptions) => {
     return clear.definition.url + queryParams(options)
@@ -165,7 +165,7 @@ clear.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\MonitoringPerformaController::clear
  * @see app/Http/Controllers/Rilt/Admin/MonitoringPerformaController.php:149
- * @route '/rilt/monitoring-performa/clear'
+ * @route '/monitoring-performa/clear'
  */
 clear.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: clear.url(options),

@@ -4,7 +4,7 @@ import filesDccab9 from './files'
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\HostsController::hosts
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/HostsController.php:10
- * @route '/log-viewer/api/hosts'
+ * @route '/log-viewer-opcodes/api/hosts'
  */
 export const hosts = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: hosts.url(options),
@@ -13,13 +13,13 @@ export const hosts = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 hosts.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/hosts',
+    url: '/log-viewer-opcodes/api/hosts',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\HostsController::hosts
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/HostsController.php:10
- * @route '/log-viewer/api/hosts'
+ * @route '/log-viewer-opcodes/api/hosts'
  */
 hosts.url = (options?: RouteQueryOptions) => {
     return hosts.definition.url + queryParams(options)
@@ -28,7 +28,7 @@ hosts.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\HostsController::hosts
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/HostsController.php:10
- * @route '/log-viewer/api/hosts'
+ * @route '/log-viewer-opcodes/api/hosts'
  */
 hosts.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: hosts.url(options),
@@ -37,7 +37,7 @@ hosts.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\HostsController::hosts
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/HostsController.php:10
- * @route '/log-viewer/api/hosts'
+ * @route '/log-viewer-opcodes/api/hosts'
  */
 hosts.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: hosts.url(options),
@@ -47,7 +47,7 @@ hosts.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::folders
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:16
- * @route '/log-viewer/api/folders'
+ * @route '/log-viewer-opcodes/api/folders'
  */
 export const folders = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: folders.url(options),
@@ -56,13 +56,13 @@ export const folders = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 folders.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/folders',
+    url: '/log-viewer-opcodes/api/folders',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::folders
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:16
- * @route '/log-viewer/api/folders'
+ * @route '/log-viewer-opcodes/api/folders'
  */
 folders.url = (options?: RouteQueryOptions) => {
     return folders.definition.url + queryParams(options)
@@ -71,7 +71,7 @@ folders.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::folders
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:16
- * @route '/log-viewer/api/folders'
+ * @route '/log-viewer-opcodes/api/folders'
  */
 folders.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: folders.url(options),
@@ -80,7 +80,7 @@ folders.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::folders
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:16
- * @route '/log-viewer/api/folders'
+ * @route '/log-viewer-opcodes/api/folders'
  */
 folders.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: folders.url(options),
@@ -90,7 +90,7 @@ folders.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::files
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:15
- * @route '/log-viewer/api/files'
+ * @route '/log-viewer-opcodes/api/files'
  */
 export const files = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: files.url(options),
@@ -99,13 +99,13 @@ export const files = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 files.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/files',
+    url: '/log-viewer-opcodes/api/files',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::files
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:15
- * @route '/log-viewer/api/files'
+ * @route '/log-viewer-opcodes/api/files'
  */
 files.url = (options?: RouteQueryOptions) => {
     return files.definition.url + queryParams(options)
@@ -114,7 +114,7 @@ files.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::files
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:15
- * @route '/log-viewer/api/files'
+ * @route '/log-viewer-opcodes/api/files'
  */
 files.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: files.url(options),
@@ -123,7 +123,7 @@ files.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FilesController::files
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FilesController.php:15
- * @route '/log-viewer/api/files'
+ * @route '/log-viewer-opcodes/api/files'
  */
 files.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: files.url(options),
@@ -133,7 +133,7 @@ files.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\LogsController::logs
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/LogsController.php:19
- * @route '/log-viewer/api/logs'
+ * @route '/log-viewer-opcodes/api/logs'
  */
 export const logs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: logs.url(options),
@@ -142,13 +142,13 @@ export const logs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 logs.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/logs',
+    url: '/log-viewer-opcodes/api/logs',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\LogsController::logs
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/LogsController.php:19
- * @route '/log-viewer/api/logs'
+ * @route '/log-viewer-opcodes/api/logs'
  */
 logs.url = (options?: RouteQueryOptions) => {
     return logs.definition.url + queryParams(options)
@@ -157,7 +157,7 @@ logs.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\LogsController::logs
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/LogsController.php:19
- * @route '/log-viewer/api/logs'
+ * @route '/log-viewer-opcodes/api/logs'
  */
 logs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: logs.url(options),
@@ -166,7 +166,7 @@ logs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\LogsController::logs
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/LogsController.php:19
- * @route '/log-viewer/api/logs'
+ * @route '/log-viewer-opcodes/api/logs'
  */
 logs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: logs.url(options),
@@ -176,7 +176,7 @@ logs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\IndexController::__invoke
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/IndexController.php:12
- * @route '/log-viewer/{view?}'
+ * @route '/log-viewer-opcodes/{view?}'
  */
 export const index = (args?: { view?: string | number } | [view: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(args, options),
@@ -185,13 +185,13 @@ export const index = (args?: { view?: string | number } | [view: string | number
 
 index.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/{view?}',
+    url: '/log-viewer-opcodes/{view?}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\IndexController::__invoke
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/IndexController.php:12
- * @route '/log-viewer/{view?}'
+ * @route '/log-viewer-opcodes/{view?}'
  */
 index.url = (args?: { view?: string | number } | [view: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -223,7 +223,7 @@ index.url = (args?: { view?: string | number } | [view: string | number ] | stri
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\IndexController::__invoke
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/IndexController.php:12
- * @route '/log-viewer/{view?}'
+ * @route '/log-viewer-opcodes/{view?}'
  */
 index.get = (args?: { view?: string | number } | [view: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(args, options),
@@ -232,7 +232,7 @@ index.get = (args?: { view?: string | number } | [view: string | number ] | stri
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\IndexController::__invoke
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/IndexController.php:12
- * @route '/log-viewer/{view?}'
+ * @route '/log-viewer-opcodes/{view?}'
  */
 index.head = (args?: { view?: string | number } | [view: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(args, options),

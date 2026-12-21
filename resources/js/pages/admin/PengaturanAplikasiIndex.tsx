@@ -52,7 +52,7 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
         const activeFiles = Object.fromEntries(
             Object.entries(files).filter((entry): entry is [string, File] => entry[1] instanceof File),
         );
-        router.post('/rilt/pengaturan-aplikasi', { ...form, ...activeFiles }, {
+        router.post('/pengaturan-aplikasi', { ...form, ...activeFiles }, {
             forceFormData: true, preserveScroll: true,
             onStart: () => setBusy(true),
             onSuccess: () => {
@@ -64,7 +64,7 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
     };
     const doImport = () => {
         if (!importFile) return;
-        router.post('/rilt/pengaturan-aplikasi/import', { fileImport: importFile }, {
+        router.post('/pengaturan-aplikasi/import', { fileImport: importFile }, {
             forceFormData: true, preserveScroll: true,
             onStart: () => setBusy(true), onFinish: () => { setBusy(false); setShowImport(false); setImportFile(null); },
         });
@@ -72,7 +72,7 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
     const saveSettings = (event: FormEvent) => {
         event.preventDefault();
         if (!activeSettingsGroup) return;
-        router.post('/rilt/pengaturan-aplikasi/settings', {
+        router.post('/pengaturan-aplikasi/settings', {
             group: activeSettingsGroup,
             values: settingsValues[activeSettingsGroup] ?? {},
         }, {
@@ -109,7 +109,7 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
     return <AppLayout title="Pengaturan Aplikasi" subtitle="Profil fasilitas kesehatan, branding, dan konfigurasi aplikasi" breadcrumbs={[{ label: 'RILT', href: '/rilt' }, { label: 'Pengaturan' }, { label: 'Pengaturan Aplikasi' }]}>
         <Head title="Pengaturan Aplikasi & Profil Klinik" />
         <PageCard title="Profil Klinik & Aplikasi" subtitle="Kelola identitas yang digunakan pada aplikasi dan dokumen cetak"
-            actions={<><a href="/rilt/pengaturan-aplikasi/export" className={riltButtonSecondaryClass}>Ekspor Excel</a><button type="button" className={riltButtonSecondaryClass} onClick={() => setShowImport((v) => !v)}>Impor Excel</button></>}>
+            actions={<><a href="/pengaturan-aplikasi/export" className={riltButtonSecondaryClass}>Ekspor Excel</a><button type="button" className={riltButtonSecondaryClass} onClick={() => setShowImport((v) => !v)}>Impor Excel</button></>}>
             <div className="mb-4 flex flex-wrap gap-1 border-b border-slate-200 dark:border-slate-700" role="tablist">
                 {tabs.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`border-b-2 px-3 py-2 text-xs font-semibold ${tab === id ? 'border-teal-600 text-teal-700 dark:text-teal-300' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>{label}</button>)}
             </div>

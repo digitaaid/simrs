@@ -136,7 +136,7 @@ export default function PengetesanAplikasi({
     const runBridging = async (target: BridgingKey | 'all') => {
         setRunningKey(`bridging:${target}`);
         try {
-            const res = await fetch('/rilt/pengetesan-aplikasi/test-bridging', {
+            const res = await fetch('/pengetesan-aplikasi/test-bridging', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ target }),
@@ -165,7 +165,7 @@ export default function PengetesanAplikasi({
     const runPdf = async () => {
         setRunningKey('pdf');
         try {
-            const res = await fetch('/rilt/pengetesan-aplikasi/test-pdf', {
+            const res = await fetch('/pengetesan-aplikasi/test-pdf', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({}),
@@ -189,7 +189,7 @@ export default function PengetesanAplikasi({
 
     const updateSimulation = (nextRole: string, nextUserId: string) => {
         router.get(
-            '/rilt/pengetesan-aplikasi',
+            '/pengetesan-aplikasi',
             {
                 simulate_role: nextRole || undefined,
                 simulate_user_id: nextUserId || undefined,
@@ -199,7 +199,7 @@ export default function PengetesanAplikasi({
     };
 
     const syncPermissions = () => {
-        router.post('/rilt/pengetesan-aplikasi/sync-permissions', {}, { preserveScroll: true });
+        router.post('/pengetesan-aplikasi/sync-permissions', {}, { preserveScroll: true });
     };
 
     return (

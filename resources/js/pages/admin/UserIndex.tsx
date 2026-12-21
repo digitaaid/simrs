@@ -94,7 +94,7 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
     const visit = (params: Partial<Props['filters']>) => {
         const next = { ...filters, ...params };
         router.get(
-            '/rilt/user',
+            '/user',
             {
                 search: next.search || undefined,
                 role: next.role || undefined,
@@ -154,7 +154,7 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        router.post('/rilt/user', { ...form }, {
+        router.post('/user', { ...form }, {
             preserveScroll: true,
             onStart: () => setBusy(true),
             onFinish: () => setBusy(false),
@@ -165,13 +165,13 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
 
     const toggleVerify = (u: UserRow) => {
         if (confirm(`${u.verified ? 'Batalkan verifikasi' : 'Verifikasi'} user ${u.name}?`)) {
-            router.post(`/rilt/user/${u.id}/verify`, {}, { preserveScroll: true });
+            router.post(`/user/${u.id}/verify`, {}, { preserveScroll: true });
         }
     };
 
     const remove = (u: UserRow) => {
         if (confirm(`Hapus user ${u.name}?`)) {
-            router.delete(`/rilt/user/${u.id}`, { preserveScroll: true });
+            router.delete(`/user/${u.id}`, { preserveScroll: true });
         }
     };
 
@@ -184,7 +184,7 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
         if (!confirm('Apakah anda yakin ingin mengimport data User?')) {
             return;
         }
-        router.post('/rilt/user/import', { fileImport: file }, {
+        router.post('/user/import', { fileImport: file }, {
             forceFormData: true,
             preserveScroll: true,
             onStart: () => setBusy(true),
@@ -245,7 +245,7 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
                                     className={riltButtonSecondaryClass}
                                     onClick={() => {
                                         setSearch('');
-                                        router.get('/rilt/user', {}, { replace: true });
+                                        router.get('/user', {}, { replace: true });
                                     }}
                                 >
                                     Reset
@@ -255,7 +255,7 @@ export default function UserIndex({ users, filters, stats, roles, permissions, c
                                 Tambah
                             </button>
                             <a
-                                href="/rilt/user/export"
+                                href="/user/export"
                                 className={riltButtonSecondaryClass}
                                 onClick={(e) => {
                                     if (!confirm('Apakah anda yakin ingin export data User?')) {

@@ -104,7 +104,7 @@ export default function PengetesanDatabase({
     const runRollbackTest = async () => {
         setTestingRollback(true);
         try {
-            const res = await fetch('/rilt/pengetesan-database/test-rollback', {
+            const res = await fetch('/pengetesan-database/test-rollback', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({}),

@@ -150,8 +150,8 @@ class PengaturanAplikasiControllerTest extends TestCase
         $user->givePermissionTo('admin');
 
         $response = $this->actingAs($user)
-            ->from('/rilt/pengaturan-aplikasi')
-            ->post('/rilt/pengaturan-aplikasi', [
+            ->from('/pengaturan-aplikasi')
+            ->post('/pengaturan-aplikasi', [
                 'nama' => 'Klinik Kita Sehat',
                 'email' => 'info@klinikkitasehat.com',
                 'landing_page_aktif' => true,
@@ -161,7 +161,7 @@ class PengaturanAplikasiControllerTest extends TestCase
                 'auth_img' => UploadedFile::fake()->image('auth_img.jpg', 800, 600),
             ]);
 
-        $response->assertRedirect('/rilt/pengaturan-aplikasi');
+        $response->assertRedirect('/pengaturan-aplikasi');
         $response->assertSessionHas('success');
         $response->assertSessionHasNoErrors();
 

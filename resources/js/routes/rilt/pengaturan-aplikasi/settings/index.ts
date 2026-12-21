@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::update
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:93
- * @route '/rilt/pengaturan-aplikasi/settings'
+ * @route '/pengaturan-aplikasi/settings'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: update.url(options),
@@ -11,13 +11,13 @@ export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 update.definition = {
     methods: ["post"],
-    url: '/rilt/pengaturan-aplikasi/settings',
+    url: '/pengaturan-aplikasi/settings',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::update
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:93
- * @route '/rilt/pengaturan-aplikasi/settings'
+ * @route '/pengaturan-aplikasi/settings'
  */
 update.url = (options?: RouteQueryOptions) => {
     return update.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ update.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::update
  * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:93
- * @route '/rilt/pengaturan-aplikasi/settings'
+ * @route '/pengaturan-aplikasi/settings'
  */
 update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: update.url(options),

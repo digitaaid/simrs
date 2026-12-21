@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\HostsController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/HostsController.php:10
- * @route '/log-viewer/api/hosts'
+ * @route '/log-viewer-opcodes/api/hosts'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/hosts',
+    url: '/log-viewer-opcodes/api/hosts',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\HostsController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/HostsController.php:10
- * @route '/log-viewer/api/hosts'
+ * @route '/log-viewer-opcodes/api/hosts'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\HostsController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/HostsController.php:10
- * @route '/log-viewer/api/hosts'
+ * @route '/log-viewer-opcodes/api/hosts'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\HostsController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/HostsController.php:10
- * @route '/log-viewer/api/hosts'
+ * @route '/log-viewer-opcodes/api/hosts'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
