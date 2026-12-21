@@ -112,7 +112,7 @@ updateSettings.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::importMethod
- * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:203
+ * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:207
  * @route '/rilt/pengaturan-aplikasi/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ importMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::importMethod
- * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:203
+ * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:207
  * @route '/rilt/pengaturan-aplikasi/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
@@ -136,7 +136,7 @@ importMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::importMethod
- * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:203
+ * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:207
  * @route '/rilt/pengaturan-aplikasi/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -146,7 +146,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::exportMethod
- * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:219
+ * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:223
  * @route '/rilt/pengaturan-aplikasi/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -161,7 +161,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::exportMethod
- * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:219
+ * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:223
  * @route '/rilt/pengaturan-aplikasi/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -170,7 +170,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::exportMethod
- * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:219
+ * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:223
  * @route '/rilt/pengaturan-aplikasi/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -179,7 +179,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengaturanAplikasiController::exportMethod
- * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:219
+ * @see app/Http/Controllers/Rilt/Admin/PengaturanAplikasiController.php:223
  * @route '/rilt/pengaturan-aplikasi/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

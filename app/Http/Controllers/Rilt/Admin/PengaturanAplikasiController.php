@@ -174,7 +174,11 @@ class PengaturanAplikasiController extends Controller
                 $old = $pengaturan?->{$field};
                 $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
                 $filename = $field.'_'.time().'.'.$ext;
-                $file->storeAs(Pengaturan::IMAGE_DIRECTORY, $filename, Pengaturan::IMAGE_DISK);
+                Storage::disk(Pengaturan::IMAGE_DISK)->makeDirectory(Pengaturan::IMAGE_DIRECTORY);
+                $stored = $file->storeAs(Pengaturan::IMAGE_DIRECTORY, $filename, Pengaturan::IMAGE_DISK);
+                if ($stored === false || $stored === '') {
+                    throw new \RuntimeException("Gagal menyimpan file {$field} ke storage disk ".Pengaturan::IMAGE_DISK.'. Periksa izin direktori storage/app/public/pengaturan.');
+                }
                 if ($old && $old !== $filename) {
                     Storage::disk(Pengaturan::IMAGE_DISK)->delete(Pengaturan::IMAGE_DIRECTORY.'/'.$old);
                     $legacy = public_path(Pengaturan::IMAGE_DIRECTORY.DIRECTORY_SEPARATOR.$old);
