@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::index
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:204
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:192
  * @route '/rilt/diagnosa'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::index
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:204
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:192
  * @route '/rilt/diagnosa'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::index
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:204
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:192
  * @route '/rilt/diagnosa'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::index
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:204
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:192
  * @route '/rilt/diagnosa'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::save
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:223
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:211
  * @route '/rilt/diagnosa'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::save
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:223
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:211
  * @route '/rilt/diagnosa'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::save
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:223
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:211
  * @route '/rilt/diagnosa'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -78,7 +78,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::destroy
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:237
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:225
  * @route '/rilt/diagnosa/{diagnosa}'
  */
 export const destroy = (args: { diagnosa: number | { id: number } } | [diagnosa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -93,7 +93,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::destroy
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:237
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:225
  * @route '/rilt/diagnosa/{diagnosa}'
  */
 destroy.url = (args: { diagnosa: number | { id: number } } | [diagnosa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -126,7 +126,7 @@ destroy.url = (args: { diagnosa: number | { id: number } } | [diagnosa: number |
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::destroy
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:237
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:225
  * @route '/rilt/diagnosa/{diagnosa}'
  */
 destroy.delete = (args: { diagnosa: number | { id: number } } | [diagnosa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

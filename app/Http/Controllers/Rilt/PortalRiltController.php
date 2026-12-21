@@ -10,8 +10,8 @@ use App\Models\DataDiagnosa;
 use App\Models\JadwalDokter;
 use App\Models\Kunjungan;
 use App\Models\Pasien;
+use App\Models\Pengaturan;
 use App\Models\PenunjangOrder;
-use App\Models\ResepFarmasi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -58,27 +58,9 @@ class PortalRiltController extends Controller
      */
     public function displayAntrian(): Response
     {
-        $today = now()->toDateString();
-        $rows = Antrian::with(['kunjungan.units', 'kunjungan.dokters'])
-            ->where('tanggalperiksa', $today)
-            ->whereBetween('taskid', [1, 5])
-            ->orderByDesc('updated_at')
-            ->limit(30)
-            ->get()
-            ->map(fn (Antrian $a) => [
-                'id' => $a->id,
-                'nomorantrean' => $a->nomorantrean,
-                'kodebooking' => $a->kodebooking,
-                'nama' => $a->nama,
-                'poli' => $a->kunjungan?->units?->nama ?? $a->kodepoli,
-                'dokter' => $a->kunjungan?->dokters?->nama ?? $a->namadokter,
-                'taskid' => (int) $a->taskid,
-            ]);
-
-        return Inertia::render('portal/DisplayAntrian', [
-            'tanggal' => $today,
-            'rows' => $rows,
-        ]);
+        return Inertia::render('portal/DisplayAntrian', $this->displayProps(
+            route('displaynomor'),
+        ));
     }
 
     /**
@@ -86,25 +68,31 @@ class PortalRiltController extends Controller
      */
     public function displayAntrianFarmasi(): Response
     {
-        $today = now()->toDateString();
-        $rows = ResepFarmasi::whereDate('waktu', $today)
-            ->orderByDesc('waktu')
-            ->limit(30)
-            ->get()
-            ->map(fn (ResepFarmasi $r) => [
-                'id' => $r->id,
-                'kode' => $r->kode,
-                'norm' => $r->norm,
-                'nama' => $r->nama,
-                'unit' => $r->namaunit ?? 'Farmasi',
-                'status' => (string) $r->status,
-                'waktu' => $r->waktu?->format('H:i'),
-            ]);
+        return Inertia::render('portal/DisplayAntrianFarmasi', $this->displayProps(
+            route('displaynomorfarmasi'),
+        ));
+    }
 
-        return Inertia::render('portal/DisplayAntrianFarmasi', [
-            'tanggal' => $today,
-            'rows' => $rows,
-        ]);
+    /**
+     * Susun props bersama untuk halaman display antrian RILT.
+     *
+     * @return array<string, mixed>
+     */
+    private function displayProps(string $displayUrl): array
+    {
+        $klinik = Pengaturan::current();
+
+        return [
+            'clinicTitle' => strtoupper($klinik->namaSingkat()),
+            'logoUrl' => asset(Pengaturan::resolveLogoWebPath()),
+            'infoImageUrl' => Pengaturan::resolveImageUrl($klinik->anjungan_img_info, 'img/image-placeholder.jpg'),
+            'videoUrl' => asset('bpjs/Video Sosialisasi Program Rehab 30sec.mp4'),
+            'mjknImageUrl' => asset('bpjs/wajibmjkn.jpg'),
+            'rekamanBaseUrl' => asset('rekaman'),
+            'theme' => $klinik->anjunganTheme(),
+            'displayUrl' => $displayUrl,
+            'updateUrl' => route('updatenomorantrean'),
+        ];
     }
 
     /**
