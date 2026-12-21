@@ -1,3 +1,4 @@
+import WilayahIndonesiaRiltController from './WilayahIndonesiaRiltController'
 import UserController from './UserController'
 import PengaturanAplikasiController from './PengaturanAplikasiController'
 import LogAktifitasController from './LogAktifitasController'
@@ -9,7 +10,8 @@ import PengetesanAplikasiController from './PengetesanAplikasiController'
 import PengetesanDatabaseController from './PengetesanDatabaseController'
 import ProfilController from './ProfilController'
 const Admin = {
-    UserController: Object.assign(UserController, UserController),
+    WilayahIndonesiaRiltController: Object.assign(WilayahIndonesiaRiltController, WilayahIndonesiaRiltController),
+UserController: Object.assign(UserController, UserController),
 PengaturanAplikasiController: Object.assign(PengaturanAplikasiController, PengaturanAplikasiController),
 LogAktifitasController: Object.assign(LogAktifitasController, LogAktifitasController),
 LogViewerController: Object.assign(LogViewerController, LogViewerController),

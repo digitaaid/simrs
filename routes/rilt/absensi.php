@@ -3,6 +3,7 @@
 // Rute RILT: absensi (6 modul aktif: Proses, Lokasi Saya, Lokasi Absensi, Shift Absensi, Shift Pegawai, Laporan Absensi)
 
 use App\Http\Controllers\Rilt\Absensi\AbsensiController;
+use App\Http\Controllers\Rilt\Absensi\AbsensiExtraRiltController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['can:data-absensi'])->group(function () {
@@ -32,4 +33,9 @@ Route::middleware(['can:data-absensi'])->group(function () {
 
     Route::get('rilt/laporan-absensi', [AbsensiController::class, 'laporan'])->name('rilt.laporan.absensi');
     Route::get('rilt/print-laporan-absensi', [AbsensiController::class, 'printLaporan'])->name('rilt.print.laporan.absensi');
+
+    Route::get('rilt/lokasi-pegawai', [AbsensiExtraRiltController::class, 'lokasiPegawai'])->name('rilt.lokasi.pegawai');
 });
+
+Route::get('rilt/lembur-index', [AbsensiExtraRiltController::class, 'lembur'])->name('rilt.lembur.index');
+Route::get('rilt/lokasi-index', [AbsensiExtraRiltController::class, 'cuti'])->name('rilt.lokasi.index');

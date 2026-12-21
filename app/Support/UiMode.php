@@ -45,6 +45,22 @@ class UiMode
             'rilt/check' => '/rilt/check',
             'rajal/pendaftaran' => '/rilt/rajal/pendaftaran',
             'rajal/keperawatan' => '/rilt/rajal/keperawatan',
+            'rajal/pemakaian-bmhp' => '/rilt/rajal/pemakaian-bmhp',
+            'rajal/pemeriksaan' => '/rilt/rajal/pemeriksaan',
+            'unit' => '/rilt/unit',
+            'rajal/pendaftaran/jadwaldokter' => '/rilt/rajal/pendaftaran/jadwaldokter',
+            'wilayah-indonesia' => '/rilt/wilayah-indonesia',
+            'laboratorium' => '/rilt/laboratorium',
+            'radiologi' => '/rilt/radiologi',
+            'penunjang-lainnya' => '/rilt/penunjang-lainnya',
+            'upload-berkas' => '/rilt/upload-berkas',
+            'kemoterapi' => '/rilt/kemoterapi',
+            'monitoring-rajal' => '/rilt/monitoring-rajal',
+            'diagnosa' => '/rilt/diagnosa',
+            'bank-darah' => '/rilt/bank-darah',
+            'lembur-index' => '/rilt/lembur-index',
+            'lokasi-pegawai' => '/rilt/lokasi-pegawai',
+            'lokasi-index' => '/rilt/lokasi-index',
         ];
     }
 
