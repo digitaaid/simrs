@@ -1,6 +1,17 @@
 import { Head, router } from '@inertiajs/react';
 import React, { useEffect, useRef, useState } from 'react';
 import {
+    type PermissionRow,
+    RolePermissionModals,
+    type RoleRow,
+} from '@/components/admin/RolePermissionModals';
+import {
+    CheckCircle2Icon,
+    PencilIcon,
+    Trash2Icon,
+    XCircleIcon,
+} from '@/components/layout/Icons';
+import {
     FormField,
     riltButtonPrimaryClass,
     riltButtonSecondaryClass,
@@ -37,6 +48,8 @@ interface Props {
         usersWithoutRoleCount: number;
         permissions_total: number;
     };
+    roles: RoleRow[];
+    permissions: PermissionRow[];
     currentUserId: number;
 }
 
@@ -62,12 +75,14 @@ const emptyForm: FormState = {
     password_confirmation: '',
 };
 
-export default function UserIndex({ users, filters, stats, currentUserId }: Props) {
+export default function UserIndex({ users, filters, stats, roles, permissions, currentUserId }: Props) {
     const [search, setSearch] = useState(filters.search);
     const [showForm, setShowForm] = useState(false);
     const [form, setForm] = useState<FormState>(emptyForm);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [showImport, setShowImport] = useState(false);
+    const [showRoleManager, setShowRoleManager] = useState(false);
+    const [showPermissionManager, setShowPermissionManager] = useState(false);
     const [file, setFile] = useState<File | null>(null);
     const [busy, setBusy] = useState(false);
     const firstRender = useRef(true);
@@ -191,19 +206,28 @@ export default function UserIndex({ users, filters, stats, currentUserId }: Prop
             <Head title="User Management" />
             <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {[
-                        ['User Terdaftar', stats.users_total],
-                        ['Total Role', stats.roleList.length],
-                        ['Total Permission', stats.permissions_total],
-                    ].map(([label, value]) => (
-                        <div
-                            key={label}
-                            className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-                        >
-                            <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{value}</div>
-                            <div className="text-xs text-slate-500">{label}</div>
-                        </div>
-                    ))}
+                    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                        <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{stats.users_total}</div>
+                        <div className="text-xs text-slate-500">User Terdaftar</div>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={() => setShowRoleManager(true)}
+                        title="Klik untuk kelola Role"
+                        className="cursor-pointer rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-teal-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-500"
+                    >
+                        <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{stats.roleList.length}</div>
+                        <div className="text-xs text-slate-500">Total Role (Klik untuk kelola)</div>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setShowPermissionManager(true)}
+                        title="Klik untuk kelola Permission"
+                        className="cursor-pointer rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-teal-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-500"
+                    >
+                        <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{stats.permissions_total}</div>
+                        <div className="text-xs text-slate-500">Total Permission (Klik untuk kelola)</div>
+                    </button>
                 </div>
 
                 <PageCard
@@ -247,6 +271,20 @@ export default function UserIndex({ users, filters, stats, currentUserId }: Prop
                                 }}
                             >
                                 Import
+                            </button>
+                            <button
+                                type="button"
+                                className={riltButtonSecondaryClass}
+                                onClick={() => setShowRoleManager(true)}
+                            >
+                                Role
+                            </button>
+                            <button
+                                type="button"
+                                className={riltButtonSecondaryClass}
+                                onClick={() => setShowPermissionManager(true)}
+                            >
+                                Permission
                             </button>
                         </div>
                     }
@@ -436,25 +474,58 @@ export default function UserIndex({ users, filters, stats, currentUserId }: Prop
                     />
                 </FormField>
             </Modal>
+            <RolePermissionModals
+                roles={roles}
+                permissions={permissions}
+                openRoleManager={showRoleManager}
+                onCloseRoleManager={() => setShowRoleManager(false)}
+                openPermissionManager={showPermissionManager}
+                onClosePermissionManager={() => setShowPermissionManager(false)}
+            />
         </AppLayout>
     );
 
     function actions(u: UserRow) {
+        const iconBtnBase =
+            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border transition focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-none';
+
         return (
-            <div className="flex flex-wrap gap-1">
-                <button type="button" className={riltButtonSecondaryClass} onClick={() => openEdit(u)}>
-                    Edit
+            <div className="flex items-center gap-1 whitespace-nowrap">
+                <button
+                    type="button"
+                    title="Edit user"
+                    aria-label={`Edit ${u.name}`}
+                    className={`${iconBtnBase} border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 focus-visible:ring-sky-500 dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300 dark:hover:bg-sky-900/60`}
+                    onClick={() => openEdit(u)}
+                >
+                    <PencilIcon className="h-3.5 w-3.5" />
                 </button>
-                <button type="button" className={riltButtonSecondaryClass} onClick={() => toggleVerify(u)}>
-                    {u.verified ? 'Batalkan' : 'Verifikasi'}
+                <button
+                    type="button"
+                    title={u.verified ? 'Batalkan verifikasi' : 'Verifikasi user'}
+                    aria-label={u.verified ? `Batalkan verifikasi ${u.name}` : `Verifikasi ${u.name}`}
+                    className={
+                        u.verified
+                            ? `${iconBtnBase} border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 focus-visible:ring-amber-500 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-300 dark:hover:bg-amber-900/60`
+                            : `${iconBtnBase} border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 focus-visible:ring-emerald-500 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60`
+                    }
+                    onClick={() => toggleVerify(u)}
+                >
+                    {u.verified ? (
+                        <XCircleIcon className="h-3.5 w-3.5" />
+                    ) : (
+                        <CheckCircle2Icon className="h-3.5 w-3.5" />
+                    )}
                 </button>
                 {!u.verified && u.id !== currentUserId && (
                     <button
                         type="button"
-                        className={riltButtonSecondaryClass + ' text-rose-600'}
+                        title="Hapus user"
+                        aria-label={`Hapus ${u.name}`}
+                        className={`${iconBtnBase} border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 focus-visible:ring-rose-500 dark:border-rose-800/70 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/60`}
                         onClick={() => remove(u)}
                     >
-                        Hapus
+                        <Trash2Icon className="h-3.5 w-3.5" />
                     </button>
                 )}
             </div>

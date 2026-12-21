@@ -11,6 +11,8 @@ import rajal from './rajal'
 import bmhp from './bmhp'
 import kamarBed from './kamar-bed'
 import user from './user'
+import role from './role'
+import permission from './permission'
 import pengaturanAplikasi from './pengaturan-aplikasi'
 import logAktifitas from './log-aktifitas'
 import logViewer from './log-viewer'
@@ -678,6 +680,8 @@ bmhp: Object.assign(bmhp, bmhp),
 displayranap: Object.assign(displayranap, displayranap),
 kamarBed: Object.assign(kamarBed, kamarBed),
 user: Object.assign(user, user),
+role: Object.assign(role, role),
+permission: Object.assign(permission, permission),
 pengaturanAplikasi: Object.assign(pengaturanAplikasi, pengaturanAplikasi),
 logAktifitas: Object.assign(logAktifitas, logAktifitas),
 logViewer: Object.assign(logViewer, logViewer),
