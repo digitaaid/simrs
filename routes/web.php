@@ -107,8 +107,6 @@ use App\Livewire\Keuangan\LaporanKeuanganIndex;
 use App\Livewire\Keuangan\ManajemenKeuanganIndex;
 use App\Livewire\Keuangan\PayrollKepegawaianIndex;
 use App\Livewire\Keuangan\TransaksiKasirIndex;
-use App\Livewire\Kodemedis\PengaturanKodemedisIndex;
-use App\Livewire\Kodemedis\ReferensiKodemedisIndex;
 use App\Livewire\Kunjungan\KunjunganForm;
 use App\Livewire\Kunjungan\KunjunganIndex;
 use App\Livewire\Laboratorium\HasilLaboratoriumIndex;
@@ -157,7 +155,6 @@ use App\Livewire\Satusehat\PatientIndex;
 use App\Livewire\Satusehat\PengaturanSatusehatIndex;
 use App\Livewire\Satusehat\PractitionerIndex;
 use App\Livewire\Satusehat\TokenIndex;
-use App\Livewire\Terminologi\TerminologiIndex;
 use App\Livewire\Unit\UnitIndex;
 use App\Livewire\User\HomeIndex;
 use App\Livewire\User\LogAktifitas;
@@ -434,13 +431,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Route::middleware(['can:pcare'])->group(function () {
     Route::get('bpjs/vclaim/refspesialis', [PcareController::class, 'refspesialis'])->name('pcare.refspesialis');
     // });
-    Route::middleware(['can:inacbg'])->group(function () {
-        Route::get('kodemedis/referensi', ReferensiKodemedisIndex::class)->name('kodemedis.referensi.index');
-        Route::get('kodemedis/pengaturan', PengaturanKodemedisIndex::class)->name('pengaturan.kodemedis.index');
-    });
-    Route::middleware([PermissionMiddleware::class.':inacbg|satusehat|rekam-medis'])->group(function () {
-        Route::get('terminologi', TerminologiIndex::class)->name('terminologi.index');
-    });
 });
 // print
 Route::get('farmasi/print_resep/{kodebooking}', [FarmasiController::class, 'print_resep'])->name('print.resep');
@@ -606,7 +596,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
     require base_path('routes/rilt/profil.php');
     require base_path('routes/rilt/terminologi.php');
-    require base_path('routes/rilt/kodemedis.php');
     require base_path('routes/rilt/inacbg.php');
     require base_path('routes/rilt/bpjs.php');
     require base_path('routes/rilt/vclaim.php');

@@ -177,16 +177,16 @@
                             <x-adminlte-input name="kfaSearchQuery" label="Cari Obat KFA (API Terminologi)"
                                 fgroup-class="row mb-1" label-class="text-left col-md-2 col-4" igroup-class="col-md-10 col-8"
                                 igroup-size="sm" wire:model.live.debounce.600ms="kfaSearchQuery"
-                                wire:keydown.enter.prevent="cariKfaKodemedis"
+                                wire:keydown.enter.prevent="cariKfaTerminologi"
                                 placeholder="Ketik min. 3 huruf nama obat / produk KFA...">
                                 <x-slot name="appendSlot">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        wire:click="cariKfaKodemedis" wire:loading.attr="disabled"
-                                        wire:target="cariKfaKodemedis,kfaSearchQuery">
-                                        <span wire:loading.remove wire:target="cariKfaKodemedis,kfaSearchQuery">
+                                        wire:click="cariKfaTerminologi" wire:loading.attr="disabled"
+                                        wire:target="cariKfaTerminologi,kfaSearchQuery">
+                                        <span wire:loading.remove wire:target="cariKfaTerminologi,kfaSearchQuery">
                                             <i class="fas fa-search"></i> Cari
                                         </span>
-                                        <span wire:loading wire:target="cariKfaKodemedis,kfaSearchQuery">
+                                        <span wire:loading wire:target="cariKfaTerminologi,kfaSearchQuery">
                                             <span class="spinner-border spinner-border-sm" role="status"></span> Mencari...
                                         </span>
                                     </button>
@@ -199,7 +199,7 @@
                                                 <code>{{ $kode_kfa }}</code> - <strong>{{ $nama_kfa ?: '-' }}</strong>
                                             </div>
                                             <button type="button" class="btn btn-xs btn-outline-danger ml-2"
-                                                wire:click="hapusKfaKodemedis" title="Hapus pilihan KFA">
+                                                wire:click="hapusKfaTerminologi" title="Hapus pilihan KFA">
                                                 <i class="fas fa-times"></i>
                                             </button>
                                         </div>
@@ -236,7 +236,7 @@
                                                     $dfCode = (string) ($row['dosage_form_code'] ?? '');
                                                     $dfName = (string) ($row['dosage_form_name'] ?? '');
                                                 @endphp
-                                                <tr @if ($obatCode !== '') style="cursor: pointer;" wire:click="pilihKfaKodemedis({{ \Illuminate\Support\Js::from($obatCode) }}, {{ \Illuminate\Support\Js::from($obatName) }}, {{ \Illuminate\Support\Js::from($dfCode) }}, {{ \Illuminate\Support\Js::from($dfName) }})" @endif>
+                                                <tr @if ($obatCode !== '') style="cursor: pointer;" wire:click="pilihKfaTerminologi({{ \Illuminate\Support\Js::from($obatCode) }}, {{ \Illuminate\Support\Js::from($obatName) }}, {{ \Illuminate\Support\Js::from($dfCode) }}, {{ \Illuminate\Support\Js::from($dfName) }})" @endif>
                                                     <td><code>{{ $obatCode ?: '-' }}</code></td>
                                                     <td>
                                                         <strong>{{ $obatName ?: '-' }}</strong>

@@ -8,7 +8,6 @@ import PemakaianBmhpRajalController from './PemakaianBmhpRajalController'
 import PendaftaranRanapController from './PendaftaranRanapController'
 import RanapWorkflowController from './RanapWorkflowController'
 import TerminologiController from './TerminologiController'
-import KodemedisRiltController from './KodemedisRiltController'
 import InacbgRiltController from './InacbgRiltController'
 import Bpjs from './Bpjs'
 import SatusehatRiltController from './SatusehatRiltController'
@@ -31,7 +30,6 @@ PemakaianBmhpRajalController: Object.assign(PemakaianBmhpRajalController, Pemaka
 PendaftaranRanapController: Object.assign(PendaftaranRanapController, PendaftaranRanapController),
 RanapWorkflowController: Object.assign(RanapWorkflowController, RanapWorkflowController),
 TerminologiController: Object.assign(TerminologiController, TerminologiController),
-KodemedisRiltController: Object.assign(KodemedisRiltController, KodemedisRiltController),
 InacbgRiltController: Object.assign(InacbgRiltController, InacbgRiltController),
 Bpjs: Object.assign(Bpjs, Bpjs),
 SatusehatRiltController: Object.assign(SatusehatRiltController, SatusehatRiltController),

@@ -6,12 +6,10 @@ namespace App\Livewire\Admin;
 
 use App\Http\Controllers\AntrianController;
 use App\Http\Controllers\AplicaresController;
-use App\Http\Controllers\KodemedisController;
 use App\Http\Controllers\SatuSehatController;
 use App\Http\Controllers\VclaimController;
 use App\Models\Pengaturan;
 use App\Models\PengaturanAntrian;
-use App\Models\PengaturanKodemedis;
 use App\Models\PengaturanSatuSehat;
 use App\Models\PengaturanVclaim;
 use App\Models\PengaturanWhatsapp;
@@ -189,7 +187,6 @@ class PengetesanAplikasi extends Component
         $this->testBridgingAntrian();
         $this->testBridgingAplicares();
         $this->testBridgingSatusehat();
-        $this->testBridgingKodemedis();
         $this->testBridgingWhatsapp();
         $this->lastRunAt = now()->format('d/m/Y H:i:s');
     }
@@ -306,35 +303,6 @@ class PengetesanAplikasi extends Component
             }
         } catch (\Throwable $e) {
             $this->setBridgingResult('satusehat', 'fail', 'Exception: '.$e->getMessage(), $start);
-        }
-    }
-
-    public function testBridgingKodemedis(): void
-    {
-        $this->authorize('admin');
-        $start = microtime(true);
-
-        try {
-            $config = PengaturanKodemedis::query()->first();
-            $hasFaskesCred = $config && ! empty($config->kode) && ! empty($config->apiKeyFaskes);
-            $hasEmailCred = $config && ! empty($config->email) && ! empty($config->apiKeyEmail);
-
-            if (! $hasFaskesCred && ! $hasEmailCred) {
-                $this->setBridgingResult('kodemedis', 'warning', 'Konfigurasi PengaturanKodemedis belum diisi (opsional).', $start);
-
-                return;
-            }
-
-            $res = (new KodemedisController)->getTokenFaskes();
-            $json = is_object($res) && method_exists($res, 'getData') ? $res->getData(true) : [];
-
-            if (! empty(Cache::get('kodemedis_token')) || ! empty($json['token'])) {
-                $this->setBridgingResult('kodemedis', 'pass', 'Token Kodemedis berhasil diperoleh.', $start);
-            } else {
-                $this->setBridgingResult('kodemedis', 'fail', 'Gagal memperoleh token Kodemedis.', $start);
-            }
-        } catch (\Throwable $e) {
-            $this->setBridgingResult('kodemedis', 'fail', 'Exception: '.$e->getMessage(), $start);
         }
     }
 
@@ -465,7 +433,6 @@ class PengetesanAplikasi extends Component
             'antrian' => ['label' => 'BPJS Antrian RS (Referensi Poli)', 'status' => 'idle', 'detail' => 'Belum dites', 'duration_ms' => null, 'method' => 'testBridgingAntrian'],
             'aplicares' => ['label' => 'BPJS Aplicares (Referensi Kamar)', 'status' => 'idle', 'detail' => 'Belum dites', 'duration_ms' => null, 'method' => 'testBridgingAplicares'],
             'satusehat' => ['label' => 'SatuSehat Kemenkes (OAuth2 Token)', 'status' => 'idle', 'detail' => 'Belum dites', 'duration_ms' => null, 'method' => 'testBridgingSatusehat'],
-            'kodemedis' => ['label' => 'Kodemedis (Token Faskes)', 'status' => 'idle', 'detail' => 'Belum dites', 'duration_ms' => null, 'method' => 'testBridgingKodemedis'],
             'whatsapp' => ['label' => 'Gateway WhatsApp', 'status' => 'idle', 'detail' => 'Belum dites', 'duration_ms' => null, 'method' => 'testBridgingWhatsapp'],
         ];
     }

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::index
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:37
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:35
  * @route '/rilt/pengetesan-aplikasi'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::index
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:37
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:35
  * @route '/rilt/pengetesan-aplikasi'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::index
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:37
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:35
  * @route '/rilt/pengetesan-aplikasi'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::index
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:37
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:35
  * @route '/rilt/pengetesan-aplikasi'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::syncSidebarPermissions
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:78
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:76
  * @route '/rilt/pengetesan-aplikasi/sync-permissions'
  */
 export const syncSidebarPermissions = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ syncSidebarPermissions.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::syncSidebarPermissions
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:78
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:76
  * @route '/rilt/pengetesan-aplikasi/sync-permissions'
  */
 syncSidebarPermissions.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ syncSidebarPermissions.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::syncSidebarPermissions
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:78
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:76
  * @route '/rilt/pengetesan-aplikasi/sync-permissions'
  */
 syncSidebarPermissions.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -78,7 +78,7 @@ syncSidebarPermissions.post = (options?: RouteQueryOptions): RouteDefinition<'po
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::testBridging
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:115
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:113
  * @route '/rilt/pengetesan-aplikasi/test-bridging'
  */
 export const testBridging = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -93,7 +93,7 @@ testBridging.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::testBridging
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:115
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:113
  * @route '/rilt/pengetesan-aplikasi/test-bridging'
  */
 testBridging.url = (options?: RouteQueryOptions) => {
@@ -102,7 +102,7 @@ testBridging.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::testBridging
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:115
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:113
  * @route '/rilt/pengetesan-aplikasi/test-bridging'
  */
 testBridging.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -112,7 +112,7 @@ testBridging.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::testPdf
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:143
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:140
  * @route '/rilt/pengetesan-aplikasi/test-pdf'
  */
 export const testPdf = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ testPdf.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::testPdf
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:143
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:140
  * @route '/rilt/pengetesan-aplikasi/test-pdf'
  */
 testPdf.url = (options?: RouteQueryOptions) => {
@@ -136,7 +136,7 @@ testPdf.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanAplikasiController::testPdf
- * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:143
+ * @see app/Http/Controllers/Rilt/Admin/PengetesanAplikasiController.php:140
  * @route '/rilt/pengetesan-aplikasi/test-pdf'
  */
 testPdf.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

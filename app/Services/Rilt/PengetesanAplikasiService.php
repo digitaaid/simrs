@@ -6,12 +6,10 @@ namespace App\Services\Rilt;
 
 use App\Http\Controllers\AntrianController;
 use App\Http\Controllers\AplicaresController;
-use App\Http\Controllers\KodemedisController;
 use App\Http\Controllers\SatuSehatController;
 use App\Http\Controllers\VclaimController;
 use App\Models\Pengaturan;
 use App\Models\PengaturanAntrian;
-use App\Models\PengaturanKodemedis;
 use App\Models\PengaturanSatuSehat;
 use App\Models\PengaturanVclaim;
 use App\Models\PengaturanWhatsapp;
@@ -32,7 +30,7 @@ use Spatie\Permission\PermissionRegistrar;
 class PengetesanAplikasiService
 {
     /** @var array<int, string> */
-    public const BRIDGING_KEYS = ['vclaim', 'antrian', 'aplicares', 'satusehat', 'kodemedis', 'whatsapp'];
+    public const BRIDGING_KEYS = ['vclaim', 'antrian', 'aplicares', 'satusehat', 'whatsapp'];
 
     /**
      * @return array<string, array<string, mixed>>
@@ -44,7 +42,6 @@ class PengetesanAplikasiService
             'antrian' => 'BPJS Antrian RS (Referensi Poli)',
             'aplicares' => 'BPJS Aplicares (Referensi Kamar)',
             'satusehat' => 'SatuSehat Kemenkes (OAuth2 Token)',
-            'kodemedis' => 'Kodemedis (Token Faskes)',
             'whatsapp' => 'Gateway WhatsApp',
         ];
 
@@ -166,7 +163,6 @@ class PengetesanAplikasiService
                 'antrian' => $this->testAntrian(),
                 'aplicares' => $this->testAplicares(),
                 'satusehat' => $this->testSatusehat(),
-                'kodemedis' => $this->testKodemedis(),
                 'whatsapp' => $this->testWhatsapp(),
             };
         } catch (\Throwable $e) {
@@ -368,29 +364,6 @@ class PengetesanAplikasiService
         }
 
         return ['fail', (string) ($data['message'] ?? $data['issue'][0]['details']['text'] ?? 'Gagal mendapatkan token.')];
-    }
-
-    /**
-     * @return array{0: string, 1: string}
-     */
-    private function testKodemedis(): array
-    {
-        $config = PengaturanKodemedis::query()->first();
-        $hasFaskesCred = $config && ! empty($config->kode) && ! empty($config->apiKeyFaskes);
-        $hasEmailCred = $config && ! empty($config->email) && ! empty($config->apiKeyEmail);
-
-        if (! $hasFaskesCred && ! $hasEmailCred) {
-            return ['warning', 'Konfigurasi PengaturanKodemedis belum diisi (opsional).'];
-        }
-
-        $res = (new KodemedisController)->getTokenFaskes();
-        $json = is_object($res) && method_exists($res, 'getData') ? $res->getData(true) : [];
-
-        if (! empty(Cache::get('kodemedis_token')) || ! empty($json['token'])) {
-            return ['pass', 'Token Kodemedis berhasil diperoleh.'];
-        }
-
-        return ['fail', 'Gagal memperoleh token Kodemedis.'];
     }
 
     /**

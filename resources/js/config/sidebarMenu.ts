@@ -936,33 +936,44 @@ export const sidebarMenu: SidebarMenuEntry[] = [
             },
         ],
     },
-    // KODE MEDIS
-    {
-        type: 'dropdown',
-        key: 'kode-medis',
-        label: 'Kode Medis',
-        icon: InfoIcon,
-        permission: ['inacbg'],
-        items: [
-            {
-                label: 'Referensi Kode Medis',
-                href: '/rilt/kodemedis/referensi',
-                icon: InfoIcon,
-            },
-            {
-                label: 'Pengaturan Kode Medis',
-                href: '/rilt/kodemedis/pengaturan',
-                icon: SettingsIcon,
-            },
-        ],
-    },
     // TERMINOLOGI
     {
-        type: 'link',
+        type: 'dropdown',
+        key: 'terminologi',
         label: 'Terminologi',
-        href: '/rilt/terminologi',
-        active: ['/rilt/terminologi', '/rilt/terminologi/*'],
         icon: FileHeartIcon,
+        items: [
+            {
+                label: 'SNOMED CT',
+                href: '/terminologi/snomed',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'KFA',
+                href: '/terminologi/kfa',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'LOINC',
+                href: '/terminologi/loinc',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'KPTL',
+                href: '/terminologi/kptl',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'ICD-10',
+                href: '/terminologi/icd-10',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'ICD-9',
+                href: '/terminologi/icd-9',
+                icon: FileHeartIcon,
+            },
+        ],
     },
     // INACBG
     {

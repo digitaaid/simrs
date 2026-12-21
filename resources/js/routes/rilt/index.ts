@@ -20,8 +20,6 @@ import backupSistem from './backup-sistem'
 import pengetesanAplikasi from './pengetesan-aplikasi'
 import pengetesanDatabase from './pengetesan-database'
 import profilE0c6b8 from './profil'
-import terminologi from './terminologi'
-import kodemedis from './kodemedis'
 import inacbg from './inacbg'
 import aplicare from './aplicare'
 import antrian from './antrian'
@@ -99,7 +97,7 @@ monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 })
 
 /**
- * @see routes/web.php:480
+ * @see routes/web.php:470
  * @route '/rilt'
  */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -113,7 +111,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:480
+ * @see routes/web.php:470
  * @route '/rilt'
  */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -121,7 +119,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:480
+ * @see routes/web.php:470
  * @route '/rilt'
  */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -129,7 +127,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:480
+ * @see routes/web.php:470
  * @route '/rilt'
  */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -181,7 +179,7 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:488
+ * @see routes/web.php:478
  * @route '/rilt/adminlte-components'
  */
 export const adminlteComponents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -195,7 +193,7 @@ adminlteComponents.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:488
+ * @see routes/web.php:478
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.url = (options?: RouteQueryOptions) => {
@@ -203,7 +201,7 @@ adminlteComponents.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:488
+ * @see routes/web.php:478
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -211,7 +209,7 @@ adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/web.php:488
+ * @see routes/web.php:478
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -607,7 +605,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:624
+ * @see routes/web.php:613
  * @route '/rilt/{module}'
  */
 export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -621,7 +619,7 @@ fallback.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:624
+ * @see routes/web.php:613
  * @route '/rilt/{module}'
  */
 fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -648,7 +646,7 @@ fallback.url = (args: { module: string | number } | [module: string | number ] |
 }
 
 /**
- * @see routes/web.php:624
+ * @see routes/web.php:613
  * @route '/rilt/{module}'
  */
 fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -656,7 +654,7 @@ fallback.get = (args: { module: string | number } | [module: string | number ] |
     method: 'get',
 })
 /**
- * @see routes/web.php:624
+ * @see routes/web.php:613
  * @route '/rilt/{module}'
  */
 fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -689,8 +687,6 @@ backupSistem: Object.assign(backupSistem, backupSistem),
 pengetesanAplikasi: Object.assign(pengetesanAplikasi, pengetesanAplikasi),
 pengetesanDatabase: Object.assign(pengetesanDatabase, pengetesanDatabase),
 profil: Object.assign(profil, profilE0c6b8),
-terminologi: Object.assign(terminologi, terminologi),
-kodemedis: Object.assign(kodemedis, kodemedis),
 inacbg: Object.assign(inacbg, inacbg),
 aplicare: Object.assign(aplicare, aplicare),
 antrian: Object.assign(antrian, antrian),

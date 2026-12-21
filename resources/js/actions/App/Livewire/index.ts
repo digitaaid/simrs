@@ -28,8 +28,6 @@ import Rekammedis from './Rekammedis'
 import Kamarbed from './Kamarbed'
 import Satusehat from './Satusehat'
 import Bpjs from './Bpjs'
-import Kodemedis from './Kodemedis'
-import Terminologi from './Terminologi'
 const Livewire = {
     Antrian: Object.assign(Antrian, Antrian),
 Ranap: Object.assign(Ranap, Ranap),
@@ -61,8 +59,6 @@ Rekammedis: Object.assign(Rekammedis, Rekammedis),
 Kamarbed: Object.assign(Kamarbed, Kamarbed),
 Satusehat: Object.assign(Satusehat, Satusehat),
 Bpjs: Object.assign(Bpjs, Bpjs),
-Kodemedis: Object.assign(Kodemedis, Kodemedis),
-Terminologi: Object.assign(Terminologi, Terminologi),
 }
 
 export default Livewire

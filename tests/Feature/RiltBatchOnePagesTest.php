@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\PengaturanEklaim;
-use App\Models\PengaturanKodemedis;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -58,24 +57,30 @@ class RiltBatchOnePagesTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->component('admin/PengetesanDatabase'));
     }
 
-    public function test_inacbg_user_can_open_terminologi_kodemedis_and_inacbg_pages(): void
+    public function test_inacbg_user_can_open_terminologi_and_inacbg_pages(): void
     {
         $user = $this->makeUserWithPermissions(['inacbg']);
 
         $this->actingAs($user)
-            ->get('/rilt/terminologi')
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('terminologi/TerminologiIndex'));
+            ->get('/terminologi')
+            ->assertRedirect('/terminologi/snomed');
 
-        $this->actingAs($user)
-            ->get('/rilt/kodemedis/referensi')
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('kodemedis/ReferensiKodemedisIndex'));
-
-        $this->actingAs($user)
-            ->get('/rilt/kodemedis/pengaturan')
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('kodemedis/PengaturanKodemedisIndex'));
+        foreach ([
+            '/terminologi/snomed' => 'snomed',
+            '/terminologi/kfa' => 'kfa',
+            '/terminologi/loinc' => 'loinc',
+            '/terminologi/kptl' => 'kptl',
+            '/terminologi/icd-10' => 'icd10',
+            '/terminologi/icd-9' => 'icd9',
+        ] as $url => $expectedType) {
+            $this->actingAs($user)
+                ->get($url)
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component('terminologi/TerminologiIndex')
+                    ->where('initialType', $expectedType)
+                );
+        }
 
         $this->actingAs($user)
             ->get('/rilt/inacbg/token')
@@ -87,28 +92,15 @@ class RiltBatchOnePagesTest extends TestCase
     {
         $user = $this->makeUserWithPermissions([]);
 
-        $this->actingAs($user)->get('/rilt/terminologi')->assertForbidden();
+        $this->actingAs($user)->get('/terminologi/snomed')->assertForbidden();
+        $this->actingAs($user)->get('/terminologi/icd-10')->assertForbidden();
+        $this->actingAs($user)->get('/terminologi/icd-9')->assertForbidden();
         $this->actingAs($user)->get('/rilt/inacbg/token')->assertForbidden();
     }
 
-    public function test_can_save_kodemedis_and_inacbg_settings(): void
+    public function test_can_save_inacbg_settings(): void
     {
         $user = $this->makeUserWithPermissions(['inacbg']);
-
-        $this->actingAs($user)
-            ->post('/rilt/kodemedis/pengaturan', [
-                'nama' => 'RSU Uji',
-                'kode' => '1001R001',
-                'baseUrl' => 'https://api.kodemedis.test',
-                'authUrl' => '',
-                'apiKeyFaskes' => 'secret-key',
-            ])
-            ->assertRedirect();
-
-        $this->assertDatabaseHas(PengaturanKodemedis::class, [
-            'kode' => '1001R001',
-            'nama' => 'RSU Uji',
-        ]);
 
         $this->actingAs($user)
             ->post('/rilt/inacbg/token', [
