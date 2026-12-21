@@ -7,12 +7,10 @@ namespace App\Http\Controllers\Rilt\Admin;
 use App\Http\Controllers\AntrianController;
 use App\Http\Controllers\AplicaresController;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\KodemedisController;
 use App\Http\Controllers\SatuSehatController;
 use App\Http\Controllers\VclaimController;
 use App\Models\Pengaturan;
 use App\Models\PengaturanAntrian;
-use App\Models\PengaturanKodemedis;
 use App\Models\PengaturanSatuSehat;
 use App\Models\PengaturanVclaim;
 use App\Models\PengaturanWhatsapp;
@@ -118,7 +116,7 @@ class PengetesanAplikasiController extends Controller
 
         $target = (string) $request->input('target', 'all');
         $targets = $target === 'all'
-            ? ['vclaim', 'antrian', 'aplicares', 'satusehat', 'kodemedis', 'whatsapp']
+            ? ['vclaim', 'antrian', 'aplicares', 'satusehat', 'whatsapp']
             : [$target];
 
         $results = [];
@@ -128,7 +126,6 @@ class PengetesanAplikasiController extends Controller
                 'antrian' => $this->checkAntrian(),
                 'aplicares' => $this->checkAplicares(),
                 'satusehat' => $this->checkSatusehat(),
-                'kodemedis' => $this->checkKodemedis(),
                 'whatsapp' => $this->checkWhatsapp(),
                 default => ['status' => 'warning', 'detail' => 'Target bridging tidak dikenal.', 'duration_ms' => 0],
             };
@@ -398,35 +395,6 @@ class PengetesanAplikasiController extends Controller
             $msg = (string) ($data['message'] ?? $data['issue'][0]['details']['text'] ?? 'Gagal mendapatkan token.');
 
             return ['status' => 'fail', 'detail' => $msg, 'duration_ms' => $this->elapsedMs($start)];
-        } catch (\Throwable $e) {
-            return ['status' => 'fail', 'detail' => 'Exception: '.$e->getMessage(), 'duration_ms' => $this->elapsedMs($start)];
-        }
-    }
-
-    /**
-     * @return array{status: string, detail: string, duration_ms: int}
-     */
-    private function checkKodemedis(): array
-    {
-        $start = microtime(true);
-
-        try {
-            $config = PengaturanKodemedis::query()->first();
-            $hasFaskesCred = $config && ! empty($config->kode) && ! empty($config->apiKeyFaskes);
-            $hasEmailCred = $config && ! empty($config->email) && ! empty($config->apiKeyEmail);
-
-            if (! $hasFaskesCred && ! $hasEmailCred) {
-                return ['status' => 'warning', 'detail' => 'Konfigurasi PengaturanKodemedis belum diisi (opsional).', 'duration_ms' => $this->elapsedMs($start)];
-            }
-
-            $res = (new KodemedisController)->getTokenFaskes();
-            $json = is_object($res) && method_exists($res, 'getData') ? $res->getData(true) : [];
-
-            if (! empty(Cache::get('kodemedis_token')) || ! empty($json['token'])) {
-                return ['status' => 'pass', 'detail' => 'Token Kodemedis berhasil diperoleh.', 'duration_ms' => $this->elapsedMs($start)];
-            }
-
-            return ['status' => 'fail', 'detail' => 'Gagal memperoleh token Kodemedis.', 'duration_ms' => $this->elapsedMs($start)];
         } catch (\Throwable $e) {
             return ['status' => 'fail', 'detail' => 'Exception: '.$e->getMessage(), 'duration_ms' => $this->elapsedMs($start)];
         }

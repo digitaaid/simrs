@@ -936,26 +936,6 @@ export const sidebarMenu: SidebarMenuEntry[] = [
             },
         ],
     },
-    // KODE MEDIS
-    {
-        type: 'dropdown',
-        key: 'kode-medis',
-        label: 'Kode Medis',
-        icon: InfoIcon,
-        permission: ['inacbg'],
-        items: [
-            {
-                label: 'Referensi Kode Medis',
-                href: '/rilt/kodemedis/referensi',
-                icon: InfoIcon,
-            },
-            {
-                label: 'Pengaturan Kode Medis',
-                href: '/rilt/kodemedis/pengaturan',
-                icon: SettingsIcon,
-            },
-        ],
-    },
     // TERMINOLOGI
     {
         type: 'dropdown',
@@ -965,32 +945,32 @@ export const sidebarMenu: SidebarMenuEntry[] = [
         items: [
             {
                 label: 'SNOMED CT',
-                href: '/rilt/terminologi/snomed',
+                href: '/terminologi/snomed',
                 icon: FileHeartIcon,
             },
             {
                 label: 'KFA',
-                href: '/rilt/terminologi/kfa',
+                href: '/terminologi/kfa',
                 icon: FileHeartIcon,
             },
             {
                 label: 'LOINC',
-                href: '/rilt/terminologi/loinc',
+                href: '/terminologi/loinc',
                 icon: FileHeartIcon,
             },
             {
                 label: 'KPTL',
-                href: '/rilt/terminologi/kptl',
+                href: '/terminologi/kptl',
                 icon: FileHeartIcon,
             },
             {
                 label: 'ICD-10',
-                href: '/rilt/terminologi/icd-10',
+                href: '/terminologi/icd-10',
                 icon: FileHeartIcon,
             },
             {
                 label: 'ICD-9',
-                href: '/rilt/terminologi/icd-9',
+                href: '/terminologi/icd-9',
                 icon: FileHeartIcon,
             },
         ],

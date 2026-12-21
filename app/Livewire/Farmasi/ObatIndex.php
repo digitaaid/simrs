@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Livewire\Farmasi;
 
 use App\Exports\ObatExport;
-use App\Services\TerminologiService;
 use App\Imports\ObatImport;
 use App\Models\Obat;
 use App\Models\SatuanKemasan;
+use App\Services\TerminologiService;
 use App\Traits\WithActionNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -26,40 +26,115 @@ class ObatIndex extends Component
     protected string $paginationTheme = 'bootstrap';
 
     public $obat;
+
     public $satuans = [];
 
     // Filter, pencarian, sorting, dan pagination
     public $search = '';
+
     public $filter = ''; // '', 'minimum', 'minus', 'near_ed'
+
     public $filterJenis = '';
+
     public $filterStatus = '1'; // '1' (default Aktif), '0' (Nonaktif), '' (Semua)
+
     public $filterKfa = ''; // '', 'mapped', 'unmapped'
+
     public $sortBy = 'nama';
+
     public $sortDirection = 'asc';
+
     public $perPage = 15;
 
     // Modal / Form state
     public $form = false;
+
     public $formImport = false;
+
     public $fileObatImport;
 
     // Form fields
-    public $id, $nama, $zat_aktif, $kode_kfa_zat_aktif, $kekuatan;
-    public $dosis_numerator_nilai, $dosis_numerator_satuan, $dosis_denominator_nilai, $dosis_denominator_satuan;
-    public $kemasan, $konversi_satuan = 1, $satuan, $stok_minimum = 0, $jenisobat = 'Obat', $tipeobat;
-    public $harga_beli = 0, $diskon_beli = 0, $ppn = 11, $margin = 30, $harga_jual = 0, $harga_klinik, $harga_bpjs = 0;
+    public $id;
+
+    public $nama;
+
+    public $zat_aktif;
+
+    public $kode_kfa_zat_aktif;
+
+    public $kekuatan;
+
+    public $dosis_numerator_nilai;
+
+    public $dosis_numerator_satuan;
+
+    public $dosis_denominator_nilai;
+
+    public $dosis_denominator_satuan;
+
+    public $kemasan;
+
+    public $konversi_satuan = 1;
+
+    public $satuan;
+
+    public $stok_minimum = 0;
+
+    public $jenisobat = 'Obat';
+
+    public $tipeobat;
+
+    public $harga_beli = 0;
+
+    public $diskon_beli = 0;
+
+    public $ppn = 11;
+
+    public $margin = 30;
+
+    public $harga_jual = 0;
+
+    public $harga_klinik;
+
+    public $harga_bpjs = 0;
+
     public bool $is_double_ppn = false;
-    public $merk, $distributor, $bpom, $barcode;
-    public $kode_kfa, $nama_kfa, $bentuk_sediaan_kode, $bentuk_sediaan_nama, $rute_kode, $rute_nama;
+
+    public $merk;
+
+    public $distributor;
+
+    public $bpom;
+
+    public $barcode;
+
+    public $kode_kfa;
+
+    public $nama_kfa;
+
+    public $bentuk_sediaan_kode;
+
+    public $bentuk_sediaan_nama;
+
+    public $rute_kode;
+
+    public $rute_nama;
+
     public string $kfaSearchQuery = '';
+
     public array $kfaSearchResults = [];
+
     public ?string $kfaSearchError = null;
 
     // Kalkulasi harga
     public $hargabelippn = 0;
+
     public $hargabelisatuan = 0;
+
     public $hargabelisatuanppn = 0;
+
     public $hargabelimargin = 0;
+
     public $hargajualppn = 0;
 
     protected array $queryString = [
@@ -110,7 +185,7 @@ class ObatIndex extends Component
     public function sort(string $field): void
     {
         $allowed = ['nama', 'kode_kfa', 'real_stok', 'stok_minimum', 'harga_beli', 'harga_jual', 'harga_bpjs', 'jenisobat', 'status', 'updated_at'];
-        if (!in_array($field, $allowed, true)) {
+        if (! in_array($field, $allowed, true)) {
             return;
         }
 
@@ -138,6 +213,7 @@ class ObatIndex extends Component
             $this->hargabelisatuanppn = 0;
             $this->hargabelimargin = 0;
             $this->hargajualppn = 0;
+
             return;
         }
 
@@ -189,14 +265,14 @@ class ObatIndex extends Component
     public function updatedKfaSearchQuery($value): void
     {
         if (mb_strlen(trim((string) $value)) >= 3) {
-            $this->cariKfaKodemedis();
+            $this->cariKfaTerminologi();
         } else {
             $this->kfaSearchResults = [];
             $this->kfaSearchError = null;
         }
     }
 
-    public function cariKfaKodemedis(): void
+    public function cariKfaTerminologi(): void
     {
         $this->kfaSearchError = null;
         $this->kfaSearchResults = [];
@@ -204,6 +280,7 @@ class ObatIndex extends Component
         $query = trim($this->kfaSearchQuery);
         if (mb_strlen($query) < 3) {
             $this->kfaSearchError = 'Masukkan minimal 3 huruf nama obat untuk mencari kode KFA.';
+
             return;
         }
 
@@ -217,14 +294,16 @@ class ObatIndex extends Component
                 'size' => 20,
             ]);
 
-            if (!($res['ok'] ?? false)) {
+            if (! ($res['ok'] ?? false)) {
                 $this->kfaSearchError = $res['message'] ?? 'Gagal mengambil data produk KFA dari API Terminologi.';
+
                 return;
             }
 
             $results = $service->extractItems($res['data']);
             if (empty($results)) {
                 $this->kfaSearchError = 'Tidak ditemukan produk obat KFA yang sesuai.';
+
                 return;
             }
 
@@ -246,11 +325,11 @@ class ObatIndex extends Component
                 ];
             }, $results));
         } catch (\Throwable $e) {
-            $this->kfaSearchError = 'Gagal mencari produk KFA: ' . $e->getMessage();
+            $this->kfaSearchError = 'Gagal mencari produk KFA: '.$e->getMessage();
         }
     }
 
-    public function pilihKfaKodemedis(string $code, string $name, string $dosageFormCode = '', string $dosageFormName = ''): void
+    public function pilihKfaTerminologi(string $code, string $name, string $dosageFormCode = '', string $dosageFormName = ''): void
     {
         $this->kode_kfa = $code;
         $this->nama_kfa = $name;
@@ -267,7 +346,7 @@ class ObatIndex extends Component
         $this->kfaSearchError = null;
     }
 
-    public function hapusKfaKodemedis(): void
+    public function hapusKfaTerminologi(): void
     {
         $this->kode_kfa = null;
         $this->nama_kfa = null;
@@ -313,7 +392,7 @@ class ObatIndex extends Component
         ]);
 
         try {
-            $obat = $this->obat ?: new Obat();
+            $obat = $this->obat ?: new Obat;
             $obat->nama = trim((string) $this->nama);
             $obat->kemasan = $this->kemasan ? trim((string) $this->kemasan) : null;
             $obat->konversi_satuan = (int) $this->konversi_satuan;
@@ -351,10 +430,10 @@ class ObatIndex extends Component
             $obat->pic = auth()->user()?->name ?? 'System';
             $obat->save();
 
-            if (!empty($obat->satuan)) {
+            if (! empty($obat->satuan)) {
                 SatuanKemasan::firstOrCreate(['nama' => $obat->satuan]);
             }
-            if (!empty($obat->kemasan)) {
+            if (! empty($obat->kemasan)) {
                 SatuanKemasan::firstOrCreate(['nama' => $obat->kemasan]);
             }
 
@@ -362,9 +441,9 @@ class ObatIndex extends Component
             $this->closeForm();
             $this->dispatch('refreshStokWidget');
 
-            return $this->notifySuccess('Data obat ' . $namaObat . ' berhasil disimpan.');
+            return $this->notifySuccess('Data obat '.$namaObat.' berhasil disimpan.');
         } catch (\Throwable $th) {
-            return $this->notifyError('Gagal menyimpan data obat: ' . $th->getMessage());
+            return $this->notifyError('Gagal menyimpan data obat: '.$th->getMessage());
         }
     }
 
@@ -382,9 +461,9 @@ class ObatIndex extends Component
             }
             $this->dispatch('refreshStokWidget');
 
-            return $this->notifySuccess('Obat ' . $obat->nama . ' berhasil ' . $label . '.');
+            return $this->notifySuccess('Obat '.$obat->nama.' berhasil '.$label.'.');
         } catch (\Throwable $th) {
-            return $this->notifyError('Gagal mengubah status obat: ' . $th->getMessage());
+            return $this->notifyError('Gagal mengubah status obat: '.$th->getMessage());
         }
     }
 
@@ -449,7 +528,7 @@ class ObatIndex extends Component
 
             return $this->notifySuccess('Import data obat berhasil diproses.');
         } catch (\Throwable $th) {
-            return $this->notifyError('Gagal import obat: ' . $th->getMessage());
+            return $this->notifyError('Gagal import obat: '.$th->getMessage());
         }
     }
 
@@ -457,15 +536,16 @@ class ObatIndex extends Component
     {
         try {
             $time = now()->format('Y-m-d');
-            return Excel::download(new ObatExport, 'obat_backup_' . $time . '.xlsx');
+
+            return Excel::download(new ObatExport, 'obat_backup_'.$time.'.xlsx');
         } catch (\Throwable $th) {
-            return $this->notifyError('Gagal export obat: ' . $th->getMessage());
+            return $this->notifyError('Gagal export obat: '.$th->getMessage());
         }
     }
 
     public function openFormImport(): void
     {
-        $this->formImport = !$this->formImport;
+        $this->formImport = ! $this->formImport;
         $this->resetValidation();
     }
 
@@ -473,6 +553,7 @@ class ObatIndex extends Component
     {
         if ($this->form) {
             $this->closeForm();
+
             return;
         }
 
@@ -529,7 +610,7 @@ class ObatIndex extends Component
 
         $keyword = trim((string) $this->search);
         if ($keyword !== '') {
-            $like = '%' . $keyword . '%';
+            $like = '%'.$keyword.'%';
             $query->where(function ($q) use ($like) {
                 $q->where('obats.nama', 'like', $like)
                     ->orWhere('obats.kode_kfa', 'like', $like)
@@ -576,7 +657,7 @@ class ObatIndex extends Component
         if ($this->sortBy === 'real_stok') {
             $query->orderBy('obats.stok_aktual', $this->sortDirection);
         } else {
-            $query->orderBy('obats.' . $this->sortBy, $this->sortDirection);
+            $query->orderBy('obats.'.$this->sortBy, $this->sortDirection);
         }
 
         if ($this->sortBy !== 'nama') {

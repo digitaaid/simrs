@@ -97,8 +97,8 @@ index.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
 })
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::snomed
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/snomed'
  */
 export const snomed = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -112,8 +112,8 @@ snomed.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::snomed
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/snomed'
  */
 snomed.url = (options?: RouteQueryOptions) => {
@@ -121,8 +121,8 @@ snomed.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::snomed
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/snomed'
  */
 snomed.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -130,8 +130,8 @@ snomed.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::snomed
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/snomed'
  */
 snomed.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -140,8 +140,8 @@ snomed.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::kfa
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/kfa'
  */
 export const kfa = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -155,8 +155,8 @@ kfa.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::kfa
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/kfa'
  */
 kfa.url = (options?: RouteQueryOptions) => {
@@ -164,8 +164,8 @@ kfa.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::kfa
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/kfa'
  */
 kfa.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -173,8 +173,8 @@ kfa.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::kfa
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/kfa'
  */
 kfa.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -183,8 +183,8 @@ kfa.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::loinc
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/loinc'
  */
 export const loinc = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -198,8 +198,8 @@ loinc.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::loinc
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/loinc'
  */
 loinc.url = (options?: RouteQueryOptions) => {
@@ -207,8 +207,8 @@ loinc.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::loinc
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/loinc'
  */
 loinc.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -216,8 +216,8 @@ loinc.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::loinc
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/loinc'
  */
 loinc.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -226,8 +226,8 @@ loinc.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::kptl
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/kptl'
  */
 export const kptl = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -241,8 +241,8 @@ kptl.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::kptl
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/kptl'
  */
 kptl.url = (options?: RouteQueryOptions) => {
@@ -250,8 +250,8 @@ kptl.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::kptl
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/kptl'
  */
 kptl.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -259,8 +259,8 @@ kptl.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::kptl
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/kptl'
  */
 kptl.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -269,8 +269,8 @@ kptl.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::icd10
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/icd-10'
  */
 export const icd10 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -284,8 +284,8 @@ icd10.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::icd10
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/icd-10'
  */
 icd10.url = (options?: RouteQueryOptions) => {
@@ -293,8 +293,8 @@ icd10.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::icd10
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/icd-10'
  */
 icd10.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -302,8 +302,8 @@ icd10.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::icd10
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/icd-10'
  */
 icd10.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -312,8 +312,8 @@ icd10.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::icd9
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/icd-9'
  */
 export const icd9 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -327,8 +327,8 @@ icd9.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::icd9
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/icd-9'
  */
 icd9.url = (options?: RouteQueryOptions) => {
@@ -336,8 +336,8 @@ icd9.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::icd9
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/icd-9'
  */
 icd9.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -345,13 +345,115 @@ icd9.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Terminologi\TerminologiIndex::__invoke
- * @see app/Livewire/Terminologi/TerminologiIndex.php:7
+* @see \App\Http\Controllers\Rilt\TerminologiController::icd9
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
  * @route '/terminologi/icd-9'
  */
 icd9.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: icd9.url(options),
     method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::testKoneksi
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:29
+ * @route '/terminologi/test-koneksi'
+ */
+export const testKoneksi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: testKoneksi.url(options),
+    method: 'post',
+})
+
+testKoneksi.definition = {
+    methods: ["post"],
+    url: '/terminologi/test-koneksi',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::testKoneksi
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:29
+ * @route '/terminologi/test-koneksi'
+ */
+testKoneksi.url = (options?: RouteQueryOptions) => {
+    return testKoneksi.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::testKoneksi
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:29
+ * @route '/terminologi/test-koneksi'
+ */
+testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: testKoneksi.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::search
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:47
+ * @route '/terminologi/search'
+ */
+export const search = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: search.url(options),
+    method: 'post',
+})
+
+search.definition = {
+    methods: ["post"],
+    url: '/terminologi/search',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::search
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:47
+ * @route '/terminologi/search'
+ */
+search.url = (options?: RouteQueryOptions) => {
+    return search.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::search
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:47
+ * @route '/terminologi/search'
+ */
+search.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: search.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::lookup
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:99
+ * @route '/terminologi/lookup'
+ */
+export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: lookup.url(options),
+    method: 'post',
+})
+
+lookup.definition = {
+    methods: ["post"],
+    url: '/terminologi/lookup',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::lookup
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:99
+ * @route '/terminologi/lookup'
+ */
+lookup.url = (options?: RouteQueryOptions) => {
+    return lookup.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\TerminologiController::lookup
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:99
+ * @route '/terminologi/lookup'
+ */
+lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: lookup.url(options),
+    method: 'post',
 })
 const terminologi = {
     index: Object.assign(index, index),
@@ -361,6 +463,9 @@ loinc: Object.assign(loinc, loinc),
 kptl: Object.assign(kptl, kptl),
 icd10: Object.assign(icd10, icd10),
 icd9: Object.assign(icd9, icd9),
+testKoneksi: Object.assign(testKoneksi, testKoneksi),
+search: Object.assign(search, search),
+lookup: Object.assign(lookup, lookup),
 }
 
 export default terminologi

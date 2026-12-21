@@ -1,259 +1,259 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/snomed'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/snomed'
  */
-const index91b1e277206e7c316951843c76766103 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index91b1e277206e7c316951843c76766103.url(options),
+const indexfe9adb7486a013f2660e534f59b8de8c = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexfe9adb7486a013f2660e534f59b8de8c.url(options),
     method: 'get',
 })
 
-index91b1e277206e7c316951843c76766103.definition = {
+indexfe9adb7486a013f2660e534f59b8de8c.definition = {
     methods: ["get","head"],
-    url: '/rilt/terminologi/snomed',
+    url: '/terminologi/snomed',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/snomed'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/snomed'
  */
-index91b1e277206e7c316951843c76766103.url = (options?: RouteQueryOptions) => {
-    return index91b1e277206e7c316951843c76766103.definition.url + queryParams(options)
+indexfe9adb7486a013f2660e534f59b8de8c.url = (options?: RouteQueryOptions) => {
+    return indexfe9adb7486a013f2660e534f59b8de8c.definition.url + queryParams(options)
 }
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/snomed'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/snomed'
  */
-index91b1e277206e7c316951843c76766103.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index91b1e277206e7c316951843c76766103.url(options),
+indexfe9adb7486a013f2660e534f59b8de8c.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexfe9adb7486a013f2660e534f59b8de8c.url(options),
     method: 'get',
 })
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/snomed'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/snomed'
  */
-index91b1e277206e7c316951843c76766103.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index91b1e277206e7c316951843c76766103.url(options),
+indexfe9adb7486a013f2660e534f59b8de8c.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: indexfe9adb7486a013f2660e534f59b8de8c.url(options),
     method: 'head',
 })
 
     /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/kfa'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/kfa'
  */
-const index2dbc20a8a424cb84c47fb345915b4f9d = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index2dbc20a8a424cb84c47fb345915b4f9d.url(options),
+const indexd40acd91e6d23987fbaad3ba24752f91 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexd40acd91e6d23987fbaad3ba24752f91.url(options),
     method: 'get',
 })
 
-index2dbc20a8a424cb84c47fb345915b4f9d.definition = {
+indexd40acd91e6d23987fbaad3ba24752f91.definition = {
     methods: ["get","head"],
-    url: '/rilt/terminologi/kfa',
+    url: '/terminologi/kfa',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/kfa'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/kfa'
  */
-index2dbc20a8a424cb84c47fb345915b4f9d.url = (options?: RouteQueryOptions) => {
-    return index2dbc20a8a424cb84c47fb345915b4f9d.definition.url + queryParams(options)
+indexd40acd91e6d23987fbaad3ba24752f91.url = (options?: RouteQueryOptions) => {
+    return indexd40acd91e6d23987fbaad3ba24752f91.definition.url + queryParams(options)
 }
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/kfa'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/kfa'
  */
-index2dbc20a8a424cb84c47fb345915b4f9d.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index2dbc20a8a424cb84c47fb345915b4f9d.url(options),
+indexd40acd91e6d23987fbaad3ba24752f91.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexd40acd91e6d23987fbaad3ba24752f91.url(options),
     method: 'get',
 })
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/kfa'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/kfa'
  */
-index2dbc20a8a424cb84c47fb345915b4f9d.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index2dbc20a8a424cb84c47fb345915b4f9d.url(options),
+indexd40acd91e6d23987fbaad3ba24752f91.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: indexd40acd91e6d23987fbaad3ba24752f91.url(options),
     method: 'head',
 })
 
     /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/loinc'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/loinc'
  */
-const index09138d2aedcde63b286452e384a27425 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index09138d2aedcde63b286452e384a27425.url(options),
+const index8c1e85d252223d6258424298b66c867c = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index8c1e85d252223d6258424298b66c867c.url(options),
     method: 'get',
 })
 
-index09138d2aedcde63b286452e384a27425.definition = {
+index8c1e85d252223d6258424298b66c867c.definition = {
     methods: ["get","head"],
-    url: '/rilt/terminologi/loinc',
+    url: '/terminologi/loinc',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/loinc'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/loinc'
  */
-index09138d2aedcde63b286452e384a27425.url = (options?: RouteQueryOptions) => {
-    return index09138d2aedcde63b286452e384a27425.definition.url + queryParams(options)
+index8c1e85d252223d6258424298b66c867c.url = (options?: RouteQueryOptions) => {
+    return index8c1e85d252223d6258424298b66c867c.definition.url + queryParams(options)
 }
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/loinc'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/loinc'
  */
-index09138d2aedcde63b286452e384a27425.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index09138d2aedcde63b286452e384a27425.url(options),
+index8c1e85d252223d6258424298b66c867c.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index8c1e85d252223d6258424298b66c867c.url(options),
     method: 'get',
 })
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/loinc'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/loinc'
  */
-index09138d2aedcde63b286452e384a27425.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index09138d2aedcde63b286452e384a27425.url(options),
+index8c1e85d252223d6258424298b66c867c.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: index8c1e85d252223d6258424298b66c867c.url(options),
     method: 'head',
 })
 
     /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/kptl'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/kptl'
  */
-const indexb0294e6363e04c0566550a2269a5470b = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: indexb0294e6363e04c0566550a2269a5470b.url(options),
+const indexb6bd5fce02e6b777d7059ff5ebce15bb = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexb6bd5fce02e6b777d7059ff5ebce15bb.url(options),
     method: 'get',
 })
 
-indexb0294e6363e04c0566550a2269a5470b.definition = {
+indexb6bd5fce02e6b777d7059ff5ebce15bb.definition = {
     methods: ["get","head"],
-    url: '/rilt/terminologi/kptl',
+    url: '/terminologi/kptl',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/kptl'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/kptl'
  */
-indexb0294e6363e04c0566550a2269a5470b.url = (options?: RouteQueryOptions) => {
-    return indexb0294e6363e04c0566550a2269a5470b.definition.url + queryParams(options)
+indexb6bd5fce02e6b777d7059ff5ebce15bb.url = (options?: RouteQueryOptions) => {
+    return indexb6bd5fce02e6b777d7059ff5ebce15bb.definition.url + queryParams(options)
 }
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/kptl'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/kptl'
  */
-indexb0294e6363e04c0566550a2269a5470b.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: indexb0294e6363e04c0566550a2269a5470b.url(options),
+indexb6bd5fce02e6b777d7059ff5ebce15bb.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexb6bd5fce02e6b777d7059ff5ebce15bb.url(options),
     method: 'get',
 })
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/kptl'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/kptl'
  */
-indexb0294e6363e04c0566550a2269a5470b.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: indexb0294e6363e04c0566550a2269a5470b.url(options),
+indexb6bd5fce02e6b777d7059ff5ebce15bb.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: indexb6bd5fce02e6b777d7059ff5ebce15bb.url(options),
     method: 'head',
 })
 
     /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/icd-10'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/icd-10'
  */
-const index8531b82396cebb3f775a33ebe112ac16 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index8531b82396cebb3f775a33ebe112ac16.url(options),
+const index7ef41dbeb828f33456b82e7d5dbf9cb0 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index7ef41dbeb828f33456b82e7d5dbf9cb0.url(options),
     method: 'get',
 })
 
-index8531b82396cebb3f775a33ebe112ac16.definition = {
+index7ef41dbeb828f33456b82e7d5dbf9cb0.definition = {
     methods: ["get","head"],
-    url: '/rilt/terminologi/icd-10',
+    url: '/terminologi/icd-10',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/icd-10'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/icd-10'
  */
-index8531b82396cebb3f775a33ebe112ac16.url = (options?: RouteQueryOptions) => {
-    return index8531b82396cebb3f775a33ebe112ac16.definition.url + queryParams(options)
+index7ef41dbeb828f33456b82e7d5dbf9cb0.url = (options?: RouteQueryOptions) => {
+    return index7ef41dbeb828f33456b82e7d5dbf9cb0.definition.url + queryParams(options)
 }
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/icd-10'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/icd-10'
  */
-index8531b82396cebb3f775a33ebe112ac16.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index8531b82396cebb3f775a33ebe112ac16.url(options),
+index7ef41dbeb828f33456b82e7d5dbf9cb0.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index7ef41dbeb828f33456b82e7d5dbf9cb0.url(options),
     method: 'get',
 })
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/icd-10'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/icd-10'
  */
-index8531b82396cebb3f775a33ebe112ac16.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index8531b82396cebb3f775a33ebe112ac16.url(options),
+index7ef41dbeb828f33456b82e7d5dbf9cb0.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: index7ef41dbeb828f33456b82e7d5dbf9cb0.url(options),
     method: 'head',
 })
 
     /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/icd-9'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/icd-9'
  */
-const index6abd02a585097178412489642e29eb89 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index6abd02a585097178412489642e29eb89.url(options),
+const indexb9047213558738488b3031136a4624cf = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexb9047213558738488b3031136a4624cf.url(options),
     method: 'get',
 })
 
-index6abd02a585097178412489642e29eb89.definition = {
+indexb9047213558738488b3031136a4624cf.definition = {
     methods: ["get","head"],
-    url: '/rilt/terminologi/icd-9',
+    url: '/terminologi/icd-9',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/icd-9'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/icd-9'
  */
-index6abd02a585097178412489642e29eb89.url = (options?: RouteQueryOptions) => {
-    return index6abd02a585097178412489642e29eb89.definition.url + queryParams(options)
+indexb9047213558738488b3031136a4624cf.url = (options?: RouteQueryOptions) => {
+    return indexb9047213558738488b3031136a4624cf.definition.url + queryParams(options)
 }
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/icd-9'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/icd-9'
  */
-index6abd02a585097178412489642e29eb89.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index6abd02a585097178412489642e29eb89.url(options),
+indexb9047213558738488b3031136a4624cf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexb9047213558738488b3031136a4624cf.url(options),
     method: 'get',
 })
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::index
- * @see app/Http/Controllers/Rilt/TerminologiController.php:16
- * @route '/rilt/terminologi/icd-9'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:17
+ * @route '/terminologi/icd-9'
  */
-index6abd02a585097178412489642e29eb89.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index6abd02a585097178412489642e29eb89.url(options),
+indexb9047213558738488b3031136a4624cf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: indexb9047213558738488b3031136a4624cf.url(options),
     method: 'head',
 })
 
@@ -264,18 +264,18 @@ index6abd02a585097178412489642e29eb89.head = (options?: RouteQueryOptions): Rout
 * generated `routes/` directory.
 */
 export const index = {
-    '/rilt/terminologi/snomed': index91b1e277206e7c316951843c76766103,
-    '/rilt/terminologi/kfa': index2dbc20a8a424cb84c47fb345915b4f9d,
-    '/rilt/terminologi/loinc': index09138d2aedcde63b286452e384a27425,
-    '/rilt/terminologi/kptl': indexb0294e6363e04c0566550a2269a5470b,
-    '/rilt/terminologi/icd-10': index8531b82396cebb3f775a33ebe112ac16,
-    '/rilt/terminologi/icd-9': index6abd02a585097178412489642e29eb89,
+    '/terminologi/snomed': indexfe9adb7486a013f2660e534f59b8de8c,
+    '/terminologi/kfa': indexd40acd91e6d23987fbaad3ba24752f91,
+    '/terminologi/loinc': index8c1e85d252223d6258424298b66c867c,
+    '/terminologi/kptl': indexb6bd5fce02e6b777d7059ff5ebce15bb,
+    '/terminologi/icd-10': index7ef41dbeb828f33456b82e7d5dbf9cb0,
+    '/terminologi/icd-9': indexb9047213558738488b3031136a4624cf,
 }
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::testKoneksi
- * @see app/Http/Controllers/Rilt/TerminologiController.php:28
- * @route '/rilt/terminologi/test-koneksi'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:29
+ * @route '/terminologi/test-koneksi'
  */
 export const testKoneksi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: testKoneksi.url(options),
@@ -284,13 +284,13 @@ export const testKoneksi = (options?: RouteQueryOptions): RouteDefinition<'post'
 
 testKoneksi.definition = {
     methods: ["post"],
-    url: '/rilt/terminologi/test-koneksi',
+    url: '/terminologi/test-koneksi',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::testKoneksi
- * @see app/Http/Controllers/Rilt/TerminologiController.php:28
- * @route '/rilt/terminologi/test-koneksi'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:29
+ * @route '/terminologi/test-koneksi'
  */
 testKoneksi.url = (options?: RouteQueryOptions) => {
     return testKoneksi.definition.url + queryParams(options)
@@ -298,8 +298,8 @@ testKoneksi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::testKoneksi
- * @see app/Http/Controllers/Rilt/TerminologiController.php:28
- * @route '/rilt/terminologi/test-koneksi'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:29
+ * @route '/terminologi/test-koneksi'
  */
 testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: testKoneksi.url(options),
@@ -308,8 +308,8 @@ testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::search
- * @see app/Http/Controllers/Rilt/TerminologiController.php:46
- * @route '/rilt/terminologi/search'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:47
+ * @route '/terminologi/search'
  */
 export const search = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: search.url(options),
@@ -318,13 +318,13 @@ export const search = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 search.definition = {
     methods: ["post"],
-    url: '/rilt/terminologi/search',
+    url: '/terminologi/search',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::search
- * @see app/Http/Controllers/Rilt/TerminologiController.php:46
- * @route '/rilt/terminologi/search'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:47
+ * @route '/terminologi/search'
  */
 search.url = (options?: RouteQueryOptions) => {
     return search.definition.url + queryParams(options)
@@ -332,8 +332,8 @@ search.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::search
- * @see app/Http/Controllers/Rilt/TerminologiController.php:46
- * @route '/rilt/terminologi/search'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:47
+ * @route '/terminologi/search'
  */
 search.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: search.url(options),
@@ -342,8 +342,8 @@ search.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::lookup
- * @see app/Http/Controllers/Rilt/TerminologiController.php:94
- * @route '/rilt/terminologi/lookup'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:99
+ * @route '/terminologi/lookup'
  */
 export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookup.url(options),
@@ -352,13 +352,13 @@ export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 lookup.definition = {
     methods: ["post"],
-    url: '/rilt/terminologi/lookup',
+    url: '/terminologi/lookup',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::lookup
- * @see app/Http/Controllers/Rilt/TerminologiController.php:94
- * @route '/rilt/terminologi/lookup'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:99
+ * @route '/terminologi/lookup'
  */
 lookup.url = (options?: RouteQueryOptions) => {
     return lookup.definition.url + queryParams(options)
@@ -366,8 +366,8 @@ lookup.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\TerminologiController::lookup
- * @see app/Http/Controllers/Rilt/TerminologiController.php:94
- * @route '/rilt/terminologi/lookup'
+ * @see app/Http/Controllers/Rilt/TerminologiController.php:99
+ * @route '/terminologi/lookup'
  */
 lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookup.url(options),

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Livewire\Terminologi\TerminologiIndex;
+use App\Http\Controllers\VclaimController;
 use App\Models\User;
 use App\Services\TerminologiService;
 use Illuminate\Database\Schema\Blueprint;
@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
-use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
@@ -144,7 +143,7 @@ class TerminologiTest extends TestCase
         $this->assertSame('fresh-token', Cache::get(TerminologiService::CACHE_TOKEN_KEY));
     }
 
-    public function test_terminologi_livewire_requires_permission_and_performs_search_and_lookup(): void
+    public function test_terminologi_controller_requires_permission_and_performs_search_and_lookup(): void
     {
         $this->ensureSqliteMemorySchema();
 
@@ -168,14 +167,18 @@ class TerminologiTest extends TestCase
             ->assertRedirect(route('terminologi.snomed'));
 
         foreach (['snomed', 'kfa', 'loinc', 'kptl', 'icd10', 'icd9'] as $routeSuffix) {
-            $this->actingAs($authorizedUser)
+            $response = $this->actingAs($authorizedUser)
                 ->get(route("terminologi.{$routeSuffix}"))
                 ->assertOk();
+
+            if ($routeSuffix === 'snomed') {
+                $response->assertSee('<meta name="csrf-token"', false);
+            }
         }
 
         Http::fake([
             'http://simrs.rsudwaled.com/api/antrian/token' => Http::response([
-                'response' => ['token' => 'livewire-token'],
+                'response' => ['token' => 'rilt-token'],
             ], 200),
             'http://simrs.rsudwaled.com/api/terminologi/snomed?*' => Http::response([
                 'response' => [
@@ -202,18 +205,103 @@ class TerminologiTest extends TestCase
             ], 200),
         ]);
 
-        $this->actingAs($authorizedUser);
+        $this->actingAs($authorizedUser)
+            ->postJson(route('terminologi.search'), [
+                'type' => 'snomed',
+                'q' => 'fever',
+            ])
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('total', 1)
+            ->assertJsonPath('items.0.code', '386661006')
+            ->assertJsonPath('items.0.display_id', 'Demam');
 
-        Livewire::test(TerminologiIndex::class, ['type' => 'snomed'])
-            ->set('query', 'fever')
-            ->call('search', 0)
-            ->assertSet('total', 1)
-            ->assertSee('386661006')
-            ->assertSee('Demam')
-            ->assertSee('Fever')
-            ->call('lookupCode', '386661006')
-            ->assertSet('showDetailModal', true)
-            ->assertSet('detailCode', '386661006');
+        $this->actingAs($authorizedUser)
+            ->postJson(route('terminologi.lookup'), [
+                'type' => 'snomed',
+                'code' => '386661006',
+            ])
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('code', '386661006')
+            ->assertJsonPath('detail.display', 'Fever');
+    }
+
+    public function test_terminologi_controller_uses_vclaim_for_icd10_and_icd9(): void
+    {
+        $this->ensureSqliteMemorySchema();
+
+        Permission::findOrCreate('inacbg', 'web');
+        $user = User::factory()->create([
+            'username' => 'test_vclaim_icd_'.uniqid(),
+            'phone' => '081200000003',
+        ]);
+        $user->givePermissionTo('inacbg');
+
+        $vclaimMock = $this->mock(VclaimController::class);
+        $vclaimMock->shouldReceive('ref_diagnosa')
+            ->twice()
+            ->andReturn(json_decode(json_encode([
+                'response' => [
+                    'diagnosa' => [
+                        ['kode' => 'A09', 'nama' => 'Infectious gastroenteritis and colitis, unspecified'],
+                    ],
+                ],
+                'metadata' => ['message' => 'Ok', 'code' => 200],
+            ])));
+
+        $vclaimMock->shouldReceive('ref_procedure')
+            ->twice()
+            ->andReturn(json_decode(json_encode([
+                'response' => [
+                    'procedure' => [
+                        ['kode' => '99.04', 'nama' => 'Transfusion of packed cells'],
+                    ],
+                ],
+                'metadata' => ['message' => 'Ok', 'code' => 200],
+            ])));
+
+        $this->actingAs($user)
+            ->postJson(route('terminologi.search'), [
+                'type' => 'icd10',
+                'q' => 'A09',
+            ])
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('total', 1)
+            ->assertJsonPath('items.0.kode', 'A09')
+            ->assertJsonPath('items.0.nama', 'Infectious gastroenteritis and colitis, unspecified')
+            ->assertJsonPath('items.0.source', 'VClaim BPJS');
+
+        $this->actingAs($user)
+            ->postJson(route('terminologi.lookup'), [
+                'type' => 'icd10',
+                'code' => 'A09',
+            ])
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('detail.kode', 'A09');
+
+        $this->actingAs($user)
+            ->postJson(route('terminologi.search'), [
+                'type' => 'icd9',
+                'q' => '99.04',
+            ])
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('total', 1)
+            ->assertJsonPath('items.0.kode', '99.04')
+            ->assertJsonPath('items.0.nama', 'Transfusion of packed cells')
+            ->assertJsonPath('items.0.source', 'VClaim BPJS');
+
+        $this->actingAs($user)
+            ->postJson(route('terminologi.lookup'), [
+                'type' => 'icd9',
+                'code' => '99.04',
+            ])
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('detail.kode', '99.04');
     }
 
     private function ensureSqliteMemorySchema(): void

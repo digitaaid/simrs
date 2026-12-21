@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
 import {
     riltButtonPrimaryClass,
@@ -39,12 +39,12 @@ const TAB_LABELS: Record<TerminologiType, { title: string; subtitle: string; pla
     },
     icd10: {
         title: 'ICD-10',
-        subtitle: 'Klasifikasi Penyakit Internasional Revisi ke-10 (Diagnosis)',
+        subtitle: 'Referensi Diagnosa ICD-10 via VClaim BPJS (ref_diagnosa)',
         placeholder: 'Contoh: A09, fever, hypertension...',
     },
     icd9: {
         title: 'ICD-9',
-        subtitle: 'Klasifikasi Prosedur & Tindakan Medis ICD-9-CM',
+        subtitle: 'Referensi Prosedur & Tindakan ICD-9-CM via VClaim BPJS (ref_procedure)',
         placeholder: 'Contoh: 99.04, appendectomy, transfusion...',
     },
 };
@@ -75,8 +75,31 @@ function extractItemName(item: Record<string, unknown>): string {
     return JSON.stringify(item).slice(0, 120);
 }
 
+function extractItemNameId(item: Record<string, unknown>): string | null {
+    for (const key of ['display_id', 'term_id', 'nama_id', 'indonesian', 'deskripsi_id', 'description_id']) {
+        const val = item[key];
+        if (typeof val === 'string' && val.trim() !== '') return val;
+    }
+    return null;
+}
+
+function extractItemDomain(item: Record<string, unknown>): string | null {
+    for (const key of ['domain', 'semantic_tag', 'category', 'kategori']) {
+        const val = item[key];
+        if (typeof val === 'string' && val.trim() !== '') return val;
+    }
+    return null;
+}
+
+function strVal(val: unknown): string | null {
+    if (typeof val === 'string' && val.trim() !== '') return val.trim();
+    if (typeof val === 'number') return String(val);
+    return null;
+}
+
 export default function TerminologiIndex({ initialType, baseUrl }: Props) {
     const activeTab: TerminologiType = initialType;
+    const isVclaimTab = activeTab === 'icd10' || activeTab === 'icd9';
     const [query, setQuery] = useState('');
     const [source, setSource] = useState('all');
     const [domain, setDomain] = useState('all');
@@ -101,11 +124,14 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
         detail: Record<string, unknown>;
     } | null>(null);
 
+    const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const searchAbortRef = useRef<AbortController | null>(null);
+
     const testConnection = async () => {
         setTestingConn(true);
         setStatusMsg(null);
         try {
-            const res = await fetch('/rilt/terminologi/test-koneksi', {
+            const res = await fetch('/terminologi/test-koneksi', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({}),
@@ -162,31 +188,76 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
             payload.offset = nextOffset;
         }
 
+        searchAbortRef.current?.abort();
+        const controller = new AbortController();
+        searchAbortRef.current = controller;
+
         try {
-            const res = await fetch('/rilt/terminologi/search', {
+            const res = await fetch('/terminologi/search', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify(payload),
+                signal: controller.signal,
             });
             const data = await res.json();
+            if (controller.signal.aborted) return;
             setResults(Array.isArray(data.items) ? data.items : []);
             setTotal(Number(data.total ?? 0));
             setStatusMsg({
                 type: data.ok ? (data.items?.length ? 'success' : 'info') : 'error',
                 text: data.message ?? 'Pencarian selesai.',
             });
-        } catch {
+        } catch (err) {
+            if (err instanceof DOMException && err.name === 'AbortError') {
+                return;
+            }
             setResults([]);
             setTotal(0);
             setStatusMsg({ type: 'error', text: 'Terjadi kesalahan saat mencari terminologi.' });
         } finally {
-            setLoading(false);
+            if (searchAbortRef.current === controller) {
+                setLoading(false);
+            }
         }
     };
 
+    useEffect(() => {
+        if (debounceTimerRef.current) {
+            clearTimeout(debounceTimerRef.current);
+            debounceTimerRef.current = null;
+        }
+
+        if (query.trim().length < 2) {
+            return;
+        }
+
+        debounceTimerRef.current = setTimeout(() => {
+            debounceTimerRef.current = null;
+            void runSearch(0, 1);
+        }, 450);
+
+        return () => {
+            if (debounceTimerRef.current) {
+                clearTimeout(debounceTimerRef.current);
+                debounceTimerRef.current = null;
+            }
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [query, source, domain, productType, scope, mode, limit]);
+
+    useEffect(() => {
+        return () => {
+            searchAbortRef.current?.abort();
+        };
+    }, []);
+
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
-        runSearch(0, 1);
+        if (debounceTimerRef.current) {
+            clearTimeout(debounceTimerRef.current);
+            debounceTimerRef.current = null;
+        }
+        void runSearch(0, 1);
     };
 
     const handleLookup = async (code: string) => {
@@ -197,7 +268,7 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
         }
         setLoading(true);
         try {
-            const res = await fetch('/rilt/terminologi/lookup', {
+            const res = await fetch('/terminologi/lookup', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ type: activeTab, code: trimmed, source }),
@@ -222,7 +293,7 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
     return (
         <AppLayout
             title={`Terminologi ${TAB_LABELS[activeTab].title}`}
-            subtitle={`Client API Terminologi (Server: ${baseUrl})`}
+            subtitle={isVclaimTab ? 'Referensi VClaim BPJS' : `Client API Terminologi (Server: ${baseUrl})`}
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
                 { label: 'Terminologi' },
@@ -235,14 +306,16 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                 title={TAB_LABELS[activeTab].title}
                 subtitle={TAB_LABELS[activeTab].subtitle}
                 actions={
-                    <button
-                        type="button"
-                        disabled={testingConn}
-                        onClick={testConnection}
-                        className={riltButtonSecondaryClass}
-                    >
-                        {testingConn ? 'Menguji Koneksi…' : 'Tes Koneksi Server'}
-                    </button>
+                    !isVclaimTab ? (
+                        <button
+                            type="button"
+                            disabled={testingConn}
+                            onClick={testConnection}
+                            className={riltButtonSecondaryClass}
+                        >
+                            {testingConn ? 'Menguji Koneksi…' : 'Tes Koneksi Server'}
+                        </button>
+                    ) : undefined
                 }
             >
 
@@ -274,18 +347,20 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                         />
                     </label>
 
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                        Sumber Data
-                        <select
-                            className={`${riltInputClass} mt-1`}
-                            value={source}
-                            onChange={(e) => setSource(e.target.value)}
-                        >
-                            <option value="all">Semua (All)</option>
-                            <option value="local">Lokal Server (Siramah)</option>
-                            <option value="satusehat">SatuSehat</option>
-                        </select>
-                    </label>
+                    {!isVclaimTab && (
+                        <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                            Sumber Data
+                            <select
+                                className={`${riltInputClass} mt-1`}
+                                value={source}
+                                onChange={(e) => setSource(e.target.value)}
+                            >
+                                <option value="all">Semua (All)</option>
+                                <option value="local">Lokal Server (Siramah)</option>
+                                <option value="satusehat">SatuSehat</option>
+                            </select>
+                        </label>
+                    )}
 
                     {activeTab === 'snomed' && (
                         <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -296,10 +371,20 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                                 onChange={(e) => setDomain(e.target.value)}
                             >
                                 <option value="all">Semua Domain</option>
-                                <option value="condition">Condition / Diagnosis</option>
+                                <option value="disorder">Disorder</option>
+                                <option value="finding">Finding</option>
                                 <option value="procedure">Procedure</option>
-                                <option value="observation">Observation</option>
+                                <option value="situation">Situation</option>
+                                <option value="observable entity">Observable Entity</option>
+                                <option value="body structure">Body Structure</option>
                                 <option value="substance">Substance</option>
+                                <option value="product">Product</option>
+                                <option value="organism">Organism</option>
+                                <option value="physical object">Physical Object</option>
+                                <option value="environment">Environment</option>
+                                <option value="qualifier value">Qualifier Value</option>
+                                <option value="morphologic abnormality">Morphologic Abnormality</option>
+                                <option value="regime/therapy">Regime / Therapy</option>
                             </select>
                         </label>
                     )}
@@ -351,18 +436,20 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                         <button type="submit" disabled={loading} className={riltButtonPrimaryClass}>
                             {loading ? 'Mencari…' : 'Cari'}
                         </button>
-                        <select
-                            className={`${riltInputClass} w-20`}
-                            value={limit}
-                            onChange={(e) => setLimit(Number(e.target.value))}
-                            title="Jumlah data per halaman"
-                        >
-                            {[10, 25, 50].map((n) => (
-                                <option key={n} value={n}>
-                                    {n}
-                                </option>
-                            ))}
-                        </select>
+                        {!isVclaimTab && (
+                            <select
+                                className={`${riltInputClass} w-20`}
+                                value={limit}
+                                onChange={(e) => setLimit(Number(e.target.value))}
+                                title="Jumlah data per halaman"
+                            >
+                                {[10, 25, 50].map((n) => (
+                                    <option key={n} value={n}>
+                                        {n}
+                                    </option>
+                                ))}
+                            </select>
+                        )}
                     </div>
                 </form>
 
@@ -387,17 +474,325 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                     <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
                         <table className="w-full min-w-[640px] text-left text-xs">
                             <thead className="bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                                <tr>
-                                    <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode</th>
-                                    <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Istilah / Deskripsi</th>
-                                    <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber / Sistem</th>
-                                    <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
-                                </tr>
+                                {activeTab === 'kfa' ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode KFA</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Nama Produk</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Bentuk Sediaan</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Zat Aktif</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Tipe / Status</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : activeTab === 'loinc' ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode LOINC</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Nama Pemeriksaan</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Nama Lokal</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kategori</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Status</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : activeTab === 'kptl' ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode KPTL</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Nama Tindakan / Layanan</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kategori Layanan</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Status</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : isVclaimTab ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">
+                                            {activeTab === 'icd10' ? 'Nama Diagnosa' : 'Nama Prosedur'}
+                                        </th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Istilah / Deskripsi</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Bahasa Indonesia</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Domain</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber / Sistem</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                )}
                             </thead>
                             <tbody>
                                 {results.map((item, idx) => {
                                     const code = extractItemCode(item);
                                     const name = extractItemName(item);
+                                    if (activeTab === 'kfa') {
+                                        const namaLokal = strVal(item.nama_lokal);
+                                        const manufacturer = strVal(item.manufacturer);
+                                        const dosageName = strVal(item.dosage_form_name);
+                                        const dosageCode = strVal(item.dosage_form_code);
+                                        const activeIngredients = strVal(item.active_ingredients);
+                                        const kfaType = strVal(item.product_type);
+                                        const isActive = typeof item.is_active === 'boolean' ? item.is_active : null;
+                                        const kfaSource = strVal(item.source) ?? strVal(item.system) ?? 'KFA';
+                                        return (
+                                            <tr key={`${code}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 font-mono font-semibold text-teal-700 dark:border-slate-800 dark:text-teal-400">
+                                                    {code}
+                                                </td>
+                                                <td className="border-b border-slate-100 px-3 py-2 text-slate-800 dark:border-slate-800 dark:text-slate-100">
+                                                    <div>{name}</div>
+                                                    {(namaLokal || manufacturer) && (
+                                                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                                                            {[namaLokal, manufacturer].filter(Boolean).join(' • ')}
+                                                        </div>
+                                                    )}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-slate-700 dark:border-slate-800 dark:text-slate-200">
+                                                    {dosageName ? (
+                                                        <span>
+                                                            {dosageName}
+                                                            {dosageCode && (
+                                                                <span className="ml-1 font-mono text-[11px] text-slate-400">
+                                                                    ({dosageCode})
+                                                                </span>
+                                                            )}
+                                                        </span>
+                                                    ) : activeTab === 'kptl' ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode KPTL</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Nama Tindakan / Layanan</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kategori Layanan</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Status</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : isVclaimTab ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">
+                                            {activeTab === 'icd10' ? 'Nama Diagnosa' : 'Nama Prosedur'}
+                                        </th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : (
+                                                        <span className="text-slate-400">-</span>
+                                                    )}
+                                                </td>
+                                                <td className="border-b border-slate-100 px-3 py-2 text-slate-700 dark:border-slate-800 dark:text-slate-200">
+                                                    {activeIngredients ?? <span className="text-slate-400">-</span>}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 dark:border-slate-800">
+                                                    <div className="flex flex-wrap items-center gap-1">
+                                                        {kfaType && (
+                                                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium capitalize text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                                                                {kfaType}
+                                                            </span>
+                                                        )}
+                                                        {isActive !== null && (
+                                                            <span
+                                                                className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                                                                    isActive
+                                                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                                        : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                                                                }`}
+                                                            >
+                                                                {isActive ? 'Aktif' : 'Nonaktif'}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-slate-500 dark:border-slate-800">
+                                                    {kfaSource}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-center dark:border-slate-800">
+                                                    {code !== '-' && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleLookup(code)}
+                                                            className={riltButtonSecondaryClass}
+                                                        >
+                                                            Detail
+                                                        </button>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        );
+                                    }
+                                    if (activeTab === 'loinc') {
+                                        const namaLokal = strVal(item.nama_lokal);
+                                        const fsn = strVal(item.fsn);
+                                        const kategori = strVal(item.kategori_pemeriksaan) ?? strVal(item.category);
+                                        const isActive = typeof item.is_active === 'boolean' ? item.is_active : null;
+                                        const loincSource = strVal(item.source) ?? strVal(item.system) ?? 'LOINC';
+                                        return (
+                                            <tr key={`${code}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 font-mono font-semibold text-teal-700 dark:border-slate-800 dark:text-teal-400">
+                                                    {code}
+                                                </td>
+                                                <td className="border-b border-slate-100 px-3 py-2 text-slate-800 dark:border-slate-800 dark:text-slate-100">
+                                                    <div>{name}</div>
+                                                    {fsn && fsn !== name && (
+                                                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                                                            {fsn}
+                                                        </div>
+                                                    )}
+                                                </td>
+                                                <td className="border-b border-slate-100 px-3 py-2 text-slate-700 dark:border-slate-800 dark:text-slate-200">
+                                                    {namaLokal ?? <span className="text-slate-400">-</span>}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                                                    {kategori ?? <span className="text-slate-400">-</span>}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 dark:border-slate-800">
+                                                    {isActive !== null ? (
+                                                        <span
+                                                            className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                                                                isActive
+                                                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                                                            }`}
+                                                        >
+                                                            {isActive ? 'Aktif' : 'Nonaktif'}
+                                                        </span>
+                                                    ) : activeTab === 'kptl' ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode KPTL</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Nama Tindakan / Layanan</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kategori Layanan</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Status</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : isVclaimTab ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">
+                                            {activeTab === 'icd10' ? 'Nama Diagnosa' : 'Nama Prosedur'}
+                                        </th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : (
+                                                        <span className="text-slate-400">-</span>
+                                                    )}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-slate-500 dark:border-slate-800">
+                                                    {loincSource}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-center dark:border-slate-800">
+                                                    {code !== '-' && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleLookup(code)}
+                                                            className={riltButtonSecondaryClass}
+                                                        >
+                                                            Detail
+                                                        </button>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        );
+                                    }
+                                    if (activeTab === 'kptl') {
+                                        const baseCode = strVal(item.base_code);
+                                        const namaLokal = strVal(item.nama_lokal);
+                                        const kategoriLayanan = strVal(item.kategori_layanan);
+                                        const isActive = typeof item.is_active === 'boolean' ? item.is_active : null;
+                                        const kptlSource = strVal(item.source) ?? strVal(item.system) ?? 'KPTL';
+                                        return (
+                                            <tr key={`${code}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 font-mono font-semibold text-teal-700 dark:border-slate-800 dark:text-teal-400">
+                                                    <div>{code}</div>
+                                                    {baseCode && baseCode !== code && (
+                                                        <div className="mt-0.5 text-[11px] font-normal text-slate-400">
+                                                            Base: {baseCode}
+                                                        </div>
+                                                    )}
+                                                </td>
+                                                <td className="border-b border-slate-100 px-3 py-2 text-slate-800 dark:border-slate-800 dark:text-slate-100">
+                                                    <div>{name}</div>
+                                                    {namaLokal && (
+                                                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                                                            {namaLokal}
+                                                        </div>
+                                                    )}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                                                    {kategoriLayanan ?? <span className="text-slate-400">-</span>}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 dark:border-slate-800">
+                                                    {isActive !== null ? (
+                                                        <span
+                                                            className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                                                                isActive
+                                                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                                                            }`}
+                                                        >
+                                                            {isActive ? 'Aktif' : 'Nonaktif'}
+                                                        </span>
+                                                    ) : isVclaimTab ? (
+                                    <tr>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kode</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">
+                                            {activeTab === 'icd10' ? 'Nama Diagnosa' : 'Nama Prosedur'}
+                                        </th>
+                                        <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Sumber</th>
+                                        <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
+                                    </tr>
+                                ) : (
+                                                        <span className="text-slate-400">-</span>
+                                                    )}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-slate-500 dark:border-slate-800">
+                                                    {kptlSource}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-center dark:border-slate-800">
+                                                    {code !== '-' && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleLookup(code)}
+                                                            className={riltButtonSecondaryClass}
+                                                        >
+                                                            Detail
+                                                        </button>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        );
+                                    }
+                                    if (isVclaimTab) {
+                                        const vclaimSource = strVal(item.source) ?? 'VClaim BPJS';
+                                        return (
+                                            <tr key={`${code}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 font-mono font-semibold text-teal-700 dark:border-slate-800 dark:text-teal-400">
+                                                    {code}
+                                                </td>
+                                                <td className="border-b border-slate-100 px-3 py-2 text-slate-800 dark:border-slate-800 dark:text-slate-100">
+                                                    {name}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-slate-500 dark:border-slate-800">
+                                                    {vclaimSource}
+                                                </td>
+                                                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-center dark:border-slate-800">
+                                                    {code !== '-' && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleLookup(code)}
+                                                            className={riltButtonSecondaryClass}
+                                                        >
+                                                            Detail
+                                                        </button>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        );
+                                    }
+                                    const nameId = extractItemNameId(item);
+                                    const itemDomain = extractItemDomain(item);
                                     const sys = String(item.system ?? item.source ?? activeTab.toUpperCase());
                                     return (
                                         <tr key={`${code}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
@@ -406,6 +801,12 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                                             </td>
                                             <td className="border-b border-slate-100 px-3 py-2 text-slate-800 dark:border-slate-800 dark:text-slate-100">
                                                 {name}
+                                            </td>
+                                            <td className="border-b border-slate-100 px-3 py-2 text-slate-700 dark:border-slate-800 dark:text-slate-200">
+                                                {nameId ?? <span className="text-slate-400">-</span>}
+                                            </td>
+                                            <td className="whitespace-nowrap border-b border-slate-100 px-3 py-2 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                                                {itemDomain ?? <span className="text-slate-400">-</span>}
                                             </td>
                                             <td className="border-b border-slate-100 px-3 py-2 text-slate-500 dark:border-slate-800">
                                                 {sys}
@@ -426,7 +827,7 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                                 })}
                                 {results.length === 0 && (
                                     <tr>
-                                        <td colSpan={4} className="p-8 text-center text-slate-500">
+                                        <td colSpan={activeTab === 'kfa' || activeTab === 'loinc' ? 7 : isVclaimTab ? 4 : 6} className="p-8 text-center text-slate-500">
                                             Tidak ada hasil ditemukan.
                                         </td>
                                     </tr>
@@ -439,32 +840,34 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                 {searched && results.length > 0 && (
                     <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
                         <span>Total perkiraan: {total.toLocaleString('id-ID')}</span>
-                        <div className="flex gap-2">
-                            <button
-                                type="button"
-                                disabled={loading || (activeTab === 'kfa' ? page <= 1 : offset <= 0)}
-                                onClick={() =>
-                                    activeTab === 'kfa'
-                                        ? runSearch(0, Math.max(1, page - 1))
-                                        : runSearch(Math.max(0, offset - limit), 1)
-                                }
-                                className={riltButtonSecondaryClass}
-                            >
-                                Sebelumnya
-                            </button>
-                            <button
-                                type="button"
-                                disabled={loading || results.length < limit}
-                                onClick={() =>
-                                    activeTab === 'kfa'
-                                        ? runSearch(0, page + 1)
-                                        : runSearch(offset + limit, 1)
-                                }
-                                className={riltButtonSecondaryClass}
-                            >
-                                Berikutnya
-                            </button>
-                        </div>
+                        {!isVclaimTab && (
+                            <div className="flex gap-2">
+                                <button
+                                    type="button"
+                                    disabled={loading || (activeTab === 'kfa' ? page <= 1 : offset <= 0)}
+                                    onClick={() =>
+                                        activeTab === 'kfa'
+                                            ? runSearch(0, Math.max(1, page - 1))
+                                            : runSearch(Math.max(0, offset - limit), 1)
+                                    }
+                                    className={riltButtonSecondaryClass}
+                                >
+                                    Sebelumnya
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={loading || results.length < limit}
+                                    onClick={() =>
+                                        activeTab === 'kfa'
+                                            ? runSearch(0, page + 1)
+                                            : runSearch(offset + limit, 1)
+                                    }
+                                    className={riltButtonSecondaryClass}
+                                >
+                                    Berikutnya
+                                </button>
+                            </div>
+                        )}
                     </div>
                 )}
             </PageCard>
@@ -486,7 +889,23 @@ export default function TerminologiIndex({ initialType, baseUrl }: Props) {
                                 Tutup
                             </button>
                         </div>
-                        <div className="max-h-[70vh] overflow-auto p-4">
+                        <div className="max-h-[70vh] space-y-3 overflow-auto p-4">
+                            {(extractItemNameId(detailModal.detail) || typeof detailModal.detail.display === 'string') && (
+                                <div className="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/40 sm:grid-cols-2">
+                                    <div>
+                                        <span className="font-semibold text-slate-500 dark:text-slate-400">Istilah / Deskripsi:</span>
+                                        <div className="mt-0.5 font-medium text-slate-800 dark:text-slate-100">
+                                            {extractItemName(detailModal.detail)}
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span className="font-semibold text-slate-500 dark:text-slate-400">Bahasa Indonesia:</span>
+                                        <div className="mt-0.5 font-medium text-slate-800 dark:text-slate-100">
+                                            {extractItemNameId(detailModal.detail) ?? '-'}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
                             <pre className="whitespace-pre-wrap break-words rounded-lg bg-slate-50 p-3 font-mono text-xs text-slate-800 dark:bg-slate-950 dark:text-slate-200">
                                 {JSON.stringify(detailModal.detail, null, 2)}
                             </pre>

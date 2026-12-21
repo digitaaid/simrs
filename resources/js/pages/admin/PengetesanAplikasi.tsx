@@ -16,7 +16,7 @@ type ServerCheck = {
     detail: string;
 };
 
-type BridgingKey = 'vclaim' | 'antrian' | 'aplicares' | 'satusehat' | 'kodemedis' | 'whatsapp';
+type BridgingKey = 'vclaim' | 'antrian' | 'aplicares' | 'satusehat' | 'whatsapp';
 
 type BridgingCheck = {
     key: BridgingKey;
@@ -79,7 +79,6 @@ const INITIAL_BRIDGING: BridgingCheck[] = [
     { key: 'antrian', label: 'BPJS Antrian RS (Referensi Poli)', status: 'idle', detail: 'Belum dites', duration_ms: null },
     { key: 'aplicares', label: 'BPJS Aplicares (Referensi Kamar)', status: 'idle', detail: 'Belum dites', duration_ms: null },
     { key: 'satusehat', label: 'SatuSehat Kemenkes (OAuth2 Token)', status: 'idle', detail: 'Belum dites', duration_ms: null },
-    { key: 'kodemedis', label: 'Kodemedis (Token Faskes)', status: 'idle', detail: 'Belum dites', duration_ms: null },
     { key: 'whatsapp', label: 'Gateway WhatsApp', status: 'idle', detail: 'Belum dites', duration_ms: null },
 ];
 
@@ -270,7 +269,7 @@ export default function PengetesanAplikasi({
 
             <PageCard
                 title="Uji Koneksi Bridging Eksternal & Cetak PDF"
-                subtitle="Tes koneksi langsung ke BPJS, SatuSehat, Kodemedis, WhatsApp, dan DomPDF"
+                subtitle="Tes koneksi langsung ke BPJS, SatuSehat, WhatsApp, dan DomPDF"
                 className="mt-4"
                 actions={
                     <div className="flex flex-wrap gap-2">
