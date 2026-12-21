@@ -86,15 +86,37 @@
     @stack('js')
     @yield('js')
     <script type="text/javascript">
-        $('.btn-refresh').click(function() {
+        function refreshCaptcha() {
             $.ajax({
                 type: 'GET',
                 url: '/refresh-captcha',
+                cache: false,
                 success: function(data) {
-                    $(".captcha span").html(data.captcha);
+                    if (data && data.captcha) {
+                        $('.captcha span').html(data.captcha);
+                    }
                 }
             });
+        }
+
+        $('.btn-refresh').on('click', function() {
+            refreshCaptcha();
+            $('input[name="captcha"]').val('').trigger('focus');
         });
+
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted && $('.captcha span').length) {
+                refreshCaptcha();
+                $('input[name="captcha"]').val('');
+            }
+        });
+
+        @if ($errors->has('captcha'))
+            $(function() {
+                $('input[name="captcha"]').val('').trigger('focus');
+                refreshCaptcha();
+            });
+        @endif
     </script>
 
 @stop

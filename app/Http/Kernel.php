@@ -79,10 +79,7 @@ class Kernel extends HttpKernel
             ThrottleRequests::class.':api',
             SubstituteBindings::class,
             TrackPagePerformance::class,
-            IpAllowlistMiddleware::class,
             MonitorSensitiveAccessMiddleware::class,
-            EnsureTwoFactorVerified::class,
-            HandleInertiaRequests::class,
         ],
     ];
 

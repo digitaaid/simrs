@@ -30,6 +30,7 @@ class RegisterController extends Controller
         $validator = $this->validator($request->all());
 
         if ($validator->fails()) {
+            $request->session()->forget('captcha');
             $email = Str::limit(preg_replace('/[\r\n]+/', ' ', (string) $request->input('email', '-')), 80);
             $firstError = $validator->errors()->first();
 
@@ -40,7 +41,7 @@ class RegisterController extends Controller
 
             return redirect()->back()
                 ->withErrors($validator)
-                ->withInput();
+                ->withInput($request->except(['password', 'password_confirmation', 'captcha']));
         }
 
         // Buat pengguna baru

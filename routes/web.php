@@ -178,7 +178,9 @@ use Spatie\Permission\Middleware\PermissionMiddleware;
 */
 
 Route::get('/refresh-captcha', function () {
-    return response()->json(['captcha' => captcha_img()]);
+    return response()
+        ->json(['captcha' => (string) captcha_img()])
+        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
 });
 Route::middleware(ProtectAgainstSpam::class)->group(function () {
     Auth::routes(['verify' => true]);
