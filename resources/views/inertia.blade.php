@@ -4,11 +4,16 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title inertia>{{ config('app.name', 'SIMRS') }}</title>
+        @php
+            $riltPengaturan = \App\Models\Pengaturan::current();
+            $riltVars = $riltPengaturan->riltCssVariables();
+            $riltFavicon = asset(\App\Models\Pengaturan::resolveLogoWebPath());
+        @endphp
+        <link rel="icon" href="{{ $riltFavicon }}">
+        <link rel="shortcut icon" href="{{ $riltFavicon }}">
+        <link rel="apple-touch-icon" href="{{ $riltFavicon }}">
         @viteReactRefresh
         @vite('resources/js/rilt.tsx')
-        @php
-            $riltVars = \App\Models\Pengaturan::current()->riltCssVariables();
-        @endphp
         <style id="rilt-dynamic-theme">
             :root {
                 @foreach ($riltVars as $varName => $varValue)

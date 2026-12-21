@@ -3,6 +3,7 @@ import JadwalOperasiController from './JadwalOperasiController'
 import Auth from './Auth'
 import HomeController from './HomeController'
 import PendaftaranController from './PendaftaranController'
+import Rilt from './Rilt'
 import LaporanPengeluaranObatController from './LaporanPengeluaranObatController'
 import KemoterapiController from './KemoterapiController'
 import KasirController from './KasirController'
@@ -14,7 +15,6 @@ import FarmasiController from './FarmasiController'
 import RekamMedisController from './RekamMedisController'
 import RiltCheckController from './RiltCheckController'
 import UiModeController from './UiModeController'
-import Rilt from './Rilt'
 import PublicStorageController from './PublicStorageController'
 const Controllers = {
     AntrianController: Object.assign(AntrianController, AntrianController),
@@ -22,6 +22,7 @@ JadwalOperasiController: Object.assign(JadwalOperasiController, JadwalOperasiCon
 Auth: Object.assign(Auth, Auth),
 HomeController: Object.assign(HomeController, HomeController),
 PendaftaranController: Object.assign(PendaftaranController, PendaftaranController),
+Rilt: Object.assign(Rilt, Rilt),
 LaporanPengeluaranObatController: Object.assign(LaporanPengeluaranObatController, LaporanPengeluaranObatController),
 KemoterapiController: Object.assign(KemoterapiController, KemoterapiController),
 KasirController: Object.assign(KasirController, KasirController),
@@ -33,7 +34,6 @@ FarmasiController: Object.assign(FarmasiController, FarmasiController),
 RekamMedisController: Object.assign(RekamMedisController, RekamMedisController),
 RiltCheckController: Object.assign(RiltCheckController, RiltCheckController),
 UiModeController: Object.assign(UiModeController, UiModeController),
-Rilt: Object.assign(Rilt, Rilt),
 PublicStorageController: Object.assign(PublicStorageController, PublicStorageController),
 }
 

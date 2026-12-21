@@ -10,13 +10,16 @@ interface FormFieldProps {
 }
 
 export const riltInputClass =
-    'min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 sm:min-h-9 sm:py-1.5 sm:text-xs';
+    'min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand focus:ring-1 focus:ring-brand-ring focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 sm:min-h-9 sm:py-1.5 sm:text-xs';
 
 export const riltButtonPrimaryClass =
-    'inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-teal-500 disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-9 sm:py-1.5';
+    'inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-medium text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-9 sm:py-1.5';
 
 export const riltButtonSecondaryClass =
     'inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:min-h-9 sm:py-1.5';
+
+export const riltButtonDangerClass =
+    'inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-9 sm:py-1.5';
 
 export function FormField({
     label,

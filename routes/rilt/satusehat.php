@@ -1,0 +1,56 @@
+<?php
+
+// Rute RILT: satusehat
+
+use App\Http\Controllers\Rilt\SatusehatRiltController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['can:satusehat'])->group(function () {
+    Route::get('rilt/satusehat/master-resource', [SatusehatRiltController::class, 'masterResource'])
+        ->name('rilt.satusehat.master');
+    Route::post('rilt/satusehat/master-resource/execute', [SatusehatRiltController::class, 'executeFhir'])
+        ->name('rilt.satusehat.master.execute');
+
+    Route::get('rilt/satusehat/patient', [SatusehatRiltController::class, 'patient'])
+        ->name('rilt.satusehat.patient');
+    Route::post('rilt/satusehat/patient/lookup', [SatusehatRiltController::class, 'patientLookup'])
+        ->name('rilt.satusehat.patient.lookup');
+    Route::post('rilt/satusehat/patient/sync', [SatusehatRiltController::class, 'patientSync'])
+        ->name('rilt.satusehat.patient.sync');
+
+    Route::get('rilt/satusehat/practitioner', [SatusehatRiltController::class, 'practitioner'])
+        ->name('rilt.satusehat.practitioner');
+    Route::post('rilt/satusehat/practitioner/lookup', [SatusehatRiltController::class, 'practitionerLookup'])
+        ->name('rilt.satusehat.practitioner.lookup');
+    Route::post('rilt/satusehat/practitioner/sync', [SatusehatRiltController::class, 'practitionerSync'])
+        ->name('rilt.satusehat.practitioner.sync');
+
+    Route::get('rilt/satusehat/organization', [SatusehatRiltController::class, 'organization'])
+        ->name('rilt.satusehat.organization');
+    Route::post('rilt/satusehat/organization/sync', [SatusehatRiltController::class, 'organizationSync'])
+        ->name('rilt.satusehat.organization.sync');
+
+    Route::get('rilt/satusehat/location', [SatusehatRiltController::class, 'location'])
+        ->name('rilt.satusehat.location');
+    Route::post('rilt/satusehat/location/sync', [SatusehatRiltController::class, 'locationSync'])
+        ->name('rilt.satusehat.location.sync');
+
+    Route::get('rilt/satusehat/encounter', [SatusehatRiltController::class, 'encounter'])
+        ->name('rilt.satusehat.encounter');
+    Route::get('rilt/satusehat/encounter/{idencounter}', [SatusehatRiltController::class, 'encounterEdit'])
+        ->name('rilt.satusehat.encounter.edit');
+    Route::post('rilt/satusehat/encounter/send', [SatusehatRiltController::class, 'encounterSend'])
+        ->name('rilt.satusehat.encounter.send');
+
+    Route::get('rilt/satusehat/condition', [SatusehatRiltController::class, 'condition'])
+        ->name('rilt.satusehat.condition');
+    Route::post('rilt/satusehat/condition/create', [SatusehatRiltController::class, 'conditionCreate'])
+        ->name('rilt.satusehat.condition.create');
+
+    Route::get('rilt/satusehat/pengaturan', [SatusehatRiltController::class, 'pengaturan'])
+        ->name('rilt.satusehat.pengaturan');
+    Route::post('rilt/satusehat/pengaturan', [SatusehatRiltController::class, 'updatePengaturan'])
+        ->name('rilt.satusehat.pengaturan.update');
+    Route::post('rilt/satusehat/pengaturan/test-koneksi', [SatusehatRiltController::class, 'testKoneksi'])
+        ->name('rilt.satusehat.pengaturan.test-koneksi');
+});

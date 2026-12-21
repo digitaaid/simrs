@@ -13,7 +13,10 @@ use App\Http\Controllers\PcareController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\PublicStorageController;
 use App\Http\Controllers\RekamMedisController;
+use App\Http\Controllers\Rilt\Admin\WilayahIndonesiaRiltController;
+use App\Http\Controllers\Rilt\DiagnosaRiltController;
 use App\Http\Controllers\Rilt\KeperawatanRajalController as RiltKeperawatanRajalController;
+use App\Http\Controllers\Rilt\MonitoringRajalRiltController;
 use App\Http\Controllers\Rilt\PemakaianBmhpRajalController;
 use App\Http\Controllers\Rilt\PendaftaranRajalController as RiltPendaftaranRajalController;
 use App\Http\Controllers\Rilt\PendaftaranRajalProsesController as RiltPendaftaranRajalProsesController;
@@ -261,6 +264,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:data-apoteker'])->get('apoteker', ApotekerIndex::class)->name('apoteker.index');
     Route::middleware(['can:data-tindakan'])->get('tindakan', TindakanIndex::class)->name('tindakan.index');
     Route::middleware(['can:data-jaminan'])->get('jaminan', JaminanIndex::class)->name('jaminan.index');
+    Route::middleware(['can:rajal-pendaftaran'])->get('/rilt/monitoring-rajal', [MonitoringRajalRiltController::class, 'index'])->name('rilt.monitoring-rajal.index');
+
+    Route::middleware(['can:data-diagnosa'])
+        ->prefix('/rilt/diagnosa')
+        ->name('rilt.diagnosa.')
+        ->group(function () {
+            Route::get('/', [DiagnosaRiltController::class, 'index'])->name('index');
+            Route::post('/', [DiagnosaRiltController::class, 'store'])->name('store');
+            Route::delete('/{diagnosa}', [DiagnosaRiltController::class, 'destroy'])->name('destroy');
+        });
+
     Route::middleware(['can:data-wilayah-indonesia'])->get('wilayah-indonesia', WilayahIndonesia::class)->name('wilayah.indonesia');
 
     Route::middleware(['can:rajal-pendaftaran'])->group(function () {
@@ -527,6 +541,27 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/{jadwal}', [RajalMasterController::class, 'deleteSchedule'])->name('destroy');
     });
 
+    Route::middleware(['can:rajal-pendaftaran'])->get('/rilt/monitoring-rajal', [MonitoringRajalRiltController::class, 'index'])->name('rilt.monitoring-rajal.index');
+
+    Route::middleware(['can:data-diagnosa'])
+        ->prefix('/rilt/diagnosa')
+        ->name('rilt.diagnosa.')
+        ->group(function () {
+            Route::get('/', [DiagnosaRiltController::class, 'index'])->name('index');
+            Route::post('/', [DiagnosaRiltController::class, 'store'])->name('store');
+            Route::delete('/{diagnosa}', [DiagnosaRiltController::class, 'destroy'])->name('destroy');
+        });
+
+    Route::middleware(['can:data-wilayah-indonesia'])
+        ->prefix('/rilt/wilayah-indonesia')
+        ->name('rilt.wilayah-indonesia.')
+        ->group(function () {
+            Route::get('/', [WilayahIndonesiaRiltController::class, 'index'])->name('index');
+            Route::get('/api/kabupaten', [WilayahIndonesiaRiltController::class, 'kabupatens'])->name('api.kabupaten');
+            Route::get('/api/kecamatan', [WilayahIndonesiaRiltController::class, 'kecamatans'])->name('api.kecamatan');
+            Route::get('/api/kelurahan', [WilayahIndonesiaRiltController::class, 'kelurahans'])->name('api.kelurahan');
+        });
+
     Route::middleware(['can:rajal-keperawatan'])
         ->prefix('rilt/rajal/pemakaian-bmhp')
         ->name('rilt.rajal.pemakaian-bmhp.')
@@ -570,6 +605,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         require base_path('routes/rilt/pengetesan.php');
     });
     require base_path('routes/rilt/profil.php');
+    require base_path('routes/rilt/terminologi.php');
+    require base_path('routes/rilt/kodemedis.php');
+    require base_path('routes/rilt/inacbg.php');
+    require base_path('routes/rilt/bpjs.php');
+    require base_path('routes/rilt/vclaim.php');
+    require base_path('routes/rilt/satusehat.php');
+    require base_path('routes/rilt/kepegawaian.php');
+    require base_path('routes/rilt/absensi.php');
+    require base_path('routes/rilt/pasien.php');
+    require base_path('routes/rilt/rekammedis.php');
+    require base_path('routes/rilt/keuangan.php');
+    require base_path('routes/rilt/penunjang.php');
+    require base_path('routes/rilt/farmasi.php');
+    require base_path('routes/rilt/igd.php');
+    require base_path('routes/rilt/portal.php');
 
     Route::get('/rilt/{module}', function (string $module) {
         $cleanModule = trim($module, '/');

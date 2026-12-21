@@ -38,7 +38,9 @@ Aktifkan skill yang relevan sebelum mulai mengedit agar tidak mengulang pola sec
 - Gunakan `php artisan make:... --no-interaction` untuk membuat file baru Laravel.
 - Pada environment PHP 8.6, `composer require` memerlukan `--ignore-platform-req=php` karena constraint `phpoffice/phpspreadsheet` (`<8.5.0`).
 - **Format PHP**: Setelah mengubah file PHP, jalankan `vendor/bin/pint --dirty --format agent` sebelum finalisasi.
-- **Testing (PHPUnit)**:
+- **Testing (PHPUnit) & Larangan Keras Operasi Destruktif Database**:
+  - **DILARANG KERAS** menggunakan `RefreshDatabase`, `DatabaseMigrations`, `migrate:fresh`, `migrate:refresh`, `migrate:reset`, atau `db:wipe` baik dalam test maupun perintah terminal — sangat berbahaya karena `phpunit.xml` tidak memakai SQLite `:memory:` dan dapat menghapus seluruh data database lokal maupun live/production.
+  - Gunakan `DatabaseTransactions` (atau rollback transaksi manual / mock) jika test menulis ke database, serta pastikan koneksi database test aman sebelum menjalankan test.
   - Buat test dengan `php artisan make:test --phpunit {Name}` (tanpa prefix direktori suite).
   - Dalam test, `User::factory()->create()` memerlukan `username` dan `phone` karena tidak memiliki default value di tabel `users`.
   - **Scope Test Ketat (Hemat Token)**: Untuk setiap fitur baru, halaman baru, atau perubahan kode, buat/perbarui dan jalankan test **hanya pada konteks halaman/fitur yang disentuh** (`php artisan test --compact <path_atau_--filter=...>`). **Jangan** menjalankan seluruh test suite (`php artisan test` tanpa filter/path) kecuali diminta eksplisit oleh pengguna.

@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Livewire\Penunjang\ModalPenunjang;
 use App\Models\HasilPenunjang;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -13,7 +13,7 @@ use Tests\TestCase;
 
 class ModalPenunjangUploadTest extends TestCase
 {
-    use RefreshDatabase;
+    use DatabaseTransactions;
 
     public function test_upload_penunjang_stores_on_public_disk_without_double_public_prefix(): void
     {
