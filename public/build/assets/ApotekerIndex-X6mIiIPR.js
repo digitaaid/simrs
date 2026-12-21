@@ -1,0 +1,1 @@
+import{t as e}from"./TenagaMedisManager-CzFcu5ww.js";import{t}from"./rilt-D9LY-1dJ.js";var n=t();function r(t){return n.jsx(e,{...t,config:{title:`Data Apoteker`,singular:`Apoteker`,baseUrl:`/rilt/apoteker`,licenseField:`sipa`,licenseLabel:`SIPA`}})}export{r as default};

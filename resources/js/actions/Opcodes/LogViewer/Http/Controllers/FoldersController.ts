@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:16
- * @route '/log-viewer/api/folders'
+ * @route '/log-viewer-opcodes/api/folders'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/folders',
+    url: '/log-viewer-opcodes/api/folders',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:16
- * @route '/log-viewer/api/folders'
+ * @route '/log-viewer-opcodes/api/folders'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:16
- * @route '/log-viewer/api/folders'
+ * @route '/log-viewer-opcodes/api/folders'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::index
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:16
- * @route '/log-viewer/api/folders'
+ * @route '/log-viewer-opcodes/api/folders'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::requestDownload
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:42
- * @route '/log-viewer/api/folders/{folderIdentifier}/download/request'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/download/request'
  */
 export const requestDownload = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: requestDownload.url(args, options),
@@ -54,13 +54,13 @@ export const requestDownload = (args: { folderIdentifier: string | number } | [f
 
 requestDownload.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/folders/{folderIdentifier}/download/request',
+    url: '/log-viewer-opcodes/api/folders/{folderIdentifier}/download/request',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::requestDownload
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:42
- * @route '/log-viewer/api/folders/{folderIdentifier}/download/request'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/download/request'
  */
 requestDownload.url = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -88,7 +88,7 @@ requestDownload.url = (args: { folderIdentifier: string | number } | [folderIden
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::requestDownload
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:42
- * @route '/log-viewer/api/folders/{folderIdentifier}/download/request'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/download/request'
  */
 requestDownload.get = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: requestDownload.url(args, options),
@@ -97,7 +97,7 @@ requestDownload.get = (args: { folderIdentifier: string | number } | [folderIden
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::requestDownload
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:42
- * @route '/log-viewer/api/folders/{folderIdentifier}/download/request'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/download/request'
  */
 requestDownload.head = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: requestDownload.url(args, options),
@@ -107,7 +107,7 @@ requestDownload.head = (args: { folderIdentifier: string | number } | [folderIde
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::clearCache
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:66
- * @route '/log-viewer/api/folders/{folderIdentifier}/clear-cache'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/clear-cache'
  */
 export const clearCache = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: clearCache.url(args, options),
@@ -116,13 +116,13 @@ export const clearCache = (args: { folderIdentifier: string | number } | [folder
 
 clearCache.definition = {
     methods: ["post"],
-    url: '/log-viewer/api/folders/{folderIdentifier}/clear-cache',
+    url: '/log-viewer-opcodes/api/folders/{folderIdentifier}/clear-cache',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::clearCache
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:66
- * @route '/log-viewer/api/folders/{folderIdentifier}/clear-cache'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/clear-cache'
  */
 clearCache.url = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -150,7 +150,7 @@ clearCache.url = (args: { folderIdentifier: string | number } | [folderIdentifie
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::clearCache
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:66
- * @route '/log-viewer/api/folders/{folderIdentifier}/clear-cache'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/clear-cache'
  */
 clearCache.post = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: clearCache.url(args, options),
@@ -160,7 +160,7 @@ clearCache.post = (args: { folderIdentifier: string | number } | [folderIdentifi
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::deleteMethod
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:77
- * @route '/log-viewer/api/folders/{folderIdentifier}'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}'
  */
 export const deleteMethod = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: deleteMethod.url(args, options),
@@ -169,13 +169,13 @@ export const deleteMethod = (args: { folderIdentifier: string | number } | [fold
 
 deleteMethod.definition = {
     methods: ["delete"],
-    url: '/log-viewer/api/folders/{folderIdentifier}',
+    url: '/log-viewer-opcodes/api/folders/{folderIdentifier}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::deleteMethod
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:77
- * @route '/log-viewer/api/folders/{folderIdentifier}'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}'
  */
 deleteMethod.url = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -203,7 +203,7 @@ deleteMethod.url = (args: { folderIdentifier: string | number } | [folderIdentif
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::deleteMethod
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:77
- * @route '/log-viewer/api/folders/{folderIdentifier}'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}'
  */
 deleteMethod.delete = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: deleteMethod.url(args, options),
@@ -213,7 +213,7 @@ deleteMethod.delete = (args: { folderIdentifier: string | number } | [folderIden
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::download
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:59
- * @route '/log-viewer/api/folders/{folderIdentifier}/download'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/download'
  */
 export const download = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: download.url(args, options),
@@ -222,13 +222,13 @@ export const download = (args: { folderIdentifier: string | number } | [folderId
 
 download.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/api/folders/{folderIdentifier}/download',
+    url: '/log-viewer-opcodes/api/folders/{folderIdentifier}/download',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::download
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:59
- * @route '/log-viewer/api/folders/{folderIdentifier}/download'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/download'
  */
 download.url = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -256,7 +256,7 @@ download.url = (args: { folderIdentifier: string | number } | [folderIdentifier:
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::download
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:59
- * @route '/log-viewer/api/folders/{folderIdentifier}/download'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/download'
  */
 download.get = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: download.url(args, options),
@@ -265,7 +265,7 @@ download.get = (args: { folderIdentifier: string | number } | [folderIdentifier:
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\FoldersController::download
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/FoldersController.php:59
- * @route '/log-viewer/api/folders/{folderIdentifier}/download'
+ * @route '/log-viewer-opcodes/api/folders/{folderIdentifier}/download'
  */
 download.head = (args: { folderIdentifier: string | number } | [folderIdentifier: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: download.url(args, options),

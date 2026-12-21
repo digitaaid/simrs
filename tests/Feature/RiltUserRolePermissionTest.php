@@ -126,7 +126,7 @@ class RiltUserRolePermissionTest extends TestCase
         $admin = $this->makeAdminUser();
 
         $this->actingAs($admin)
-            ->get('/rilt/user')
+            ->get('/user')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('admin/UserIndex')
@@ -141,7 +141,7 @@ class RiltUserRolePermissionTest extends TestCase
 
         // Create (auto-slugged)
         $this->actingAs($admin)
-            ->post('/rilt/permission', ['name' => 'Rilt Test Perm'])
+            ->post('/permission', ['name' => 'Rilt Test Perm'])
             ->assertRedirect();
 
         $perm = Permission::where('name', 'rilt-test-perm')->first();
@@ -149,7 +149,7 @@ class RiltUserRolePermissionTest extends TestCase
 
         // Update
         $this->actingAs($admin)
-            ->post('/rilt/permission', ['id' => $perm->id, 'name' => 'Rilt Test Perm Updated'])
+            ->post('/permission', ['id' => $perm->id, 'name' => 'Rilt Test Perm Updated'])
             ->assertRedirect();
 
         $perm->refresh();
@@ -160,7 +160,7 @@ class RiltUserRolePermissionTest extends TestCase
         $role->givePermissionTo($perm);
 
         $this->actingAs($admin)
-            ->delete('/rilt/permission/'.$perm->id)
+            ->delete('/permission/'.$perm->id)
             ->assertRedirect()
             ->assertSessionHas('error');
 
@@ -169,7 +169,7 @@ class RiltUserRolePermissionTest extends TestCase
         // Detach -> delete succeeds
         $role->revokePermissionTo($perm);
         $this->actingAs($admin)
-            ->delete('/rilt/permission/'.$perm->id)
+            ->delete('/permission/'.$perm->id)
             ->assertRedirect()
             ->assertSessionHas('success');
 
@@ -184,7 +184,7 @@ class RiltUserRolePermissionTest extends TestCase
 
         // Create role with permission
         $this->actingAs($admin)
-            ->post('/rilt/role', [
+            ->post('/role', [
                 'name' => $roleName,
                 'permissions' => [$perm->name],
             ])
@@ -198,7 +198,7 @@ class RiltUserRolePermissionTest extends TestCase
         // Update role name and clear permissions
         $updatedName = $roleName.'_Updated';
         $this->actingAs($admin)
-            ->post('/rilt/role', [
+            ->post('/role', [
                 'id' => $role->id,
                 'name' => $updatedName,
                 'permissions' => [],
@@ -218,7 +218,7 @@ class RiltUserRolePermissionTest extends TestCase
         $target->assignRole($role);
 
         $this->actingAs($admin)
-            ->delete('/rilt/role/'.$role->id)
+            ->delete('/role/'.$role->id)
             ->assertRedirect()
             ->assertSessionHas('error');
 
@@ -227,7 +227,7 @@ class RiltUserRolePermissionTest extends TestCase
         // Remove from user -> delete succeeds
         $target->removeRole($role);
         $this->actingAs($admin)
-            ->delete('/rilt/role/'.$role->id)
+            ->delete('/role/'.$role->id)
             ->assertRedirect()
             ->assertSessionHas('success');
 
@@ -243,11 +243,11 @@ class RiltUserRolePermissionTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->post('/rilt/role', ['name' => 'UnauthorizedRole'])
+            ->post('/role', ['name' => 'UnauthorizedRole'])
             ->assertForbidden();
 
         $this->actingAs($user)
-            ->post('/rilt/permission', ['name' => 'unauthorized-perm'])
+            ->post('/permission', ['name' => 'unauthorized-perm'])
             ->assertForbidden();
     }
 }

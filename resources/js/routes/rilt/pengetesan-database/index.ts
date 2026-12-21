@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanDatabaseController::index
  * @see app/Http/Controllers/Rilt/Admin/PengetesanDatabaseController.php:42
- * @route '/rilt/pengetesan-database'
+ * @route '/pengetesan-database'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/pengetesan-database',
+    url: '/pengetesan-database',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanDatabaseController::index
  * @see app/Http/Controllers/Rilt/Admin/PengetesanDatabaseController.php:42
- * @route '/rilt/pengetesan-database'
+ * @route '/pengetesan-database'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanDatabaseController::index
  * @see app/Http/Controllers/Rilt/Admin/PengetesanDatabaseController.php:42
- * @route '/rilt/pengetesan-database'
+ * @route '/pengetesan-database'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanDatabaseController::index
  * @see app/Http/Controllers/Rilt/Admin/PengetesanDatabaseController.php:42
- * @route '/rilt/pengetesan-database'
+ * @route '/pengetesan-database'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanDatabaseController::testRollback
  * @see app/Http/Controllers/Rilt/Admin/PengetesanDatabaseController.php:59
- * @route '/rilt/pengetesan-database/test-rollback'
+ * @route '/pengetesan-database/test-rollback'
  */
 export const testRollback = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: testRollback.url(options),
@@ -54,13 +54,13 @@ export const testRollback = (options?: RouteQueryOptions): RouteDefinition<'post
 
 testRollback.definition = {
     methods: ["post"],
-    url: '/rilt/pengetesan-database/test-rollback',
+    url: '/pengetesan-database/test-rollback',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanDatabaseController::testRollback
  * @see app/Http/Controllers/Rilt/Admin/PengetesanDatabaseController.php:59
- * @route '/rilt/pengetesan-database/test-rollback'
+ * @route '/pengetesan-database/test-rollback'
  */
 testRollback.url = (options?: RouteQueryOptions) => {
     return testRollback.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ testRollback.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\PengetesanDatabaseController::testRollback
  * @see app/Http/Controllers/Rilt/Admin/PengetesanDatabaseController.php:59
- * @route '/rilt/pengetesan-database/test-rollback'
+ * @route '/pengetesan-database/test-rollback'
  */
 testRollback.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: testRollback.url(options),

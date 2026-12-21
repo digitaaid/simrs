@@ -61,7 +61,7 @@ export default function LogViewerIndex({ files, selected, entries, truncated, le
         event?.preventDefault();
         const targetFile = overrideFile ?? file;
         router.get(
-            '/rilt/log-viewer',
+            '/log-viewer',
             {
                 file: targetFile,
                 level,
@@ -74,7 +74,7 @@ export default function LogViewerIndex({ files, selected, entries, truncated, le
     const resetFilter = () => {
         setLevel('');
         setSearch('');
-        router.get('/rilt/log-viewer', { file, level: '', search: '' }, { replace: true });
+        router.get('/log-viewer', { file, level: '', search: '' }, { replace: true });
     };
 
     const selectedMeta = files.find((item) => item.name === selected);
@@ -101,7 +101,7 @@ export default function LogViewerIndex({ files, selected, entries, truncated, le
                 actions={
                     selected ? (
                         <a
-                            href={`/rilt/log-viewer/download?file=${encodeURIComponent(selected)}`}
+                            href={`/log-viewer/download?file=${encodeURIComponent(selected)}`}
                             className={riltButtonPrimaryClass}
                         >
                             Unduh Log

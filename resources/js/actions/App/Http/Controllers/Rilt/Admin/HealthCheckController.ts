@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\Admin\HealthCheckController::index
  * @see app/Http/Controllers/Rilt/Admin/HealthCheckController.php:22
- * @route '/rilt/health-check'
+ * @route '/health-check'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/health-check',
+    url: '/health-check',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\HealthCheckController::index
  * @see app/Http/Controllers/Rilt/Admin/HealthCheckController.php:22
- * @route '/rilt/health-check'
+ * @route '/health-check'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\HealthCheckController::index
  * @see app/Http/Controllers/Rilt/Admin/HealthCheckController.php:22
- * @route '/rilt/health-check'
+ * @route '/health-check'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\HealthCheckController::index
  * @see app/Http/Controllers/Rilt/Admin/HealthCheckController.php:22
- * @route '/rilt/health-check'
+ * @route '/health-check'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\HealthCheckController::run
  * @see app/Http/Controllers/Rilt/Admin/HealthCheckController.php:88
- * @route '/rilt/health-check/run'
+ * @route '/health-check/run'
  */
 export const run = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: run.url(options),
@@ -54,13 +54,13 @@ export const run = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 run.definition = {
     methods: ["post"],
-    url: '/rilt/health-check/run',
+    url: '/health-check/run',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\HealthCheckController::run
  * @see app/Http/Controllers/Rilt/Admin/HealthCheckController.php:88
- * @route '/rilt/health-check/run'
+ * @route '/health-check/run'
  */
 run.url = (options?: RouteQueryOptions) => {
     return run.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ run.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\HealthCheckController::run
  * @see app/Http/Controllers/Rilt/Admin/HealthCheckController.php:88
- * @route '/rilt/health-check/run'
+ * @route '/health-check/run'
  */
 run.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: run.url(options),

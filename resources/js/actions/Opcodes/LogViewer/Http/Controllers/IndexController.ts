@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\IndexController::__invoke
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/IndexController.php:12
- * @route '/log-viewer/{view?}'
+ * @route '/log-viewer-opcodes/{view?}'
  */
 const IndexController = (args?: { view?: string | number } | [view: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: IndexController.url(args, options),
@@ -11,13 +11,13 @@ const IndexController = (args?: { view?: string | number } | [view: string | num
 
 IndexController.definition = {
     methods: ["get","head"],
-    url: '/log-viewer/{view?}',
+    url: '/log-viewer-opcodes/{view?}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\IndexController::__invoke
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/IndexController.php:12
- * @route '/log-viewer/{view?}'
+ * @route '/log-viewer-opcodes/{view?}'
  */
 IndexController.url = (args?: { view?: string | number } | [view: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -49,7 +49,7 @@ IndexController.url = (args?: { view?: string | number } | [view: string | numbe
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\IndexController::__invoke
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/IndexController.php:12
- * @route '/log-viewer/{view?}'
+ * @route '/log-viewer-opcodes/{view?}'
  */
 IndexController.get = (args?: { view?: string | number } | [view: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: IndexController.url(args, options),
@@ -58,7 +58,7 @@ IndexController.get = (args?: { view?: string | number } | [view: string | numbe
 /**
 * @see \Opcodes\LogViewer\Http\Controllers\IndexController::__invoke
  * @see vendor/opcodesio/log-viewer/src/Http/Controllers/IndexController.php:12
- * @route '/log-viewer/{view?}'
+ * @route '/log-viewer-opcodes/{view?}'
  */
 IndexController.head = (args?: { view?: string | number } | [view: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: IndexController.url(args, options),

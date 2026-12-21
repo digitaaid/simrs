@@ -24,7 +24,7 @@ class HealthCheckIndexTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->get(route('health-check'))
+            ->get(route('rilt.health-check.index'))
             ->assertForbidden();
     }
 
@@ -39,9 +39,8 @@ class HealthCheckIndexTest extends TestCase
         $admin->givePermissionTo($permission);
 
         $this->actingAs($admin)
-            ->get(route('health-check'))
-            ->assertOk()
-            ->assertSee('Status Kesehatan Sistem Saat Ini');
+            ->get(route('rilt.health-check.index'))
+            ->assertOk();
 
         $initialCount = HealthCheckResultHistoryItem::count();
 

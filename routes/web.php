@@ -34,12 +34,7 @@ use App\Livewire\Absensi\LokasiSaya;
 use App\Livewire\Absensi\ShiftAbsensi;
 use App\Livewire\Absensi\ShiftPegawai;
 use App\Livewire\Absensi\ShiftPegawaiEdit;
-use App\Livewire\Admin\BackupManagerIndex;
-use App\Livewire\Admin\HealthCheckIndex;
 use App\Livewire\Admin\LaravelSettingsIndex;
-use App\Livewire\Admin\MonitoringPerforma;
-use App\Livewire\Admin\PengetesanAplikasi;
-use App\Livewire\Admin\PengetesanDatabase;
 use App\Livewire\Admin\WilayahIndonesia;
 use App\Livewire\Antrian\AnjunganAntrian;
 use App\Livewire\Antrian\AnjunganAntrianBpjs;
@@ -47,7 +42,6 @@ use App\Livewire\Antrian\AnjunganAntrianCreate;
 use App\Livewire\Antrian\AnjunganAntrianMandiri;
 use App\Livewire\Antrian\AnjunganAntrianUmum;
 use App\Livewire\Antrian\DaftarAntrian;
-use App\Livewire\Aplikasi\PengaturanAplikasiIndex;
 use App\Livewire\Apotek\PenjualanObat;
 use App\Livewire\Apoteker\ApotekerIndex;
 use App\Livewire\Bpjs\Antrian\AntreanBelumLayani;
@@ -157,9 +151,7 @@ use App\Livewire\Satusehat\PractitionerIndex;
 use App\Livewire\Satusehat\TokenIndex;
 use App\Livewire\Unit\UnitIndex;
 use App\Livewire\User\HomeIndex;
-use App\Livewire\User\LogAktifitas;
 use App\Livewire\User\ProfilIndex;
-use App\Livewire\User\UserIndex;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -216,15 +208,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardPendaftaran::class)->name('dashboard');
     // admin
     Route::middleware(['can:admin', 'ip.allowlist:admin'])->group(function () {
-        Route::get('log-aktifitas', LogAktifitas::class)->name('log-aktifitas');
-        Route::get('monitoring-performa', MonitoringPerforma::class)->name('monitoring-performa');
-        Route::get('health-check', HealthCheckIndex::class)->name('health-check');
-        Route::get('backup-sistem', BackupManagerIndex::class)->name('backup-sistem');
         Route::get('pengaturan-spatie', LaravelSettingsIndex::class)->name('pengaturan.spatie.index');
-        Route::get('pengetesan-aplikasi', PengetesanAplikasi::class)->name('pengetesan-aplikasi');
-        Route::get('pengetesan-database', PengetesanDatabase::class)->name('pengetesan-database');
-        Route::get('user', UserIndex::class)->name('user.index');
-        Route::get('pengaturan-aplikasi', PengaturanAplikasiIndex::class)->name('pengaturan.aplikasi.index');
     });
 
     Route::middleware(['can:data-pegawai'])->get('pegawai', PegawaiIndex::class)->name('pegawai.index');

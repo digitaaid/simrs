@@ -3,7 +3,6 @@ import Ranap from './Ranap'
 import User from './User'
 import Pendaftaran from './Pendaftaran'
 import Admin from './Admin'
-import Aplikasi from './Aplikasi'
 import Pegawai from './Pegawai'
 import Absensi from './Absensi'
 import Pasien from './Pasien'
@@ -34,7 +33,6 @@ Ranap: Object.assign(Ranap, Ranap),
 User: Object.assign(User, User),
 Pendaftaran: Object.assign(Pendaftaran, Pendaftaran),
 Admin: Object.assign(Admin, Admin),
-Aplikasi: Object.assign(Aplikasi, Aplikasi),
 Pegawai: Object.assign(Pegawai, Pegawai),
 Absensi: Object.assign(Absensi, Absensi),
 Pasien: Object.assign(Pasien, Pasien),
