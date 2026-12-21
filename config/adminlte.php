@@ -1313,9 +1313,46 @@ return [
         [
             'text' => 'Terminologi',
             'icon' => 'fas fa-book-medical',
-            'url' => 'terminologi',
             'active' => ['terminologi', 'terminologi/*'],
             // 'can' => ['inacbg', 'satusehat', 'rekam-medis'],
+            'submenu' => [
+                [
+                    'text' => 'SNOMED CT',
+                    'icon' => 'fas fa-notes-medical',
+                    'url' => 'terminologi/snomed',
+                    'shift' => 'ml-2',
+                ],
+                [
+                    'text' => 'KFA',
+                    'icon' => 'fas fa-pills',
+                    'url' => 'terminologi/kfa',
+                    'shift' => 'ml-2',
+                ],
+                [
+                    'text' => 'LOINC',
+                    'icon' => 'fas fa-vials',
+                    'url' => 'terminologi/loinc',
+                    'shift' => 'ml-2',
+                ],
+                [
+                    'text' => 'KPTL',
+                    'icon' => 'fas fa-procedures',
+                    'url' => 'terminologi/kptl',
+                    'shift' => 'ml-2',
+                ],
+                [
+                    'text' => 'ICD-10',
+                    'icon' => 'fas fa-diagnoses',
+                    'url' => 'terminologi/icd-10',
+                    'shift' => 'ml-2',
+                ],
+                [
+                    'text' => 'ICD-9',
+                    'icon' => 'fas fa-stethoscope',
+                    'url' => 'terminologi/icd-9',
+                    'shift' => 'ml-2',
+                ],
+            ],
         ],
         // INACBG
         [

@@ -6,76 +6,109 @@ namespace App\Livewire\Terminologi;
 
 use App\Services\TerminologiService;
 use Illuminate\Support\Facades\Auth;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('Pencarian Terminologi Klinis')]
 class TerminologiIndex extends Component
 {
-    public string $activeTab = 'snomed';
+    public string $type = 'snomed';
 
     public ?string $errorMessage = null;
 
-    // SNOMED CT
-    public string $snomedQuery = '';
-    public string $snomedSource = 'all';
-    public string $snomedDomain = 'all';
-    public int $snomedCount = 25;
-    public int $snomedOffset = 0;
-    public array $snomedResults = [];
-    public int $snomedTotal = 0;
-    public bool $snomedSearched = false;
+    public string $query = '';
 
-    // KFA
-    public string $kfaQuery = '';
-    public string $kfaSource = 'all';
-    public string $kfaProductType = 'farmasi';
-    public int $kfaPage = 1;
-    public int $kfaSize = 20;
-    public array $kfaResults = [];
-    public int $kfaTotal = 0;
-    public bool $kfaSearched = false;
+    public string $source = 'all';
 
-    // LOINC
-    public string $loincQuery = '';
-    public string $loincSource = 'all';
-    public string $loincScope = 'observation';
-    public int $loincCount = 25;
-    public int $loincOffset = 0;
-    public array $loincResults = [];
-    public int $loincTotal = 0;
-    public bool $loincSearched = false;
+    public string $domain = 'all';
 
-    // KPTL
-    public string $kptlQuery = '';
-    public string $kptlSource = 'all';
-    public string $kptlMode = 'code';
-    public int $kptlLimit = 20;
-    public int $kptlOffset = 0;
-    public array $kptlResults = [];
-    public int $kptlTotal = 0;
-    public bool $kptlSearched = false;
+    public string $productType = 'farmasi';
+
+    public string $scope = 'observation';
+
+    public string $mode = 'code';
+
+    public int $limit = 25;
+
+    public int $offset = 0;
+
+    public int $page = 1;
+
+    public array $results = [];
+
+    public int $total = 0;
+
+    public bool $searched = false;
 
     // Lookup Detail Modal
     public string $lookupCodeInput = '';
+
     public ?array $detailItem = null;
+
     public ?string $detailType = null;
+
     public ?string $detailCode = null;
+
     public bool $showDetailModal = false;
 
-    public function mount(): void
+    /**
+     * Metadata tampilan per tipe terminologi.
+     *
+     * @var array<string, array{title: string, label: string, icon: string, placeholder: string, lookupPlaceholder: string}>
+     */
+    private const META = [
+        'snomed' => [
+            'title' => 'Terminologi SNOMED CT',
+            'label' => 'SNOMED CT',
+            'icon' => 'fas fa-notes-medical',
+            'placeholder' => 'Contoh: fever, headache, diabetes',
+            'lookupPlaceholder' => '386661006',
+        ],
+        'kfa' => [
+            'title' => 'Terminologi KFA',
+            'label' => 'KFA (Kamus Farmasi & Alkes)',
+            'icon' => 'fas fa-pills',
+            'placeholder' => 'Contoh: paracetamol, amoxicillin',
+            'lookupPlaceholder' => '93001001',
+        ],
+        'loinc' => [
+            'title' => 'Terminologi LOINC',
+            'label' => 'LOINC',
+            'icon' => 'fas fa-vials',
+            'placeholder' => 'Contoh: hemoglobin, glucose, leukocyte',
+            'lookupPlaceholder' => '718-7',
+        ],
+        'kptl' => [
+            'title' => 'Terminologi KPTL',
+            'label' => 'KPTL',
+            'icon' => 'fas fa-procedures',
+            'placeholder' => 'Contoh: 12027 atau nama tindakan',
+            'lookupPlaceholder' => '12027',
+        ],
+        'icd10' => [
+            'title' => 'Terminologi ICD-10',
+            'label' => 'ICD-10',
+            'icon' => 'fas fa-diagnoses',
+            'placeholder' => 'Contoh: A09, fever, hypertension',
+            'lookupPlaceholder' => 'A09',
+        ],
+        'icd9' => [
+            'title' => 'Terminologi ICD-9',
+            'label' => 'ICD-9',
+            'icon' => 'fas fa-stethoscope',
+            'placeholder' => 'Contoh: 99.04, appendectomy, transfusion',
+            'lookupPlaceholder' => '99.04',
+        ],
+    ];
+
+    public function mount(string $type = 'snomed'): void
     {
         $this->authorizeAccess();
-    }
 
-    public function switchTab(string $tab): void
-    {
-        if (! in_array($tab, TerminologiService::SUPPORTED_TYPES, true)) {
-            return;
+        if (! in_array($type, TerminologiService::SUPPORTED_TYPES, true)) {
+            abort(404);
         }
 
-        $this->activeTab = $tab;
-        $this->errorMessage = null;
+        $this->type = $type;
+        $this->limit = in_array($type, ['kfa', 'kptl'], true) ? 20 : 25;
     }
 
     public function testKoneksi(TerminologiService $service): void
@@ -94,156 +127,42 @@ class TerminologiIndex extends Component
         $this->dispatch('terminologi-toast', type: 'error', message: $this->errorMessage);
     }
 
-    public function searchSnomed(TerminologiService $service, int $offset = 0): void
+    public function search(TerminologiService $service, int $offsetOrPage = 0): void
     {
         $this->authorizeAccess();
         $this->errorMessage = null;
-        $this->snomedQuery = trim($this->snomedQuery);
+        $this->query = trim($this->query);
+        $label = $this->meta()['label'];
 
         $this->validate([
-            'snomedQuery' => 'required|string|min:2',
+            'query' => 'required|string|min:2',
         ], [
-            'snomedQuery.required' => 'Kata kunci SNOMED CT wajib diisi.',
-            'snomedQuery.min' => 'Kata kunci SNOMED CT minimal 2 karakter.',
+            'query.required' => "Kata kunci {$label} wajib diisi.",
+            'query.min' => "Kata kunci {$label} minimal 2 karakter.",
         ]);
 
-        $this->snomedOffset = max(0, $offset);
-        $this->snomedSearched = true;
+        $this->searched = true;
 
-        $res = $service->search('snomed', [
-            'q' => $this->snomedQuery,
-            'source' => $this->snomedSource,
-            'domain' => $this->snomedDomain,
-            'count' => $this->snomedCount,
-            'offset' => $this->snomedOffset,
-        ]);
+        if ($this->type === 'kfa') {
+            $this->page = max(1, $offsetOrPage);
+        } else {
+            $this->offset = max(0, $offsetOrPage);
+        }
+
+        $res = $service->search($this->type, $this->buildSearchParams());
 
         if (! $res['ok']) {
-            $this->snomedResults = [];
-            $this->snomedTotal = 0;
+            $this->results = [];
+            $this->total = 0;
             $this->errorMessage = $res['message'];
             $this->dispatch('terminologi-toast', type: 'error', message: $res['message']);
 
             return;
         }
 
-        $this->snomedResults = $service->extractItems($res['data']);
-        $this->snomedTotal = $service->extractTotal($res['data'], count($this->snomedResults));
-        $this->notifySearchResult(count($this->snomedResults), 'SNOMED CT');
-    }
-
-    public function searchKfa(TerminologiService $service, int $page = 1): void
-    {
-        $this->authorizeAccess();
-        $this->errorMessage = null;
-        $this->kfaQuery = trim($this->kfaQuery);
-
-        $this->validate([
-            'kfaQuery' => 'required|string|min:2',
-        ], [
-            'kfaQuery.required' => 'Kata kunci KFA wajib diisi.',
-            'kfaQuery.min' => 'Kata kunci KFA minimal 2 karakter.',
-        ]);
-
-        $this->kfaPage = max(1, $page);
-        $this->kfaSearched = true;
-
-        $res = $service->search('kfa', [
-            'q' => $this->kfaQuery,
-            'source' => $this->kfaSource,
-            'product_type' => $this->kfaProductType,
-            'page' => $this->kfaPage,
-            'size' => $this->kfaSize,
-        ]);
-
-        if (! $res['ok']) {
-            $this->kfaResults = [];
-            $this->kfaTotal = 0;
-            $this->errorMessage = $res['message'];
-            $this->dispatch('terminologi-toast', type: 'error', message: $res['message']);
-
-            return;
-        }
-
-        $this->kfaResults = $service->extractItems($res['data']);
-        $this->kfaTotal = $service->extractTotal($res['data'], count($this->kfaResults));
-        $this->notifySearchResult(count($this->kfaResults), 'KFA');
-    }
-
-    public function searchLoinc(TerminologiService $service, int $offset = 0): void
-    {
-        $this->authorizeAccess();
-        $this->errorMessage = null;
-        $this->loincQuery = trim($this->loincQuery);
-
-        $this->validate([
-            'loincQuery' => 'required|string|min:2',
-        ], [
-            'loincQuery.required' => 'Kata kunci LOINC wajib diisi.',
-            'loincQuery.min' => 'Kata kunci LOINC minimal 2 karakter.',
-        ]);
-
-        $this->loincOffset = max(0, $offset);
-        $this->loincSearched = true;
-
-        $res = $service->search('loinc', [
-            'q' => $this->loincQuery,
-            'source' => $this->loincSource,
-            'scope' => $this->loincScope,
-            'count' => $this->loincCount,
-            'offset' => $this->loincOffset,
-        ]);
-
-        if (! $res['ok']) {
-            $this->loincResults = [];
-            $this->loincTotal = 0;
-            $this->errorMessage = $res['message'];
-            $this->dispatch('terminologi-toast', type: 'error', message: $res['message']);
-
-            return;
-        }
-
-        $this->loincResults = $service->extractItems($res['data']);
-        $this->loincTotal = $service->extractTotal($res['data'], count($this->loincResults));
-        $this->notifySearchResult(count($this->loincResults), 'LOINC');
-    }
-
-    public function searchKptl(TerminologiService $service, int $offset = 0): void
-    {
-        $this->authorizeAccess();
-        $this->errorMessage = null;
-        $this->kptlQuery = trim($this->kptlQuery);
-
-        $this->validate([
-            'kptlQuery' => 'required|string|min:2',
-        ], [
-            'kptlQuery.required' => 'Kata kunci / kode KPTL wajib diisi.',
-            'kptlQuery.min' => 'Kata kunci / kode KPTL minimal 2 karakter.',
-        ]);
-
-        $this->kptlOffset = max(0, $offset);
-        $this->kptlSearched = true;
-
-        $res = $service->search('kptl', [
-            'q' => $this->kptlQuery,
-            'source' => $this->kptlSource,
-            'mode' => $this->kptlMode,
-            'limit' => $this->kptlLimit,
-            'offset' => $this->kptlOffset,
-        ]);
-
-        if (! $res['ok']) {
-            $this->kptlResults = [];
-            $this->kptlTotal = 0;
-            $this->errorMessage = $res['message'];
-            $this->dispatch('terminologi-toast', type: 'error', message: $res['message']);
-
-            return;
-        }
-
-        $this->kptlResults = $service->extractItems($res['data']);
-        $this->kptlTotal = $service->extractTotal($res['data'], count($this->kptlResults));
-        $this->notifySearchResult(count($this->kptlResults), 'KPTL');
+        $this->results = $service->extractItems($res['data']);
+        $this->total = $service->extractTotal($res['data'], count($this->results));
+        $this->notifySearchResult(count($this->results), $label);
     }
 
     public function lookupByInput(TerminologiService $service): void
@@ -257,23 +176,15 @@ class TerminologiIndex extends Component
             return;
         }
 
-        $this->lookupCode($service, $this->activeTab, $code);
+        $this->lookupCode($service, $code);
     }
 
-    public function lookupCode(TerminologiService $service, string $type, string $code): void
+    public function lookupCode(TerminologiService $service, string $code): void
     {
         $this->authorizeAccess();
         $this->errorMessage = null;
 
-        $source = match ($type) {
-            'snomed' => $this->snomedSource,
-            'kfa' => $this->kfaSource,
-            'loinc' => $this->loincSource,
-            'kptl' => $this->kptlSource,
-            default => 'all',
-        };
-
-        $res = $service->lookup($type, $code, $source);
+        $res = $service->lookup($this->type, $code, $this->source);
         if (! $res['ok']) {
             $this->dispatch('terminologi-toast', type: 'error', message: $res['message']);
 
@@ -287,7 +198,7 @@ class TerminologiIndex extends Component
             return;
         }
 
-        $this->detailType = strtoupper($type);
+        $this->detailType = $this->meta()['label'];
         $this->detailCode = $code;
         $this->detailItem = $detail;
         $this->showDetailModal = true;
@@ -301,18 +212,65 @@ class TerminologiIndex extends Component
         $this->detailCode = null;
     }
 
-    public function resetTab(): void
+    public function resetForm(): void
     {
         $this->errorMessage = null;
         $this->lookupCodeInput = '';
+        $this->reset(['query', 'results', 'total', 'offset', 'searched']);
+        $this->page = 1;
+    }
 
-        match ($this->activeTab) {
-            'snomed' => $this->reset(['snomedQuery', 'snomedResults', 'snomedTotal', 'snomedOffset', 'snomedSearched']),
-            'kfa' => $this->reset(['kfaQuery', 'kfaResults', 'kfaTotal', 'kfaPage', 'kfaSearched']),
-            'loinc' => $this->reset(['loincQuery', 'loincResults', 'loincTotal', 'loincOffset', 'loincSearched']),
-            'kptl' => $this->reset(['kptlQuery', 'kptlResults', 'kptlTotal', 'kptlOffset', 'kptlSearched']),
-            default => null,
+    /**
+     * Bangun parameter query sesuai tipe terminologi aktif.
+     *
+     * @return array<string, mixed>
+     */
+    private function buildSearchParams(): array
+    {
+        return match ($this->type) {
+            'snomed' => [
+                'q' => $this->query,
+                'source' => $this->source,
+                'domain' => $this->domain,
+                'count' => $this->limit,
+                'offset' => $this->offset,
+            ],
+            'kfa' => [
+                'q' => $this->query,
+                'source' => $this->source,
+                'product_type' => $this->productType,
+                'page' => $this->page,
+                'size' => $this->limit,
+            ],
+            'loinc' => [
+                'q' => $this->query,
+                'source' => $this->source,
+                'scope' => $this->scope,
+                'count' => $this->limit,
+                'offset' => $this->offset,
+            ],
+            'kptl' => [
+                'q' => $this->query,
+                'source' => $this->source,
+                'mode' => $this->mode,
+                'limit' => $this->limit,
+                'offset' => $this->offset,
+            ],
+            default => [
+                'q' => $this->query,
+                'source' => $this->source,
+                'count' => $this->limit,
+                'offset' => $this->offset,
+            ],
         };
+    }
+
+    /**
+     * @return array{title: string, label: string, icon: string, placeholder: string, lookupPlaceholder: string}
+     */
+    private function meta(): array
+    {
+        return self::META[$this->type] ?? self::META['snomed'];
     }
 
     private function notifySearchResult(int $count, string $label): void
@@ -336,6 +294,10 @@ class TerminologiIndex extends Component
 
     public function render()
     {
-        return view('livewire.terminologi.terminologi-index');
+        $meta = $this->meta();
+
+        return view('livewire.terminologi.terminologi-index', [
+            'meta' => $meta,
+        ])->title($meta['title']);
     }
 }

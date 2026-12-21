@@ -64,8 +64,24 @@ class RiltBatchOnePagesTest extends TestCase
 
         $this->actingAs($user)
             ->get('/rilt/terminologi')
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('terminologi/TerminologiIndex'));
+            ->assertRedirect('/rilt/terminologi/snomed');
+
+        foreach ([
+            '/rilt/terminologi/snomed' => 'snomed',
+            '/rilt/terminologi/kfa' => 'kfa',
+            '/rilt/terminologi/loinc' => 'loinc',
+            '/rilt/terminologi/kptl' => 'kptl',
+            '/rilt/terminologi/icd-10' => 'icd10',
+            '/rilt/terminologi/icd-9' => 'icd9',
+        ] as $url => $expectedType) {
+            $this->actingAs($user)
+                ->get($url)
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component('terminologi/TerminologiIndex')
+                    ->where('initialType', $expectedType)
+                );
+        }
 
         $this->actingAs($user)
             ->get('/rilt/kodemedis/referensi')
@@ -87,7 +103,9 @@ class RiltBatchOnePagesTest extends TestCase
     {
         $user = $this->makeUserWithPermissions([]);
 
-        $this->actingAs($user)->get('/rilt/terminologi')->assertForbidden();
+        $this->actingAs($user)->get('/rilt/terminologi/snomed')->assertForbidden();
+        $this->actingAs($user)->get('/rilt/terminologi/icd-10')->assertForbidden();
+        $this->actingAs($user)->get('/rilt/terminologi/icd-9')->assertForbidden();
         $this->actingAs($user)->get('/rilt/inacbg/token')->assertForbidden();
     }
 

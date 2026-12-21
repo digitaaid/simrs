@@ -12,7 +12,7 @@ class TerminologiService
 {
     public const CACHE_TOKEN_KEY = 'terminologi_api_token';
 
-    public const SUPPORTED_TYPES = ['snomed', 'kfa', 'loinc', 'kptl'];
+    public const SUPPORTED_TYPES = ['snomed', 'kfa', 'loinc', 'kptl', 'icd10', 'icd9'];
 
     /**
      * Ambil base URL API terminologi tanpa trailing slash.
@@ -48,7 +48,7 @@ class TerminologiService
                     'x-username' => $username,
                     'x-password' => $password,
                 ])
-                ->get($this->baseUrl() . '/antrian/token');
+                ->get($this->baseUrl().'/antrian/token');
 
             if (! $response->successful()) {
                 return null;
@@ -121,7 +121,7 @@ class TerminologiService
         }
 
         return $this->requestGet(
-            "terminologi/{$type}/" . rawurlencode($trimmedCode),
+            "terminologi/{$type}/".rawurlencode($trimmedCode),
             ['source' => $source !== '' ? $source : 'all']
         );
     }
@@ -144,7 +144,7 @@ class TerminologiService
             ];
         }
 
-        $url = $this->baseUrl() . '/' . ltrim($path, '/');
+        $url = $this->baseUrl().'/'.ltrim($path, '/');
 
         try {
             $response = $this->sendGet($url, $token, $query);
@@ -180,7 +180,7 @@ class TerminologiService
             return [
                 'ok' => false,
                 'status' => 500,
-                'message' => 'Koneksi ke server Terminologi gagal: ' . $e->getMessage(),
+                'message' => 'Koneksi ke server Terminologi gagal: '.$e->getMessage(),
                 'data' => null,
             ];
         }

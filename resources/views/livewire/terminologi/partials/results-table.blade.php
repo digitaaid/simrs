@@ -111,7 +111,7 @@
                                 <span x-text="copiedCode === '{{ addslashes($code) }}' ? 'Tersalin' : 'Salin'"></span>
                             </button>
                             <button type="button" class="btn btn-xs btn-info"
-                                wire:click="lookupCode('{{ $type }}', '{{ addslashes($code) }}')"
+                                wire:click="lookupCode('{{ addslashes($code) }}')"
                                 wire:loading.attr="disabled" title="Lihat Detail Lookup">
                                 <i class="fas fa-eye"></i> Detail
                             </button>

@@ -439,7 +439,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('kodemedis/pengaturan', PengaturanKodemedisIndex::class)->name('pengaturan.kodemedis.index');
     });
     Route::middleware([PermissionMiddleware::class.':inacbg|satusehat|rekam-medis'])->group(function () {
-        Route::get('terminologi', TerminologiIndex::class)->name('terminologi.index');
+        Route::redirect('terminologi', '/terminologi/snomed')->name('terminologi.index');
+        Route::get('terminologi/snomed', TerminologiIndex::class)->defaults('type', 'snomed')->name('terminologi.snomed');
+        Route::get('terminologi/kfa', TerminologiIndex::class)->defaults('type', 'kfa')->name('terminologi.kfa');
+        Route::get('terminologi/loinc', TerminologiIndex::class)->defaults('type', 'loinc')->name('terminologi.loinc');
+        Route::get('terminologi/kptl', TerminologiIndex::class)->defaults('type', 'kptl')->name('terminologi.kptl');
+        Route::get('terminologi/icd-10', TerminologiIndex::class)->defaults('type', 'icd10')->name('terminologi.icd10');
+        Route::get('terminologi/icd-9', TerminologiIndex::class)->defaults('type', 'icd9')->name('terminologi.icd9');
     });
 });
 // print

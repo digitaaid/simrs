@@ -13,11 +13,13 @@ use Inertia\Response;
 
 class TerminologiController extends Controller
 {
-    public function index(TerminologiService $service): Response
+    public function index(TerminologiService $service, string $type = 'snomed'): Response
     {
         $this->authorizeAccess();
+        abort_unless(in_array($type, TerminologiService::SUPPORTED_TYPES, true), 404);
 
         return Inertia::render('terminologi/TerminologiIndex', [
+            'initialType' => $type,
             'baseUrl' => $service->baseUrl(),
             'supportedTypes' => TerminologiService::SUPPORTED_TYPES,
         ]);
@@ -46,7 +48,7 @@ class TerminologiController extends Controller
         $this->authorizeAccess();
 
         $validated = $request->validate([
-            'type' => 'required|string|in:snomed,kfa,loinc,kptl',
+            'type' => 'required|string|in:'.implode(',', TerminologiService::SUPPORTED_TYPES),
             'q' => 'required|string|min:2',
             'source' => 'nullable|string',
             'domain' => 'nullable|string',
@@ -94,7 +96,7 @@ class TerminologiController extends Controller
         $this->authorizeAccess();
 
         $validated = $request->validate([
-            'type' => 'required|string|in:snomed,kfa,loinc,kptl',
+            'type' => 'required|string|in:'.implode(',', TerminologiService::SUPPORTED_TYPES),
             'code' => 'required|string|min:1',
             'source' => 'nullable|string',
         ], [

@@ -8,9 +8,10 @@ import {
 } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
 
-type TerminologiType = 'snomed' | 'kfa' | 'loinc' | 'kptl';
+type TerminologiType = 'snomed' | 'kfa' | 'loinc' | 'kptl' | 'icd10' | 'icd9';
 
 type Props = {
+    initialType: TerminologiType;
     baseUrl: string;
     supportedTypes: TerminologiType[];
 };
@@ -35,6 +36,16 @@ const TAB_LABELS: Record<TerminologiType, { title: string; subtitle: string; pla
         title: 'KPTL',
         subtitle: 'Kode Prosedur & Tindakan Layanan Kesehatan',
         placeholder: 'Contoh: konsultasi, USG, jahit luka...',
+    },
+    icd10: {
+        title: 'ICD-10',
+        subtitle: 'Klasifikasi Penyakit Internasional Revisi ke-10 (Diagnosis)',
+        placeholder: 'Contoh: A09, fever, hypertension...',
+    },
+    icd9: {
+        title: 'ICD-9',
+        subtitle: 'Klasifikasi Prosedur & Tindakan Medis ICD-9-CM',
+        placeholder: 'Contoh: 99.04, appendectomy, transfusion...',
     },
 };
 
@@ -64,8 +75,8 @@ function extractItemName(item: Record<string, unknown>): string {
     return JSON.stringify(item).slice(0, 120);
 }
 
-export default function TerminologiIndex({ baseUrl, supportedTypes }: Props) {
-    const [activeTab, setActiveTab] = useState<TerminologiType>('snomed');
+export default function TerminologiIndex({ initialType, baseUrl }: Props) {
+    const activeTab: TerminologiType = initialType;
     const [query, setQuery] = useState('');
     const [source, setSource] = useState('all');
     const [domain, setDomain] = useState('all');
@@ -89,16 +100,6 @@ export default function TerminologiIndex({ baseUrl, supportedTypes }: Props) {
         code: string;
         detail: Record<string, unknown>;
     } | null>(null);
-
-    const switchTab = (tab: TerminologiType) => {
-        setActiveTab(tab);
-        setResults([]);
-        setTotal(0);
-        setSearched(false);
-        setOffset(0);
-        setPage(1);
-        setStatusMsg(null);
-    };
 
     const testConnection = async () => {
         setTestingConn(true);
@@ -155,6 +156,9 @@ export default function TerminologiIndex({ baseUrl, supportedTypes }: Props) {
         } else if (activeTab === 'kptl') {
             payload.mode = mode;
             payload.limit = limit;
+            payload.offset = nextOffset;
+        } else {
+            payload.count = limit;
             payload.offset = nextOffset;
         }
 
@@ -217,11 +221,15 @@ export default function TerminologiIndex({ baseUrl, supportedTypes }: Props) {
 
     return (
         <AppLayout
-            title="Terminologi Klinis"
+            title={`Terminologi ${TAB_LABELS[activeTab].title}`}
             subtitle={`Client API Terminologi (Server: ${baseUrl})`}
-            breadcrumbs={[{ label: 'RILT', href: '/rilt' }, { label: 'Terminologi' }]}
+            breadcrumbs={[
+                { label: 'RILT', href: '/rilt' },
+                { label: 'Terminologi' },
+                { label: TAB_LABELS[activeTab].title },
+            ]}
         >
-            <Head title="Terminologi Klinis" />
+            <Head title={`Terminologi ${TAB_LABELS[activeTab].title}`} />
 
             <PageCard
                 title={TAB_LABELS[activeTab].title}
@@ -237,22 +245,6 @@ export default function TerminologiIndex({ baseUrl, supportedTypes }: Props) {
                     </button>
                 }
             >
-                <div className="mb-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3 dark:border-slate-700">
-                    {supportedTypes.map((tab) => (
-                        <button
-                            key={tab}
-                            type="button"
-                            onClick={() => switchTab(tab)}
-                            className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase transition ${
-                                activeTab === tab
-                                    ? 'bg-teal-600 text-white shadow-xs'
-                                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-                            }`}
-                        >
-                            {tab}
-                        </button>
-                    ))}
-                </div>
 
                 {statusMsg && (
                     <div

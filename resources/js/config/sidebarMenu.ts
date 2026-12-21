@@ -958,11 +958,42 @@ export const sidebarMenu: SidebarMenuEntry[] = [
     },
     // TERMINOLOGI
     {
-        type: 'link',
+        type: 'dropdown',
+        key: 'terminologi',
         label: 'Terminologi',
-        href: '/rilt/terminologi',
-        active: ['/rilt/terminologi', '/rilt/terminologi/*'],
         icon: FileHeartIcon,
+        items: [
+            {
+                label: 'SNOMED CT',
+                href: '/rilt/terminologi/snomed',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'KFA',
+                href: '/rilt/terminologi/kfa',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'LOINC',
+                href: '/rilt/terminologi/loinc',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'KPTL',
+                href: '/rilt/terminologi/kptl',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'ICD-10',
+                href: '/rilt/terminologi/icd-10',
+                icon: FileHeartIcon,
+            },
+            {
+                label: 'ICD-9',
+                href: '/rilt/terminologi/icd-9',
+                icon: FileHeartIcon,
+            },
+        ],
     },
     // INACBG
     {
