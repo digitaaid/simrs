@@ -45,6 +45,7 @@ export interface RiltThemeConfig {
 
 export interface SharedProps {
     appName: string;
+    appLongName?: string;
     uiMode?: 'livewire' | 'rilt';
     riltTheme?: RiltThemeConfig;
     adminlte?: AdminLteConfig;

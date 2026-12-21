@@ -11,7 +11,7 @@ type Props = { values: Values; images: Record<string, string | null>; settingsGr
 type Field = readonly [string, string, boolean?];
 const groups = {
     profil: [
-        ['nama', 'Nama Singkat', true], ['nama_panjang', 'Nama Resmi / Kop'], ['badan_hukum', 'Badan Hukum / PT'],
+        ['nama', 'Nama Singkat', true], ['nama_panjang', 'Nama Panjang / Resmi (Kop)'], ['badan_hukum', 'Badan Hukum / PT'],
         ['kode_faskes', 'Kode Faskes'], ['no_izin_sarana', 'Nomor Izin Sarana'], ['tagline', 'Tagline'],
         ['alamat', 'Alamat'], ['alamat_baris_2', 'Alamat Baris 2'], ['kota', 'Kota'], ['telepon', 'Telepon'],
         ['whatsapp', 'WhatsApp'], ['email', 'Email'], ['website', 'Website'], ['kop_baris_kontak', 'Baris Kontak Kop Surat'],

@@ -62,7 +62,7 @@ export default function AppLayout({
     headerActions,
     children,
 }: AppLayoutProps) {
-    const { appName, adminlte, auth, flash, errors, riltTheme } = usePage<SharedProps>().props;
+    const { appName, appLongName, adminlte, auth, flash, errors, riltTheme } = usePage<SharedProps>().props;
     const { url } = usePage();
     const { isDark, toggleTheme } = useTheme();
 
@@ -74,6 +74,7 @@ export default function AppLayout({
     const layoutBoxed = adminlte?.layoutBoxed ?? false;
     const sidebarNavAccordion = adminlte?.sidebarNavAccordion ?? false;
     const brandLogo = adminlte?.logo ?? 'SIMRS';
+    const brandSubtitle = appLongName || brandLogo.replace(/<[^>]*>/g, '') || appName;
     const brandLogoImg = adminlte?.logoImg
         ? `/${adminlte.logoImg.replace(/^\/+/, '')}`
         : '/vendor/adminlte/dist/img/AdminLTELogo.png';
@@ -510,7 +511,7 @@ export default function AppLayout({
                     >
                         <a
                             href="/home"
-                            title={isVisuallyCollapsed ? `${appName} - ${brandLogo}` : undefined}
+                            title={isVisuallyCollapsed ? `${appName} - ${brandSubtitle}` : undefined}
                             className="flex items-center gap-2.5"
                         >
                             <img
@@ -525,7 +526,7 @@ export default function AppLayout({
                                     {appName}
                                 </div>
                                 <div className="text-[10px] font-medium text-teal-400">
-                                    {brandLogo}
+                                    {brandSubtitle}
                                 </div>
                             </div>
                         </a>
@@ -1058,7 +1059,7 @@ export default function AppLayout({
                             <strong className="font-semibold text-slate-700 dark:text-slate-200">
                                 {appName}
                             </strong>{' '}
-                            &mdash; {brandLogo}
+                            &mdash; {brandSubtitle}
                         </div>
                         <div className="text-[11px] text-slate-400">
                             Laravel RILT (React + Inertia + Tailwind)

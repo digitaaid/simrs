@@ -44,6 +44,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'appName' => config('app.name', 'SIMRS'),
+            'appLongName' => $pengaturan->namaPanjang(),
             'uiMode' => UiMode::current($request),
             'riltTheme' => [
                 'key' => $anjunganTheme['key'] ?? 'green',
