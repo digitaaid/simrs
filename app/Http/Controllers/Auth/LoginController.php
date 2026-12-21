@@ -63,6 +63,7 @@ class LoginController extends Controller
         $identifier = Str::limit(preg_replace('/[\r\n]+/', ' ', (string) $request->input('email', '-')), 80);
 
         if ($validator->fails()) {
+            $request->session()->forget('captcha');
             $firstError = $validator->errors()->first();
             activity('Login Gagal')
                 ->causedByAnonymous()

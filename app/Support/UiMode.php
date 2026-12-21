@@ -16,6 +16,10 @@ class UiMode
 
     public static function current(Request $request): string
     {
+        if (! $request->hasSession()) {
+            return self::MODE_LIVEWIRE;
+        }
+
         $mode = $request->session()->get(self::SESSION_KEY, self::MODE_LIVEWIRE);
 
         return in_array($mode, [self::MODE_LIVEWIRE, self::MODE_RILT], true)

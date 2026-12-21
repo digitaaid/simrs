@@ -8,7 +8,7 @@ return [
     */
     'ip_allowlist' => [
         'enabled' => filter_var(env('SECURITY_IP_ALLOWLIST_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
-        'allowed_ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('SECURITY_IP_ALLOWLIST', '127.0.0.1,::1'))))),
+        'allowed_ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('SECURITY_IP_ALLOWLIST', '127.0.0.1,::1,118.97.98.130'))))),
         'admin_enabled' => filter_var(env('SECURITY_ADMIN_IP_ALLOWLIST_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
         'admin_allowed_ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('SECURITY_ADMIN_IP_ALLOWLIST', '127.0.0.1,::1'))))),
     ],
