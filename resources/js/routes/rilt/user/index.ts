@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::index
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:27
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:32
  * @route '/rilt/user'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::index
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:27
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:32
  * @route '/rilt/user'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::index
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:27
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:32
  * @route '/rilt/user'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::index
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:27
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:32
  * @route '/rilt/user'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::save
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:92
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:121
  * @route '/rilt/user'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::save
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:92
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:121
  * @route '/rilt/user'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::save
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:92
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:121
  * @route '/rilt/user'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -78,7 +78,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::importMethod
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:189
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:218
  * @route '/rilt/user/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -93,7 +93,7 @@ importMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::importMethod
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:189
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:218
  * @route '/rilt/user/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
@@ -102,7 +102,7 @@ importMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::importMethod
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:189
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:218
  * @route '/rilt/user/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -112,7 +112,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::exportMethod
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:178
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:207
  * @route '/rilt/user/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -127,7 +127,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::exportMethod
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:178
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:207
  * @route '/rilt/user/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -136,7 +136,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::exportMethod
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:178
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:207
  * @route '/rilt/user/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -145,7 +145,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::exportMethod
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:178
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:207
  * @route '/rilt/user/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -155,7 +155,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::verify
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:139
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:168
  * @route '/rilt/user/{user}/verify'
  */
 export const verify = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -170,7 +170,7 @@ verify.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::verify
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:139
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:168
  * @route '/rilt/user/{user}/verify'
  */
 verify.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -203,7 +203,7 @@ verify.url = (args: { user: number | { id: number } } | [user: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::verify
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:139
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:168
  * @route '/rilt/user/{user}/verify'
  */
 verify.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -213,7 +213,7 @@ verify.post = (args: { user: number | { id: number } } | [user: number | { id: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::destroy
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:164
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:193
  * @route '/rilt/user/{user}'
  */
 export const destroy = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -228,7 +228,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::destroy
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:164
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:193
  * @route '/rilt/user/{user}'
  */
 destroy.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -261,7 +261,7 @@ destroy.url = (args: { user: number | { id: number } } | [user: number | { id: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\UserController::destroy
- * @see app/Http/Controllers/Rilt/Admin/UserController.php:164
+ * @see app/Http/Controllers/Rilt/Admin/UserController.php:193
  * @route '/rilt/user/{user}'
  */
 destroy.delete = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

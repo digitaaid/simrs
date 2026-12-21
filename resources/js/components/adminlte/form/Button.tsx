@@ -18,10 +18,10 @@ export interface AdminlteButtonProps
 }
 
 const BUTTON_SIZE_CLASSES: Record<AdminlteSize, string> = {
-    xs: 'min-h-7 px-2 py-1 text-[11px]',
-    sm: 'min-h-8 px-2.5 py-1 text-xs',
-    md: 'min-h-9 px-3.5 py-1.5 text-xs',
-    lg: 'min-h-11 px-4 py-2 text-sm',
+    xs: 'min-h-6 px-2 py-0.5 text-[11px]',
+    sm: 'min-h-7 px-2 py-0.5 text-[11px]',
+    md: 'min-h-8 px-2.5 py-1 text-xs sm:min-h-7',
+    lg: 'min-h-10 px-4 py-2 text-sm',
 };
 
 export function Button({
