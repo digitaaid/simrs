@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { FormField, riltButtonPrimaryClass, riltButtonSecondaryClass, riltInputClass } from '@/components/ui/FormField';
 import { PageCard } from '@/components/ui/PageCard';
 import AppLayout from '@/layouts/AppLayout';
@@ -33,6 +33,7 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
     const { errors } = usePage().props as { errors: Record<string, string> };
     const [form, setForm] = useState<Values>(values);
     const [files, setFiles] = useState<Record<string, File | null>>({});
+    const [fileInputKey, setFileInputKey] = useState(0);
     const [tab, setTab] = useState<(typeof tabs)[number][0]>('profil');
     const [busy, setBusy] = useState(false);
     const [importFile, setImportFile] = useState<File | null>(null);
@@ -42,12 +43,23 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
         Object.fromEntries(Object.entries(settingsGroups).map(([key, group]) => [key, group.values])),
     );
     const [settingsBusy, setSettingsBusy] = useState(false);
+    useEffect(() => {
+        setForm(values);
+    }, [values]);
     const set = (key: string, value: string | boolean) => setForm((current) => ({ ...current, [key]: value }));
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        router.post('/rilt/pengaturan-aplikasi', { ...form, ...files }, {
+        const activeFiles = Object.fromEntries(
+            Object.entries(files).filter((entry): entry is [string, File] => entry[1] instanceof File),
+        );
+        router.post('/rilt/pengaturan-aplikasi', { ...form, ...activeFiles }, {
             forceFormData: true, preserveScroll: true,
-            onStart: () => setBusy(true), onFinish: () => setBusy(false),
+            onStart: () => setBusy(true),
+            onSuccess: () => {
+                setFiles({});
+                setFileInputKey((k) => k + 1);
+            },
+            onFinish: () => setBusy(false),
         });
     };
     const doImport = () => {
@@ -76,6 +88,23 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
         }));
     };
     const section = (id: string) => tab === id ? '' : 'hidden';
+    const previewKopLogo = (['logo_kop', 'logo_karcis', 'logo_icon'] as const)
+        .map((key) => (files[key] ? URL.createObjectURL(files[key]!) : images[key]))
+        .find((src): src is string => Boolean(src)) ?? '/vendor/adminlte/dist/img/AdminLTELogo.png';
+    const previewKopKontak = (() => {
+        const override = String(form.kop_baris_kontak ?? '').trim();
+        if (override !== '') return override;
+        const parts: string[] = [];
+        const website = String(form.website ?? '').trim();
+        if (website !== '') parts.push(website.replace(/^https?:\/\//i, ''));
+        const wa = String(form.whatsapp ?? '').trim();
+        const telp = String(form.telepon ?? '').trim();
+        if (wa !== '') parts.push(`${wa} (Whatsapp)`);
+        else if (telp !== '') parts.push(`Telp. ${telp}`);
+        const email = String(form.email ?? '').trim();
+        if (email !== '' && parts.length < 2) parts.push(email);
+        return parts.join(' - ');
+    })();
 
     return <AppLayout title="Pengaturan Aplikasi" subtitle="Profil fasilitas kesehatan, branding, dan konfigurasi aplikasi" breadcrumbs={[{ label: 'RILT', href: '/rilt' }, { label: 'Pengaturan' }, { label: 'Pengaturan Aplikasi' }]}>
         <Head title="Pengaturan Aplikasi & Profil Klinik" />
@@ -96,12 +125,24 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
                             {key === 'alamat' ? <textarea id={key} rows={3} className={riltInputClass} value={String(form[key] ?? '')} onChange={(e) => set(key, e.target.value)} /> : <input id={key} type={key === 'email' ? 'email' : 'text'} className={riltInputClass} value={String(form[key] ?? '')} onChange={(e) => set(key, e.target.value)} />}
                         </FormField>)}
                     </div>
+                    <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/50">
+                        <div className="mb-2 text-xs font-semibold text-slate-600 dark:text-slate-300">Pratinjau Kop Surat Cetakan PDF</div>
+                        <div className="flex items-center gap-3.5 rounded border border-slate-200 bg-white p-3 text-slate-900 dark:border-slate-600">
+                            <img src={previewKopLogo} alt="Logo Kop" className="max-h-12 w-auto object-contain" />
+                            <div className="text-xs leading-snug">
+                                <div className="text-sm font-bold uppercase">{String(form.nama_panjang || form.nama || 'NAMA KLINIK')}</div>
+                                {String(form.alamat ?? '').trim() !== '' && <div>{String(form.alamat)}</div>}
+                                {String(form.alamat_baris_2 ?? '').trim() !== '' && <div>{String(form.alamat_baris_2)}</div>}
+                                {previewKopKontak !== '' && <div>{previewKopKontak}</div>}
+                            </div>
+                        </div>
+                    </div>
                 </section>
                 <section className={section('branding')}>
                     <div className="grid gap-3 sm:grid-cols-2">
                         {imageFields.filter(([key]) => !key.startsWith('anjungan_')).map(([key, label]) => <div key={key} className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
                             <FormField label={label} htmlFor={key} hint="PNG, JPG, WEBP, GIF, atau SVG; maksimal 2 MB" error={errors[key]}>
-                                <input id={key} type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" className={riltInputClass} onChange={(e) => setFiles((old) => ({ ...old, [key]: e.target.files?.[0] ?? null }))} />
+                                <input key={`${key}-${fileInputKey}`} id={key} type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" className={riltInputClass} onChange={(e) => setFiles((old) => ({ ...old, [key]: e.target.files?.[0] ?? null }))} />
                             </FormField>
                             {(files[key] || images[key]) && <img className="mt-3 max-h-24 max-w-full rounded border border-slate-200 object-contain p-1 dark:border-slate-700" src={files[key] ? URL.createObjectURL(files[key]!) : images[key] ?? undefined} alt={`Preview ${label}`} />}
                         </div>)}
@@ -114,44 +155,49 @@ export default function PengaturanAplikasiIndex({ values, images, settingsGroups
                                 {Object.entries(colorLabels).map(([color, label]) => <option key={color} value={color}>{label}</option>)}
                             </select>
                         </FormField>
-                        {imageFields.filter(([key]) => key.startsWith('anjungan_')).map(([key, label]) => <div key={key} className="rounded-lg border border-slate-200 p-3 dark:border-slate-700"><FormField label={label} htmlFor={key} hint="PNG, JPG, WEBP, GIF, atau SVG; maksimal 2 MB" error={errors[key]}><input id={key} type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" className={riltInputClass} onChange={(e) => setFiles((old) => ({ ...old, [key]: e.target.files?.[0] ?? null }))} /></FormField>{(files[key] || images[key]) && <img className="mt-3 max-h-24 rounded border border-slate-200 object-contain p-1" src={files[key] ? URL.createObjectURL(files[key]!) : images[key] ?? undefined} alt={`Preview ${label}`} />}</div>)}
+                        {imageFields.filter(([key]) => key.startsWith('anjungan_')).map(([key, label]) => <div key={key} className="rounded-lg border border-slate-200 p-3 dark:border-slate-700"><FormField label={label} htmlFor={key} hint="PNG, JPG, WEBP, GIF, atau SVG; maksimal 2 MB" error={errors[key]}><input key={`${key}-${fileInputKey}`} id={key} type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" className={riltInputClass} onChange={(e) => setFiles((old) => ({ ...old, [key]: e.target.files?.[0] ?? null }))} /></FormField>{(files[key] || images[key]) && <img className="mt-3 max-h-24 rounded border border-slate-200 object-contain p-1" src={files[key] ? URL.createObjectURL(files[key]!) : images[key] ?? undefined} alt={`Preview ${label}`} />}</div>)}
                     </div>
                 </section>
                 <section className={`${section('sistem')} space-y-4`}>
                     <label className="flex items-start gap-3 rounded-lg border border-slate-200 p-3 text-xs dark:border-slate-700"><input type="checkbox" className="mt-0.5 accent-teal-600" checked={Boolean(form.landing_page_aktif)} onChange={(e) => set('landing_page_aktif', e.target.checked)} /><span><strong className="block text-slate-800 dark:text-slate-100">Aktifkan landing page publik</strong><span className="text-slate-500">Tampilkan halaman informasi fasilitas kesehatan kepada pengunjung.</span></span></label>
-                    <div className="border-t border-slate-200 pt-4 dark:border-slate-700">
-                        <div className="mb-3">
-                            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Pengaturan Sistem (Spatie Laravel Settings)</h3>
-                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Pengaturan tersimpan per grup. Simpan grup aktif secara terpisah.</p>
-                        </div>
-                        {Object.keys(settingsGroups).length === 0 ? <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs text-sky-800 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200">Belum ada grup Settings yang terdaftar di config/settings.php.</p> : <>
-                            <div className="mb-4 flex flex-wrap gap-1 border-b border-slate-200 dark:border-slate-700" role="tablist" aria-label="Grup pengaturan sistem">
-                                {Object.entries(settingsGroups).map(([key, group]) => <button type="button" key={key} role="tab" aria-selected={activeSettingsGroup === key} onClick={() => setActiveSettingsGroup(key)} className={`border-b-2 px-3 py-2 text-xs font-semibold ${activeSettingsGroup === key ? 'border-teal-600 text-teal-700 dark:text-teal-300' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>{group.title} <code className="ml-1 text-[10px]">{key}</code></button>)}
-                            </div>
-                            {settingsGroups[activeSettingsGroup] && <form onSubmit={saveSettings}>
-                                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500"><span>Class: <code>{settingsGroups[activeSettingsGroup].title}</code></span><span className="rounded-full bg-slate-100 px-2 py-1 dark:bg-slate-800">{settingsGroups[activeSettingsGroup].fields.length} field</span></div>
-                                <div className="grid gap-3 sm:grid-cols-2">
-                                    {settingsGroups[activeSettingsGroup].fields.map((field) => {
-                                        const group = activeSettingsGroup;
-                                        const value = settingsValues[group]?.[field.name];
-                                        const id = `setting-${group}-${field.name}`;
-                                        if (field.type === 'bool') return <label key={field.name} htmlFor={id} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 text-xs dark:border-slate-700"><span><strong className="block text-slate-800 dark:text-slate-100">{field.label}</strong><code className="text-[10px] text-slate-500">{group}.{field.name}</code></span><input id={id} type="checkbox" className="h-4 w-4 accent-teal-600" checked={Boolean(value)} onChange={(e) => setSettingValue(group, field.name, e.target.checked)} /></label>;
-                                        const numeric = field.type === 'int' || field.type === 'float';
-                                        const textValue = value == null ? '' : typeof value === 'string' ? value : String(value);
-                                        return <FormField key={field.name} label={field.label} htmlFor={id} hint={`${group}.${field.name}${field.encrypted ? ' · Terenkripsi; kosongkan untuk mempertahankan nilai saat ini' : ''}`}>
-                                            {field.type === 'array' || (!numeric && (field.nullable || field.name.includes('catatan') || field.name.includes('pesan'))) ? <textarea id={id} rows={field.type === 'array' ? 5 : 3} className={`${riltInputClass} ${field.type === 'array' ? 'font-mono' : ''}`} value={textValue} onChange={(e) => setSettingValue(group, field.name, e.target.value)} /> : <input id={id} type={field.encrypted ? 'password' : numeric ? 'number' : 'text'} step={field.type === 'float' ? 'any' : undefined} autoComplete={field.encrypted ? 'new-password' : undefined} className={riltInputClass} value={textValue} onChange={(e) => setSettingValue(group, field.name, e.target.value)} />}
-                                            {field.encrypted && <span className="mt-1 inline-flex rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-200">Terenkripsi</span>}
-                                        </FormField>;
-                                    })}
-                                </div>
-                                <div className="mt-4 flex justify-end border-t border-slate-200 pt-3 dark:border-slate-700"><button type="submit" disabled={settingsBusy} className={riltButtonPrimaryClass}>{settingsBusy ? 'Menyimpan...' : `Simpan Pengaturan ${settingsGroups[activeSettingsGroup].title}`}</button></div>
-                            </form>}
-                        </>}
-                    </div>
                 </section>
-                {Object.keys(errors).length > 0 && <p className="mt-4 text-xs text-rose-600">Periksa kembali isian yang ditandai sebelum menyimpan.</p>}
+                {Object.keys(errors).length > 0 && <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
+                    <p className="font-semibold">Periksa kembali isian yang ditandai sebelum menyimpan:</p>
+                    <ul className="mt-1 list-disc pl-4">
+                        {Object.entries(errors).map(([field, message]) => <li key={field}><code>{field}</code>: {message}</li>)}
+                    </ul>
+                </div>}
                 <div className="mt-5 flex justify-end border-t border-slate-200 pt-4 dark:border-slate-700"><button type="submit" disabled={busy} className={riltButtonPrimaryClass}>{busy ? 'Menyimpan...' : 'Simpan Pengaturan'}</button></div>
             </form>
+            <section className={`${section('sistem')} mt-6 space-y-4 border-t border-slate-200 pt-4 dark:border-slate-700`}>
+                <div>
+                    <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Pengaturan Sistem (Spatie Laravel Settings)</h3>
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Pengaturan tersimpan per grup. Simpan grup aktif secara terpisah.</p>
+                </div>
+                {Object.keys(settingsGroups).length === 0 ? <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs text-sky-800 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200">Belum ada grup Settings yang terdaftar di config/settings.php.</p> : <>
+                    <div className="mb-4 flex flex-wrap gap-1 border-b border-slate-200 dark:border-slate-700" role="tablist" aria-label="Grup pengaturan sistem">
+                        {Object.entries(settingsGroups).map(([key, group]) => <button type="button" key={key} role="tab" aria-selected={activeSettingsGroup === key} onClick={() => setActiveSettingsGroup(key)} className={`border-b-2 px-3 py-2 text-xs font-semibold ${activeSettingsGroup === key ? 'border-teal-600 text-teal-700 dark:text-teal-300' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>{group.title} <code className="ml-1 text-[10px]">{key}</code></button>)}
+                    </div>
+                    {settingsGroups[activeSettingsGroup] && <form onSubmit={saveSettings}>
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500"><span>Class: <code>{settingsGroups[activeSettingsGroup].title}</code></span><span className="rounded-full bg-slate-100 px-2 py-1 dark:bg-slate-800">{settingsGroups[activeSettingsGroup].fields.length} field</span></div>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {settingsGroups[activeSettingsGroup].fields.map((field) => {
+                                const group = activeSettingsGroup;
+                                const value = settingsValues[group]?.[field.name];
+                                const id = `setting-${group}-${field.name}`;
+                                if (field.type === 'bool') return <label key={field.name} htmlFor={id} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 text-xs dark:border-slate-700"><span><strong className="block text-slate-800 dark:text-slate-100">{field.label}</strong><code className="text-[10px] text-slate-500">{group}.{field.name}</code></span><input id={id} type="checkbox" className="h-4 w-4 accent-teal-600" checked={Boolean(value)} onChange={(e) => setSettingValue(group, field.name, e.target.checked)} /></label>;
+                                const numeric = field.type === 'int' || field.type === 'float';
+                                const textValue = value == null ? '' : typeof value === 'string' ? value : String(value);
+                                return <FormField key={field.name} label={field.label} htmlFor={id} hint={`${group}.${field.name}${field.encrypted ? ' · Terenkripsi; kosongkan untuk mempertahankan nilai saat ini' : ''}`}>
+                                    {field.type === 'array' || (!numeric && (field.nullable || field.name.includes('catatan') || field.name.includes('pesan'))) ? <textarea id={id} rows={field.type === 'array' ? 5 : 3} className={`${riltInputClass} ${field.type === 'array' ? 'font-mono' : ''}`} value={textValue} onChange={(e) => setSettingValue(group, field.name, e.target.value)} /> : <input id={id} type={field.encrypted ? 'password' : numeric ? 'number' : 'text'} step={field.type === 'float' ? 'any' : undefined} autoComplete={field.encrypted ? 'new-password' : undefined} className={riltInputClass} value={textValue} onChange={(e) => setSettingValue(group, field.name, e.target.value)} />}
+                                    {field.encrypted && <span className="mt-1 inline-flex rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-200">Terenkripsi</span>}
+                                </FormField>;
+                            })}
+                        </div>
+                        <div className="mt-4 flex justify-end border-t border-slate-200 pt-3 dark:border-slate-700"><button type="submit" disabled={settingsBusy} className={riltButtonPrimaryClass}>{settingsBusy ? 'Menyimpan...' : `Simpan Pengaturan ${settingsGroups[activeSettingsGroup].title}`}</button></div>
+                    </form>}
+                </>}
+            </section>
         </PageCard>
     </AppLayout>;
 }
