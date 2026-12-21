@@ -55,7 +55,7 @@ import apotek from './apotek'
 import igd from './igd'
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:174
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:162
  * @route '/rilt/monitoring-rajal'
  */
 export const monitoringRajal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -70,7 +70,7 @@ monitoringRajal.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:174
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:162
  * @route '/rilt/monitoring-rajal'
  */
 monitoringRajal.url = (options?: RouteQueryOptions) => {
@@ -79,7 +79,7 @@ monitoringRajal.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:174
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:162
  * @route '/rilt/monitoring-rajal'
  */
 monitoringRajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -88,7 +88,7 @@ monitoringRajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 })
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:174
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:162
  * @route '/rilt/monitoring-rajal'
  */
 monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -348,7 +348,7 @@ casemix.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::bankDarah
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:247
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:235
  * @route '/rilt/bank-darah'
  */
 export const bankDarah = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -363,7 +363,7 @@ bankDarah.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::bankDarah
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:247
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:235
  * @route '/rilt/bank-darah'
  */
 bankDarah.url = (options?: RouteQueryOptions) => {
@@ -372,7 +372,7 @@ bankDarah.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::bankDarah
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:247
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:235
  * @route '/rilt/bank-darah'
  */
 bankDarah.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -381,7 +381,7 @@ bankDarah.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::bankDarah
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:247
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:235
  * @route '/rilt/bank-darah'
  */
 bankDarah.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -520,7 +520,7 @@ displayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrianfarmasi
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:87
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:69
  * @route '/rilt/displayantrianfarmasi'
  */
 export const displayantrianfarmasi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -535,7 +535,7 @@ displayantrianfarmasi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrianfarmasi
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:87
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:69
  * @route '/rilt/displayantrianfarmasi'
  */
 displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
@@ -544,7 +544,7 @@ displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrianfarmasi
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:87
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:69
  * @route '/rilt/displayantrianfarmasi'
  */
 displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -553,7 +553,7 @@ displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'
 })
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrianfarmasi
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:87
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:69
  * @route '/rilt/displayantrianfarmasi'
  */
 displayantrianfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -563,7 +563,7 @@ displayantrianfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'hea
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::dashboard
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:113
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:101
  * @route '/rilt/dashboard'
  */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -578,7 +578,7 @@ dashboard.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::dashboard
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:113
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:101
  * @route '/rilt/dashboard'
  */
 dashboard.url = (options?: RouteQueryOptions) => {
@@ -587,7 +587,7 @@ dashboard.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::dashboard
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:113
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:101
  * @route '/rilt/dashboard'
  */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -596,7 +596,7 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::dashboard
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:113
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:101
  * @route '/rilt/dashboard'
  */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
