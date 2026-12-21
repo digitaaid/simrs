@@ -1,5 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass, riltButtonSecondaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
@@ -18,12 +19,20 @@ export default function MonitoringPerforma({ tab, filters, summary, chartData, h
     const [form, setForm] = useState(filters);
     const [detail, setDetail] = useState<Detail | null>(null);
     const [busy, setBusy] = useState(false);
+    const [confirmAction, setConfirmAction] = useState<'prune' | 'clear' | null>(null);
     const set = (key: keyof typeof filters, value: string | number) => setForm((current) => ({ ...current, [key]: value }));
     const submit = (event: FormEvent) => { event.preventDefault(); router.get('/rilt/monitoring-performa', { ...form, tab }, { preserveState: true, preserveScroll: true, replace: true }); };
     const reset = () => { const next = { ...filters, search: '', filterType: '', filterCategory: '', filterUser: '', tanggalMulai: '', tanggalAkhir: '', sortBy: 'avg_duration_ms', perPage: 15 }; setForm(next); router.get('/rilt/monitoring-performa', { ...next, tab }, { replace: true }); };
     const openDetail = async (id: number) => { setBusy(true); try { const response = await fetch(`/rilt/monitoring-performa/log/${id}`, { headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } }); if (!response.ok) throw new Error('Gagal memuat detail log.'); setDetail(await response.json() as Detail); } catch { window.alert('Detail log tidak dapat dimuat.'); } finally { setBusy(false); } };
-    const prune = () => { if (window.confirm('Hapus log performa yang lebih lama dari 7 hari?')) router.post('/rilt/monitoring-performa/prune', { days: 7 }, { preserveScroll: true }); };
-    const clear = () => { if (window.confirm('Hapus seluruh log performa? Tindakan ini tidak dapat dibatalkan.')) router.delete('/rilt/monitoring-performa/clear', { preserveScroll: true }); };
+    const prune = () => setConfirmAction('prune');
+    const clear = () => setConfirmAction('clear');
+    const executeConfirm = () => {
+        if (confirmAction === 'prune') {
+            router.post('/rilt/monitoring-performa/prune', { days: 7 }, { preserveScroll: true, onFinish: () => setConfirmAction(null) });
+        } else if (confirmAction === 'clear') {
+            router.delete('/rilt/monitoring-performa/clear', { preserveScroll: true, onFinish: () => setConfirmAction(null) });
+        }
+    };
     const activePage = heavyPages;
     const activeLogs = requestLogs;
     const maxChart = Math.max(1, ...chartData.avg_duration_ms, ...chartData.max_duration_ms);
@@ -55,6 +64,14 @@ export default function MonitoringPerforma({ tab, filters, summary, chartData, h
             {tab === 'logs' && activeLogs && <><div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700"><table className="w-full min-w-[900px] text-left text-xs"><thead className="bg-slate-50 dark:bg-slate-800"><tr>{['Waktu / Pengguna', 'Request', 'Status', 'Durasi', 'Query SQL', 'Memori', 'Detail'].map((x) => <th key={x} className={cell}>{x}</th>)}</tr></thead><tbody>{activeLogs.data.map((log) => <tr key={log.id}><td className={cell}><div>{log.created_at}</div><div className="text-slate-500">{log.user}</div></td><td className={cell}><div className="font-semibold">{log.method} {log.path}</div><div className="text-slate-500">{log.request_type}{log.livewire_component && ` · ${log.livewire_component}`} {log.livewire_action && `(${log.livewire_action})`}</div></td><td className={cell}>{log.status_code}</td><td className={cell}><span className={log.duration_ms >= slowMs ? 'font-semibold text-rose-600' : ''}>{fmt(log.duration_ms)} ms</span></td><td className={cell}>{fmt(log.query_count)}</td><td className={cell}>{log.memory_mb} MB</td><td className={cell}><button type="button" disabled={busy} onClick={() => openDetail(log.id)} className={riltButtonSecondaryClass}>Detail</button></td></tr>)}{!activeLogs.data.length && <tr><td colSpan={7} className="p-8 text-center text-slate-500">Tidak ada log request yang cocok.</td></tr>}</tbody></table></div><Pager page={activeLogs} /></>}
         </PageCard>
         {detail && <div role="presentation" onClick={() => setDetail(null)} className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3"><section role="dialog" aria-modal="true" aria-label="Detail log performa" onClick={(e) => e.stopPropagation()} className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white shadow-xl dark:bg-slate-900"><header className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700"><h2 className="text-sm font-bold">Detail Performa Request #{detail.id}</h2><button type="button" className={riltButtonSecondaryClass} onClick={() => setDetail(null)}>Tutup</button></header><dl className="grid gap-3 p-4 text-xs sm:grid-cols-2">{Object.entries(detail).map(([key, value]) => <div key={key} className="rounded border border-slate-100 p-2 dark:border-slate-800"><dt className="font-semibold text-slate-500">{key.replaceAll('_', ' ')}</dt><dd className="mt-1 break-words text-slate-800 dark:text-slate-200">{value === null || value === '' ? '—' : String(value)}</dd></div>)}</dl></section></div>}
+        <ConfirmDialog
+            open={Boolean(confirmAction)}
+            onClose={() => setConfirmAction(null)}
+            onConfirm={executeConfirm}
+            title={confirmAction === 'clear' ? 'Hapus Seluruh Log Performa' : 'Bersihkan Log Performa'}
+            message={confirmAction === 'clear' ? 'Hapus seluruh log performa? Tindakan ini tidak dapat dibatalkan.' : 'Hapus log performa yang lebih lama dari 7 hari?'}
+            confirmLabel="Ya, Hapus"
+        />
     </AppLayout>;
 }
 

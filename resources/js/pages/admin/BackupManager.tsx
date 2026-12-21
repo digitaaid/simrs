@@ -1,5 +1,6 @@
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { PageCard } from '@/components/ui/PageCard';
 import {
     riltButtonDangerClass,
@@ -35,6 +36,12 @@ export default function BackupManager({
     latestBackupAt,
 }: Props) {
     const [busyAction, setBusyAction] = useState<string | null>(null);
+    const [confirmState, setConfirmState] = useState<{
+        title: string;
+        message: string;
+        confirmLabel: string;
+        onConfirm: () => void;
+    } | null>(null);
 
     const runBackup = (onlyDb: boolean) => {
         const key = onlyDb ? 'db' : 'full';
@@ -50,29 +57,43 @@ export default function BackupManager({
     };
 
     const runCleanup = () => {
-        if (!window.confirm('Jalankan pembersihan backup lama sesuai aturan retensi?')) {
-            return;
-        }
-        router.post(
-            '/rilt/backup-sistem/cleanup',
-            {},
-            {
-                preserveScroll: true,
-                onStart: () => setBusyAction('cleanup'),
-                onFinish: () => setBusyAction(null),
+        setConfirmState({
+            title: 'Bersihkan Backup Lama',
+            message: 'Jalankan pembersihan backup lama sesuai aturan retensi?',
+            confirmLabel: 'Ya, Bersihkan',
+            onConfirm: () => {
+                router.post(
+                    '/rilt/backup-sistem/cleanup',
+                    {},
+                    {
+                        preserveScroll: true,
+                        onStart: () => setBusyAction('cleanup'),
+                        onFinish: () => {
+                            setBusyAction(null);
+                            setConfirmState(null);
+                        },
+                    },
+                );
             },
-        );
+        });
     };
 
     const deleteBackup = (file: BackupFile) => {
-        if (!window.confirm(`Hapus file backup "${file.name}"?`)) {
-            return;
-        }
-        router.delete('/rilt/backup-sistem', {
-            data: { path: file.path },
-            preserveScroll: true,
-            onStart: () => setBusyAction(file.path),
-            onFinish: () => setBusyAction(null),
+        setConfirmState({
+            title: 'Hapus File Backup',
+            message: `Hapus file backup "${file.name}"?`,
+            confirmLabel: 'Ya, Hapus',
+            onConfirm: () => {
+                router.delete('/rilt/backup-sistem', {
+                    data: { path: file.path },
+                    preserveScroll: true,
+                    onStart: () => setBusyAction(file.path),
+                    onFinish: () => {
+                        setBusyAction(null);
+                        setConfirmState(null);
+                    },
+                });
+            },
         });
     };
 
@@ -205,6 +226,16 @@ export default function BackupManager({
                     </table>
                 </div>
             </PageCard>
+
+            <ConfirmDialog
+                open={Boolean(confirmState)}
+                onClose={() => setConfirmState(null)}
+                onConfirm={() => confirmState?.onConfirm()}
+                title={confirmState?.title ?? 'Konfirmasi'}
+                message={confirmState?.message ?? ''}
+                confirmLabel={confirmState?.confirmLabel}
+                loading={Boolean(busyAction)}
+            />
         </AppLayout>
     );
 }

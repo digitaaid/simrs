@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from '@inertiajs/react';
 import { ExternalLinkIcon, SearchIcon, SearchXIcon, XIcon } from '@/components/layout/Icons';
 import type { SidebarLinkItem, SidebarMenuEntry } from '@/config/sidebarMenu';
@@ -22,6 +22,23 @@ export function SidebarMenuSearchInput({
     onKeyDown,
     isVisuallyCollapsed = false,
 }: SidebarMenuSearchInputProps) {
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        if (isVisuallyCollapsed) return;
+
+        const handleGlobalKeyDown = (e: KeyboardEvent) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                inputRef.current?.focus();
+                inputRef.current?.select();
+            }
+        };
+
+        window.addEventListener('keydown', handleGlobalKeyDown);
+        return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+    }, [isVisuallyCollapsed]);
+
     return (
         <div
             className={`border-b border-slate-800 px-3 py-2.5 ${isVisuallyCollapsed ? 'lg:hidden' : ''}`}
@@ -29,15 +46,16 @@ export function SidebarMenuSearchInput({
             <div className="relative flex items-center">
                 <SearchIcon className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400" />
                 <input
+                    ref={inputRef}
                     type="text"
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
                     onKeyDown={onKeyDown}
                     placeholder="Cari Menu atau URL..."
-                    aria-label="Cari Menu atau URL"
-                    className="min-h-10 w-full rounded-lg border border-slate-700/80 bg-slate-800/80 py-2 pr-9 pl-8 text-base text-slate-100 placeholder:text-slate-400 focus:border-teal-500 focus:bg-slate-800 focus:ring-1 focus:ring-teal-500 focus:outline-none lg:min-h-0 lg:py-1.5 lg:pr-7 lg:text-xs"
+                    aria-label="Cari Menu atau URL (Ctrl+K)"
+                    className="min-h-10 w-full rounded-lg border border-slate-700/80 bg-slate-800/80 py-2 pr-14 pl-8 text-base text-slate-100 placeholder:text-slate-400 focus:border-teal-500 focus:bg-slate-800 focus:ring-1 focus:ring-teal-500 focus:outline-none lg:min-h-0 lg:py-1.5 lg:text-xs"
                 />
-                {value.length > 0 && (
+                {value.length > 0 ? (
                     <button
                         type="button"
                         onClick={() => onChange('')}
@@ -47,6 +65,10 @@ export function SidebarMenuSearchInput({
                     >
                         <XIcon className="h-3.5 w-3.5" />
                     </button>
+                ) : (
+                    <kbd className="pointer-events-none absolute right-2 hidden rounded border border-slate-700 bg-slate-900/70 px-1.5 py-0.5 text-[10px] font-medium text-slate-400 lg:inline-block">
+                        Ctrl+K
+                    </kbd>
                 )}
             </div>
         </div>
