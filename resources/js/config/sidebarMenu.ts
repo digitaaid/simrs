@@ -10,6 +10,7 @@ import {
     InfoIcon,
     LayoutDashboardIcon,
     MonitorIcon,
+    PackageIcon,
     PillIcon,
     SettingsIcon,
     ShieldCheckIcon,
@@ -1024,6 +1025,12 @@ export const sidebarMenu: SidebarMenuEntry[] = [
                 label: 'IP Allowlist',
                 href: '/ip-allowlist',
                 icon: ShieldCheckIcon,
+                permission: 'admin',
+            },
+            {
+                label: 'SBOM & Dependency',
+                href: '/sbom',
+                icon: PackageIcon,
                 permission: 'admin',
             },
             {
