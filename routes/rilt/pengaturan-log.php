@@ -20,6 +20,7 @@ Route::get('ip-allowlist', [IpAllowlistController::class, 'index'])->name('rilt.
 Route::get('sbom', [SbomController::class, 'index'])->name('rilt.sbom.index');
 
 Route::get('log-aktifitas', [LogAktifitasController::class, 'index'])->name('rilt.log-aktifitas.index');
+Route::get('log-aktifitas/export', [LogAktifitasController::class, 'export'])->name('rilt.log-aktifitas.export');
 
 Route::get('log-viewer', [LogViewerController::class, 'index'])->name('rilt.log-viewer.index');
 Route::get('log-viewer/download', [LogViewerController::class, 'download'])->name('rilt.log-viewer.download');

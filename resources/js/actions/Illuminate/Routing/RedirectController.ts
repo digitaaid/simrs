@@ -293,6 +293,103 @@ RedirectController0722a4cef14bc5fb2471c71c5d6c1587.query = (options?: RouteQuery
     /**
 * @see \Illuminate\Routing\RedirectController::__invoke
  * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+const RedirectController82c7900778e7285e7e59c8dfcdd0439c = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'get',
+})
+
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/sbom',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.url = (options?: RouteQueryOptions) => {
+    return RedirectController82c7900778e7285e7e59c8dfcdd0439c.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/sbom'
+ */
+RedirectController82c7900778e7285e7e59c8dfcdd0439c.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectController82c7900778e7285e7e59c8dfcdd0439c.url(options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
  * @route '/rilt/log-aktifitas'
  */
 const RedirectController5c3752cd4bad7767caff13b83c2424fd = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1076,6 +1173,7 @@ const RedirectController = {
     '/rilt/user': RedirectController51dd37a9b4a52f439a4b27912b2a0671,
     '/rilt/pengaturan-aplikasi': RedirectControlleraa0b14f670b4073d5949d5c0c3655ef0,
     '/rilt/ip-allowlist': RedirectController0722a4cef14bc5fb2471c71c5d6c1587,
+    '/rilt/sbom': RedirectController82c7900778e7285e7e59c8dfcdd0439c,
     '/rilt/log-aktifitas': RedirectController5c3752cd4bad7767caff13b83c2424fd,
     '/rilt/log-viewer': RedirectControllerbb9dd9f40dab6917fd0dc9520e9eb054,
     '/rilt/monitoring-performa': RedirectController715093a40515270c936f37ffb7e67589,

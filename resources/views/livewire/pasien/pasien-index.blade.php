@@ -428,7 +428,7 @@
                                     <div>
                                         <small class="text-muted">{{ $item->jenis_identitas ?: 'NIK' }}:</small>
                                         <span class="font-weight-medium">
-                                            {{ \App\Support\DataMasker::nik($item->nik ?: ($item->no_paspor ?: $item->nik_ibu)) ?: '-' }}
+                                            <x-masked-nik :value="$item->nik ?: ($item->no_paspor ?: $item->nik_ibu)" />
                                         </span>
                                     </div>
                                     <div>

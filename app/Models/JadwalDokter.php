@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsSimrsActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -24,23 +26,27 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property bool $libur
  * @property string $user
  * @property string $pic
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  */
 class JadwalDokter extends Model
 {
     use HasFactory, SoftDeletes;
+    use LogsSimrsActivity;
+
     protected $guarded = ['id'];
 
     public function dokter()
     {
         return $this->hasOne(Dokter::class, 'kode', 'kodedokter');
     }
+
     public function unit()
     {
         return $this->hasOne(Unit::class, 'kode', 'kodepoli');
     }
+
     public function antrians()
     {
         return $this->hasMany(Antrian::class, 'jadwal_id', 'id');

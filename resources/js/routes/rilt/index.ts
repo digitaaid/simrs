@@ -15,6 +15,7 @@ import role from './role'
 import permission from './permission'
 import pengaturanAplikasi from './pengaturan-aplikasi'
 import ipAllowlist from './ip-allowlist'
+import sbom from './sbom'
 import logAktifitas from './log-aktifitas'
 import logViewer from './log-viewer'
 import monitoringPerforma from './monitoring-performa'
@@ -100,7 +101,7 @@ monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 })
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:454
  * @route '/rilt'
  */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -114,7 +115,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:454
  * @route '/rilt'
  */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -122,7 +123,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:454
  * @route '/rilt'
  */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -130,7 +131,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:454
  * @route '/rilt'
  */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -182,7 +183,7 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:462
  * @route '/rilt/adminlte-components'
  */
 export const adminlteComponents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -196,7 +197,7 @@ adminlteComponents.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:462
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.url = (options?: RouteQueryOptions) => {
@@ -204,7 +205,7 @@ adminlteComponents.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:462
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -212,7 +213,7 @@ adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:462
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -608,7 +609,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:597
  * @route '/rilt/{module}'
  */
 export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -622,7 +623,7 @@ fallback.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:597
  * @route '/rilt/{module}'
  */
 fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -649,7 +650,7 @@ fallback.url = (args: { module: string | number } | [module: string | number ] |
 }
 
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:597
  * @route '/rilt/{module}'
  */
 fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -657,7 +658,7 @@ fallback.get = (args: { module: string | number } | [module: string | number ] |
     method: 'get',
 })
 /**
- * @see [serialized-closure]:2
+ * @see routes/web.php:597
  * @route '/rilt/{module}'
  */
 fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -685,6 +686,7 @@ role: Object.assign(role, role),
 permission: Object.assign(permission, permission),
 pengaturanAplikasi: Object.assign(pengaturanAplikasi, pengaturanAplikasi),
 ipAllowlist: Object.assign(ipAllowlist, ipAllowlist),
+sbom: Object.assign(sbom, sbom),
 logAktifitas: Object.assign(logAktifitas, logAktifitas),
 logViewer: Object.assign(logViewer, logViewer),
 monitoringPerforma: Object.assign(monitoringPerforma, monitoringPerforma),

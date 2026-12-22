@@ -102,7 +102,7 @@
                                 <td>{{ $item->kode }}</td>
                                 <td>{{ $item->kodejkn ?? '-' }}</td>
                                 <td>{{ $item->nama }}</td>
-                                <td>{{ $item->nik ?? '-' }}</td>
+                                <td><x-masked-nik :value="$item->nik" /></td>
                                 <td>
                                     @if ($item->idpractitioner)
                                         <span class="badge badge-success">{{ $item->idpractitioner }}</span>

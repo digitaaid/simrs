@@ -33,7 +33,7 @@
                                 </tr>
                                 <tr>
                                     <th>NIK</th>
-                                    <td>{{ $antrian->nik ?? '-' }}</td>
+                                    <td><x-masked-nik :value="$antrian->nik" /></td>
                                 </tr>
                                 <tr>
                                     <th>No. Kartu BPJS</th>
@@ -167,7 +167,7 @@
                                         theme="warning" label="Lihat" icon="fas fa-eye" />
                                 </td>
                                 <td>{{ $item->norekammedis ?? '-' }}</td>
-                                <td>{{ $item->nik ?? '-' }}</td>
+                                <td><x-masked-nik :value="$item->nik" /></td>
                                 <td>{{ $item->nokapst ?? '-' }}</td>
                                 <td>{{ $item->nohp ?? '-' }}</td>
                                 <td>{{ $item->kodepoli ?? '-' }}</td>

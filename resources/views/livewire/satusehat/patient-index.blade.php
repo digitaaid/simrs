@@ -104,7 +104,7 @@
                                     </a>
                                 </td>
                                 <td>{{ $item->nama }}</td>
-                                <td>{{ $item->nik ?? '-' }}</td>
+                                <td><x-masked-nik :value="$item->nik" /></td>
                                 <td>
                                     @if ($item->idpatient)
                                         <span class="badge badge-success">{{ $item->idpatient }}</span>

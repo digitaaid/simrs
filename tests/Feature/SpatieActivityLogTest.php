@@ -7,7 +7,9 @@ namespace Tests\Feature;
 use App\Livewire\Dashboard\LogIndex;
 use App\Livewire\User\LogAktifitas;
 use App\Models\ActivityLog;
+use App\Models\HasilLaboratorium;
 use App\Models\Pasien;
+use App\Models\PengaturanSatuSehat;
 use App\Models\SatuanKemasan;
 use App\Models\Soap;
 use App\Models\User;
@@ -140,5 +142,70 @@ class SpatieActivityLogTest extends TestCase
             ->test(LogIndex::class)
             ->assertStatus(200)
             ->assertSee('Login Berhasil');
+    }
+
+    public function test_newly_audited_models_log_activity_without_leaking_secrets_or_clinical_results(): void
+    {
+        $user = User::factory()->create(['username' => 'test_'.uniqid(), 'phone' => '081200000000']);
+        $this->actingAs($user);
+
+        $userLog = ActivityLog::query()
+            ->where('subject_type', User::class)
+            ->where('subject_id', $user->id)
+            ->where('event', 'created')
+            ->latest('id')
+            ->first();
+
+        $this->assertNotNull($userLog);
+        $this->assertSame('DB - Pengguna', $userLog->log_name);
+        $userAttrs = $userLog->attribute_changes?->toArray()['attributes'] ?? [];
+        $this->assertArrayNotHasKey('password', $userAttrs);
+        $this->assertArrayNotHasKey('two_factor_secret', $userAttrs);
+
+        $ss = PengaturanSatuSehat::create([
+            'nama' => 'RS Uji Audit',
+            'kode' => 'ORG-TEST',
+            'userKey' => 'client-id-rahasia',
+            'secretKey' => 'client-secret-rahasia',
+        ]);
+
+        $ssLog = ActivityLog::query()
+            ->where('subject_type', PengaturanSatuSehat::class)
+            ->where('subject_id', $ss->id)
+            ->where('event', 'created')
+            ->latest('id')
+            ->first();
+
+        $this->assertNotNull($ssLog);
+        $ssAttrs = $ssLog->attribute_changes?->toArray()['attributes'] ?? [];
+        $this->assertArrayNotHasKey('userKey', $ssAttrs);
+        $this->assertArrayNotHasKey('secretKey', $ssAttrs);
+
+        $lab = HasilLaboratorium::create([
+            'nama' => 'Pasien Uji Lab',
+            'norm' => '99999998',
+            'nik' => '3201010101010002',
+            'tanggal' => now()->toDateString(),
+            'filename' => 'lab-uji.pdf',
+            'fileurl' => '/storage/lab-uji.pdf',
+            'pemeriksaan' => 'Darah Lengkap Rahasia',
+            'hasil' => 'Hb 12.5 Rahasia',
+            'user' => (string) $user->id,
+            'pic' => $user->name,
+        ]);
+
+        $labLog = ActivityLog::query()
+            ->where('subject_type', HasilLaboratorium::class)
+            ->where('subject_id', $lab->id)
+            ->where('event', 'created')
+            ->latest('id')
+            ->first();
+
+        $this->assertNotNull($labLog);
+        $labAttrs = $labLog->attribute_changes?->toArray()['attributes'] ?? [];
+        $this->assertArrayNotHasKey('nik', $labAttrs);
+        $this->assertArrayNotHasKey('norm', $labAttrs);
+        $this->assertArrayNotHasKey('pemeriksaan', $labAttrs);
+        $this->assertArrayNotHasKey('hasil', $labAttrs);
     }
 }
