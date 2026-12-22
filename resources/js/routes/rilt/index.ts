@@ -309,7 +309,7 @@ profil.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:561
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1979
  * @route '/rilt/casemix'
  */
 export const casemix = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -324,7 +324,7 @@ casemix.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:561
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1979
  * @route '/rilt/casemix'
  */
 casemix.url = (options?: RouteQueryOptions) => {
@@ -333,7 +333,7 @@ casemix.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:561
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1979
  * @route '/rilt/casemix'
  */
 casemix.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -342,7 +342,7 @@ casemix.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:561
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1979
  * @route '/rilt/casemix'
  */
 casemix.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

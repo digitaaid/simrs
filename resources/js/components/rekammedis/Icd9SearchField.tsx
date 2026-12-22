@@ -1,0 +1,166 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { riltButtonSecondaryClass, riltInputClass } from '@/components/ui/FormField';
+
+interface Icd9SearchFieldProps {
+    kodebooking: string;
+    values: string[];
+    onChange: (next: string[]) => void;
+}
+
+export function Icd9SearchField({ kodebooking, values, onChange }: Icd9SearchFieldProps) {
+    const [query, setQuery] = useState('');
+    const [results, setResults] = useState<Array<{ kode: string; nama: string }>>([]);
+    const [error, setError] = useState<string | null>(null);
+    const [searching, setSearching] = useState(false);
+    const timerRef = useRef<number | null>(null);
+
+    const runSearch = async (rawKeyword: string) => {
+        const keyword = rawKeyword.trim();
+        if (keyword.length < 3) {
+            setResults([]);
+            setError(keyword.length > 0 ? 'Masukkan minimal 3 huruf atau kode untuk mencari prosedur ICD-9.' : null);
+            return;
+        }
+        setSearching(true);
+        setError(null);
+        try {
+            const res = await fetch(
+                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/cari-icd9?q=${encodeURIComponent(keyword)}`,
+                { headers: { Accept: 'application/json' } },
+            );
+            const json = await res.json();
+            setResults(json.results || []);
+            setError(json.error || null);
+        } catch {
+            setError('Gagal menghubungi server pencarian ICD-9.');
+            setResults([]);
+        } finally {
+            setSearching(false);
+        }
+    };
+
+    // Debounce 600ms matching Livewire wire:model.live.debounce.600ms
+    useEffect(() => {
+        if (timerRef.current) {
+            window.clearTimeout(timerRef.current);
+        }
+        const trimmed = query.trim();
+        if (trimmed.length >= 3) {
+            timerRef.current = window.setTimeout(() => {
+                runSearch(trimmed);
+            }, 600);
+        } else {
+            setResults([]);
+            setError(null);
+        }
+        return () => {
+            if (timerRef.current) {
+                window.clearTimeout(timerRef.current);
+            }
+        };
+    }, [query]);
+
+    const addItem = (item: string) => {
+        const trimmed = item.trim();
+        if (!trimmed) return;
+        if (!values.includes(trimmed)) {
+            onChange([...values, trimmed]);
+        }
+        setQuery('');
+        setResults([]);
+        setError(null);
+    };
+
+    const removeItem = (idx: number) => {
+        onChange(values.filter((_, i) => i !== idx));
+    };
+
+    return (
+        <div>
+            <label className="mb-1 block text-xs font-semibold">
+                Prosedur ICD-9 (Pencarian VClaim BPJS)
+            </label>
+            <div className="flex gap-1">
+                <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            runSearch(query);
+                        }
+                    }}
+                    className={riltInputClass}
+                    placeholder="Ketik min. 3 huruf kode atau nama prosedur ICD-9..."
+                />
+                <button
+                    type="button"
+                    onClick={() => runSearch(query)}
+                    disabled={searching}
+                    className="shrink-0 rounded bg-blue-600 px-3 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+                >
+                    {searching ? '...' : 'Cari'}
+                </button>
+                <button
+                    type="button"
+                    onClick={() => addItem(query)}
+                    className={riltButtonSecondaryClass}
+                >
+                    Tambah Manual
+                </button>
+            </div>
+            {error && (
+                <div className="mt-1 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
+                    {error}
+                </div>
+            )}
+            {results.length > 0 && (
+                <div className="mt-2 max-h-44 overflow-y-auto rounded border border-slate-200 bg-white">
+                    <table className="w-full text-left text-[11px]">
+                        <thead className="bg-slate-50 text-slate-600">
+                            <tr className="border-b">
+                                <th className="p-1.5 w-24">Kode</th>
+                                <th className="p-1.5">Nama Prosedur</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {results.map((row, idx) => (
+                                <tr
+                                    key={`${row.kode}-${idx}`}
+                                    onClick={() => addItem(row.nama || row.kode)}
+                                    className="cursor-pointer border-b hover:bg-blue-50"
+                                >
+                                    <td className="p-1.5 font-mono font-semibold text-blue-700">
+                                        {row.kode}
+                                    </td>
+                                    <td className="p-1.5">{row.nama}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+            {values.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                    {values.map((item, idx) => (
+                        <span
+                            key={`${item}-${idx}`}
+                            className="inline-flex items-center gap-1 rounded bg-blue-100 px-2 py-0.5 text-[11px] font-medium text-blue-800"
+                        >
+                            {item}
+                            <button
+                                type="button"
+                                onClick={() => removeItem(idx)}
+                                className="text-red-600 hover:text-red-800"
+                                title="Hapus ICD-9"
+                            >
+                                ×
+                            </button>
+                        </span>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}

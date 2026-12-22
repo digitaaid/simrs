@@ -17,13 +17,19 @@ use App\Models\Kunjungan;
 use App\Models\Pasien;
 use App\Models\PengaturanSatuSehat;
 use App\Models\Unit;
+use App\Support\ApiAuditLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
+use Laravolt\Indonesia\Models\Kabupaten;
+use Laravolt\Indonesia\Models\Kecamatan;
+use Laravolt\Indonesia\Models\Kelurahan;
+use Laravolt\Indonesia\Models\Provinsi;
 
 class SatusehatRiltController extends Controller
 {
@@ -556,6 +562,80 @@ class SatusehatRiltController extends Controller
         $this->authorize('satusehat');
 
         $pengaturan = PengaturanSatuSehat::query()->first();
+        $user = auth()->user();
+        $canReveal = $user !== null && $user->hasAnyRole(['Super Admin', 'Admin Super']);
+
+        $rawUserKey = (string) ($pengaturan->userKey ?? '');
+        $rawSecretKey = (string) ($pengaturan->secretKey ?? '');
+
+        $provinceCode = (string) ($pengaturan->province ?? '');
+        $cityCode = (string) ($pengaturan->city ?? '');
+        $districtCode = (string) ($pengaturan->district ?? '');
+        $villageCode = (string) ($pengaturan->village ?? '');
+
+        $provinsis = Provinsi::query()
+            ->orderBy('name')
+            ->get(['code', 'name'])
+            ->map(static fn (Provinsi $item): array => ['code' => (string) $item->code, 'name' => (string) $item->name])
+            ->values()
+            ->all();
+
+        $provinsi = $provinceCode !== ''
+            ? Provinsi::query()->where('code', $provinceCode)->orWhere('name', $provinceCode)->first()
+            : null;
+        if ($provinsi) {
+            $provinceCode = (string) $provinsi->code;
+        }
+        $kabupatens = $provinsi
+            ? Kabupaten::query()
+                ->where('province_code', $provinsi->code)
+                ->orderBy('name')
+                ->get(['code', 'name'])
+                ->map(static fn (Kabupaten $item): array => ['code' => (string) $item->code, 'name' => (string) $item->name])
+                ->values()
+                ->all()
+            : [];
+
+        $kabupaten = $cityCode !== ''
+            ? Kabupaten::query()->where('code', $cityCode)->orWhere('name', $cityCode)->first()
+            : null;
+        if ($kabupaten) {
+            $cityCode = (string) $kabupaten->code;
+        }
+        $kecamatans = $kabupaten
+            ? Kecamatan::query()
+                ->where('city_code', $kabupaten->code)
+                ->orderBy('name')
+                ->get(['code', 'name'])
+                ->map(static fn (Kecamatan $item): array => ['code' => (string) $item->code, 'name' => (string) $item->name])
+                ->values()
+                ->all()
+            : [];
+
+        $kecamatan = $districtCode !== ''
+            ? Kecamatan::query()->where('code', $districtCode)->orWhere('name', $districtCode)->first()
+            : null;
+        if ($kecamatan) {
+            $districtCode = (string) $kecamatan->code;
+        }
+        $desas = $kecamatan
+            ? Kelurahan::query()
+                ->where('district_code', $kecamatan->code)
+                ->orderBy('name')
+                ->get(['code', 'name'])
+                ->map(static fn (Kelurahan $item): array => ['code' => (string) $item->code, 'name' => (string) $item->name])
+                ->values()
+                ->all()
+            : [];
+
+        if ($villageCode !== '') {
+            $kelurahan = Kelurahan::query()->where('code', $villageCode)->orWhere('name', $villageCode)->first();
+            if ($kelurahan) {
+                $villageCode = (string) $kelurahan->code;
+            }
+        }
+
+        $token = Cache::get('satusehat_access_token');
 
         return Inertia::render('satusehat/PengaturanSatusehatIndex', [
             'pengaturan' => [
@@ -563,15 +643,33 @@ class SatusehatRiltController extends Controller
                 'kode' => (string) ($pengaturan->kode ?? ''),
                 'baseUrl' => (string) ($pengaturan->baseUrl ?? ''),
                 'authUrl' => (string) ($pengaturan->authUrl ?? ''),
-                'userKey' => (string) ($pengaturan->userKey ?? ''),
-                'secretKey' => (string) ($pengaturan->secretKey ?? ''),
+                'userKey' => '',
+                'secretKey' => '',
                 'phone' => (string) ($pengaturan->phone ?? ''),
                 'email' => (string) ($pengaturan->email ?? ''),
                 'url' => (string) ($pengaturan->url ?? ''),
                 'address' => (string) ($pengaturan->address ?? ''),
                 'postalCode' => (string) ($pengaturan->postalCode ?? ''),
+                'province' => $provinceCode,
+                'city' => $cityCode,
+                'district' => $districtCode,
+                'village' => $villageCode,
             ],
-            'hasToken' => ! empty(Cache::get('satusehat_access_token')),
+            'credentials' => [
+                'hasUserKey' => $rawUserKey !== '',
+                'hasSecretKey' => $rawSecretKey !== '',
+                'maskedUserKey' => $rawUserKey !== '' ? ApiAuditLogger::maskIdentifier($rawUserKey) : '',
+                'maskedSecretKey' => $rawSecretKey !== '' ? ApiAuditLogger::maskIdentifier($rawSecretKey) : '',
+                'canRevealCredentials' => $canReveal,
+            ],
+            'wilayah' => [
+                'provinsis' => $provinsis,
+                'kabupatens' => $kabupatens,
+                'kecamatans' => $kecamatans,
+                'desas' => $desas,
+            ],
+            'token' => is_string($token) && $token !== '' ? $token : null,
+            'hasToken' => is_string($token) && $token !== '',
         ]);
     }
 
@@ -584,21 +682,49 @@ class SatusehatRiltController extends Controller
             'kode' => 'required|string',
             'baseUrl' => 'required|url',
             'authUrl' => 'required|url',
-            'userKey' => 'required|string',
-            'secretKey' => 'required|string',
+            'userKey' => 'nullable|string',
+            'secretKey' => 'nullable|string',
             'phone' => 'nullable|string',
             'email' => 'nullable|string',
             'url' => 'nullable|string',
             'address' => 'nullable|string',
             'postalCode' => 'nullable|string',
+            'province' => 'nullable|string',
+            'city' => 'nullable|string',
+            'district' => 'nullable|string',
+            'village' => 'nullable|string',
         ]);
 
         $user = auth()->user();
         $pengaturan = PengaturanSatuSehat::query()->first() ?? new PengaturanSatuSehat;
-        $pengaturan->fill($validated);
+        $pengaturan->nama = $validated['nama'];
+        $pengaturan->kode = $validated['kode'];
+        $pengaturan->baseUrl = $validated['baseUrl'];
+        $pengaturan->authUrl = $validated['authUrl'];
+
+        $userKey = trim((string) ($validated['userKey'] ?? ''));
+        if ($userKey !== '') {
+            $pengaturan->userKey = $userKey;
+        }
+        $secretKey = trim((string) ($validated['secretKey'] ?? ''));
+        if ($secretKey !== '') {
+            $pengaturan->secretKey = $secretKey;
+        }
+
+        $pengaturan->phone = $validated['phone'] ?? null;
+        $pengaturan->email = $validated['email'] ?? null;
+        $pengaturan->url = $validated['url'] ?? null;
+        $pengaturan->address = $validated['address'] ?? null;
+        $pengaturan->postalCode = $validated['postalCode'] ?? null;
+        $pengaturan->province = ($validated['province'] ?? '') !== '' ? $validated['province'] : null;
+        $pengaturan->city = ($validated['city'] ?? '') !== '' ? $validated['city'] : null;
+        $pengaturan->district = ($validated['district'] ?? '') !== '' ? $validated['district'] : null;
+        $pengaturan->village = ($validated['village'] ?? '') !== '' ? $validated['village'] : null;
         $pengaturan->save();
 
-        Cache::forget('satusehat_access_token');
+        if ($userKey !== '' || $secretKey !== '') {
+            Cache::forget('satusehat_access_token');
+        }
 
         activity('Update Pengaturan Satu Sehat')
             ->causedBy($user->id)
@@ -607,33 +733,464 @@ class SatusehatRiltController extends Controller
         return back()->with('success', 'Pengaturan Satu Sehat berhasil disimpan!');
     }
 
-    public function testKoneksi(): JsonResponse
+    public function revealPengaturanCredential(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $validated = $request->validate([
+            'field' => 'required|in:userKey,secretKey',
+        ]);
+
+        $field = (string) $validated['field'];
+        $fieldLabel = $field === 'userKey' ? 'User Key' : 'Secret Key';
+        $user = auth()->user();
+
+        if ($user === null || ! $user->hasAnyRole(['Super Admin', 'Admin Super'])) {
+            if ($user) {
+                activity('Keamanan - Lihat Kredensial SATUSEHAT')
+                    ->causedBy($user)
+                    ->withProperties([
+                        'module' => 'SATUSEHAT',
+                        'field' => $field,
+                        'authorized' => false,
+                    ])
+                    ->log("Percobaan tidak sah melihat {$fieldLabel} pada pengaturan SATUSEHAT");
+            }
+
+            return response()->json([
+                'ok' => false,
+                'message' => 'Anda tidak memiliki izin untuk melihat nilai penuh kredensial ini.',
+            ], 403);
+        }
+
+        $record = PengaturanSatuSehat::query()->first();
+        $value = (string) ($record?->getAttribute($field) ?? '');
+
+        if ($value === '') {
+            return response()->json([
+                'ok' => false,
+                'message' => "{$fieldLabel} belum tersimpan.",
+            ], 404);
+        }
+
+        activity('Keamanan - Lihat Kredensial SATUSEHAT')
+            ->causedBy($user)
+            ->withProperties([
+                'module' => 'SATUSEHAT',
+                'field' => $field,
+                'authorized' => true,
+            ])
+            ->log("User {$user->name} melihat nilai penuh {$fieldLabel} pada pengaturan SATUSEHAT");
+
+        return response()->json([
+            'ok' => true,
+            'field' => $field,
+            'value' => $value,
+        ]);
+    }
+
+    public function wilayahOptions(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $level = (string) $request->query('level', '');
+        $parentCode = trim((string) $request->query('parent_code', ''));
+
+        if ($parentCode === '') {
+            return response()->json(['items' => []]);
+        }
+
+        $items = match ($level) {
+            'kabupaten' => Kabupaten::query()
+                ->where('province_code', $parentCode)
+                ->orderBy('name')
+                ->get(['code', 'name']),
+            'kecamatan' => Kecamatan::query()
+                ->where('city_code', $parentCode)
+                ->orderBy('name')
+                ->get(['code', 'name']),
+            'kelurahan' => Kelurahan::query()
+                ->where('district_code', $parentCode)
+                ->orderBy('name')
+                ->get(['code', 'name']),
+            default => collect(),
+        };
+
+        return response()->json([
+            'items' => $items
+                ->map(static fn ($item): array => ['code' => (string) $item->code, 'name' => (string) $item->name])
+                ->values()
+                ->all(),
+        ]);
+    }
+
+    public function testToken(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $saved = PengaturanSatuSehat::query()->first();
+        $authUrl = trim((string) ($request->input('authUrl') ?: ($saved?->authUrl ?? '')));
+        $clientId = trim((string) $request->input('userKey', '')) !== ''
+            ? trim((string) $request->input('userKey', ''))
+            : trim((string) ($saved?->userKey ?? ''));
+        $clientSecret = trim((string) $request->input('secretKey', '')) !== ''
+            ? trim((string) $request->input('secretKey', ''))
+            : trim((string) ($saved?->secretKey ?? ''));
+
+        if ($authUrl === '' || ! filter_var($authUrl, FILTER_VALIDATE_URL)) {
+            return response()->json([
+                'ok' => false,
+                'status' => 422,
+                'code' => 422,
+                'title' => 'Validasi Auth Url Gagal',
+                'message' => $authUrl === '' ? 'Auth Url wajib diisi.' : 'Format Auth Url tidak valid.',
+                'response' => null,
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => 0,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ], 422);
+        }
+
+        if ($clientId === '' || $clientSecret === '') {
+            return response()->json([
+                'ok' => false,
+                'status' => 422,
+                'code' => 422,
+                'title' => 'Kredensial Belum Lengkap',
+                'message' => 'User Key (Client ID) dan Secret Key wajib diisi atau tersimpan terlebih dahulu.',
+                'response' => null,
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => 0,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ], 422);
+        }
+
+        $result = $this->requestSatusehatToken($authUrl, $clientId, $clientSecret);
+
+        return response()->json($result, $result['ok'] ? 200 : ($result['status'] >= 400 ? $result['status'] : 500));
+    }
+
+    public function testKoneksi(Request $request): JsonResponse
     {
         $this->authorize('satusehat');
         $start = microtime(true);
 
+        $saved = PengaturanSatuSehat::query()->first();
+        $baseUrl = trim((string) ($request->input('baseUrl') ?: ($saved?->baseUrl ?? '')));
+        $authUrl = trim((string) ($request->input('authUrl') ?: ($saved?->authUrl ?? '')));
+        $kode = trim((string) ($request->input('kode') ?: ($saved?->kode ?? '')));
+        $clientId = trim((string) $request->input('userKey', '')) !== ''
+            ? trim((string) $request->input('userKey', ''))
+            : trim((string) ($saved?->userKey ?? ''));
+        $clientSecret = trim((string) $request->input('secretKey', '')) !== ''
+            ? trim((string) $request->input('secretKey', ''))
+            : trim((string) ($saved?->secretKey ?? ''));
+
+        if ($baseUrl === '' || ! filter_var($baseUrl, FILTER_VALIDATE_URL)) {
+            return response()->json([
+                'ok' => false,
+                'status' => 422,
+                'code' => 422,
+                'title' => 'Validasi Base Url Gagal',
+                'message' => $baseUrl === '' ? 'Base Url wajib diisi.' : 'Format Base Url tidak valid.',
+                'response' => null,
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => 0,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ], 422);
+        }
+
+        if ($kode === '') {
+            return response()->json([
+                'ok' => false,
+                'status' => 422,
+                'code' => 422,
+                'title' => 'Validasi Kode Faskes Gagal',
+                'message' => 'Kode Faskes (Organization ID) wajib diisi.',
+                'response' => null,
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => 0,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ], 422);
+        }
+
         try {
-            $res = (new SatuSehatController)->token_generate();
-            $data = is_object($res) && method_exists($res, 'getData') ? $res->getData(true) : (array) $res;
-            $hasToken = ! empty($data['access_token']) || ! empty(Cache::get('satusehat_access_token'));
+            $token = Cache::get('satusehat_access_token');
+            if (! is_string($token) || $token === '') {
+                $tokenRes = $this->requestSatusehatToken($authUrl, $clientId, $clientSecret);
+                if (! $tokenRes['ok']) {
+                    return response()->json($tokenRes, $tokenRes['status'] >= 400 ? $tokenRes['status'] : 500);
+                }
+                $token = (string) $tokenRes['token'];
+            }
+
+            $url = rtrim($baseUrl, '/').'/Organization/'.$kode;
+            $response = Http::timeout(15)->withToken($token)->get($url);
+            $json = $response->json();
+
+            if ($response->status() === 401 || (isset($json['issue'][0]['code']) && $json['issue'][0]['code'] === 'invalid-access-token')) {
+                $tokenRes = $this->requestSatusehatToken($authUrl, $clientId, $clientSecret);
+                if ($tokenRes['ok'] && ! empty($tokenRes['token'])) {
+                    $token = (string) $tokenRes['token'];
+                    $response = Http::timeout(15)->withToken($token)->get($url);
+                    $json = $response->json();
+                }
+            }
+
+            $latency = round((microtime(true) - $start) * 1000, 1);
+
+            if ($response->successful() && isset($json['resourceType']) && $json['resourceType'] === 'Organization') {
+                $orgName = (string) ($json['name'] ?? ($saved?->nama ?? '-'));
+                $active = isset($json['active']) ? ($json['active'] ? 'Aktif' : 'Nonaktif') : '-';
+                $orgId = (string) ($json['id'] ?? $kode);
+
+                return response()->json([
+                    'ok' => true,
+                    'status' => $response->status(),
+                    'code' => $response->status(),
+                    'title' => 'Terhubung ke SATUSEHAT FHIR API (HTTP '.$response->status().')',
+                    'message' => "Koneksi Berhasil! Data Organization ditemukan: {$orgName} (ID: {$orgId}, Status: {$active}).",
+                    'response' => $json,
+                    'token' => $token,
+                    'latency_ms' => $latency,
+                    'checked_at' => now()->format('Y-m-d H:i:s'),
+                ]);
+            }
+
+            $errMsg = $json['issue'][0]['details']['text']
+                ?? $json['issue'][0]['diagnostics']
+                ?? $json['issue'][0]['code']
+                ?? $response->body();
 
             return response()->json([
-                'ok' => $hasToken,
-                'code' => $hasToken ? 200 : 401,
-                'message' => $hasToken
-                    ? 'OAuth2 Token Satu Sehat berhasil diperoleh.'
-                    : (string) ($data['message'] ?? 'Gagal mendapatkan token Satu Sehat.'),
-                'latency_ms' => round((microtime(true) - $start) * 1000, 1),
+                'ok' => false,
+                'status' => $response->status(),
+                'code' => $response->status(),
+                'title' => 'Gagal Terhubung ke Endpoint Organization (HTTP '.$response->status().')',
+                'message' => 'Server merespons dengan kendala: '.$errMsg,
+                'response' => $json ?? ['raw' => $response->body()],
+                'token' => $token,
+                'latency_ms' => $latency,
                 'checked_at' => now()->format('Y-m-d H:i:s'),
             ]);
         } catch (\Throwable $e) {
             return response()->json([
                 'ok' => false,
+                'status' => 500,
                 'code' => 500,
+                'title' => 'Error Koneksi ke Server SATUSEHAT',
                 'message' => 'Gagal menghubungi Satu Sehat: '.$e->getMessage(),
+                'response' => ['error' => $e->getMessage()],
+                'token' => Cache::get('satusehat_access_token'),
                 'latency_ms' => round((microtime(true) - $start) * 1000, 1),
                 'checked_at' => now()->format('Y-m-d H:i:s'),
+            ], 500);
+        }
+    }
+
+    public function testPatientByNik(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+        $start = microtime(true);
+
+        $saved = PengaturanSatuSehat::query()->first();
+        $baseUrl = trim((string) ($request->input('baseUrl') ?: ($saved?->baseUrl ?? '')));
+        $authUrl = trim((string) ($request->input('authUrl') ?: ($saved?->authUrl ?? '')));
+        $nik = trim((string) $request->input('testNik', ''));
+        $clientId = trim((string) $request->input('userKey', '')) !== ''
+            ? trim((string) $request->input('userKey', ''))
+            : trim((string) ($saved?->userKey ?? ''));
+        $clientSecret = trim((string) $request->input('secretKey', '')) !== ''
+            ? trim((string) $request->input('secretKey', ''))
+            : trim((string) ($saved?->secretKey ?? ''));
+
+        if ($baseUrl === '' || ! filter_var($baseUrl, FILTER_VALIDATE_URL)) {
+            return response()->json([
+                'ok' => false,
+                'status' => 422,
+                'code' => 422,
+                'title' => 'Validasi Base Url Gagal',
+                'message' => $baseUrl === '' ? 'Base Url wajib diisi.' : 'Format Base Url tidak valid.',
+                'response' => null,
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => 0,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ], 422);
+        }
+
+        if (! preg_match('/^\d{16}$/', $nik)) {
+            return response()->json([
+                'ok' => false,
+                'status' => 422,
+                'code' => 422,
+                'title' => 'Validasi NIK Gagal',
+                'message' => $nik === '' ? 'NIK uji coba wajib diisi.' : 'NIK harus berjumlah 16 digit.',
+                'response' => null,
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => 0,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ], 422);
+        }
+
+        try {
+            $token = Cache::get('satusehat_access_token');
+            if (! is_string($token) || $token === '') {
+                $tokenRes = $this->requestSatusehatToken($authUrl, $clientId, $clientSecret);
+                if (! $tokenRes['ok']) {
+                    return response()->json($tokenRes, $tokenRes['status'] >= 400 ? $tokenRes['status'] : 500);
+                }
+                $token = (string) $tokenRes['token'];
+            }
+
+            $url = rtrim($baseUrl, '/').'/Patient?identifier=https://fhir.kemkes.go.id/id/nik|'.$nik;
+            $response = Http::timeout(15)->withToken($token)->get($url);
+            $json = $response->json();
+
+            if ($response->status() === 401 || (isset($json['issue'][0]['code']) && $json['issue'][0]['code'] === 'invalid-access-token')) {
+                $tokenRes = $this->requestSatusehatToken($authUrl, $clientId, $clientSecret);
+                if ($tokenRes['ok'] && ! empty($tokenRes['token'])) {
+                    $token = (string) $tokenRes['token'];
+                    $response = Http::timeout(15)->withToken($token)->get($url);
+                    $json = $response->json();
+                }
+            }
+
+            $latency = round((microtime(true) - $start) * 1000, 1);
+
+            if ($response->successful() && isset($json['resourceType']) && $json['resourceType'] === 'Bundle') {
+                $total = (int) ($json['total'] ?? count($json['entry'] ?? []));
+                $patientName = (string) ($json['entry'][0]['resource']['name'][0]['text'] ?? '-');
+                $patientId = (string) ($json['entry'][0]['resource']['id'] ?? '-');
+
+                return response()->json([
+                    'ok' => true,
+                    'status' => $response->status(),
+                    'code' => $response->status(),
+                    'title' => 'Test Lookup Patient Berhasil (HTTP '.$response->status().')',
+                    'message' => "Koneksi FHIR Patient berjalan baik! Ditemukan {$total} data (IHS Number: {$patientId}, Nama: {$patientName}).",
+                    'response' => $json,
+                    'token' => $token,
+                    'latency_ms' => $latency,
+                    'checked_at' => now()->format('Y-m-d H:i:s'),
+                ]);
+            }
+
+            $errMsg = $json['issue'][0]['details']['text']
+                ?? $json['issue'][0]['diagnostics']
+                ?? $json['issue'][0]['code']
+                ?? $response->body();
+
+            return response()->json([
+                'ok' => false,
+                'status' => $response->status(),
+                'code' => $response->status(),
+                'title' => 'Test Lookup Patient Gagal (HTTP '.$response->status().')',
+                'message' => 'Gagal mengambil data Patient: '.$errMsg,
+                'response' => $json ?? ['raw' => $response->body()],
+                'token' => $token,
+                'latency_ms' => $latency,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
             ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'status' => 500,
+                'code' => 500,
+                'title' => 'Error Koneksi Saat Test Patient',
+                'message' => $e->getMessage(),
+                'response' => ['error' => $e->getMessage()],
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => round((microtime(true) - $start) * 1000, 1),
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ], 500);
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function requestSatusehatToken(string $authUrl, string $clientId, string $clientSecret): array
+    {
+        $start = microtime(true);
+
+        if ($authUrl === '' || $clientId === '' || $clientSecret === '') {
+            return [
+                'ok' => false,
+                'status' => 422,
+                'code' => 422,
+                'title' => 'Kredensial OAuth2 Belum Lengkap',
+                'message' => 'Auth Url, User Key (Client ID), dan Secret Key wajib diisi atau tersimpan terlebih dahulu.',
+                'response' => null,
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => 0,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ];
+        }
+
+        try {
+            $url = rtrim($authUrl, '/').'/accesstoken?grant_type=client_credentials';
+            $response = Http::timeout(15)->asForm()->post($url, [
+                'client_id' => $clientId,
+                'client_secret' => $clientSecret,
+            ]);
+
+            $json = $response->json();
+            $latency = round((microtime(true) - $start) * 1000, 1);
+
+            if ($response->successful() && isset($json['access_token'])) {
+                $expiresIn = isset($json['expires_in']) ? (int) $json['expires_in'] : 3600;
+                Cache::put('satusehat_access_token', $json['access_token'], $expiresIn);
+                Cache::put('satusehat_client_id', $json['client_id'] ?? $clientId, $expiresIn);
+                Cache::put('satusehat_application_name', $json['application_name'] ?? '', $expiresIn);
+
+                Log::channel('security')->info('SATUSEHAT OAuth2 Test Token Berhasil', [
+                    'timestamp' => now()->toIso8601String(),
+                    'method' => 'POST',
+                    'endpoint' => '/accesstoken',
+                    'status_code' => $response->status(),
+                ]);
+
+                return [
+                    'ok' => true,
+                    'status' => $response->status(),
+                    'code' => $response->status(),
+                    'title' => 'Test Token Berhasil (HTTP '.$response->status().')',
+                    'message' => 'Token OAuth2 berhasil didapatkan dari server SATUSEHAT untuk organisasi: '.($json['organization_name'] ?? '-').' (App: '.($json['application_name'] ?? '-').').',
+                    'response' => $json,
+                    'token' => (string) $json['access_token'],
+                    'latency_ms' => $latency,
+                    'checked_at' => now()->format('Y-m-d H:i:s'),
+                ];
+            }
+
+            $errMsg = $json['issue'][0]['details']['text']
+                ?? $json['Error']
+                ?? $json['error_description']
+                ?? $response->body();
+
+            return [
+                'ok' => false,
+                'status' => $response->status(),
+                'code' => $response->status(),
+                'title' => 'Test Token Gagal (HTTP '.$response->status().')',
+                'message' => 'Gagal mendapatkan token: '.$errMsg,
+                'response' => $json ?? ['raw' => $response->body()],
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => $latency,
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ];
+        } catch (\Throwable $e) {
+            return [
+                'ok' => false,
+                'status' => 500,
+                'code' => 500,
+                'title' => 'Error Koneksi Saat Test Token',
+                'message' => $e->getMessage(),
+                'response' => ['error' => $e->getMessage()],
+                'token' => Cache::get('satusehat_access_token'),
+                'latency_ms' => round((microtime(true) - $start) * 1000, 1),
+                'checked_at' => now()->format('Y-m-d H:i:s'),
+            ];
         }
     }
 

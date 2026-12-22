@@ -51,6 +51,14 @@ Route::middleware(['can:satusehat'])->group(function () {
         ->name('rilt.satusehat.pengaturan');
     Route::post('rilt/satusehat/pengaturan', [SatusehatRiltController::class, 'updatePengaturan'])
         ->name('rilt.satusehat.pengaturan.update');
+    Route::post('rilt/satusehat/pengaturan/reveal-credential', [SatusehatRiltController::class, 'revealPengaturanCredential'])
+        ->name('rilt.satusehat.pengaturan.reveal-credential');
+    Route::get('rilt/satusehat/pengaturan/wilayah', [SatusehatRiltController::class, 'wilayahOptions'])
+        ->name('rilt.satusehat.pengaturan.wilayah');
+    Route::post('rilt/satusehat/pengaturan/test-token', [SatusehatRiltController::class, 'testToken'])
+        ->name('rilt.satusehat.pengaturan.test-token');
     Route::post('rilt/satusehat/pengaturan/test-koneksi', [SatusehatRiltController::class, 'testKoneksi'])
         ->name('rilt.satusehat.pengaturan.test-koneksi');
+    Route::post('rilt/satusehat/pengaturan/test-patient', [SatusehatRiltController::class, 'testPatientByNik'])
+        ->name('rilt.satusehat.pengaturan.test-patient');
 });
