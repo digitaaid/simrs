@@ -12,6 +12,7 @@ import {
     MonitorIcon,
     PillIcon,
     SettingsIcon,
+    ShieldCheckIcon,
     SirenIcon,
     SparklesIcon,
     StethoscopeIcon,
@@ -1017,6 +1018,12 @@ export const sidebarMenu: SidebarMenuEntry[] = [
                 label: 'Pengaturan Aplikasi',
                 href: '/pengaturan-aplikasi',
                 icon: SettingsIcon,
+                permission: 'admin',
+            },
+            {
+                label: 'IP Allowlist',
+                href: '/ip-allowlist',
+                icon: ShieldCheckIcon,
                 permission: 'admin',
             },
             {
