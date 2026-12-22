@@ -6,11 +6,13 @@ namespace Tests\Feature;
 
 use App\Livewire\Admin\BackupManagerIndex;
 use App\Models\User;
+use App\Services\Backup\SystemBackupService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
+use Mockery;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
@@ -106,5 +108,54 @@ class BackupManagerIndexTest extends TestCase
             ->post(route('rilt.backup-sistem.run'), ['only_db' => true])
             ->assertRedirect()
             ->assertSessionHas('success', 'Backup (Database saja) berhasil dibuat.');
+    }
+
+    public function test_backup_falls_back_to_pure_php_when_proc_open_is_unavailable(): void
+    {
+        $permission = Permission::findOrCreate('admin', 'web');
+
+        $admin = User::factory()->create([
+            'username' => 'admin_backup_fallback_'.uniqid(),
+            'phone' => '081234567895',
+        ]);
+        $admin->givePermissionTo($permission);
+
+        $service = Mockery::mock(SystemBackupService::class)->makePartial();
+        $service->shouldReceive('canUseProcOpen')
+            ->once()
+            ->andReturn(false);
+        $service->shouldReceive('runPurePhpBackup')
+            ->once()
+            ->with(true)
+            ->andReturn('SIMRS/2026-12-22-08-00-00.zip');
+
+        $this->app->instance(SystemBackupService::class, $service);
+
+        Livewire::actingAs($admin)
+            ->test(BackupManagerIndex::class)
+            ->call('runBackup', true)
+            ->assertDispatched('backup-toast', message: 'Backup (Database saja) (PHP native) berhasil dibuat.', type: 'success');
+
+        $serviceWithError = Mockery::mock(SystemBackupService::class)->makePartial();
+        $serviceWithError->shouldReceive('canUseProcOpen')
+            ->once()
+            ->andReturn(true);
+        $serviceWithError->shouldReceive('runPurePhpBackup')
+            ->once()
+            ->with(true)
+            ->andReturn('SIMRS/2026-12-22-08-05-00.zip');
+
+        Artisan::shouldReceive('call')
+            ->once()
+            ->with('backup:run', ['--disable-notifications' => true, '--only-db' => true])
+            ->andReturn(1);
+        Artisan::shouldReceive('output')
+            ->once()
+            ->andReturn('The Process class relies on proc_open, which is not available on your PHP installation.');
+
+        $result = $serviceWithError->run(true);
+
+        $this->assertSame('pure_php', $result['method']);
+        $this->assertSame('SIMRS/2026-12-22-08-05-00.zip', $result['path']);
     }
 }

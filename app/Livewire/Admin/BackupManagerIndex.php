@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Livewire\Admin;
 
+use App\Services\Backup\SystemBackupService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Component;
@@ -23,31 +25,32 @@ class BackupManagerIndex extends Component
     {
         $this->authorize('admin');
 
+        $lock = Cache::lock('simrs:system-backup', 600);
+        if (! $lock->get()) {
+            $message = 'Proses backup atau pembersihan lain sedang berjalan. Silakan tunggu hingga selesai.';
+            flash($message, 'warning');
+            $this->dispatch('backup-toast', message: $message, type: 'error');
+
+            return;
+        }
+
         try {
-            $options = [
-                '--disable-notifications' => true,
-            ];
-
-            if ($onlyDb) {
-                $options['--only-db'] = true;
-            }
-
-            $exitCode = Artisan::call('backup:run', $options);
-
-            if ($exitCode !== 0) {
-                throw new \RuntimeException(trim(Artisan::output()) ?: 'Proses backup mengembalikan kode error.');
-            }
+            $result = app(SystemBackupService::class)->run($onlyDb);
 
             $modeLabel = $onlyDb ? 'Database saja' : 'Database & File';
+            $methodLabel = $result['method'] === 'pure_php' ? ' (PHP native)' : '';
+
             activity('BACKUP')
                 ->causedBy(auth()->user())
-                ->log("Menjalankan backup manual ({$modeLabel})");
+                ->log("Menjalankan backup manual ({$modeLabel}){$methodLabel}");
 
-            flash("Backup ({$modeLabel}) berhasil dibuat.", 'success');
-            $this->dispatch('backup-toast', message: "Backup ({$modeLabel}) berhasil dibuat.", type: 'success');
+            flash("Backup ({$modeLabel}){$methodLabel} berhasil dibuat.", 'success');
+            $this->dispatch('backup-toast', message: "Backup ({$modeLabel}){$methodLabel} berhasil dibuat.", type: 'success');
         } catch (\Throwable $e) {
             flash('Gagal menjalankan backup: '.$e->getMessage(), 'danger');
             $this->dispatch('backup-toast', message: 'Gagal menjalankan backup.', type: 'error');
+        } finally {
+            $lock->release();
         }
     }
 

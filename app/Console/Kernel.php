@@ -17,7 +17,7 @@ class Kernel extends ConsoleKernel
         $schedule->command(DispatchQueueCheckJobsCommand::class)->everyMinute();
         $schedule->command(RunHealthChecksCommand::class)->everyFiveMinutes();
         $schedule->command('backup:clean')->daily()->at('01:00');
-        $schedule->command('backup:run --only-db')->daily()->at('02:00');
+        $schedule->command('simrs:backup-run --only-db')->daily()->at('02:00');
     }
 
     /**

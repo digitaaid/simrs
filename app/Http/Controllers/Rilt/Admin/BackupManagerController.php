@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Rilt\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\Backup\SystemBackupService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -65,23 +66,16 @@ class BackupManagerController extends Controller
 
         return $this->runWithBackupLock(function () use ($onlyDb): RedirectResponse {
             try {
-                $options = ['--disable-notifications' => true];
-                if ($onlyDb) {
-                    $options['--only-db'] = true;
-                }
-
-                $exitCode = Artisan::call('backup:run', $options);
-
-                if ($exitCode !== 0) {
-                    throw new \RuntimeException(trim(Artisan::output()) ?: 'Proses backup mengembalikan kode error.');
-                }
+                $result = app(SystemBackupService::class)->run($onlyDb);
 
                 $modeLabel = $onlyDb ? 'Database saja' : 'Database & File';
+                $methodLabel = $result['method'] === 'pure_php' ? ' (PHP native)' : '';
+
                 activity('BACKUP')
                     ->causedBy(auth()->user())
-                    ->log("Menjalankan backup manual ({$modeLabel})");
+                    ->log("Menjalankan backup manual ({$modeLabel}){$methodLabel}");
 
-                return back()->with('success', "Backup ({$modeLabel}) berhasil dibuat.");
+                return back()->with('success', "Backup ({$modeLabel}){$methodLabel} berhasil dibuat.");
             } catch (\Throwable $e) {
                 report($e);
 
