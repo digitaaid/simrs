@@ -33,8 +33,8 @@ return [
 
     'terminologi' => [
         'base_url' => env('TERMINOLOGI_BASE_URL', 'http://simrs.rsudwaled.com/api'),
-        'username' => env('TERMINOLOGI_USERNAME', 'antrianbpjs'),
-        'password' => env('TERMINOLOGI_PASSWORD', 'antrianbpjs'),
+        'username' => env('TERMINOLOGI_USERNAME'),
+        'password' => env('TERMINOLOGI_PASSWORD'),
     ],
 
 ];
