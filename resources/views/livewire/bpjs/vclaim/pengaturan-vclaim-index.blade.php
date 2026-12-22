@@ -33,10 +33,14 @@
                             placeholder="https://apijkn.bpjs-kesehatan.go.id/vclaim-rest/" />
                         <x-adminlte-input wire:model="authUrl" fgroup-class="row" label-class="text-left col-3"
                             igroup-class="col-9" igroup-size="sm" name="authUrl" label="Auth Url (Opsional)" />
-                        <x-adminlte-input wire:model="userKey" fgroup-class="row" label-class="text-left col-3"
-                            igroup-class="col-9" igroup-size="sm" name="userKey" label="User Key" />
-                        <x-adminlte-input wire:model="secretKey" fgroup-class="row" label-class="text-left col-3"
-                            igroup-class="col-9" igroup-size="sm" name="secretKey" label="Secret Key" />
+                        <x-masked-credential-field field="userKey" label="User Key"
+                            :has-value="$hasUserKey" :masked-value="$maskedUserKey"
+                            :revealed-value="$revealedUserKey" :is-shown="$showUserKey"
+                            :can-reveal="$this->canRevealCredentials" />
+                        <x-masked-credential-field field="secretKey" label="Secret Key"
+                            :has-value="$hasSecretKey" :masked-value="$maskedSecretKey"
+                            :revealed-value="$revealedSecretKey" :is-shown="$showSecretKey"
+                            :can-reveal="$this->canRevealCredentials" />
 
                         <x-adminlte-button type="submit" label="Simpan" wire:loading.attr="disabled" wire:target="save"
                             wire:confirm="Apakah anda ingin menyimpan pengaturan VClaim?" theme="warning"

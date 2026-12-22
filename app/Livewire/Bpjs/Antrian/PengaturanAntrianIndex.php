@@ -3,7 +3,9 @@
 namespace App\Livewire\Bpjs\Antrian;
 
 use App\Http\Controllers\AntrianController;
+use App\Livewire\Concerns\HasMaskedCredentials;
 use App\Models\PengaturanAntrian;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -11,6 +13,8 @@ use Livewire\Component;
 #[Title('Pengaturan Antrian BPJS')]
 class PengaturanAntrianIndex extends Component
 {
+    use HasMaskedCredentials;
+
     public string $activeTab = 'bridging';
 
     public string $nama = '';
@@ -29,6 +33,16 @@ class PengaturanAntrianIndex extends Component
 
     public ?array $testResult = null;
 
+    protected function credentialModuleLabel(): string
+    {
+        return 'BPJS Antrian';
+    }
+
+    protected function resolveCredentialRecord(): ?Model
+    {
+        return PengaturanAntrian::first();
+    }
+
     public function mount(): void
     {
         $pengaturan = PengaturanAntrian::first();
@@ -37,10 +51,10 @@ class PengaturanAntrianIndex extends Component
             $this->kode = (string) ($pengaturan->kode ?? '');
             $this->baseUrl = (string) ($pengaturan->baseUrl ?? '');
             $this->authUrl = (string) ($pengaturan->authUrl ?? '');
-            $this->userKey = (string) ($pengaturan->userKey ?? '');
-            $this->secretKey = (string) ($pengaturan->secretKey ?? '');
             $this->syncron_antrian = (bool) ($pengaturan->syncron_antrian ?? false);
         }
+
+        $this->syncCredentialMasks($pengaturan);
     }
 
     public function syncAntrian(): void
@@ -56,23 +70,37 @@ class PengaturanAntrianIndex extends Component
 
     public function save(): void
     {
-        $this->validate([
+        $pengaturan = PengaturanAntrian::first() ?? new PengaturanAntrian;
+
+        $rules = [
             'nama' => 'required',
             'kode' => 'required',
             'baseUrl' => 'required|url',
-            'userKey' => 'required',
-            'secretKey' => 'required',
-        ]);
+        ];
+        if (! $pengaturan->exists || blank($pengaturan->userKey)) {
+            $rules['userKey'] = 'required';
+        }
+        if (! $pengaturan->exists || blank($pengaturan->secretKey)) {
+            $rules['secretKey'] = 'required';
+        }
+        $this->validate($rules);
 
         $user = Auth::user();
-        $pengaturan = PengaturanAntrian::first() ?? new PengaturanAntrian;
         $pengaturan->nama = trim($this->nama);
         $pengaturan->kode = trim($this->kode);
         $pengaturan->baseUrl = trim($this->baseUrl);
         $pengaturan->authUrl = trim($this->authUrl);
-        $pengaturan->userKey = trim($this->userKey);
-        $pengaturan->secretKey = trim($this->secretKey);
+        if (trim($this->userKey) !== '') {
+            $pengaturan->userKey = trim($this->userKey);
+        }
+        if (trim($this->secretKey) !== '') {
+            $pengaturan->secretKey = trim($this->secretKey);
+        }
         $pengaturan->save();
+
+        $this->userKey = '';
+        $this->secretKey = '';
+        $this->syncCredentialMasks($pengaturan);
 
         activity('Update Pengaturan Antrian BPJS')
             ->causedBy($user)

@@ -46,12 +46,14 @@
                                     igroup-class="col-9" igroup-size="sm" name="baseUrl" label="Base Url" />
                                 <x-adminlte-input wire:model="authUrl" fgroup-class="row" label-class="text-left col-3"
                                     igroup-class="col-9" igroup-size="sm" name="authUrl" label="Auth Url" />
-                                <x-adminlte-input wire:model="userKey" fgroup-class="row" label-class="text-left col-3"
-                                    igroup-class="col-9" igroup-size="sm" name="userKey"
-                                    label="User Key (Client ID)" />
-                                <x-adminlte-input wire:model="secretKey" fgroup-class="row"
-                                    label-class="text-left col-3" igroup-class="col-9" igroup-size="sm" name="secretKey"
-                                    label="Secret Key" />
+                                <x-masked-credential-field field="userKey" label="User Key (Client ID)"
+                                    :has-value="$hasUserKey" :masked-value="$maskedUserKey"
+                                    :revealed-value="$revealedUserKey" :is-shown="$showUserKey"
+                                    :can-reveal="$this->canRevealCredentials" />
+                                <x-masked-credential-field field="secretKey" label="Secret Key"
+                                    :has-value="$hasSecretKey" :masked-value="$maskedSecretKey"
+                                    :revealed-value="$revealedSecretKey" :is-shown="$showSecretKey"
+                                    :can-reveal="$this->canRevealCredentials" />
                             </div>
                             <div class="col-md-6">
                                 <x-adminlte-input wire:model="phone" fgroup-class="row" label-class="text-left col-3"

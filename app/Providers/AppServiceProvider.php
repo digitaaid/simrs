@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Listeners\LogOutboundApiTransaction;
 use App\Models\Pengaturan;
 use App\Services\LivewirePerformanceTracker;
 use App\Support\Health\DiskSpaceCheck;
+use Illuminate\Http\Client\Events\ResponseReceived;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -42,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->registerLivewirePerformanceHooks();
         $this->registerHealthChecks();
+        Event::listen(ResponseReceived::class, LogOutboundApiTransaction::class);
 
         Password::defaults(function () {
             return Password::min(8)

@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Satusehat;
 
+use App\Livewire\Concerns\HasMaskedCredentials;
 use App\Models\PengaturanSatuSehat;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -15,7 +17,19 @@ use Livewire\Component;
 
 class PengaturanSatusehatIndex extends Component
 {
+    use HasMaskedCredentials;
+
     public $pengaturan;
+
+    protected function credentialModuleLabel(): string
+    {
+        return 'SATUSEHAT';
+    }
+
+    protected function resolveCredentialRecord(): ?Model
+    {
+        return PengaturanSatuSehat::first();
+    }
 
     public $id;
 
@@ -91,8 +105,12 @@ class PengaturanSatusehatIndex extends Component
             $pengaturan->kode = $this->kode;
             $pengaturan->baseUrl = $this->baseUrl;
             $pengaturan->authUrl = $this->authUrl;
-            $pengaturan->userKey = $this->userKey;
-            $pengaturan->secretKey = $this->secretKey;
+            if (trim((string) $this->userKey) !== '') {
+                $pengaturan->userKey = trim((string) $this->userKey);
+            }
+            if (trim((string) $this->secretKey) !== '') {
+                $pengaturan->secretKey = trim((string) $this->secretKey);
+            }
             $pengaturan->phone = $this->phone;
             $pengaturan->email = $this->email;
             $pengaturan->url = $this->url;
@@ -105,6 +123,9 @@ class PengaturanSatusehatIndex extends Component
             $pengaturan->save();
 
             $this->pengaturan = $pengaturan;
+            $this->userKey = '';
+            $this->secretKey = '';
+            $this->syncCredentialMasks($pengaturan);
 
             activity('Update Pengaturan Satu Sehat')->causedBy($user->id)->log('User '.$user->name.' telah memperbaharui pengaturan Satu Sehat');
             flash('Pengaturan Satu Sehat berhasil disimpan!', 'success');
@@ -116,22 +137,32 @@ class PengaturanSatusehatIndex extends Component
     public function testToken()
     {
         $this->activeTab = 'koneksi';
+        $saved = PengaturanSatuSehat::first();
+        $clientId = trim((string) $this->userKey) !== ''
+            ? trim((string) $this->userKey)
+            : trim((string) ($saved?->userKey ?? ''));
+        $clientSecret = trim((string) $this->secretKey) !== ''
+            ? trim((string) $this->secretKey)
+            : trim((string) ($saved?->secretKey ?? ''));
+
         $this->validate([
             'authUrl' => 'required|url',
-            'userKey' => 'required',
-            'secretKey' => 'required',
         ], [
             'authUrl.required' => 'Auth Url wajib diisi.',
             'authUrl.url' => 'Format Auth Url tidak valid.',
-            'userKey.required' => 'User Key (Client ID) wajib diisi.',
-            'secretKey.required' => 'Secret Key (Client Secret) wajib diisi.',
         ]);
+
+        if ($clientId === '' || $clientSecret === '') {
+            flash('User Key (Client ID) dan Secret Key wajib diisi atau tersimpan terlebih dahulu.', 'danger');
+
+            return;
+        }
 
         try {
             $url = rtrim($this->authUrl, '/').'/accesstoken?grant_type=client_credentials';
             $response = Http::timeout(15)->asForm()->post($url, [
-                'client_id' => trim($this->userKey),
-                'client_secret' => trim($this->secretKey),
+                'client_id' => $clientId,
+                'client_secret' => $clientSecret,
             ]);
 
             $json = $response->json();
@@ -304,8 +335,8 @@ class PengaturanSatusehatIndex extends Component
             $this->kode = $pengaturan->kode;
             $this->baseUrl = $pengaturan->baseUrl;
             $this->authUrl = $pengaturan->authUrl;
-            $this->userKey = $pengaturan->userKey;
-            $this->secretKey = $pengaturan->secretKey;
+            $this->userKey = '';
+            $this->secretKey = '';
             $this->phone = $pengaturan->phone;
             $this->email = $pengaturan->email;
             $this->url = $pengaturan->url;
@@ -317,6 +348,7 @@ class PengaturanSatusehatIndex extends Component
             $this->village = $pengaturan->village;
         }
 
+        $this->syncCredentialMasks($pengaturan);
         $this->loadWilayahOptions();
     }
 
