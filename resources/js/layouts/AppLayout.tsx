@@ -317,39 +317,51 @@ export default function AppLayout({
 
     useEffect(() => {
         shouldScrollToActiveRef.current = true;
-    }, [url, sidebarOpen, sidebarCollapsed]);
+    }, [url, sidebarOpen, sidebarCollapsed, sidebarHovered]);
 
     useEffect(() => {
         if (!shouldScrollToActiveRef.current || isVisuallyCollapsed) return;
         const nav = navRef.current;
         if (!nav) return;
 
-        const activeEl = nav.querySelector<HTMLElement>('[data-active="true"]');
-        if (!activeEl) {
-            const hasPendingActiveDropdown = sidebarMenu.some(
-                (entry) =>
-                    entry.type === 'dropdown' &&
-                    isDropdownActive(entry) &&
-                    !openSections[entry.key],
-            );
-            if (!hasPendingActiveDropdown) shouldScrollToActiveRef.current = false;
-            return;
-        }
+        const frameId = window.requestAnimationFrame(() => {
+            const activeEl = nav.querySelector<HTMLElement>('[data-active="true"]');
+            if (!activeEl) {
+                const hasPendingActiveDropdown = sidebarMenu.some(
+                    (entry) =>
+                        entry.type === 'dropdown' &&
+                        isDropdownActive(entry) &&
+                        !openSections[entry.key],
+                );
+                if (!hasPendingActiveDropdown) shouldScrollToActiveRef.current = false;
+                return;
+            }
 
-        const navRect = nav.getBoundingClientRect();
-        const elRect = activeEl.getBoundingClientRect();
-        if (navRect.height === 0 || elRect.height === 0) return;
+            const navRect = nav.getBoundingClientRect();
+            const elRect = activeEl.getBoundingClientRect();
+            if (navRect.height === 0 || elRect.height === 0) return;
 
-        shouldScrollToActiveRef.current = false;
-        const isVisible = elRect.top >= navRect.top && elRect.bottom <= navRect.bottom;
-        if (!isVisible) {
-            const targetScrollTop =
-                nav.scrollTop +
-                (elRect.top - navRect.top) -
-                (navRect.height / 2 - elRect.height / 2);
-            nav.scrollTo({ top: Math.max(0, targetScrollTop), behavior: 'auto' });
-        }
-    }, [url, sidebarOpen, sidebarCollapsed, isVisuallyCollapsed, openSections, isDropdownActive]);
+            shouldScrollToActiveRef.current = false;
+            const isVisible = elRect.top >= navRect.top && elRect.bottom <= navRect.bottom;
+            if (!isVisible) {
+                const targetScrollTop =
+                    nav.scrollTop +
+                    (elRect.top - navRect.top) -
+                    (navRect.height / 2 - elRect.height / 2);
+                nav.scrollTo({ top: Math.max(0, targetScrollTop), behavior: 'auto' });
+            }
+        });
+
+        return () => window.cancelAnimationFrame(frameId);
+    }, [
+        url,
+        sidebarOpen,
+        sidebarCollapsed,
+        sidebarHovered,
+        isVisuallyCollapsed,
+        openSections,
+        isDropdownActive,
+    ]);
 
     const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Escape') {
