@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:379
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:620
  * @route '/rilt/satusehat/location/sync'
  */
 export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ sync.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:379
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:620
  * @route '/rilt/satusehat/location/sync'
  */
 sync.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ sync.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:379
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:620
  * @route '/rilt/satusehat/location/sync'
  */
 sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

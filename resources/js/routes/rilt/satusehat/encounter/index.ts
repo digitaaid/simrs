@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::edit
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:444
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:685
  * @route '/rilt/satusehat/encounter/{idencounter}'
  */
 export const edit = (args: { idencounter: string | number } | [idencounter: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::edit
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:444
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:685
  * @route '/rilt/satusehat/encounter/{idencounter}'
  */
 edit.url = (args: { idencounter: string | number } | [idencounter: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ edit.url = (args: { idencounter: string | number } | [idencounter: string | numb
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::edit
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:444
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:685
  * @route '/rilt/satusehat/encounter/{idencounter}'
  */
 edit.get = (args: { idencounter: string | number } | [idencounter: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ edit.get = (args: { idencounter: string | number } | [idencounter: string | numb
 })
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::edit
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:444
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:685
  * @route '/rilt/satusehat/encounter/{idencounter}'
  */
 edit.head = (args: { idencounter: string | number } | [idencounter: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ edit.head = (args: { idencounter: string | number } | [idencounter: string | num
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::send
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:463
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:704
  * @route '/rilt/satusehat/encounter/send'
  */
 export const send = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -78,7 +78,7 @@ send.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::send
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:463
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:704
  * @route '/rilt/satusehat/encounter/send'
  */
 send.url = (options?: RouteQueryOptions) => {
@@ -87,7 +87,7 @@ send.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::send
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:463
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:704
  * @route '/rilt/satusehat/encounter/send'
  */
 send.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

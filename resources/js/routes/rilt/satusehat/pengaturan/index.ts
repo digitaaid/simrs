@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::update
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:676
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:917
  * @route '/rilt/satusehat/pengaturan'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::update
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:676
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:917
  * @route '/rilt/satusehat/pengaturan'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ update.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::update
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:676
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:917
  * @route '/rilt/satusehat/pengaturan'
  */
 update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::revealCredential
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:736
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:977
  * @route '/rilt/satusehat/pengaturan/reveal-credential'
  */
 export const revealCredential = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ revealCredential.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::revealCredential
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:736
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:977
  * @route '/rilt/satusehat/pengaturan/reveal-credential'
  */
 revealCredential.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ revealCredential.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::revealCredential
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:736
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:977
  * @route '/rilt/satusehat/pengaturan/reveal-credential'
  */
 revealCredential.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -69,7 +69,7 @@ revealCredential.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::wilayah
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:792
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1033
  * @route '/rilt/satusehat/pengaturan/wilayah'
  */
 export const wilayah = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -84,7 +84,7 @@ wilayah.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::wilayah
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:792
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1033
  * @route '/rilt/satusehat/pengaturan/wilayah'
  */
 wilayah.url = (options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ wilayah.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::wilayah
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:792
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1033
  * @route '/rilt/satusehat/pengaturan/wilayah'
  */
 wilayah.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -102,7 +102,7 @@ wilayah.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::wilayah
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:792
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1033
  * @route '/rilt/satusehat/pengaturan/wilayah'
  */
 wilayah.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -112,7 +112,7 @@ wilayah.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testToken
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:827
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1068
  * @route '/rilt/satusehat/pengaturan/test-token'
  */
 export const testToken = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ testToken.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testToken
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:827
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1068
  * @route '/rilt/satusehat/pengaturan/test-token'
  */
 testToken.url = (options?: RouteQueryOptions) => {
@@ -136,7 +136,7 @@ testToken.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testToken
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:827
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1068
  * @route '/rilt/satusehat/pengaturan/test-token'
  */
 testToken.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -146,7 +146,7 @@ testToken.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:873
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1114
  * @route '/rilt/satusehat/pengaturan/test-koneksi'
  */
 export const testKoneksi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -161,7 +161,7 @@ testKoneksi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:873
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1114
  * @route '/rilt/satusehat/pengaturan/test-koneksi'
  */
 testKoneksi.url = (options?: RouteQueryOptions) => {
@@ -170,7 +170,7 @@ testKoneksi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:873
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1114
  * @route '/rilt/satusehat/pengaturan/test-koneksi'
  */
 testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -180,7 +180,7 @@ testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testPatient
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:991
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1232
  * @route '/rilt/satusehat/pengaturan/test-patient'
  */
 export const testPatient = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -195,7 +195,7 @@ testPatient.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testPatient
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:991
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1232
  * @route '/rilt/satusehat/pengaturan/test-patient'
  */
 testPatient.url = (options?: RouteQueryOptions) => {
@@ -204,7 +204,7 @@ testPatient.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::testPatient
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:991
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1232
  * @route '/rilt/satusehat/pengaturan/test-patient'
  */
 testPatient.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

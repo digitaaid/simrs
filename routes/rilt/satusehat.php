@@ -17,6 +17,12 @@ Route::middleware(['can:satusehat'])->group(function () {
         ->name('rilt.satusehat.patient.lookup');
     Route::post('rilt/satusehat/patient/sync', [SatusehatRiltController::class, 'patientSync'])
         ->name('rilt.satusehat.patient.sync');
+    Route::get('rilt/satusehat/patient/create-payload', [SatusehatRiltController::class, 'patientCreatePayload'])
+        ->name('rilt.satusehat.patient.create-payload');
+    Route::post('rilt/satusehat/patient/create', [SatusehatRiltController::class, 'patientCreate'])
+        ->name('rilt.satusehat.patient.create');
+    Route::post('rilt/satusehat/patient/log-nik-access', [SatusehatRiltController::class, 'patientLogNikAccess'])
+        ->name('rilt.satusehat.patient.log-nik-access');
 
     Route::get('rilt/satusehat/practitioner', [SatusehatRiltController::class, 'practitioner'])
         ->name('rilt.satusehat.practitioner');

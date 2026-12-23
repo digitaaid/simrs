@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:235
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:476
  * @route '/rilt/satusehat/practitioner/lookup'
  */
 export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ lookup.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:235
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:476
  * @route '/rilt/satusehat/practitioner/lookup'
  */
 lookup.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ lookup.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:235
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:476
  * @route '/rilt/satusehat/practitioner/lookup'
  */
 lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:261
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:502
  * @route '/rilt/satusehat/practitioner/sync'
  */
 export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ sync.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:261
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:502
  * @route '/rilt/satusehat/practitioner/sync'
  */
 sync.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ sync.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:261
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:502
  * @route '/rilt/satusehat/practitioner/sync'
  */
 sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

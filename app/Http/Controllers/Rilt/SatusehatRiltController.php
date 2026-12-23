@@ -170,26 +170,267 @@ class SatusehatRiltController extends Controller
         }
     }
 
-    public function patientSync(Request $request): RedirectResponse
+    public function patientSync(Request $request): RedirectResponse|JsonResponse
     {
         $this->authorize('satusehat');
 
         $norm = trim((string) $request->input('norm', ''));
         $pasien = Pasien::query()->where('norm', $norm)->first();
         if (! $pasien || empty($pasien->nik)) {
-            return back()->with('error', 'Pasien tidak ditemukan atau belum memiliki NIK.');
+            $message = 'Pasien tidak ditemukan atau belum memiliki NIK.';
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'code' => 422,
+                    'not_found' => false,
+                    'message' => $message,
+                ], 422);
+            }
+
+            return back()->with('error', $message);
         }
 
         try {
-            $res = (new PatientController)->get_patient_id(new Request(['nik' => $pasien->nik]));
-            if ((int) data_get($res, 'metadata.code') === 200) {
-                return back()->with('success', "IHS Number pasien {$pasien->nama} berhasil disinkronkan.");
+            $nik = trim((string) $pasien->nik);
+            $res = (new PatientController)->get_patient_id(new Request(['nik' => $nik, 'norm' => $pasien->norm]));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            if ($code === 200) {
+                $idpatient = trim((string) data_get($res, 'response.entry.0.resource.id', ''));
+                if ($idpatient !== '' && $pasien->idpatient !== $idpatient) {
+                    $pasien->update(['idpatient' => $idpatient]);
+                }
+
+                $finalId = $pasien->fresh()?->idpatient ?: ($idpatient !== '' ? $idpatient : null);
+                $message = $finalId
+                    ? "IHS Number pasien {$pasien->nama} berhasil disinkronkan ({$finalId})."
+                    : "IHS Number pasien {$pasien->nama} berhasil disinkronkan.";
+
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'ok' => true,
+                        'code' => 200,
+                        'not_found' => false,
+                        'message' => $message,
+                        'idpatient' => $finalId,
+                    ]);
+                }
+
+                return back()->with('success', $message);
             }
 
-            return back()->with('error', (string) data_get($res, 'metadata.message', 'Patient tidak ditemukan di SatuSehat.'));
+            $message = (string) data_get($res, 'metadata.message', 'Data Pasien Tidak Ditemukan Di Server Satu Sehat');
+            $isNotFound = $code === 404 || str_contains(mb_strtolower($message), 'tidak ditemukan');
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'code' => $code,
+                    'not_found' => $isNotFound,
+                    'message' => $message,
+                ], $isNotFound ? 404 : 500);
+            }
+
+            return back()->with('error', $message);
         } catch (\Throwable $e) {
-            return back()->with('error', 'Gagal sync Patient: '.$e->getMessage());
+            $message = 'Gagal sync Patient: '.$e->getMessage();
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'code' => 500,
+                    'not_found' => false,
+                    'message' => $message,
+                ], 500);
+            }
+
+            return back()->with('error', $message);
         }
+    }
+
+    public function patientCreatePayload(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $norm = trim((string) $request->query('norm', ''));
+        $pasien = Pasien::query()->where('norm', $norm)->first();
+        if (! $pasien) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Data pasien tidak ditemukan di SIMRS.',
+            ], 404);
+        }
+
+        $admin = PatientController::resolveAdministrativeCodes(
+            $pasien->provinsi_id,
+            $pasien->kabupaten_id,
+            $pasien->kecamatan_id,
+            $pasien->desa_id,
+        );
+
+        $genderRaw = strtoupper(trim((string) ($pasien->gender ?? '')));
+        $gender = in_array($genderRaw, ['P', 'F', 'FEMALE', 'PEREMPUAN'], true) ? 'P' : 'L';
+
+        $maritalRaw = strtoupper(trim((string) ($pasien->status_pernikahan ?? 'U')));
+        $maritalMap = [
+            'KAWIN' => 'M',
+            'MENIKAH' => 'M',
+            'M' => 'M',
+            'CERAI HIDUP' => 'D',
+            'CERAI' => 'D',
+            'D' => 'D',
+            'CERAI MATI' => 'W',
+            'W' => 'W',
+            'BELUM KAWIN' => 'U',
+            'BELUM MENIKAH' => 'U',
+            'SINGLE' => 'U',
+            'U' => 'U',
+        ];
+        $maritalStatus = $maritalMap[$maritalRaw] ?? 'U';
+
+        return response()->json([
+            'ok' => true,
+            'data' => [
+                'norm' => $pasien->norm,
+                'nik' => (string) ($pasien->nik ?? ''),
+                'nama' => (string) ($pasien->nama ?? ''),
+                'gender' => $gender,
+                'tgl_lahir' => $pasien->tgl_lahir ? $pasien->tgl_lahir->format('Y-m-d') : '',
+                'alamat' => (string) ($pasien->alamat ?? ''),
+                'city_name' => (string) ($admin['city_name'] ?: ($pasien->kabupaten_id ?? '')),
+                'postal_code' => (string) ($pasien->kode_pos ?? ''),
+                'province_code' => (string) ($admin['province'] ?? ''),
+                'city_code' => (string) ($admin['city'] ?? ''),
+                'district_code' => (string) ($admin['district'] ?? ''),
+                'village_code' => (string) ($admin['village'] ?? ''),
+                'rt' => (string) ($pasien->rt ?? ''),
+                'rw' => (string) ($pasien->rw ?? ''),
+                'marital_status' => $maritalStatus,
+                'multiple_birth' => (int) ($pasien->multiple_birth ?? 0),
+                'deceased' => (bool) ($pasien->is_meninggal ?? false),
+                'contact_name' => (string) ($pasien->nama_kontak ?? ''),
+                'contact_phone' => (string) ($pasien->no_hp_kontak ?? ''),
+            ],
+        ]);
+    }
+
+    public function patientCreate(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $validated = $request->validate([
+            'norm' => ['required', 'string'],
+            'nik' => ['required', 'string'],
+            'nama' => ['required', 'string'],
+            'gender' => ['required', 'string'],
+            'tgl_lahir' => ['required', 'date'],
+            'alamat' => ['required', 'string'],
+            'city_name' => ['nullable', 'string'],
+            'postal_code' => ['nullable', 'string'],
+            'province_code' => ['required', 'string'],
+            'city_code' => ['required', 'string'],
+            'district_code' => ['required', 'string'],
+            'village_code' => ['required', 'string'],
+            'rt' => ['nullable', 'string'],
+            'rw' => ['nullable', 'string'],
+            'marital_status' => ['nullable', 'string'],
+            'multiple_birth' => ['nullable', 'integer', 'min:0'],
+            'deceased' => ['nullable', 'boolean'],
+            'contact_name' => ['nullable', 'string'],
+            'contact_phone' => ['nullable', 'string'],
+        ], [
+            'province_code.required' => 'Kode wilayah provinsi wajib diisi.',
+            'city_code.required' => 'Kode wilayah kabupaten/kota wajib diisi.',
+            'district_code.required' => 'Kode wilayah kecamatan wajib diisi.',
+            'village_code.required' => 'Kode wilayah kelurahan/desa wajib diisi.',
+        ]);
+
+        try {
+            $res = (new PatientController)->patient_create(new Request($validated));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            if ($code === 200) {
+                $pasien = Pasien::query()->where('norm', $validated['norm'])->first();
+                $idpatient = $pasien?->idpatient
+                    ?? data_get($res, 'response.id')
+                    ?? data_get($res, 'response.data.patient_id');
+
+                return response()->json([
+                    'ok' => true,
+                    'code' => 200,
+                    'message' => $idpatient
+                        ? "Patient ID berhasil dibuat di Satu Sehat ({$idpatient})."
+                        : 'Patient berhasil didaftarkan ke Satu Sehat.',
+                    'idpatient' => $idpatient,
+                    'data' => data_get($res, 'response'),
+                ]);
+            }
+
+            return response()->json([
+                'ok' => false,
+                'code' => $code,
+                'message' => (string) data_get($res, 'metadata.message', 'Gagal mendaftarkan pasien ke Satu Sehat.'),
+                'data' => data_get($res, 'response'),
+            ], $code >= 400 && $code < 600 ? $code : 422);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'code' => 500,
+                'message' => 'Gagal membuat Patient di Satu Sehat: '.$e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function patientLogNikAccess(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $validated = $request->validate([
+            'action' => ['required', 'in:reveal,copy'],
+            'field' => ['nullable', 'in:nik,idpatient'],
+            'source' => ['required', 'in:table,lookup_input,lookup_modal,create_modal'],
+            'norm' => ['nullable', 'string'],
+        ]);
+
+        $user = auth()->user();
+        if ($user === null) {
+            return response()->json(['ok' => false], 401);
+        }
+
+        $action = (string) $validated['action'];
+        $field = (string) ($validated['field'] ?? 'nik');
+        $source = (string) $validated['source'];
+        $norm = trim((string) ($validated['norm'] ?? ''));
+        $pasien = $norm !== '' ? Pasien::query()->where('norm', $norm)->first() : null;
+
+        $fieldLabel = $field === 'idpatient' ? 'Patient ID' : 'NIK pasien';
+        $logName = $field === 'idpatient'
+            ? 'Keamanan - Akses Patient ID SATUSEHAT'
+            : 'Keamanan - Akses NIK Pasien SATUSEHAT';
+
+        $sourceLabels = [
+            'table' => 'tabel pasien',
+            'lookup_input' => 'form cek langsung',
+            'lookup_modal' => 'modal hasil lookup',
+            'create_modal' => 'modal daftar patient ID',
+        ];
+        $sourceLabel = $sourceLabels[$source] ?? $source;
+        $actionLabel = $action === 'copy' ? 'menyalin' : 'melihat nilai penuh';
+
+        $logger = activity($logName)
+            ->causedBy($user)
+            ->withProperties([
+                'module' => 'SATUSEHAT',
+                'page' => 'Patient',
+                'field' => $field,
+                'action' => $action,
+                'source' => $source,
+                'authorized' => true,
+            ]);
+
+        if ($pasien !== null) {
+            $logger->performedOn($pasien);
+        }
+
+        $logger->log("User {$user->name} {$actionLabel} {$fieldLabel} pada halaman SATUSEHAT Patient ({$sourceLabel})");
+
+        return response()->json(['ok' => true]);
     }
 
     public function practitioner(Request $request): Response
