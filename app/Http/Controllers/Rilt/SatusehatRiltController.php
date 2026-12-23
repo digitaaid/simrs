@@ -1835,8 +1835,27 @@ class SatusehatRiltController extends Controller
 
         $tanggal = (string) $request->query('tanggalperiksa', now()->format('Y-m-d'));
         $search = trim((string) $request->query('search', ''));
+        $filterSync = (string) $request->query('filterSync', '');
 
-        $query = Kunjungan::with(['pasien', 'units', 'dokters', 'asesmenrajal'])
+        $baseQuery = Kunjungan::query()->whereDate('tgl_masuk', $tanggal);
+        $totalAll = (clone $baseQuery)->count();
+        $syncedAll = (clone $baseQuery)
+            ->whereHas('diagnosas', static fn ($q) => $q->whereNotNull('id_condition')->where('id_condition', '!=', ''))
+            ->count();
+        $unsyncedAll = max(0, $totalAll - $syncedAll);
+
+        $readyAll = (clone $baseQuery)
+            ->whereDoesntHave('diagnosas', static fn ($q) => $q->whereNotNull('id_condition')->where('id_condition', '!=', ''))
+            ->whereNotNull('idencounter')
+            ->where('idencounter', '!=', '')
+            ->whereHas('pasien', static fn ($q) => $q->whereNotNull('idpatient')->where('idpatient', '!=', ''))
+            ->where(static function ($q): void {
+                $q->whereHas('diagnosas', static fn ($dq) => $dq->whereNotNull('kode_icd10')->where('kode_icd10', '!=', ''))
+                    ->orWhereHas('asesmenrajal', static fn ($aq) => $aq->whereNotNull('icd1')->where('icd1', '!=', ''));
+            })
+            ->count();
+
+        $query = Kunjungan::with(['pasien', 'units', 'dokters', 'diagnosas', 'asesmenrajal'])
             ->whereDate('tgl_masuk', $tanggal);
 
         if ($search !== '') {
@@ -1845,60 +1864,327 @@ class SatusehatRiltController extends Controller
                 $q->where('kode', 'like', $like)
                     ->orWhere('norm', 'like', $like)
                     ->orWhere('nama', 'like', $like)
-                    ->orWhere('idencounter', 'like', $like);
+                    ->orWhere('idencounter', 'like', $like)
+                    ->orWhereHas('diagnosas', static fn ($dq) => $dq->where('kode_icd10', 'like', $like)
+                        ->orWhere('nama_icd10', 'like', $like)
+                        ->orWhere('id_condition', 'like', $like))
+                    ->orWhereHas('asesmenrajal', static fn ($aq) => $aq->where('icd1', 'like', $like)
+                        ->orWhere('idc1_text', 'like', $like));
             });
+        }
+
+        if ($filterSync === 'synced') {
+            $query->whereHas('diagnosas', static fn ($q) => $q->whereNotNull('id_condition')->where('id_condition', '!=', ''));
+        } elseif ($filterSync === 'unsynced') {
+            $query->whereDoesntHave('diagnosas', static fn ($q) => $q->whereNotNull('id_condition')->where('id_condition', '!=', ''));
+        } elseif ($filterSync === 'ready') {
+            $query->whereDoesntHave('diagnosas', static fn ($q) => $q->whereNotNull('id_condition')->where('id_condition', '!=', ''))
+                ->whereNotNull('idencounter')
+                ->where('idencounter', '!=', '')
+                ->whereHas('pasien', static fn ($q) => $q->whereNotNull('idpatient')->where('idpatient', '!=', ''))
+                ->where(static function ($q): void {
+                    $q->whereHas('diagnosas', static fn ($dq) => $dq->whereNotNull('kode_icd10')->where('kode_icd10', '!=', ''))
+                        ->orWhereHas('asesmenrajal', static fn ($aq) => $aq->whereNotNull('icd1')->where('icd1', '!=', ''));
+                });
         }
 
         $kunjungans = $query->orderBy('tgl_masuk', 'desc')->paginate(15)->withQueryString();
 
         return Inertia::render('satusehat/ConditionIndex', [
             'kunjungans' => $kunjungans,
-            'filters' => ['tanggalperiksa' => $tanggal, 'search' => $search],
+            'filters' => [
+                'tanggalperiksa' => $tanggal,
+                'search' => $search,
+                'filterSync' => $filterSync,
+            ],
+            'stats' => [
+                'total' => $totalAll,
+                'synced' => $syncedAll,
+                'unsynced' => $unsyncedAll,
+                'ready' => $readyAll,
+            ],
         ]);
     }
 
-    public function conditionCreate(Request $request): RedirectResponse
+    public function conditionCreate(Request $request): RedirectResponse|JsonResponse
     {
         $this->authorize('satusehat');
 
         $kode = trim((string) $request->input('kode', ''));
-        $kunjungan = Kunjungan::with(['pasien', 'asesmenrajal'])->firstWhere('kode', $kode);
+        $kunjungan = Kunjungan::with(['pasien', 'asesmenrajal', 'diagnosas'])->firstWhere('kode', $kode);
         if (! $kunjungan) {
-            return back()->with('error', 'Data kunjungan tidak ditemukan.');
+            return $this->conditionActionResponse($request, false, 404, 'Data kunjungan tidak ditemukan.');
         }
 
         $pasien = $kunjungan->pasien;
         $asesmen = $kunjungan->asesmenrajal;
 
-        if (empty($pasien?->idpatient)) {
-            return back()->with('error', 'Pasien belum memiliki IHS Number (idpatient).');
-        }
-        if (empty($kunjungan->idencounter)) {
-            return back()->with('error', 'Kunjungan belum memiliki Encounter ID.');
-        }
-        if (empty($asesmen?->icd1)) {
-            return back()->with('warning', 'Diagnosa ICD-10 (icd1) pada asesmen belum diisi.');
+        $patientId = trim((string) ($request->input('patient_id') ?: ($pasien?->idpatient ?? '')));
+        $patientName = trim((string) ($request->input('patient_name') ?: ($pasien?->nama ?: $kunjungan->nama)));
+        $encounterId = trim((string) ($request->input('encounter_id') ?: ($kunjungan->idencounter ?? '')));
+
+        $clinicalStatus = trim((string) ($request->input('clinical_status') ?: 'active'));
+        $category = trim((string) ($request->input('category') ?: 'encounter-diagnosis'));
+        $codeSystem = trim((string) ($request->input('code_system') ?: 'icd-10'));
+        $jenis = trim((string) ($request->input('jenis') ?: 'primer'));
+        $encounterDisplay = trim((string) ($request->input('encounter_display') ?: ('Kunjungan '.$patientName)));
+
+        $codeValue = trim((string) ($request->input('code') ?: $request->input('code_idc10', '')));
+        $displayValue = trim((string) ($request->input('display') ?: $request->input('name_icd10', '')));
+
+        if ($codeValue === '' && $codeSystem === 'icd-10') {
+            $parsed = $this->parseAsesmenIcd($asesmen?->icd1, $asesmen?->idc1_text ?: $asesmen?->diagnosa_dokter);
+            if ($parsed !== null) {
+                $codeValue = $parsed['code'];
+                $displayValue = $displayValue !== '' ? $displayValue : $parsed['display'];
+            }
         }
 
-        $parts = explode(' - ', $asesmen->icd1, 2);
+        if ($patientId === '') {
+            return $this->conditionActionResponse($request, false, 422, 'Pasien belum memiliki IHS Number (idpatient).');
+        }
+        if ($encounterId === '') {
+            return $this->conditionActionResponse($request, false, 422, 'Kunjungan belum memiliki Encounter ID.');
+        }
+        if ($codeValue === '') {
+            return $this->conditionActionResponse($request, false, 422, 'Kode diagnosa ICD-10 / SNOMED belum diisi.', 'warning');
+        }
+        if ($displayValue === '') {
+            $displayValue = $codeValue;
+        }
+
+        $payload = [
+            'patient_id' => $patientId,
+            'patient_name' => $patientName,
+            'encounter_id' => $encounterId,
+            'encounter_display' => $encounterDisplay,
+            'code_idc10' => $codeValue,
+            'name_icd10' => $displayValue,
+            'clinical_status' => $clinicalStatus,
+            'category' => $category,
+            'code_system' => $codeSystem,
+        ];
 
         try {
-            $res = (new CondititionController)->condition_create(new Request([
-                'patient_id' => $pasien->idpatient,
-                'patient_name' => $pasien->nama,
-                'encounter_id' => $kunjungan->idencounter,
-                'code_idc10' => trim($parts[0]),
-                'name_icd10' => trim($parts[1] ?? $parts[0]),
-            ]));
+            $res = (new CondititionController)->condition_create(new Request($payload));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            $newId = (string) data_get($res, 'response.id', '');
+            $success = $code === 200 && $newId !== '';
 
-            if ((int) data_get($res, 'metadata.code') === 200) {
-                return back()->with('success', "Condition untuk kunjungan {$kunjungan->kode} berhasil dikirim ke SatuSehat.");
+            SatusehatLog::query()->create([
+                'kunjungan_id' => $kunjungan->id,
+                'kodekunjungan' => $kunjungan->kode,
+                'resource_type' => 'Condition',
+                'local_table' => 'kunjungan_diagnosas',
+                'local_id' => $kunjungan->id,
+                'satusehat_id' => $newId !== '' ? $newId : null,
+                'method' => 'POST',
+                'status' => $success ? 'success' : 'failed',
+                'request_payload' => json_encode($payload),
+                'response_payload' => json_encode(data_get($res, 'response')),
+                'error_message' => $success ? null : (string) data_get($res, 'metadata.message', 'Gagal mengirim Condition.'),
+                'synced_at' => $success ? now() : null,
+            ]);
+
+            if ($success) {
+                if ($codeSystem === 'icd-10') {
+                    $existingDiag = KunjunganDiagnosa::query()
+                        ->where('kunjungan_id', $kunjungan->id)
+                        ->where('kode_icd10', $codeValue)
+                        ->first();
+
+                    $normalizedJenis = in_array($jenis, ['primer', 'sekunder'], true) ? $jenis : 'primer';
+                    if ($existingDiag) {
+                        $existingDiag->update([
+                            'id_condition' => $newId,
+                            'nama_icd10' => $displayValue,
+                            'jenis' => $normalizedJenis,
+                        ]);
+                    } else {
+                        KunjunganDiagnosa::query()->create([
+                            'kunjungan_id' => $kunjungan->id,
+                            'kodekunjungan' => $kunjungan->kode,
+                            'jenis' => $normalizedJenis,
+                            'kode_icd10' => $codeValue,
+                            'nama_icd10' => $displayValue,
+                            'verification_status' => 'confirmed',
+                            'id_condition' => $newId,
+                            'user_id' => auth()->id(),
+                        ]);
+                    }
+                }
+
+                $msg = "Condition ({$codeValue}) berhasil dikirim ke Satu Sehat.";
+
+                return $this->conditionActionResponse($request, true, 200, $msg, 'success', [
+                    'id_condition' => $newId,
+                    'data' => data_get($res, 'response'),
+                ]);
             }
 
-            return back()->with('error', (string) data_get($res, 'metadata.message', 'Gagal mengirim Condition.'));
+            $errMsg = (string) data_get($res, 'metadata.message', 'Gagal mengirim Condition.');
+
+            return $this->conditionActionResponse($request, false, $code, $errMsg, 'error', [
+                'data' => data_get($res, 'response'),
+            ]);
         } catch (\Throwable $e) {
-            return back()->with('error', 'Gagal mengirim Condition: '.$e->getMessage());
+            return $this->conditionActionResponse($request, false, 500, 'Gagal mengirim Condition: '.$e->getMessage());
         }
+    }
+
+    public function conditionLookup(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $mode = (string) $request->input('mode', 'subject_encounter');
+        $subject = trim((string) $request->input('subject', ''));
+        $encounter = trim((string) $request->input('encounter', ''));
+
+        $params = [];
+        if ($mode === 'subject') {
+            $params['subject'] = $subject;
+        } elseif ($mode === 'encounter') {
+            $params['encounter'] = $encounter;
+        } else {
+            if ($subject !== '') {
+                $params['subject'] = $subject;
+            }
+            if ($encounter !== '') {
+                $params['encounter'] = $encounter;
+            }
+        }
+
+        if ($params === []) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Patient IHS atau Encounter ID tidak tersedia untuk pencarian.',
+                'entries' => [],
+            ], 422);
+        }
+
+        try {
+            $res = (new CondititionController)->condition_search(new Request($params));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            $rawEntries = data_get($res, 'response.entry', []);
+
+            if ($code !== 200) {
+                return response()->json([
+                    'ok' => false,
+                    'code' => $code,
+                    'message' => (string) data_get($res, 'metadata.message', 'Gagal mencari Condition di Satu Sehat.'),
+                    'entries' => [],
+                ], $code >= 400 && $code < 600 ? $code : 422);
+            }
+
+            $entries = [];
+            foreach (is_array($rawEntries) ? $rawEntries : [] as $entry) {
+                $resource = data_get($entry, 'resource', []);
+                if (! is_array($resource) || ($resource['resourceType'] ?? '') !== 'Condition') {
+                    continue;
+                }
+                $coding = data_get($resource, 'code.coding.0', []);
+                $entries[] = [
+                    'id' => (string) ($resource['id'] ?? ''),
+                    'code' => (string) data_get($coding, 'code', ''),
+                    'display' => (string) data_get($coding, 'display', ''),
+                    'system' => (string) data_get($coding, 'system', ''),
+                    'clinical_status' => (string) data_get($resource, 'clinicalStatus.coding.0.code', ''),
+                    'category' => (string) data_get($resource, 'category.0.coding.0.code', ''),
+                    'encounter_ref' => (string) data_get($resource, 'encounter.reference', ''),
+                    'last_updated' => (string) data_get($resource, 'meta.lastUpdated', ''),
+                ];
+            }
+
+            return response()->json([
+                'ok' => true,
+                'code' => 200,
+                'message' => count($entries) > 0
+                    ? count($entries).' data Condition ditemukan di Satu Sehat.'
+                    : 'Tidak ada data Condition ditemukan di Satu Sehat.',
+                'entries' => $entries,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'code' => 500,
+                'message' => 'Gagal mencari Condition: '.$e->getMessage(),
+                'entries' => [],
+            ], 500);
+        }
+    }
+
+    public function conditionSync(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $validated = $request->validate([
+            'kode' => ['required', 'string'],
+            'id_condition' => ['required', 'string'],
+            'kode_icd10' => ['required', 'string'],
+            'nama_icd10' => ['nullable', 'string'],
+            'jenis' => ['nullable', 'string', 'in:primer,sekunder'],
+        ]);
+
+        $kunjungan = Kunjungan::query()->firstWhere('kode', trim($validated['kode']));
+        if (! $kunjungan) {
+            return response()->json(['ok' => false, 'message' => 'Data kunjungan tidak ditemukan.'], 404);
+        }
+
+        $icdCode = trim($validated['kode_icd10']);
+        $icdName = trim((string) ($validated['nama_icd10'] ?: $icdCode));
+        $jenis = (string) ($validated['jenis'] ?? 'primer');
+
+        $existing = KunjunganDiagnosa::query()
+            ->where('kunjungan_id', $kunjungan->id)
+            ->where('kode_icd10', $icdCode)
+            ->first();
+
+        if ($existing) {
+            $existing->update([
+                'id_condition' => trim($validated['id_condition']),
+                'nama_icd10' => $icdName,
+            ]);
+        } else {
+            KunjunganDiagnosa::query()->create([
+                'kunjungan_id' => $kunjungan->id,
+                'kodekunjungan' => $kunjungan->kode,
+                'jenis' => $jenis,
+                'kode_icd10' => $icdCode,
+                'nama_icd10' => $icdName,
+                'verification_status' => 'confirmed',
+                'id_condition' => trim($validated['id_condition']),
+                'user_id' => auth()->id(),
+            ]);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'message' => "Condition ID berhasil disinkronkan untuk diagnosa {$icdCode}.",
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $extra
+     */
+    private function conditionActionResponse(
+        Request $request,
+        bool $ok,
+        int $statusCode,
+        string $message,
+        string $flashType = 'error',
+        array $extra = [],
+    ): RedirectResponse|JsonResponse {
+        if ($request->expectsJson()) {
+            $httpCode = $ok ? 200 : ($statusCode >= 400 && $statusCode < 600 ? $statusCode : 422);
+
+            return response()->json(array_merge([
+                'ok' => $ok,
+                'code' => $statusCode,
+                'message' => $message,
+            ], $extra), $httpCode);
+        }
+
+        return back()->with($ok ? 'success' : $flashType, $message);
     }
 
     public function pengaturan(): Response

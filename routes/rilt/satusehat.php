@@ -70,6 +70,10 @@ Route::middleware(['can:satusehat'])->group(function () {
         ->name('rilt.satusehat.condition');
     Route::post('rilt/satusehat/condition/create', [SatusehatRiltController::class, 'conditionCreate'])
         ->name('rilt.satusehat.condition.create');
+    Route::post('rilt/satusehat/condition/lookup', [SatusehatRiltController::class, 'conditionLookup'])
+        ->name('rilt.satusehat.condition.lookup');
+    Route::post('rilt/satusehat/condition/sync', [SatusehatRiltController::class, 'conditionSync'])
+        ->name('rilt.satusehat.condition.sync');
 
     Route::get('rilt/satusehat/pengaturan', [SatusehatRiltController::class, 'pengaturan'])
         ->name('rilt.satusehat.pengaturan');

@@ -1,5 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 import { FormEvent, useMemo, useState } from 'react';
+import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon } from '@/components/layout/Icons';
 import { Combobox, ComboboxOption } from '@/components/ui/Combobox';
 import { PageCard } from '@/components/ui/PageCard';
 import {
@@ -8,6 +9,7 @@ import {
     riltInputClass,
 } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
+import { showRiltToast } from '@/lib/toast';
 
 type WilayahOption = {
     code: string;
@@ -74,6 +76,42 @@ function csrfHeaders(): Record<string, string> {
     };
 }
 
+async function copyTextToClipboard(text: string): Promise<void> {
+    if (window.isSecureContext && navigator.clipboard?.writeText) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return;
+        } catch {
+            // Lanjut ke fallback execCommand untuk kompatibilitas browser/context.
+        }
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '-9999px';
+    textarea.style.left = '-9999px';
+    textarea.style.opacity = '0';
+
+    document.body.appendChild(textarea);
+    const activeEl = document.activeElement as HTMLElement | null;
+
+    try {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+
+        const ok = document.execCommand('copy');
+        if (!ok) {
+            throw new Error('execCommand copy gagal');
+        }
+    } finally {
+        document.body.removeChild(textarea);
+        activeEl?.focus?.();
+    }
+}
+
 export default function PengaturanSatusehatIndex({
     pengaturan,
     credentials,
@@ -98,6 +136,9 @@ export default function PengaturanSatusehatIndex({
 
     const [revealedValues, setRevealedValues] = useState<Partial<Record<CredentialField, string>>>({});
     const [revealingField, setRevealingField] = useState<CredentialField | null>(null);
+    const [copyingField, setCopyingField] = useState<CredentialField | null>(null);
+    const [copiedField, setCopiedField] = useState<CredentialField | null>(null);
+    const [showInputValues, setShowInputValues] = useState<Partial<Record<CredentialField, boolean>>>({});
     const [credentialError, setCredentialError] = useState<string | null>(null);
 
     const provinceOptions = useMemo<ComboboxOption[]>(
@@ -131,6 +172,7 @@ export default function PengaturanSatusehatIndex({
             onSuccess: () => {
                 setData((prev) => ({ ...prev, userKey: '', secretKey: '' }));
                 setRevealedValues({});
+                setShowInputValues({});
             },
         });
     };
@@ -194,8 +236,28 @@ export default function PengaturanSatusehatIndex({
         setDesas(items);
     };
 
-    const toggleRevealCredential = async (field: CredentialField) => {
+    const fetchCredentialValue = async (field: CredentialField): Promise<string> => {
+        const res = await fetch('/rilt/satusehat/pengaturan/reveal-credential', {
+            method: 'POST',
+            headers: csrfHeaders(),
+            body: JSON.stringify({ field }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json?.ok || typeof json?.value !== 'string') {
+            throw new Error(json?.message ?? 'Gagal memuat nilai kredensial.');
+        }
+        return json.value;
+    };
+
+    const toggleRevealCredential = async (field: CredentialField, label: string) => {
         setCredentialError(null);
+        const hasTypedValue = data[field].trim() !== '';
+
+        if (hasTypedValue) {
+            setShowInputValues((prev) => ({ ...prev, [field]: !prev[field] }));
+            return;
+        }
+
         if (revealedValues[field]) {
             setRevealedValues((prev) => {
                 const next = { ...prev };
@@ -207,21 +269,38 @@ export default function PengaturanSatusehatIndex({
 
         setRevealingField(field);
         try {
-            const res = await fetch('/rilt/satusehat/pengaturan/reveal-credential', {
-                method: 'POST',
-                headers: csrfHeaders(),
-                body: JSON.stringify({ field }),
-            });
-            const json = await res.json();
-            if (res.ok && json.ok && typeof json.value === 'string') {
-                setRevealedValues((prev) => ({ ...prev, [field]: json.value }));
-            } else {
-                setCredentialError(json.message ?? 'Gagal menampilkan kredensial.');
-            }
-        } catch {
-            setCredentialError('Terjadi kesalahan saat meminta nilai kredensial.');
+            const value = await fetchCredentialValue(field);
+            setRevealedValues((prev) => ({ ...prev, [field]: value }));
+        } catch (err) {
+            const message =
+                err instanceof Error ? err.message : `Gagal menampilkan ${label}.`;
+            setCredentialError(message);
+            showRiltToast('error', message);
         } finally {
             setRevealingField(null);
+        }
+    };
+
+    const handleCopyCredential = async (field: CredentialField, label: string) => {
+        setCredentialError(null);
+        const typedValue = data[field];
+        const valueToCopy = typedValue.trim() !== '' ? typedValue : revealedValues[field];
+
+        setCopyingField(field);
+        try {
+            const secret = valueToCopy ?? (await fetchCredentialValue(field));
+            await copyTextToClipboard(secret);
+            setCopiedField(field);
+            showRiltToast('success', `${label} berhasil disalin.`);
+            window.setTimeout(() => {
+                setCopiedField((prev) => (prev === field ? null : prev));
+            }, 1500);
+        } catch (err) {
+            const message = err instanceof Error ? err.message : `Gagal menyalin ${label}.`;
+            setCredentialError(message);
+            showRiltToast('error', message);
+        } finally {
+            setCopyingField(null);
         }
     };
 
@@ -290,7 +369,11 @@ export default function PengaturanSatusehatIndex({
         maskedValue: string,
     ) => {
         const revealed = revealedValues[field];
-        const isShown = Boolean(revealed);
+        const hasTypedValue = data[field].trim() !== '';
+        const isShown = hasTypedValue ? Boolean(showInputValues[field]) : Boolean(revealed);
+        const isLoading = revealingField === field || copyingField === field;
+        const isCopied = copiedField === field;
+        const canAct = hasTypedValue || (hasValue && credentials.canRevealCredentials);
         const error = errors[field];
 
         return (
@@ -298,39 +381,67 @@ export default function PengaturanSatusehatIndex({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                     {label}
                 </label>
-                {hasValue && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
-                        <span className="font-mono break-all">
-                            {isShown ? revealed : `Tersimpan: ${maskedValue}`}
-                        </span>
-                        {credentials.canRevealCredentials && (
+                <div className="flex items-center gap-2">
+                    <input
+                        type={showInputValues[field] ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        placeholder={
+                            hasValue
+                                ? `Tersimpan (${maskedValue}) — kosongkan jika tidak mengganti`
+                                : `Masukkan ${label}`
+                        }
+                        className={`${riltInputClass} flex-1 font-mono`}
+                        value={data[field]}
+                        onChange={(e) => setData(field, e.target.value)}
+                    />
+                    {canAct && (
+                        <>
                             <button
                                 type="button"
-                                disabled={revealingField === field}
-                                onClick={() => toggleRevealCredential(field)}
-                                className="cursor-pointer rounded border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                                disabled={isLoading}
+                                onClick={() => toggleRevealCredential(field, label)}
+                                title={isShown ? `Sembunyikan ${label}` : `Tampilkan ${label}`}
+                                aria-label={isShown ? `Sembunyikan ${label}` : `Tampilkan ${label}`}
+                                className="inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                             >
-                                {revealingField === field
-                                    ? 'Memuat…'
-                                    : isShown
-                                      ? 'Sembunyikan'
-                                      : 'Lihat'}
+                                {isShown ? (
+                                    <EyeOffIcon className="h-4 w-4" />
+                                ) : (
+                                    <EyeIcon className="h-4 w-4" />
+                                )}
                             </button>
-                        )}
+                            <button
+                                type="button"
+                                disabled={isLoading}
+                                onClick={() => handleCopyCredential(field, label)}
+                                title={isCopied ? `${label} tersalin` : `Salin ${label}`}
+                                aria-label={isCopied ? `${label} tersalin` : `Salin ${label}`}
+                                className={`inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                                    isCopied
+                                        ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                        : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
+                                }`}
+                            >
+                                {isCopied ? (
+                                    <CheckIcon className="h-4 w-4" />
+                                ) : (
+                                    <CopyIcon className="h-4 w-4" />
+                                )}
+                            </button>
+                        </>
+                    )}
+                </div>
+                {revealed && !hasTypedValue && (
+                    <div className="rounded border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-mono text-[11px] break-all text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+                        {revealed}
                     </div>
                 )}
-                <input
-                    type="password"
-                    autoComplete="new-password"
-                    placeholder={
-                        hasValue
-                            ? `Kosongkan jika tidak ingin mengganti ${label}`
-                            : `Masukkan ${label}`
-                    }
-                    className={riltInputClass}
-                    value={data[field]}
-                    onChange={(e) => setData(field, e.target.value)}
-                />
+                {hasValue && !credentials.canRevealCredentials && (
+                    <p className="text-[11px] font-normal text-slate-500">
+                        Nilai tersimpan ter-mask ({maskedValue}). Hanya Super Admin yang dapat
+                        melihat/menyalin nilai penuh.
+                    </p>
+                )}
                 {error && <p className="text-[11px] text-rose-600 dark:text-rose-400">{error}</p>}
             </div>
         );
