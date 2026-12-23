@@ -43,13 +43,13 @@ export default function PengaturanVclaimIndex({ pengaturan }: Props) {
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
-        post('/rilt/bpjs/vclaim/pengaturan', { preserveScroll: true });
+        post('/bpjs/vclaim/pengaturan', { preserveScroll: true });
     };
 
     const runTest = async () => {
         setTesting(true);
         try {
-            const res = await fetch('/rilt/bpjs/vclaim/pengaturan/test-koneksi', {
+            const res = await fetch('/bpjs/vclaim/pengaturan/test-koneksi', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({}),

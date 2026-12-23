@@ -76,7 +76,7 @@ type ParsedFhirPractitioner = {
 type StatusFilter = 'all' | 'synced' | 'unsynced';
 type PractitionerAuditSource = 'table' | 'lookup_input' | 'lookup_modal';
 
-const PRACTITIONER_AUDIT_ENDPOINT = '/rilt/satusehat/practitioner/log-nik-access';
+const PRACTITIONER_AUDIT_ENDPOINT = '/satusehat/practitioner/log-nik-access';
 
 function csrfHeaders(): Record<string, string> {
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
@@ -282,7 +282,7 @@ export default function PractitionerIndex({ dokters, filters, stats }: Props) {
 
     const applyFilter = useCallback((nextSearch: string, nextStatus: StatusFilter) => {
         router.get(
-            '/rilt/satusehat/practitioner',
+            '/satusehat/practitioner',
             { search: nextSearch.trim(), filterSync: nextStatus },
             {
                 preserveState: true,
@@ -320,7 +320,7 @@ export default function PractitionerIndex({ dokters, filters, stats }: Props) {
         setLookupError(null);
         setLookupLoading(true);
         try {
-            const res = await fetch('/rilt/satusehat/practitioner/lookup', {
+            const res = await fetch('/satusehat/practitioner/lookup', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ type, value }),
@@ -356,7 +356,7 @@ export default function PractitionerIndex({ dokters, filters, stats }: Props) {
     const syncPractitioner = async (dokter: DokterRow) => {
         setSyncingId(dokter.id);
         try {
-            const res = await fetch('/rilt/satusehat/practitioner/sync', {
+            const res = await fetch('/satusehat/practitioner/sync', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ id: dokter.id }),

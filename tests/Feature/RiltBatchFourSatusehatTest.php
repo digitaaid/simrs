@@ -42,15 +42,15 @@ class RiltBatchFourSatusehatTest extends TestCase
         $user = $this->makeSatusehatUser();
 
         $pages = [
-            '/rilt/satusehat/master-resource' => 'satusehat/MasterResourceIndex',
-            '/rilt/satusehat/patient' => 'satusehat/PatientIndex',
-            '/rilt/satusehat/practitioner' => 'satusehat/PractitionerIndex',
-            '/rilt/satusehat/organization' => 'satusehat/OrganizationIndex',
-            '/rilt/satusehat/location' => 'satusehat/LocationIndex',
-            '/rilt/satusehat/encounter' => 'satusehat/EncounterIndex',
-            '/rilt/satusehat/encounter/demo-encounter-id' => 'satusehat/EncounterEdit',
-            '/rilt/satusehat/condition' => 'satusehat/ConditionIndex',
-            '/rilt/satusehat/pengaturan' => 'satusehat/PengaturanSatusehatIndex',
+            '/satusehat/master-resource' => 'satusehat/MasterResourceIndex',
+            '/satusehat/patient' => 'satusehat/PatientIndex',
+            '/satusehat/practitioner' => 'satusehat/PractitionerIndex',
+            '/satusehat/organization' => 'satusehat/OrganizationIndex',
+            '/satusehat/location' => 'satusehat/LocationIndex',
+            '/satusehat/encounter' => 'satusehat/EncounterIndex',
+            '/satusehat/encounter/demo-encounter-id' => 'satusehat/EncounterEdit',
+            '/satusehat/condition' => 'satusehat/ConditionIndex',
+            '/satusehat/pengaturan' => 'satusehat/PengaturanSatusehatIndex',
         ];
 
         foreach ($pages as $url => $component) {
@@ -65,8 +65,8 @@ class RiltBatchFourSatusehatTest extends TestCase
     {
         $user = $this->makeSatusehatUser([]);
 
-        $this->actingAs($user)->get('/rilt/satusehat/patient')->assertForbidden();
-        $this->actingAs($user)->get('/rilt/satusehat/pengaturan')->assertForbidden();
+        $this->actingAs($user)->get('/satusehat/patient')->assertForbidden();
+        $this->actingAs($user)->get('/satusehat/pengaturan')->assertForbidden();
     }
 
     public function test_can_save_pengaturan_satusehat(): void
@@ -74,7 +74,7 @@ class RiltBatchFourSatusehatTest extends TestCase
         $user = $this->makeSatusehatUser();
 
         $this->actingAs($user)
-            ->post('/rilt/satusehat/pengaturan', [
+            ->post('/satusehat/pengaturan', [
                 'nama' => 'RSU Uji SatuSehat',
                 'kode' => '100028999',
                 'baseUrl' => 'https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1',
@@ -96,7 +96,7 @@ class RiltBatchFourSatusehatTest extends TestCase
 
         // Simpan ulang tanpa mengisi ulang userKey/secretKey harus mempertahankan kredensial lama
         $this->actingAs($user)
-            ->post('/rilt/satusehat/pengaturan', [
+            ->post('/satusehat/pengaturan', [
                 'nama' => 'RSU Uji SatuSehat Updated',
                 'kode' => '100028999',
                 'baseUrl' => 'https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1',
@@ -130,7 +130,7 @@ class RiltBatchFourSatusehatTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->postJson('/rilt/satusehat/pengaturan/reveal-credential', ['field' => 'userKey'])
+            ->postJson('/satusehat/pengaturan/reveal-credential', ['field' => 'userKey'])
             ->assertForbidden()
             ->assertJson(['ok' => false]);
 
@@ -138,7 +138,7 @@ class RiltBatchFourSatusehatTest extends TestCase
         $user->assignRole($superAdminRole);
 
         $this->actingAs($user)
-            ->postJson('/rilt/satusehat/pengaturan/reveal-credential', ['field' => 'userKey'])
+            ->postJson('/satusehat/pengaturan/reveal-credential', ['field' => 'userKey'])
             ->assertOk()
             ->assertJson([
                 'ok' => true,
@@ -189,7 +189,7 @@ class RiltBatchFourSatusehatTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->postJson('/rilt/satusehat/pengaturan/test-token', [])
+            ->postJson('/satusehat/pengaturan/test-token', [])
             ->assertOk()
             ->assertJson([
                 'ok' => true,
@@ -198,7 +198,7 @@ class RiltBatchFourSatusehatTest extends TestCase
             ]);
 
         $this->actingAs($user)
-            ->postJson('/rilt/satusehat/pengaturan/test-koneksi', [])
+            ->postJson('/satusehat/pengaturan/test-koneksi', [])
             ->assertOk()
             ->assertJson([
                 'ok' => true,
@@ -206,12 +206,12 @@ class RiltBatchFourSatusehatTest extends TestCase
             ]);
 
         $this->actingAs($user)
-            ->postJson('/rilt/satusehat/pengaturan/test-patient', ['testNik' => '123'])
+            ->postJson('/satusehat/pengaturan/test-patient', ['testNik' => '123'])
             ->assertUnprocessable()
             ->assertJson(['ok' => false]);
 
         $this->actingAs($user)
-            ->postJson('/rilt/satusehat/pengaturan/test-patient', ['testNik' => '9271060312000001'])
+            ->postJson('/satusehat/pengaturan/test-patient', ['testNik' => '9271060312000001'])
             ->assertOk()
             ->assertJson([
                 'ok' => true,

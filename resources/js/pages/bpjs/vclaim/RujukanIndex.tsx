@@ -27,7 +27,7 @@ export default function RujukanIndex({ filters, rujukans, rujukanKeluars, errorM
     const submit = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/bpjs/vclaim/rujukan',
+            '/bpjs/vclaim/rujukan',
             { asalFaskes, mode, query: query.trim(), tglMulai, tglAkhir },
             { preserveState: true, preserveScroll: true, replace: true },
         );

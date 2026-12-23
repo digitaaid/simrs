@@ -314,7 +314,7 @@ export default function ConditionIndex({ kunjungans, filters, stats }: Props) {
 
     const applyFilter = (overrides?: Partial<{ tanggalperiksa: string; search: string; filterSync: string }>) => {
         router.get(
-            '/rilt/satusehat/condition',
+            '/satusehat/condition',
             {
                 tanggalperiksa: overrides?.tanggalperiksa ?? tanggalperiksa,
                 search: overrides?.search ?? search,
@@ -404,7 +404,7 @@ export default function ConditionIndex({ kunjungans, filters, stats }: Props) {
 
         setSubmitting(true);
         try {
-            const res = await fetch('/rilt/satusehat/condition/create', {
+            const res = await fetch('/satusehat/condition/create', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -452,7 +452,7 @@ export default function ConditionIndex({ kunjungans, filters, stats }: Props) {
         setLookupMessage('');
         setLookupEntries([]);
         try {
-            const res = await fetch('/rilt/satusehat/condition/lookup', {
+            const res = await fetch('/satusehat/condition/lookup', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -500,7 +500,7 @@ export default function ConditionIndex({ kunjungans, filters, stats }: Props) {
         if (!lookupKunjungan) return;
         setSyncingId(entry.id);
         try {
-            const res = await fetch('/rilt/satusehat/condition/sync', {
+            const res = await fetch('/satusehat/condition/sync', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

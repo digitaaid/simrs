@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::index
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
- * @route '/rilt/profil'
+ * @route '/profil'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/profil',
+    url: '/profil',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::index
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
- * @route '/rilt/profil'
+ * @route '/profil'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::index
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
- * @route '/rilt/profil'
+ * @route '/profil'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::index
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
- * @route '/rilt/profil'
+ * @route '/profil'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::update
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:58
- * @route '/rilt/profil'
+ * @route '/profil'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(options),
@@ -54,13 +54,13 @@ export const update = (options?: RouteQueryOptions): RouteDefinition<'put'> => (
 
 update.definition = {
     methods: ["put"],
-    url: '/rilt/profil',
+    url: '/profil',
 } satisfies RouteDefinition<["put"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::update
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:58
- * @route '/rilt/profil'
+ * @route '/profil'
  */
 update.url = (options?: RouteQueryOptions) => {
     return update.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ update.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::update
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:58
- * @route '/rilt/profil'
+ * @route '/profil'
  */
 update.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(options),
@@ -79,7 +79,7 @@ update.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::startTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:86
- * @route '/rilt/profil/2fa/start'
+ * @route '/profil/2fa/start'
  */
 export const startTwoFactor = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: startTwoFactor.url(options),
@@ -88,13 +88,13 @@ export const startTwoFactor = (options?: RouteQueryOptions): RouteDefinition<'po
 
 startTwoFactor.definition = {
     methods: ["post"],
-    url: '/rilt/profil/2fa/start',
+    url: '/profil/2fa/start',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::startTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:86
- * @route '/rilt/profil/2fa/start'
+ * @route '/profil/2fa/start'
  */
 startTwoFactor.url = (options?: RouteQueryOptions) => {
     return startTwoFactor.definition.url + queryParams(options)
@@ -103,7 +103,7 @@ startTwoFactor.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::startTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:86
- * @route '/rilt/profil/2fa/start'
+ * @route '/profil/2fa/start'
  */
 startTwoFactor.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: startTwoFactor.url(options),
@@ -113,7 +113,7 @@ startTwoFactor.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::confirmTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:93
- * @route '/rilt/profil/2fa/confirm'
+ * @route '/profil/2fa/confirm'
  */
 export const confirmTwoFactor = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: confirmTwoFactor.url(options),
@@ -122,13 +122,13 @@ export const confirmTwoFactor = (options?: RouteQueryOptions): RouteDefinition<'
 
 confirmTwoFactor.definition = {
     methods: ["post"],
-    url: '/rilt/profil/2fa/confirm',
+    url: '/profil/2fa/confirm',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::confirmTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:93
- * @route '/rilt/profil/2fa/confirm'
+ * @route '/profil/2fa/confirm'
  */
 confirmTwoFactor.url = (options?: RouteQueryOptions) => {
     return confirmTwoFactor.definition.url + queryParams(options)
@@ -137,7 +137,7 @@ confirmTwoFactor.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::confirmTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:93
- * @route '/rilt/profil/2fa/confirm'
+ * @route '/profil/2fa/confirm'
  */
 confirmTwoFactor.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: confirmTwoFactor.url(options),
@@ -147,7 +147,7 @@ confirmTwoFactor.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::cancelTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:130
- * @route '/rilt/profil/2fa/cancel'
+ * @route '/profil/2fa/cancel'
  */
 export const cancelTwoFactor = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancelTwoFactor.url(options),
@@ -156,13 +156,13 @@ export const cancelTwoFactor = (options?: RouteQueryOptions): RouteDefinition<'p
 
 cancelTwoFactor.definition = {
     methods: ["post"],
-    url: '/rilt/profil/2fa/cancel',
+    url: '/profil/2fa/cancel',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::cancelTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:130
- * @route '/rilt/profil/2fa/cancel'
+ * @route '/profil/2fa/cancel'
  */
 cancelTwoFactor.url = (options?: RouteQueryOptions) => {
     return cancelTwoFactor.definition.url + queryParams(options)
@@ -171,7 +171,7 @@ cancelTwoFactor.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::cancelTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:130
- * @route '/rilt/profil/2fa/cancel'
+ * @route '/profil/2fa/cancel'
  */
 cancelTwoFactor.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancelTwoFactor.url(options),
@@ -181,7 +181,7 @@ cancelTwoFactor.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::disableTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:137
- * @route '/rilt/profil/2fa/disable'
+ * @route '/profil/2fa/disable'
  */
 export const disableTwoFactor = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: disableTwoFactor.url(options),
@@ -190,13 +190,13 @@ export const disableTwoFactor = (options?: RouteQueryOptions): RouteDefinition<'
 
 disableTwoFactor.definition = {
     methods: ["post"],
-    url: '/rilt/profil/2fa/disable',
+    url: '/profil/2fa/disable',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::disableTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:137
- * @route '/rilt/profil/2fa/disable'
+ * @route '/profil/2fa/disable'
  */
 disableTwoFactor.url = (options?: RouteQueryOptions) => {
     return disableTwoFactor.definition.url + queryParams(options)
@@ -205,7 +205,7 @@ disableTwoFactor.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Admin\ProfilController::disableTwoFactor
  * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:137
- * @route '/rilt/profil/2fa/disable'
+ * @route '/profil/2fa/disable'
  */
 disableTwoFactor.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: disableTwoFactor.url(options),

@@ -299,7 +299,7 @@ export default function PatientIndex({ pasiens, filters, stats }: Props) {
 
     const applyFilter = useCallback((nextSearch: string, nextStatus: StatusFilter) => {
         router.get(
-            '/rilt/satusehat/patient',
+            '/satusehat/patient',
             { search: nextSearch.trim(), filterSync: nextStatus },
             {
                 preserveState: true,
@@ -337,7 +337,7 @@ export default function PatientIndex({ pasiens, filters, stats }: Props) {
         setLookupError(null);
         setLookupLoading(true);
         try {
-            const res = await fetch('/rilt/satusehat/patient/lookup', {
+            const res = await fetch('/satusehat/patient/lookup', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ type, value }),
@@ -373,7 +373,7 @@ export default function PatientIndex({ pasiens, filters, stats }: Props) {
     const syncIhs = async (pasien: PasienRow) => {
         setSyncingNorm(pasien.norm);
         try {
-            const res = await fetch('/rilt/satusehat/patient/sync', {
+            const res = await fetch('/satusehat/patient/sync', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ norm: pasien.norm }),
@@ -425,7 +425,7 @@ export default function PatientIndex({ pasiens, filters, stats }: Props) {
 
         try {
             const res = await fetch(
-                `/rilt/satusehat/patient/create-payload?norm=${encodeURIComponent(pasien.norm)}`,
+                `/satusehat/patient/create-payload?norm=${encodeURIComponent(pasien.norm)}`,
                 {
                     headers: { Accept: 'application/json' },
                 },
@@ -472,7 +472,7 @@ export default function PatientIndex({ pasiens, filters, stats }: Props) {
         setCreateSubmitting(true);
         setCreateError(null);
         try {
-            const res = await fetch('/rilt/satusehat/patient/create', {
+            const res = await fetch('/satusehat/patient/create', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify(createForm),

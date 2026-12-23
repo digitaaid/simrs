@@ -31,7 +31,7 @@ export default function MonitoringPelayananPesertaIndex({ filters, histori, erro
         e.preventDefault();
         if (!nomorkartu.trim() || !tanggalMulai || !tanggalAkhir) return;
         router.get(
-            '/rilt/bpjs/vclaim/monitoring-pelayanan-peserta',
+            '/bpjs/vclaim/monitoring-pelayanan-peserta',
             { nomorkartu: nomorkartu.trim(), tanggalMulai, tanggalAkhir },
             { preserveState: true, preserveScroll: true, replace: true },
         );

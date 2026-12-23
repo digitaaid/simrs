@@ -67,7 +67,7 @@ export function logSensitiveAccess(
     source: SensitiveAccessSource,
     field: SensitiveField = 'nik',
     norm?: string,
-    endpoint = '/rilt/satusehat/patient/log-nik-access',
+    endpoint = '/satusehat/patient/log-nik-access',
 ): void {
     void fetch(endpoint, {
         method: 'POST',

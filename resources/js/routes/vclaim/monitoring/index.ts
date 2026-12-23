@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringDataKunjungan::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringDataKunjungan.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::datakunjungan
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:48
  * @route '/bpjs/vclaim/monitoring-data-kunjungan'
  */
 export const datakunjungan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,8 +15,8 @@ datakunjungan.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringDataKunjungan::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringDataKunjungan.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::datakunjungan
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:48
  * @route '/bpjs/vclaim/monitoring-data-kunjungan'
  */
 datakunjungan.url = (options?: RouteQueryOptions) => {
@@ -24,8 +24,8 @@ datakunjungan.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringDataKunjungan::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringDataKunjungan.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::datakunjungan
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:48
  * @route '/bpjs/vclaim/monitoring-data-kunjungan'
  */
 datakunjungan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -33,8 +33,8 @@ datakunjungan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringDataKunjungan::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringDataKunjungan.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::datakunjungan
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:48
  * @route '/bpjs/vclaim/monitoring-data-kunjungan'
  */
 datakunjungan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -43,8 +43,8 @@ datakunjungan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 })
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringDataKlaim::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringDataKlaim.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::dataklaim
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:77
  * @route '/bpjs/vclaim/monitoring-data-klaim'
  */
 export const dataklaim = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -58,8 +58,8 @@ dataklaim.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringDataKlaim::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringDataKlaim.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::dataklaim
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:77
  * @route '/bpjs/vclaim/monitoring-data-klaim'
  */
 dataklaim.url = (options?: RouteQueryOptions) => {
@@ -67,8 +67,8 @@ dataklaim.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringDataKlaim::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringDataKlaim.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::dataklaim
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:77
  * @route '/bpjs/vclaim/monitoring-data-klaim'
  */
 dataklaim.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -76,8 +76,8 @@ dataklaim.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringDataKlaim::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringDataKlaim.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::dataklaim
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:77
  * @route '/bpjs/vclaim/monitoring-data-klaim'
  */
 dataklaim.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -86,8 +86,8 @@ dataklaim.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringPelayananPeserta::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringPelayananPeserta.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::pelayananpeserta
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:114
  * @route '/bpjs/vclaim/monitoring-pelayanan-peserta'
  */
 export const pelayananpeserta = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -101,8 +101,8 @@ pelayananpeserta.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringPelayananPeserta::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringPelayananPeserta.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::pelayananpeserta
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:114
  * @route '/bpjs/vclaim/monitoring-pelayanan-peserta'
  */
 pelayananpeserta.url = (options?: RouteQueryOptions) => {
@@ -110,8 +110,8 @@ pelayananpeserta.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringPelayananPeserta::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringPelayananPeserta.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::pelayananpeserta
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:114
  * @route '/bpjs/vclaim/monitoring-pelayanan-peserta'
  */
 pelayananpeserta.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -119,8 +119,8 @@ pelayananpeserta.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
     method: 'get',
 })
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringPelayananPeserta::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringPelayananPeserta.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::pelayananpeserta
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:114
  * @route '/bpjs/vclaim/monitoring-pelayanan-peserta'
  */
 pelayananpeserta.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -129,8 +129,8 @@ pelayananpeserta.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 })
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringKlaimJasaRaharja.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::klaimjasaraharja
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:147
  * @route '/bpjs/vclaim/monitoring-klaim-jasa-raharja'
  */
 export const klaimjasaraharja = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -144,8 +144,8 @@ klaimjasaraharja.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringKlaimJasaRaharja.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::klaimjasaraharja
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:147
  * @route '/bpjs/vclaim/monitoring-klaim-jasa-raharja'
  */
 klaimjasaraharja.url = (options?: RouteQueryOptions) => {
@@ -153,8 +153,8 @@ klaimjasaraharja.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringKlaimJasaRaharja.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::klaimjasaraharja
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:147
  * @route '/bpjs/vclaim/monitoring-klaim-jasa-raharja'
  */
 klaimjasaraharja.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -162,8 +162,8 @@ klaimjasaraharja.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
     method: 'get',
 })
 /**
-* @see \App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja::__invoke
- * @see app/Livewire/Bpjs/Vclaim/MonitoringKlaimJasaRaharja.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::klaimjasaraharja
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:147
  * @route '/bpjs/vclaim/monitoring-klaim-jasa-raharja'
  */
 klaimjasaraharja.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

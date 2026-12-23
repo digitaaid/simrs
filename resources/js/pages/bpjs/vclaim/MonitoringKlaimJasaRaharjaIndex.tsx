@@ -18,7 +18,7 @@ export default function MonitoringKlaimJasaRaharjaIndex({ filters, jaminans, err
     const submit = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/bpjs/vclaim/monitoring-klaim-jasa-raharja',
+            '/bpjs/vclaim/monitoring-klaim-jasa-raharja',
             { tanggalmulai, tanggalakhir, jenispelayanan },
             { preserveState: true, preserveScroll: true, replace: true },
         );

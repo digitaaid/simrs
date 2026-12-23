@@ -1,7 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../wayfinder'
+import ketersediaankamarDf8234 from './ketersediaankamar'
 /**
-* @see \App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex::__invoke
- * @see app/Livewire/Bpjs/Aplicares/ReferensiKamarIndex.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::refkelas
+ * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:19
  * @route '/bpjs/aplicare/refkelas'
  */
 export const refkelas = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,8 +16,8 @@ refkelas.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex::__invoke
- * @see app/Livewire/Bpjs/Aplicares/ReferensiKamarIndex.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::refkelas
+ * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:19
  * @route '/bpjs/aplicare/refkelas'
  */
 refkelas.url = (options?: RouteQueryOptions) => {
@@ -24,8 +25,8 @@ refkelas.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex::__invoke
- * @see app/Livewire/Bpjs/Aplicares/ReferensiKamarIndex.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::refkelas
+ * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:19
  * @route '/bpjs/aplicare/refkelas'
  */
 refkelas.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -33,8 +34,8 @@ refkelas.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex::__invoke
- * @see app/Livewire/Bpjs/Aplicares/ReferensiKamarIndex.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::refkelas
+ * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:19
  * @route '/bpjs/aplicare/refkelas'
  */
 refkelas.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -43,8 +44,8 @@ refkelas.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex::__invoke
- * @see app/Livewire/Bpjs/Aplicares/KetersediaanKamarIndex.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::ketersediaankamar
+ * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:36
  * @route '/bpjs/aplicare/ketersediaankamar'
  */
 export const ketersediaankamar = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -58,8 +59,8 @@ ketersediaankamar.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex::__invoke
- * @see app/Livewire/Bpjs/Aplicares/KetersediaanKamarIndex.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::ketersediaankamar
+ * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:36
  * @route '/bpjs/aplicare/ketersediaankamar'
  */
 ketersediaankamar.url = (options?: RouteQueryOptions) => {
@@ -67,8 +68,8 @@ ketersediaankamar.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex::__invoke
- * @see app/Livewire/Bpjs/Aplicares/KetersediaanKamarIndex.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::ketersediaankamar
+ * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:36
  * @route '/bpjs/aplicare/ketersediaankamar'
  */
 ketersediaankamar.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -76,8 +77,8 @@ ketersediaankamar.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
     method: 'get',
 })
 /**
-* @see \App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex::__invoke
- * @see app/Livewire/Bpjs/Aplicares/KetersediaanKamarIndex.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::ketersediaankamar
+ * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:36
  * @route '/bpjs/aplicare/ketersediaankamar'
  */
 ketersediaankamar.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -86,7 +87,7 @@ ketersediaankamar.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
 })
 const aplicare = {
     refkelas: Object.assign(refkelas, refkelas),
-ketersediaankamar: Object.assign(ketersediaankamar, ketersediaankamar),
+ketersediaankamar: Object.assign(ketersediaankamar, ketersediaankamarDf8234),
 }
 
 export default aplicare

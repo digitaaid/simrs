@@ -43,7 +43,7 @@ export default function PrbIndex({ filters, prbList, errorMsg }: Props) {
         e.preventDefault();
         if (!tglMulai || !tglAkhir) return;
         router.get(
-            '/rilt/vclaim/prb',
+            '/vclaim/prb',
             { tglMulai, tglAkhir },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -51,7 +51,7 @@ export default function PrbIndex({ filters, prbList, errorMsg }: Props) {
 
     const viewDetail = async (noSrb: string, noSep: string) => {
         setActionMsg(null);
-        const res = await fetch('/rilt/vclaim/prb/action', {
+        const res = await fetch('/vclaim/prb/action', {
             method: 'POST',
             headers: csrfHeaders(),
             body: JSON.stringify({ action: 'detail', noSrb, noSep }),
@@ -66,7 +66,7 @@ export default function PrbIndex({ filters, prbList, errorMsg }: Props) {
 
     const deletePrb = async (noSrb: string, noSep: string) => {
         if (!window.confirm(`Hapus PRB ${noSrb}?`)) return;
-        const res = await fetch('/rilt/vclaim/prb/action', {
+        const res = await fetch('/vclaim/prb/action', {
             method: 'POST',
             headers: csrfHeaders(),
             body: JSON.stringify({ action: 'delete', noSrb, noSep }),

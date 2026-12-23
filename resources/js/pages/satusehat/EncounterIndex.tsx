@@ -487,7 +487,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
         quickVillageTimerRef.current = window.setTimeout(async () => {
             try {
                 const params = new URLSearchParams({ level: 'kelurahan_search', q: trimmed });
-                const res = await fetch(`/rilt/satusehat/pengaturan/wilayah?${params.toString()}`, {
+                const res = await fetch(`/satusehat/pengaturan/wilayah?${params.toString()}`, {
                     headers: { Accept: 'application/json' },
                 });
                 const json = await res.json();
@@ -531,7 +531,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
             try {
                 const params = new URLSearchParams({ level });
                 if (parentCode) params.set('parent_code', parentCode);
-                const res = await fetch(`/rilt/satusehat/pengaturan/wilayah?${params.toString()}`, {
+                const res = await fetch(`/satusehat/pengaturan/wilayah?${params.toString()}`, {
                     headers: { Accept: 'application/json' },
                 });
                 const json = await res.json();
@@ -620,7 +620,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
     const submitFilter = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/satusehat/encounter',
+            '/satusehat/encounter',
             { tanggalperiksa, search, filterSync },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -630,7 +630,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
         setSearch('');
         setFilterSync('');
         router.get(
-            '/rilt/satusehat/encounter',
+            '/satusehat/encounter',
             { tanggalperiksa, search: '', filterSync: '' },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -746,7 +746,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
 
             try {
                 const res = await fetch(
-                    `/rilt/satusehat/encounter/edit-payload?kode=${encodeURIComponent(row.kode)}`,
+                    `/satusehat/encounter/edit-payload?kode=${encodeURIComponent(row.kode)}`,
                     {
                         headers: { Accept: 'application/json' },
                     },
@@ -789,7 +789,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
         setPatientNotFound(false);
 
         try {
-            const res = await fetch('/rilt/satusehat/patient/sync', {
+            const res = await fetch('/satusehat/patient/sync', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -840,7 +840,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
 
         try {
             const res = await fetch(
-                `/rilt/satusehat/patient/create-payload?norm=${encodeURIComponent(activeNorm)}`,
+                `/satusehat/patient/create-payload?norm=${encodeURIComponent(activeNorm)}`,
                 { headers: { Accept: 'application/json' } },
             );
             const json = await res.json();
@@ -863,7 +863,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
         setCreatingPatient(true);
 
         try {
-            const res = await fetch('/rilt/satusehat/patient/create', {
+            const res = await fetch('/satusehat/patient/create', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -1009,7 +1009,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
         setSubmitting(true);
 
         const endpoint =
-            modalMode === 'edit' ? '/rilt/satusehat/encounter/update' : '/rilt/satusehat/encounter/send';
+            modalMode === 'edit' ? '/satusehat/encounter/update' : '/satusehat/encounter/send';
 
         try {
             const res = await fetch(endpoint, {
@@ -1337,7 +1337,7 @@ export default function EncounterIndex({ kunjungans, filters, stats, defaultOrga
                                                             Edit
                                                         </button>
                                                         <Link
-                                                            href={`/rilt/satusehat/encounter/${encodeURIComponent(k.idencounter)}`}
+                                                            href={`/satusehat/encounter/${encodeURIComponent(k.idencounter)}`}
                                                             className={riltButtonSecondaryClass}
                                                             title="Lihat detail & riwayat log"
                                                         >

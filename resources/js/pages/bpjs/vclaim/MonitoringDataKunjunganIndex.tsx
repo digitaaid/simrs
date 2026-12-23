@@ -41,7 +41,7 @@ export default function MonitoringDataKunjunganIndex({ filters, kunjungans, erro
         e.preventDefault();
         if (!tanggal) return;
         router.get(
-            '/rilt/bpjs/vclaim/monitoring-data-kunjungan',
+            '/bpjs/vclaim/monitoring-data-kunjungan',
             { tanggal, jenispelayanan },
             { preserveState: true, preserveScroll: true, replace: true },
         );

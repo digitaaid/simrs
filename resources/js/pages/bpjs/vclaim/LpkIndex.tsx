@@ -19,7 +19,7 @@ export default function LpkIndex({ filters, lpks, errorMsg }: Props) {
         e.preventDefault();
         if (!tanggal) return;
         router.get(
-            '/rilt/lpk',
+            '/lpk',
             { tanggal, jenispelayanan },
             { preserveState: true, preserveScroll: true, replace: true },
         );

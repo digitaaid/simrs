@@ -1,49 +1,62 @@
 <?php
 
-// Rute RILT: vclaim BPJS
+// Rute RILT: vclaim BPJS (mode RILT tanpa prefix /rilt/)
 
 use App\Http\Controllers\Rilt\Bpjs\VclaimRiltController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['can:bpjs-vclaim'])->group(function () {
-    Route::get('rilt/lpk', [VclaimRiltController::class, 'lpk'])
-        ->name('rilt.vclaim.lpk');
-    Route::get('rilt/bpjs/vclaim/monitoring-data-kunjungan', [VclaimRiltController::class, 'monitoringDataKunjungan'])
-        ->name('rilt.vclaim.monitoring.kunjungan');
-    Route::get('rilt/bpjs/vclaim/monitoring-data-klaim', [VclaimRiltController::class, 'monitoringDataKlaim'])
-        ->name('rilt.vclaim.monitoring.klaim');
-    Route::get('rilt/bpjs/vclaim/monitoring-pelayanan-peserta', [VclaimRiltController::class, 'monitoringPelayananPeserta'])
-        ->name('rilt.vclaim.monitoring.peserta');
-    Route::get('rilt/bpjs/vclaim/monitoring-klaim-jasa-raharja', [VclaimRiltController::class, 'monitoringKlaimJasaRaharja'])
-        ->name('rilt.vclaim.monitoring.jasaraharja');
-    Route::get('rilt/bpjs/vclaim/peserta-bpjs', [VclaimRiltController::class, 'pesertaBpjs'])
-        ->name('rilt.vclaim.peserta');
-    Route::get('rilt/vclaim/prb', [VclaimRiltController::class, 'prb'])
-        ->name('rilt.vclaim.prb');
-    Route::post('rilt/vclaim/prb/action', [VclaimRiltController::class, 'prbAction'])
-        ->name('rilt.vclaim.prb.action');
-    Route::get('rilt/bpjs/vclaim/referensi', [VclaimRiltController::class, 'referensi'])
-        ->name('rilt.vclaim.referensi');
-    Route::post('rilt/bpjs/vclaim/referensi/search', [VclaimRiltController::class, 'referensiSearch'])
-        ->name('rilt.vclaim.referensi.search');
-    Route::get('rilt/bpjs/vclaim/surat-kontrol', [VclaimRiltController::class, 'suratKontrol'])
-        ->name('rilt.vclaim.suratkontrol');
-    Route::delete('rilt/bpjs/vclaim/surat-kontrol', [VclaimRiltController::class, 'suratKontrolDelete'])
-        ->name('rilt.vclaim.suratkontrol.delete');
-    Route::get('rilt/bpjs/vclaim/rujukan', [VclaimRiltController::class, 'rujukan'])
-        ->name('rilt.vclaim.rujukan');
-    Route::get('rilt/bpjs/vclaim/sep', [VclaimRiltController::class, 'sep'])
-        ->name('rilt.vclaim.sep');
-    Route::post('rilt/bpjs/vclaim/sep/detail', [VclaimRiltController::class, 'sepDetail'])
-        ->name('rilt.vclaim.sep.detail');
-    Route::post('rilt/bpjs/vclaim/sep/update-pulang', [VclaimRiltController::class, 'sepUpdatePulang'])
-        ->name('rilt.vclaim.sep.update-pulang');
-    Route::delete('rilt/bpjs/vclaim/sep', [VclaimRiltController::class, 'sepDelete'])
-        ->name('rilt.vclaim.sep.delete');
-    Route::get('rilt/bpjs/vclaim/pengaturan', [VclaimRiltController::class, 'pengaturan'])
-        ->name('rilt.vclaim.pengaturan');
-    Route::post('rilt/bpjs/vclaim/pengaturan', [VclaimRiltController::class, 'updatePengaturan'])
-        ->name('rilt.vclaim.pengaturan.update');
-    Route::post('rilt/bpjs/vclaim/pengaturan/test-koneksi', [VclaimRiltController::class, 'testKoneksi'])
-        ->name('rilt.vclaim.pengaturan.test-koneksi');
+    Route::get('lpk', [VclaimRiltController::class, 'lpk'])
+        ->name('vclaim.lpk');
+    Route::get('bpjs/vclaim/monitoring-data-kunjungan', [VclaimRiltController::class, 'monitoringDataKunjungan'])
+        ->name('vclaim.monitoring.datakunjungan');
+    Route::get('bpjs/vclaim/monitoring-data-klaim', [VclaimRiltController::class, 'monitoringDataKlaim'])
+        ->name('vclaim.monitoring.dataklaim');
+    Route::get('bpjs/vclaim/monitoring-pelayanan-peserta', [VclaimRiltController::class, 'monitoringPelayananPeserta'])
+        ->name('vclaim.monitoring.pelayananpeserta');
+    Route::get('bpjs/vclaim/monitoring-klaim-jasa-raharja', [VclaimRiltController::class, 'monitoringKlaimJasaRaharja'])
+        ->name('vclaim.monitoring.klaimjasaraharja');
+    Route::get('bpjs/vclaim/peserta-bpjs', [VclaimRiltController::class, 'pesertaBpjs'])
+        ->name('vclaim.peserta.bpjs');
+    Route::get('vclaim/prb', [VclaimRiltController::class, 'prb'])
+        ->name('vclaim.prb');
+    Route::post('vclaim/prb/action', [VclaimRiltController::class, 'prbAction'])
+        ->name('vclaim.prb.action');
+    Route::get('bpjs/vclaim/referensi', [VclaimRiltController::class, 'referensi'])
+        ->name('vclaim.referensi');
+    Route::post('bpjs/vclaim/referensi/search', [VclaimRiltController::class, 'referensiSearch'])
+        ->name('vclaim.referensi.search');
+    Route::get('bpjs/vclaim/surat-kontrol', [VclaimRiltController::class, 'suratKontrol'])
+        ->name('vclaim.suratkontrol');
+    Route::delete('bpjs/vclaim/surat-kontrol', [VclaimRiltController::class, 'suratKontrolDelete'])
+        ->name('vclaim.suratkontrol.delete');
+    Route::get('bpjs/vclaim/rujukan', [VclaimRiltController::class, 'rujukan'])
+        ->name('vclaim.rujukan');
+    Route::get('bpjs/vclaim/sep', [VclaimRiltController::class, 'sep'])
+        ->name('vclaim.sep');
+    Route::post('bpjs/vclaim/sep/detail', [VclaimRiltController::class, 'sepDetail'])
+        ->name('vclaim.sep.detail');
+    Route::post('bpjs/vclaim/sep/update-pulang', [VclaimRiltController::class, 'sepUpdatePulang'])
+        ->name('vclaim.sep.update-pulang');
+    Route::delete('bpjs/vclaim/sep', [VclaimRiltController::class, 'sepDelete'])
+        ->name('vclaim.sep.delete');
+    Route::get('bpjs/vclaim/pengaturan', [VclaimRiltController::class, 'pengaturan'])
+        ->name('pengaturan.vclaim.index');
+    Route::post('bpjs/vclaim/pengaturan', [VclaimRiltController::class, 'updatePengaturan'])
+        ->name('pengaturan.vclaim.update');
+    Route::post('bpjs/vclaim/pengaturan/test-koneksi', [VclaimRiltController::class, 'testKoneksi'])
+        ->name('pengaturan.vclaim.test-koneksi');
+
+    Route::redirect('rilt/lpk', '/lpk');
+    Route::redirect('rilt/vclaim/prb', '/vclaim/prb');
+    Route::redirect('rilt/bpjs/vclaim/monitoring-data-kunjungan', '/bpjs/vclaim/monitoring-data-kunjungan');
+    Route::redirect('rilt/bpjs/vclaim/monitoring-data-klaim', '/bpjs/vclaim/monitoring-data-klaim');
+    Route::redirect('rilt/bpjs/vclaim/monitoring-pelayanan-peserta', '/bpjs/vclaim/monitoring-pelayanan-peserta');
+    Route::redirect('rilt/bpjs/vclaim/monitoring-klaim-jasa-raharja', '/bpjs/vclaim/monitoring-klaim-jasa-raharja');
+    Route::redirect('rilt/bpjs/vclaim/peserta-bpjs', '/bpjs/vclaim/peserta-bpjs');
+    Route::redirect('rilt/bpjs/vclaim/referensi', '/bpjs/vclaim/referensi');
+    Route::redirect('rilt/bpjs/vclaim/surat-kontrol', '/bpjs/vclaim/surat-kontrol');
+    Route::redirect('rilt/bpjs/vclaim/rujukan', '/bpjs/vclaim/rujukan');
+    Route::redirect('rilt/bpjs/vclaim/sep', '/bpjs/vclaim/sep');
+    Route::redirect('rilt/bpjs/vclaim/pengaturan', '/bpjs/vclaim/pengaturan');
 });

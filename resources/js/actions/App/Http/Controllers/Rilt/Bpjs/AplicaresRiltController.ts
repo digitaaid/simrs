@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::refKelas
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:19
- * @route '/rilt/bpjs/aplicare/refkelas'
+ * @route '/bpjs/aplicare/refkelas'
  */
 export const refKelas = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: refKelas.url(options),
@@ -11,13 +11,13 @@ export const refKelas = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
 
 refKelas.definition = {
     methods: ["get","head"],
-    url: '/rilt/bpjs/aplicare/refkelas',
+    url: '/bpjs/aplicare/refkelas',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::refKelas
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:19
- * @route '/rilt/bpjs/aplicare/refkelas'
+ * @route '/bpjs/aplicare/refkelas'
  */
 refKelas.url = (options?: RouteQueryOptions) => {
     return refKelas.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ refKelas.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::refKelas
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:19
- * @route '/rilt/bpjs/aplicare/refkelas'
+ * @route '/bpjs/aplicare/refkelas'
  */
 refKelas.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: refKelas.url(options),
@@ -35,7 +35,7 @@ refKelas.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::refKelas
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:19
- * @route '/rilt/bpjs/aplicare/refkelas'
+ * @route '/bpjs/aplicare/refkelas'
  */
 refKelas.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: refKelas.url(options),
@@ -45,7 +45,7 @@ refKelas.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::ketersediaanKamar
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:36
- * @route '/rilt/bpjs/aplicare/ketersediaankamar'
+ * @route '/bpjs/aplicare/ketersediaankamar'
  */
 export const ketersediaanKamar = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: ketersediaanKamar.url(options),
@@ -54,13 +54,13 @@ export const ketersediaanKamar = (options?: RouteQueryOptions): RouteDefinition<
 
 ketersediaanKamar.definition = {
     methods: ["get","head"],
-    url: '/rilt/bpjs/aplicare/ketersediaankamar',
+    url: '/bpjs/aplicare/ketersediaankamar',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::ketersediaanKamar
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:36
- * @route '/rilt/bpjs/aplicare/ketersediaankamar'
+ * @route '/bpjs/aplicare/ketersediaankamar'
  */
 ketersediaanKamar.url = (options?: RouteQueryOptions) => {
     return ketersediaanKamar.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ ketersediaanKamar.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::ketersediaanKamar
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:36
- * @route '/rilt/bpjs/aplicare/ketersediaankamar'
+ * @route '/bpjs/aplicare/ketersediaankamar'
  */
 ketersediaanKamar.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: ketersediaanKamar.url(options),
@@ -78,7 +78,7 @@ ketersediaanKamar.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::ketersediaanKamar
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:36
- * @route '/rilt/bpjs/aplicare/ketersediaankamar'
+ * @route '/bpjs/aplicare/ketersediaankamar'
  */
 ketersediaanKamar.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: ketersediaanKamar.url(options),
@@ -88,7 +88,7 @@ ketersediaanKamar.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::saveRuangan
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:81
- * @route '/rilt/bpjs/aplicare/ketersediaankamar/save'
+ * @route '/bpjs/aplicare/ketersediaankamar/save'
  */
 export const saveRuangan = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveRuangan.url(options),
@@ -97,13 +97,13 @@ export const saveRuangan = (options?: RouteQueryOptions): RouteDefinition<'post'
 
 saveRuangan.definition = {
     methods: ["post"],
-    url: '/rilt/bpjs/aplicare/ketersediaankamar/save',
+    url: '/bpjs/aplicare/ketersediaankamar/save',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::saveRuangan
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:81
- * @route '/rilt/bpjs/aplicare/ketersediaankamar/save'
+ * @route '/bpjs/aplicare/ketersediaankamar/save'
  */
 saveRuangan.url = (options?: RouteQueryOptions) => {
     return saveRuangan.definition.url + queryParams(options)
@@ -112,7 +112,7 @@ saveRuangan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::saveRuangan
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:81
- * @route '/rilt/bpjs/aplicare/ketersediaankamar/save'
+ * @route '/bpjs/aplicare/ketersediaankamar/save'
  */
 saveRuangan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveRuangan.url(options),
@@ -122,7 +122,7 @@ saveRuangan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::hapusRuangan
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:126
- * @route '/rilt/bpjs/aplicare/ketersediaankamar'
+ * @route '/bpjs/aplicare/ketersediaankamar'
  */
 export const hapusRuangan = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: hapusRuangan.url(options),
@@ -131,13 +131,13 @@ export const hapusRuangan = (options?: RouteQueryOptions): RouteDefinition<'dele
 
 hapusRuangan.definition = {
     methods: ["delete"],
-    url: '/rilt/bpjs/aplicare/ketersediaankamar',
+    url: '/bpjs/aplicare/ketersediaankamar',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::hapusRuangan
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:126
- * @route '/rilt/bpjs/aplicare/ketersediaankamar'
+ * @route '/bpjs/aplicare/ketersediaankamar'
  */
 hapusRuangan.url = (options?: RouteQueryOptions) => {
     return hapusRuangan.definition.url + queryParams(options)
@@ -146,7 +146,7 @@ hapusRuangan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::hapusRuangan
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:126
- * @route '/rilt/bpjs/aplicare/ketersediaankamar'
+ * @route '/bpjs/aplicare/ketersediaankamar'
  */
 hapusRuangan.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: hapusRuangan.url(options),
@@ -156,7 +156,7 @@ hapusRuangan.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> =
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::syncBed
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:148
- * @route '/rilt/bpjs/aplicare/ketersediaankamar/sync-bed'
+ * @route '/bpjs/aplicare/ketersediaankamar/sync-bed'
  */
 export const syncBed = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: syncBed.url(options),
@@ -165,13 +165,13 @@ export const syncBed = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
 syncBed.definition = {
     methods: ["post"],
-    url: '/rilt/bpjs/aplicare/ketersediaankamar/sync-bed',
+    url: '/bpjs/aplicare/ketersediaankamar/sync-bed',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::syncBed
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:148
- * @route '/rilt/bpjs/aplicare/ketersediaankamar/sync-bed'
+ * @route '/bpjs/aplicare/ketersediaankamar/sync-bed'
  */
 syncBed.url = (options?: RouteQueryOptions) => {
     return syncBed.definition.url + queryParams(options)
@@ -180,7 +180,7 @@ syncBed.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController::syncBed
  * @see app/Http/Controllers/Rilt/Bpjs/AplicaresRiltController.php:148
- * @route '/rilt/bpjs/aplicare/ketersediaankamar/sync-bed'
+ * @route '/bpjs/aplicare/ketersediaankamar/sync-bed'
  */
 syncBed.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: syncBed.url(options),

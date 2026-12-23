@@ -45,8 +45,8 @@ class RiltBatchTwoBpjsTest extends TestCase
         Cache::put('bpjs_antrian_ref_poli_fp', [], 60);
 
         $pages = [
-            '/rilt/bpjs/aplicare/refkelas' => 'bpjs/aplicares/ReferensiKelasIndex',
-            '/rilt/bpjs/aplicare/ketersediaankamar' => 'bpjs/aplicares/KetersediaanKamarIndex',
+            '/bpjs/aplicare/refkelas' => 'bpjs/aplicares/ReferensiKelasIndex',
+            '/bpjs/aplicare/ketersediaankamar' => 'bpjs/aplicares/KetersediaanKamarIndex',
             '/bpjs/antrian/refpoliklinik' => 'bpjs/antrian/RefPoliklinikIndex',
             '/bpjs/antrian/refdokter' => 'bpjs/antrian/RefDokterIndex',
             '/bpjs/antrian/refjadwaldokter' => 'bpjs/antrian/RefJadwalDokterIndex',
@@ -75,7 +75,7 @@ class RiltBatchTwoBpjsTest extends TestCase
     {
         $user = $this->makeBpjsUser([]);
 
-        $this->actingAs($user)->get('/rilt/bpjs/aplicare/refkelas')->assertForbidden();
+        $this->actingAs($user)->get('/bpjs/aplicare/refkelas')->assertForbidden();
         $this->actingAs($user)->get('/bpjs/antrian/pengaturan')->assertForbidden();
     }
 

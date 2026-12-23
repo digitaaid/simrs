@@ -995,49 +995,6 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Livewire\User\ProfilIndex::__invoke
- * @see app/Livewire/User/ProfilIndex.php:7
- * @route '/profil'
- */
-export const profil = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: profil.url(options),
-    method: 'get',
-})
-
-profil.definition = {
-    methods: ["get","head"],
-    url: '/profil',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Livewire\User\ProfilIndex::__invoke
- * @see app/Livewire/User/ProfilIndex.php:7
- * @route '/profil'
- */
-profil.url = (options?: RouteQueryOptions) => {
-    return profil.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Livewire\User\ProfilIndex::__invoke
- * @see app/Livewire/User/ProfilIndex.php:7
- * @route '/profil'
- */
-profil.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: profil.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Livewire\User\ProfilIndex::__invoke
- * @see app/Livewire/User/ProfilIndex.php:7
- * @route '/profil'
- */
-profil.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: profil.url(options),
-    method: 'head',
-})
-
-/**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
  * @route '/dashboard'
@@ -1077,5 +1034,48 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
  */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: dashboard.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
+ * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
+ * @route '/profil'
+ */
+export const profil = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: profil.url(options),
+    method: 'get',
+})
+
+profil.definition = {
+    methods: ["get","head"],
+    url: '/profil',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
+ * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
+ * @route '/profil'
+ */
+profil.url = (options?: RouteQueryOptions) => {
+    return profil.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
+ * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
+ * @route '/profil'
+ */
+profil.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: profil.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
+ * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
+ * @route '/profil'
+ */
+profil.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: profil.url(options),
     method: 'head',
 })

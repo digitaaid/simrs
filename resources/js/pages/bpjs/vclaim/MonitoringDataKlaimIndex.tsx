@@ -54,7 +54,7 @@ export default function MonitoringDataKlaimIndex({ filters, klaims, errorMsg }: 
     const submit = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/bpjs/vclaim/monitoring-data-klaim',
+            '/bpjs/vclaim/monitoring-data-klaim',
             { tanggal, jenispelayanan, statusklaim },
             { preserveState: true, preserveScroll: true, replace: true },
         );

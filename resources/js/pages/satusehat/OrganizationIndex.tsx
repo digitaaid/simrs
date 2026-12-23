@@ -279,7 +279,7 @@ export default function OrganizationIndex({ units, filters, stats }: Props) {
 
     const applyFilter = useCallback((nextSearch: string, nextStatus: StatusFilter) => {
         router.get(
-            '/rilt/satusehat/organization',
+            '/satusehat/organization',
             { search: nextSearch.trim(), filterSync: nextStatus },
             {
                 preserveState: true,
@@ -321,7 +321,7 @@ export default function OrganizationIndex({ units, filters, stats }: Props) {
         setLookupError(null);
         setLookupLoading(true);
         try {
-            const res = await fetch('/rilt/satusehat/organization/lookup', {
+            const res = await fetch('/satusehat/organization/lookup', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ type, value }),
@@ -361,7 +361,7 @@ export default function OrganizationIndex({ units, filters, stats }: Props) {
 
         try {
             const res = await fetch(
-                `/rilt/satusehat/organization/edit-payload?id=${encodeURIComponent(String(unit.id))}`,
+                `/satusehat/organization/edit-payload?id=${encodeURIComponent(String(unit.id))}`,
                 {
                     headers: { Accept: 'application/json' },
                 },
@@ -408,7 +408,7 @@ export default function OrganizationIndex({ units, filters, stats }: Props) {
         setEditSubmitting(true);
         setEditError(null);
         try {
-            const res = await fetch('/rilt/satusehat/organization/update', {
+            const res = await fetch('/satusehat/organization/update', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify(editForm),
@@ -447,7 +447,7 @@ export default function OrganizationIndex({ units, filters, stats }: Props) {
     const syncOrg = async (unit: UnitRow) => {
         setSyncingId(unit.id);
         try {
-            const res = await fetch('/rilt/satusehat/organization/sync', {
+            const res = await fetch('/satusehat/organization/sync', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ id: unit.id }),

@@ -38,7 +38,7 @@ export default function EncounterEdit({ idencounter, kunjungan }: Props) {
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
                 { label: 'Satu Sehat' },
-                { label: 'Encounter', href: '/rilt/satusehat/encounter' },
+                { label: 'Encounter', href: '/satusehat/encounter' },
                 { label: idencounter },
             ]}
         >
@@ -49,13 +49,13 @@ export default function EncounterEdit({ idencounter, kunjungan }: Props) {
                 subtitle={kunjungan ? `Kunjungan ${kunjungan.kode} · ${kunjungan.nama}` : 'Data kunjungan tidak ditemukan'}
                 actions={
                     <div className="flex gap-2">
-                        <Link href="/rilt/satusehat/encounter" className={riltButtonSecondaryClass}>
+                        <Link href="/satusehat/encounter" className={riltButtonSecondaryClass}>
                             Kembali
                         </Link>
                         {kunjungan && (
                             <button
                                 type="button"
-                                onClick={() => router.post('/rilt/satusehat/condition/create', { kode: kunjungan.kode }, { preserveScroll: true })}
+                                onClick={() => router.post('/satusehat/condition/create', { kode: kunjungan.kode }, { preserveScroll: true })}
                                 className={riltButtonPrimaryClass}
                             >
                                 Kirim Condition

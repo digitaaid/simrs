@@ -26,7 +26,6 @@ import Keuangan from './Keuangan'
 import Rekammedis from './Rekammedis'
 import Kamarbed from './Kamarbed'
 import Satusehat from './Satusehat'
-import Bpjs from './Bpjs'
 const Livewire = {
     Antrian: Object.assign(Antrian, Antrian),
 Ranap: Object.assign(Ranap, Ranap),
@@ -56,7 +55,6 @@ Keuangan: Object.assign(Keuangan, Keuangan),
 Rekammedis: Object.assign(Rekammedis, Rekammedis),
 Kamarbed: Object.assign(Kamarbed, Kamarbed),
 Satusehat: Object.assign(Satusehat, Satusehat),
-Bpjs: Object.assign(Bpjs, Bpjs),
 }
 
 export default Livewire

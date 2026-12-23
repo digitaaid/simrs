@@ -7,17 +7,20 @@ use App\Http\Controllers\Rilt\Bpjs\AplicaresRiltController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['can:bpjs-antrian'])->group(function () {
-    // Aplicares BPJS
-    Route::get('rilt/bpjs/aplicare/refkelas', [AplicaresRiltController::class, 'refKelas'])
-        ->name('rilt.aplicare.refkelas');
-    Route::get('rilt/bpjs/aplicare/ketersediaankamar', [AplicaresRiltController::class, 'ketersediaanKamar'])
-        ->name('rilt.aplicare.ketersediaankamar');
-    Route::post('rilt/bpjs/aplicare/ketersediaankamar/save', [AplicaresRiltController::class, 'saveRuangan'])
-        ->name('rilt.aplicare.ketersediaankamar.save');
-    Route::delete('rilt/bpjs/aplicare/ketersediaankamar', [AplicaresRiltController::class, 'hapusRuangan'])
-        ->name('rilt.aplicare.ketersediaankamar.destroy');
-    Route::post('rilt/bpjs/aplicare/ketersediaankamar/sync-bed', [AplicaresRiltController::class, 'syncBed'])
-        ->name('rilt.aplicare.ketersediaankamar.sync');
+    // Aplicares BPJS (mode RILT tanpa prefix /rilt/)
+    Route::get('bpjs/aplicare/refkelas', [AplicaresRiltController::class, 'refKelas'])
+        ->name('aplicare.refkelas');
+    Route::get('bpjs/aplicare/ketersediaankamar', [AplicaresRiltController::class, 'ketersediaanKamar'])
+        ->name('aplicare.ketersediaankamar');
+    Route::post('bpjs/aplicare/ketersediaankamar/save', [AplicaresRiltController::class, 'saveRuangan'])
+        ->name('aplicare.ketersediaankamar.save');
+    Route::delete('bpjs/aplicare/ketersediaankamar', [AplicaresRiltController::class, 'hapusRuangan'])
+        ->name('aplicare.ketersediaankamar.destroy');
+    Route::post('bpjs/aplicare/ketersediaankamar/sync-bed', [AplicaresRiltController::class, 'syncBed'])
+        ->name('aplicare.ketersediaankamar.sync');
+
+    Route::redirect('rilt/bpjs/aplicare/refkelas', '/bpjs/aplicare/refkelas');
+    Route::redirect('rilt/bpjs/aplicare/ketersediaankamar', '/bpjs/aplicare/ketersediaankamar');
 
     // Antrian BPJS (mode RILT tanpa prefix /rilt/)
     Route::get('bpjs/antrian/refpoliklinik', [AntrianRiltController::class, 'refPoliklinik'])

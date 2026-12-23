@@ -589,7 +589,7 @@ export default function LocationIndex({ units, filters, stats }: Props) {
 
     const applyFilter = useCallback((nextSearch: string, nextStatus: StatusFilter) => {
         router.get(
-            '/rilt/satusehat/location',
+            '/satusehat/location',
             { search: nextSearch.trim(), filterSync: nextStatus },
             {
                 preserveState: true,
@@ -631,7 +631,7 @@ export default function LocationIndex({ units, filters, stats }: Props) {
         setLookupError(null);
         setLookupLoading(true);
         try {
-            const res = await fetch('/rilt/satusehat/location/lookup', {
+            const res = await fetch('/satusehat/location/lookup', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ type, value }),
@@ -671,7 +671,7 @@ export default function LocationIndex({ units, filters, stats }: Props) {
 
         try {
             const res = await fetch(
-                `/rilt/satusehat/location/edit-payload?id=${encodeURIComponent(String(unit.id))}`,
+                `/satusehat/location/edit-payload?id=${encodeURIComponent(String(unit.id))}`,
                 {
                     headers: { Accept: 'application/json' },
                 },
@@ -718,7 +718,7 @@ export default function LocationIndex({ units, filters, stats }: Props) {
         setEditSubmitting(true);
         setEditError(null);
         try {
-            const res = await fetch('/rilt/satusehat/location/update', {
+            const res = await fetch('/satusehat/location/update', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify(editForm),
@@ -757,7 +757,7 @@ export default function LocationIndex({ units, filters, stats }: Props) {
     const syncLoc = async (unit: UnitRow) => {
         setSyncingId(unit.id);
         try {
-            const res = await fetch('/rilt/satusehat/location/sync', {
+            const res = await fetch('/satusehat/location/sync', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ id: unit.id }),

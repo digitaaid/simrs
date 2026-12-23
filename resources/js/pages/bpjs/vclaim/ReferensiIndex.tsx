@@ -51,7 +51,7 @@ export default function ReferensiIndex({ today }: Props) {
             setLoading(true);
             setMsg(null);
             try {
-                const res = await fetch('/rilt/bpjs/vclaim/referensi/search', {
+                const res = await fetch('/bpjs/vclaim/referensi/search', {
                     method: 'POST',
                     headers: csrfHeaders(),
                     signal: controller.signal,

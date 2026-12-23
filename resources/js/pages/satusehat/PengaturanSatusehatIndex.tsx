@@ -167,7 +167,7 @@ export default function PengaturanSatusehatIndex({
         if (!window.confirm('Apakah anda ingin menyimpan data pengaturan Satu Sehat ?')) {
             return;
         }
-        post('/rilt/satusehat/pengaturan', {
+        post('/satusehat/pengaturan', {
             preserveScroll: true,
             onSuccess: () => {
                 setData((prev) => ({ ...prev, userKey: '', secretKey: '' }));
@@ -187,7 +187,7 @@ export default function PengaturanSatusehatIndex({
         setLoadingWilayah(level);
         try {
             const params = new URLSearchParams({ level, parent_code: parentCode });
-            const res = await fetch(`/rilt/satusehat/pengaturan/wilayah?${params.toString()}`, {
+            const res = await fetch(`/satusehat/pengaturan/wilayah?${params.toString()}`, {
                 headers: { Accept: 'application/json' },
             });
             if (!res.ok) {
@@ -237,7 +237,7 @@ export default function PengaturanSatusehatIndex({
     };
 
     const fetchCredentialValue = async (field: CredentialField): Promise<string> => {
-        const res = await fetch('/rilt/satusehat/pengaturan/reveal-credential', {
+        const res = await fetch('/satusehat/pengaturan/reveal-credential', {
             method: 'POST',
             headers: csrfHeaders(),
             body: JSON.stringify({ field }),
@@ -338,14 +338,14 @@ export default function PengaturanSatusehatIndex({
     };
 
     const runTestToken = () =>
-        runEndpointTest('token', '/rilt/satusehat/pengaturan/test-token', {
+        runEndpointTest('token', '/satusehat/pengaturan/test-token', {
             authUrl: data.authUrl,
             userKey: data.userKey,
             secretKey: data.secretKey,
         });
 
     const runTestKoneksi = () =>
-        runEndpointTest('koneksi', '/rilt/satusehat/pengaturan/test-koneksi', {
+        runEndpointTest('koneksi', '/satusehat/pengaturan/test-koneksi', {
             baseUrl: data.baseUrl,
             authUrl: data.authUrl,
             kode: data.kode,
@@ -354,7 +354,7 @@ export default function PengaturanSatusehatIndex({
         });
 
     const runTestPatient = () =>
-        runEndpointTest('patient', '/rilt/satusehat/pengaturan/test-patient', {
+        runEndpointTest('patient', '/satusehat/pengaturan/test-patient', {
             baseUrl: data.baseUrl,
             authUrl: data.authUrl,
             userKey: data.userKey,

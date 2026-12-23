@@ -44,20 +44,6 @@ use App\Livewire\Antrian\AnjunganAntrianUmum;
 use App\Livewire\Antrian\DaftarAntrian;
 use App\Livewire\Apotek\PenjualanObat;
 use App\Livewire\Apoteker\ApotekerIndex;
-use App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex;
-use App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex;
-use App\Livewire\Bpjs\Vclaim\LembarPengajuanKlaim;
-use App\Livewire\Bpjs\Vclaim\MonitoringDataKlaim;
-use App\Livewire\Bpjs\Vclaim\MonitoringDataKunjungan;
-use App\Livewire\Bpjs\Vclaim\MonitoringKlaimJasaRaharja;
-use App\Livewire\Bpjs\Vclaim\MonitoringPelayananPeserta;
-use App\Livewire\Bpjs\Vclaim\PengaturanVclaimIndex;
-use App\Livewire\Bpjs\Vclaim\Peserta;
-use App\Livewire\Bpjs\Vclaim\PrbIndex;
-use App\Livewire\Bpjs\Vclaim\Referensi;
-use App\Livewire\Bpjs\Vclaim\Rujukan;
-use App\Livewire\Bpjs\Vclaim\Sep;
-use App\Livewire\Bpjs\Vclaim\SuratKontrol;
 use App\Livewire\Dokter\DokterIndex;
 use App\Livewire\Farmasi\LaporanObatPasienIndex;
 use App\Livewire\Farmasi\LaporanPengeluaranObatIndex;
@@ -126,19 +112,9 @@ use App\Livewire\Rekammedis\RekamMedisRajal;
 use App\Livewire\Rekammedis\RekamMedisRajalEdit;
 use App\Livewire\Rekammedis\RekamMedisRanap;
 use App\Livewire\Rekammedis\RekamMedisRanapEdit;
-use App\Livewire\Satusehat\CondititionIndex;
-use App\Livewire\Satusehat\EncounterEdit;
-use App\Livewire\Satusehat\EncounterIndex;
-use App\Livewire\Satusehat\LocationIndex;
-use App\Livewire\Satusehat\MasterResourceIndex;
-use App\Livewire\Satusehat\OrganizationIndex;
-use App\Livewire\Satusehat\PatientIndex;
-use App\Livewire\Satusehat\PengaturanSatusehatIndex;
-use App\Livewire\Satusehat\PractitionerIndex;
 use App\Livewire\Satusehat\TokenIndex;
 use App\Livewire\Unit\UnitIndex;
 use App\Livewire\User\HomeIndex;
-use App\Livewire\User\ProfilIndex;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -191,7 +167,6 @@ Route::middleware(['auth'])->group(function () {
 // login
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('home', HomeIndex::class)->name('home');
-    Route::get('profil', ProfilIndex::class)->name('profil');
     Route::get('dashboard', DashboardPendaftaran::class)->name('dashboard');
     // admin
     Route::middleware(['can:admin', 'ip.allowlist:admin'])->group(function () {
@@ -352,36 +327,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('kamar-bed', KamarBedIndex::class)->name('kamar.bed.index');
 
     Route::middleware(['can:satusehat'])->group(function () {
-        Route::get('satusehat/pengaturan', PengaturanSatusehatIndex::class)->name('pengaturan.satusehat.index');
         Route::get('satusehat/token', TokenIndex::class)->name('satusehat.token');
-        Route::get('satusehat/master-resource', MasterResourceIndex::class)->name('satusehat.master');
-        Route::get('satusehat/patient', PatientIndex::class)->name('satusehat.patient');
-        Route::get('satusehat/practitioner', PractitionerIndex::class)->name('satusehat.practitioner');
-        Route::get('satusehat/organization', OrganizationIndex::class)->name('satusehat.organization');
-        Route::get('satusehat/location', LocationIndex::class)->name('satusehat.location');
-        Route::get('satusehat/encounter', EncounterIndex::class)->name('satusehat.encounter');
-        Route::get('satusehat/encounter/{idencounter}', EncounterEdit::class)->name('satusehat.encounter.edit');
-        Route::get('satusehat/condition', CondititionIndex::class)->name('satusehat.condition');
-    });
-    Route::middleware(['can:bpjs-antrian'])->group(function () {
-        Route::get('bpjs/aplicare/refkelas', ReferensiKamarIndex::class)->name('aplicare.refkelas');
-        Route::get('bpjs/aplicare/ketersediaankamar', KetersediaanKamarIndex::class)->name('aplicare.ketersediaankamar');
     });
     Route::middleware(['can:bpjs-vclaim'])->group(function () {
-        Route::get('lpk', LembarPengajuanKlaim::class)->name('vclaim.lpk');
-        Route::get('vclaim/prb', PrbIndex::class)->name('vclaim.prb');
-        Route::get('bpjs/vclaim/pengaturan', PengaturanVclaimIndex::class)->name('pengaturan.vclaim.index');
-        Route::get('bpjs/vclaim/monitoring-data-kunjungan', MonitoringDataKunjungan::class)->name('vclaim.monitoring.datakunjungan');
-        Route::get('bpjs/vclaim/monitoring-data-klaim', MonitoringDataKlaim::class)->name('vclaim.monitoring.dataklaim');
-        Route::get('bpjs/vclaim/monitoring-pelayanan-peserta', MonitoringPelayananPeserta::class)->name('vclaim.monitoring.pelayananpeserta');
-        Route::get('bpjs/vclaim/monitoring-klaim-jasa-raharja', MonitoringKlaimJasaRaharja::class)->name('vclaim.monitoring.klaimjasaraharja');
-        Route::get('bpjs/vclaim/peserta-bpjs', Peserta::class)->name('vclaim.peserta.bpjs');
-        Route::get('bpjs/vclaim/referensi', Referensi::class)->name('vclaim.referensi');
-        Route::get('bpjs/vclaim/surat-kontrol', SuratKontrol::class)->name('vclaim.suratkontrol');
         Route::get('bpjs/vclaim/suratkontrol_print', [SuratKontrolController::class, 'suratkontrol_print'])->name('vclaim.suratkontrol_print');
         Route::get('bpjs/vclaim/spri_print', [SuratKontrolController::class, 'spri_print'])->name('vclaim.spri_print');
-        Route::get('bpjs/vclaim/rujukan', Rujukan::class)->name('vclaim.rujukan');
-        Route::get('bpjs/vclaim/sep', Sep::class)->name('vclaim.sep');
         Route::get('bpjs/vclaim/sep_print', [SepController::class, 'sep_print'])->name('vclaim.sep_print');
     });
     // Route::middleware(['can:pcare'])->group(function () {

@@ -20,7 +20,7 @@ export default function PesertaBpjsIndex({ filters, peserta, errorMsg }: Props) 
         e.preventDefault();
         if (!nomor.trim() || !tanggal) return;
         router.get(
-            '/rilt/bpjs/vclaim/peserta-bpjs',
+            '/bpjs/vclaim/peserta-bpjs',
             { mode, nomor: nomor.trim(), tanggal },
             { preserveState: true, preserveScroll: true, replace: true },
         );
