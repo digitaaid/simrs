@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
-* @see \App\Livewire\Bpjs\Antrian\RefPoliklinikFingerprint::__invoke
- * @see app/Livewire/Bpjs/Antrian/RefPoliklinikFingerprint.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::fingerprint
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:104
  * @route '/bpjs/antrian/refpoliklinik-fingerprint'
  */
 export const fingerprint = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,8 +15,8 @@ fingerprint.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Bpjs\Antrian\RefPoliklinikFingerprint::__invoke
- * @see app/Livewire/Bpjs/Antrian/RefPoliklinikFingerprint.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::fingerprint
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:104
  * @route '/bpjs/antrian/refpoliklinik-fingerprint'
  */
 fingerprint.url = (options?: RouteQueryOptions) => {
@@ -24,8 +24,8 @@ fingerprint.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Bpjs\Antrian\RefPoliklinikFingerprint::__invoke
- * @see app/Livewire/Bpjs/Antrian/RefPoliklinikFingerprint.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::fingerprint
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:104
  * @route '/bpjs/antrian/refpoliklinik-fingerprint'
  */
 fingerprint.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -33,8 +33,8 @@ fingerprint.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Bpjs\Antrian\RefPoliklinikFingerprint::__invoke
- * @see app/Livewire/Bpjs/Antrian/RefPoliklinikFingerprint.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::fingerprint
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:104
  * @route '/bpjs/antrian/refpoliklinik-fingerprint'
  */
 fingerprint.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

@@ -19,37 +19,41 @@ Route::middleware(['can:bpjs-antrian'])->group(function () {
     Route::post('rilt/bpjs/aplicare/ketersediaankamar/sync-bed', [AplicaresRiltController::class, 'syncBed'])
         ->name('rilt.aplicare.ketersediaankamar.sync');
 
-    // Antrian BPJS
-    Route::get('rilt/bpjs/antrian/refpoliklinik', [AntrianRiltController::class, 'refPoliklinik'])
-        ->name('rilt.antrian.refpoliklinik');
-    Route::get('rilt/bpjs/antrian/refdokter', [AntrianRiltController::class, 'refDokter'])
-        ->name('rilt.antrian.refdokter');
-    Route::get('rilt/bpjs/antrian/refjadwaldokter', [AntrianRiltController::class, 'refJadwalDokter'])
-        ->name('rilt.antrian.refjadwaldokter');
-    Route::get('rilt/bpjs/antrian/refpoliklinik-fingerprint', [AntrianRiltController::class, 'refPoliklinikFingerprint'])
-        ->name('rilt.antrian.refpoliklinik.fingerprint');
-    Route::get('rilt/bpjs/antrian/refpeserta-fingerprint', [AntrianRiltController::class, 'refPesertaFingerprint'])
-        ->name('rilt.antrian.refpeserta.fingerprint');
-    Route::get('rilt/bpjs/antrian/listtaskid', [AntrianRiltController::class, 'listTaskid'])
-        ->name('rilt.antrian.listtaskid');
-    Route::get('rilt/bpjs/antrian/dashboardtanggal', [AntrianRiltController::class, 'dashboardTanggal'])
-        ->name('rilt.antrian.dashboardtanggal');
-    Route::get('rilt/bpjs/antrian/dashboardbulan', [AntrianRiltController::class, 'dashboardBulan'])
-        ->name('rilt.antrian.dashboardbulan');
-    Route::get('rilt/bpjs/antrian/antreantanggal', [AntrianRiltController::class, 'antreanTanggal'])
-        ->name('rilt.antrian.antreantanggal');
-    Route::get('rilt/bpjs/antrian/antreankodebooking/{kodebooking?}', [AntrianRiltController::class, 'antreanKodebooking'])
-        ->name('rilt.antrian.antreankodebooking');
-    Route::get('rilt/bpjs/antrian/antreanbelumlayani', [AntrianRiltController::class, 'antreanBelumLayani'])
-        ->name('rilt.antrian.antreanbelumlayani');
-    Route::get('rilt/bpjs/antrian/antreandokter', [AntrianRiltController::class, 'antreanDokter'])
-        ->name('rilt.antrian.antreandokter');
-    Route::post('rilt/bpjs/antrian/detail-kodebooking', [AntrianRiltController::class, 'detailKodebooking'])
-        ->name('rilt.antrian.detail-kodebooking');
-    Route::get('rilt/bpjs/antrian/pengaturan', [AntrianRiltController::class, 'pengaturan'])
-        ->name('rilt.pengaturan.antrian.index');
-    Route::post('rilt/bpjs/antrian/pengaturan', [AntrianRiltController::class, 'updatePengaturan'])
-        ->name('rilt.pengaturan.antrian.update');
-    Route::post('rilt/bpjs/antrian/pengaturan/test-koneksi', [AntrianRiltController::class, 'testKoneksi'])
-        ->name('rilt.pengaturan.antrian.test-koneksi');
+    // Antrian BPJS (mode RILT tanpa prefix /rilt/)
+    Route::get('bpjs/antrian/refpoliklinik', [AntrianRiltController::class, 'refPoliklinik'])
+        ->name('antrian.refpoliklinik');
+    Route::get('bpjs/antrian/refdokter', [AntrianRiltController::class, 'refDokter'])
+        ->name('antrian.refdokter');
+    Route::get('bpjs/antrian/refjadwaldokter', [AntrianRiltController::class, 'refJadwalDokter'])
+        ->name('antrian.refjadwaldokter');
+    Route::get('bpjs/antrian/refpoliklinik-fingerprint', [AntrianRiltController::class, 'refPoliklinikFingerprint'])
+        ->name('antrian.refpoliklinik.fingerprint');
+    Route::get('bpjs/antrian/refpeserta-fingerprint', [AntrianRiltController::class, 'refPesertaFingerprint'])
+        ->name('antrian.refpeserta.fingerprint');
+    Route::get('bpjs/antrian/listtaskid', [AntrianRiltController::class, 'listTaskid'])
+        ->name('antrian.listtaskid');
+    Route::get('bpjs/antrian/dashboardtanggal', [AntrianRiltController::class, 'dashboardTanggal'])
+        ->name('antrian.dashboardtanggal');
+    Route::get('bpjs/antrian/dashboardbulan', [AntrianRiltController::class, 'dashboardBulan'])
+        ->name('antrian.dashboardbulan');
+    Route::get('bpjs/antrian/antreantanggal', [AntrianRiltController::class, 'antreanTanggal'])
+        ->name('antrian.antreantanggal');
+    Route::get('bpjs/antrian/antreankodebooking/{kodebooking?}', [AntrianRiltController::class, 'antreanKodebooking'])
+        ->name('antrian.antreankodebooking');
+    Route::get('bpjs/antrian/antreanbelumlayani', [AntrianRiltController::class, 'antreanBelumLayani'])
+        ->name('antrian.antreanbelumlayani');
+    Route::get('bpjs/antrian/antreandokter', [AntrianRiltController::class, 'antreanDokter'])
+        ->name('antrian.antreandokter');
+    Route::post('bpjs/antrian/detail-kodebooking', [AntrianRiltController::class, 'detailKodebooking'])
+        ->name('antrian.detail-kodebooking');
+    Route::get('bpjs/antrian/pengaturan', [AntrianRiltController::class, 'pengaturan'])
+        ->name('pengaturan.antrian.index');
+    Route::post('bpjs/antrian/pengaturan', [AntrianRiltController::class, 'updatePengaturan'])
+        ->name('pengaturan.antrian.update');
+    Route::post('bpjs/antrian/pengaturan/test-koneksi', [AntrianRiltController::class, 'testKoneksi'])
+        ->name('pengaturan.antrian.test-koneksi');
+    Route::post('bpjs/antrian/pengaturan/log-kredensial', [AntrianRiltController::class, 'logAksesKredensial'])
+        ->name('pengaturan.antrian.log-kredensial');
+    Route::post('bpjs/antrian/pengaturan/reveal-kredensial', [AntrianRiltController::class, 'revealKredensial'])
+        ->name('pengaturan.antrian.reveal-kredensial');
 });

@@ -27,6 +27,8 @@ import {
 import { useTheme } from '@/lib/theme';
 import {
     RILT_TOAST_EVENT,
+    markRiltToastShown,
+    setCurrentRiltPageTitle,
     type RiltToastPayload,
     type RiltToastType,
 } from '@/lib/toast';
@@ -82,6 +84,7 @@ export default function AppLayout({
     const triggerToast = useCallback((type: RiltToastType, message: string) => {
         if (!message.trim()) return;
 
+        markRiltToastShown();
         const id = Date.now() + Math.random();
         setToast({ id, type, message });
 
@@ -110,6 +113,10 @@ export default function AppLayout({
     const isMiniCollapsed = Boolean(sidebarMini) && sidebarCollapsed;
     const isVisuallyCollapsed = isMiniCollapsed && !sidebarHovered;
     const isSearching = !isVisuallyCollapsed && menuSearch.trim().length > 0;
+
+    useEffect(() => {
+        setCurrentRiltPageTitle(title);
+    }, [title]);
 
     useEffect(() => {
         if (!riltTheme?.vars || typeof document === 'undefined') return;

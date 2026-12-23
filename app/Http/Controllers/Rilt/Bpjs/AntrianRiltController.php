@@ -7,12 +7,16 @@ namespace App\Http\Controllers\Rilt\Bpjs;
 use App\Http\Controllers\AntrianController;
 use App\Http\Controllers\Controller;
 use App\Models\Antrian;
+use App\Models\JadwalDokter;
+use App\Models\Pasien;
 use App\Models\PengaturanAntrian;
+use App\Support\ApiAuditLogger;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -54,25 +58,7 @@ class AntrianRiltController extends Controller
             Cache::forget('bpjs_antrian_ref_dokter');
         }
 
-        $cached = Cache::get('bpjs_antrian_ref_dokter');
-        $dokters = [];
-        $errorMsg = null;
-
-        if ($cached !== null) {
-            $dokters = json_decode(json_encode($cached), true) ?? [];
-        } else {
-            try {
-                $res = (new AntrianController)->ref_dokter();
-                if (($res->metadata->code ?? null) == 200 && is_array($res->response ?? null)) {
-                    $dokters = json_decode(json_encode($res->response), true) ?? [];
-                    Cache::put('bpjs_antrian_ref_dokter', $dokters, now()->addMinutes(30));
-                } else {
-                    $errorMsg = (string) ($res->metadata->message ?? 'Gagal memuat referensi dokter BPJS.');
-                }
-            } catch (\Throwable $e) {
-                $errorMsg = 'Gagal menghubungi BPJS Antrian: '.$e->getMessage();
-            }
-        }
+        [$dokters, $errorMsg] = $this->fetchRefDokter();
 
         return Inertia::render('bpjs/antrian/RefDokterIndex', [
             'dokters' => $dokters,
@@ -123,25 +109,11 @@ class AntrianRiltController extends Controller
             Cache::forget('bpjs_antrian_ref_poli_fp');
         }
 
-        $cached = Cache::get('bpjs_antrian_ref_poli_fp');
-        $polikliniks = [];
-        $errorMsg = null;
-
-        if ($cached !== null) {
-            $polikliniks = json_decode(json_encode($cached), true) ?? [];
-        } else {
-            try {
-                $res = (new AntrianController)->ref_poli_fingerprint();
-                if (($res->metadata->code ?? null) == 200 && is_array($res->response ?? null)) {
-                    $polikliniks = json_decode(json_encode($res->response), true) ?? [];
-                    Cache::put('bpjs_antrian_ref_poli_fp', $polikliniks, now()->addMinutes(30));
-                } else {
-                    $errorMsg = (string) ($res->metadata->message ?? 'Gagal memuat referensi poliklinik fingerprint.');
-                }
-            } catch (\Throwable $e) {
-                $errorMsg = 'Gagal menghubungi BPJS Antrian: '.$e->getMessage();
-            }
-        }
+        [$polikliniks, $errorMsg] = $this->fetchCachedRef(
+            'bpjs_antrian_ref_poli_fp',
+            fn () => (new AntrianController)->ref_poli_fingerprint(),
+            'Gagal memuat referensi poliklinik fingerprint.',
+        );
 
         return Inertia::render('bpjs/antrian/RefPoliklinikFingerprintIndex', [
             'polikliniks' => $polikliniks,
@@ -329,7 +301,7 @@ class AntrianRiltController extends Controller
             try {
                 $res = (new AntrianController)->antrian_tanggal(new Request(['tanggal' => $tanggal]));
                 if (($res->metadata->code ?? null) == 200) {
-                    $antrians = json_decode(json_encode($res->response ?? []), true) ?? [];
+                    $antrians = $this->enrichNamaPasien(json_decode(json_encode($res->response ?? []), true) ?? []);
                 } else {
                     $errorMsg = (string) ($res->metadata->message ?? 'Data antrian tidak ditemukan.');
                 }
@@ -338,8 +310,13 @@ class AntrianRiltController extends Controller
             }
         }
 
+        [$polikliniks] = $this->fetchRefPoli();
+        [$dokters] = $this->fetchRefDokter();
+
         return Inertia::render('bpjs/antrian/AntreanTanggalIndex', [
             'tanggal' => $tanggal,
+            'polikliniks' => $polikliniks,
+            'dokters' => $dokters,
             'antrians' => $antrians,
             'errorMsg' => $errorMsg,
         ]);
@@ -390,7 +367,7 @@ class AntrianRiltController extends Controller
         try {
             $res = (new AntrianController)->antrian_belum_dilayani(new Request);
             if (($res->metadata->code ?? null) == 200) {
-                $antrians = json_decode(json_encode($res->response ?? []), true) ?? [];
+                $antrians = $this->enrichNamaPasien(json_decode(json_encode($res->response ?? []), true) ?? []);
             } else {
                 $errorMsg = (string) ($res->metadata->message ?? 'Gagal memuat antrean belum dilayani.');
             }
@@ -398,7 +375,12 @@ class AntrianRiltController extends Controller
             $errorMsg = 'Gagal menghubungi BPJS Antrian: '.$e->getMessage();
         }
 
+        [$polikliniks] = $this->fetchRefPoli();
+        [$dokters] = $this->fetchRefDokter();
+
         return Inertia::render('bpjs/antrian/AntreanBelumLayaniIndex', [
+            'polikliniks' => $polikliniks,
+            'dokters' => $dokters,
             'antrians' => $antrians,
             'errorMsg' => $errorMsg,
         ]);
@@ -412,6 +394,37 @@ class AntrianRiltController extends Controller
         $kodedokter = trim((string) $request->query('kodedokter', ''));
         $hari = trim((string) $request->query('hari', ''));
         $jampraktek = trim((string) $request->query('jampraktek', ''));
+
+        [$polikliniks] = $this->fetchRefPoli();
+        [$dokters] = $this->fetchRefDokter();
+        $jadwalDokters = JadwalDokter::query()
+            ->select([
+                'kodepoli',
+                'kodesubspesialis',
+                'kodedokter',
+                'hari',
+                'namahari',
+                'jampraktek',
+                'kapasitas',
+                'libur',
+            ])
+            ->whereNotNull('jampraktek')
+            ->where('jampraktek', '!=', '')
+            ->orderBy('hari')
+            ->orderBy('jampraktek')
+            ->get()
+            ->map(fn (JadwalDokter $jadwal): array => [
+                'kodepoli' => (string) ($jadwal->kodepoli ?? ''),
+                'kodesubspesialis' => (string) ($jadwal->kodesubspesialis ?? ''),
+                'kodedokter' => (string) ($jadwal->kodedokter ?? ''),
+                'hari' => (string) ($jadwal->hari ?? ''),
+                'namahari' => (string) ($jadwal->namahari ?? ''),
+                'jampraktek' => (string) ($jadwal->jampraktek ?? ''),
+                'kapasitas' => (int) ($jadwal->kapasitas ?? 0),
+                'libur' => (bool) ($jadwal->libur ?? false),
+            ])
+            ->values()
+            ->all();
 
         $antrians = [];
         $errorMsg = null;
@@ -441,6 +454,9 @@ class AntrianRiltController extends Controller
                 'hari' => $hari,
                 'jampraktek' => $jampraktek,
             ],
+            'polikliniks' => $polikliniks,
+            'dokters' => $dokters,
+            'jadwalDokters' => $jadwalDokters,
             'antrians' => $antrians,
             'errorMsg' => $errorMsg,
         ]);
@@ -471,7 +487,15 @@ class AntrianRiltController extends Controller
                     : [],
             ]);
         } catch (\Throwable $e) {
-            return response()->json(['ok' => false, 'message' => $e->getMessage()], 500);
+            Log::error('Gagal memuat detail kodebooking Antrian BPJS.', [
+                'exception' => $e::class,
+                'code' => $e->getCode(),
+            ]);
+
+            return response()->json([
+                'ok' => false,
+                'message' => 'Terjadi kesalahan saat memuat detail antrian BPJS.',
+            ], 500);
         }
     }
 
@@ -479,7 +503,12 @@ class AntrianRiltController extends Controller
     {
         $this->authorize('bpjs-antrian');
 
+        $user = auth()->user();
         $pengaturan = PengaturanAntrian::query()->first();
+        $rawUserKey = (string) ($pengaturan->userKey ?? '');
+        $rawSecretKey = (string) ($pengaturan->secretKey ?? '');
+        $hasUserKey = $rawUserKey !== '';
+        $hasSecretKey = $rawSecretKey !== '';
 
         return Inertia::render('bpjs/antrian/PengaturanAntrianIndex', [
             'pengaturan' => [
@@ -487,9 +516,16 @@ class AntrianRiltController extends Controller
                 'kode' => (string) ($pengaturan->kode ?? ''),
                 'baseUrl' => (string) ($pengaturan->baseUrl ?? ''),
                 'authUrl' => (string) ($pengaturan->authUrl ?? ''),
-                'userKey' => (string) ($pengaturan->userKey ?? ''),
-                'secretKey' => (string) ($pengaturan->secretKey ?? ''),
+                'userKey' => '',
+                'secretKey' => '',
                 'syncron_antrian' => (bool) ($pengaturan->syncron_antrian ?? false),
+            ],
+            'credentials' => [
+                'hasUserKey' => $hasUserKey,
+                'hasSecretKey' => $hasSecretKey,
+                'maskedUserKey' => $hasUserKey ? ApiAuditLogger::maskIdentifier($rawUserKey) : '',
+                'maskedSecretKey' => $hasSecretKey ? ApiAuditLogger::maskIdentifier($rawSecretKey) : '',
+                'canReveal' => $user !== null && $user->hasAnyRole(['Super Admin', 'Admin Super']),
             ],
         ]);
     }
@@ -498,24 +534,31 @@ class AntrianRiltController extends Controller
     {
         $this->authorize('bpjs-antrian');
 
-        $validated = $request->validate([
+        $pengaturan = PengaturanAntrian::query()->first() ?? new PengaturanAntrian;
+        $rules = [
             'nama' => 'required|string',
             'kode' => 'required|string',
             'baseUrl' => 'required|url',
             'authUrl' => 'nullable|string',
-            'userKey' => 'required|string',
-            'secretKey' => 'required|string',
+            'userKey' => (! $pengaturan->exists || blank($pengaturan->userKey)) ? 'required|string' : 'nullable|string',
+            'secretKey' => (! $pengaturan->exists || blank($pengaturan->secretKey)) ? 'required|string' : 'nullable|string',
             'syncron_antrian' => 'boolean',
-        ]);
+        ];
+        $validated = $request->validate($rules);
 
         $user = auth()->user();
-        $pengaturan = PengaturanAntrian::query()->first() ?? new PengaturanAntrian;
         $pengaturan->nama = trim($validated['nama']);
         $pengaturan->kode = trim($validated['kode']);
         $pengaturan->baseUrl = trim($validated['baseUrl']);
         $pengaturan->authUrl = trim((string) ($validated['authUrl'] ?? ''));
-        $pengaturan->userKey = trim($validated['userKey']);
-        $pengaturan->secretKey = trim($validated['secretKey']);
+        $newUserKey = trim((string) ($validated['userKey'] ?? ''));
+        $newSecretKey = trim((string) ($validated['secretKey'] ?? ''));
+        if ($newUserKey !== '') {
+            $pengaturan->userKey = $newUserKey;
+        }
+        if ($newSecretKey !== '') {
+            $pengaturan->secretKey = $newSecretKey;
+        }
         if (array_key_exists('syncron_antrian', $validated) && Schema::hasColumn('pengaturan_antrians', 'syncron_antrian')) {
             $pengaturan->syncron_antrian = (bool) $validated['syncron_antrian'];
         }
@@ -526,6 +569,65 @@ class AntrianRiltController extends Controller
             ->log('User '.$user->name.' telah memperbaharui pengaturan Antrian BPJS');
 
         return back()->with('success', 'Pengaturan Antrian BPJS berhasil disimpan!');
+    }
+
+    public function revealKredensial(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-antrian');
+
+        $validated = $request->validate([
+            'field' => 'required|in:userKey,secretKey',
+            'action' => 'required|in:lihat,salin',
+        ]);
+
+        $user = auth()->user();
+        $field = $validated['field'];
+        $action = $validated['action'];
+        $fieldLabel = $field === 'userKey' ? 'User Key' : 'Secret Key';
+        $actionLabel = $action === 'lihat' ? 'melihat' : 'menyalin';
+
+        if (! $user || ! $user->hasAnyRole(['Super Admin', 'Admin Super'])) {
+            if ($user) {
+                activity('Keamanan - Lihat Kredensial BPJS Antrian')
+                    ->causedBy($user)
+                    ->withProperties([
+                        'module' => 'BPJS Antrian',
+                        'field' => $field,
+                        'action' => $action,
+                        'authorized' => false,
+                    ])
+                    ->log("Percobaan tidak sah {$actionLabel} {$fieldLabel} pada pengaturan BPJS Antrian");
+            }
+
+            return response()->json([
+                'ok' => false,
+                'message' => 'Anda tidak memiliki izin untuk melihat nilai penuh kredensial ini.',
+            ], 403);
+        }
+
+        $pengaturan = PengaturanAntrian::query()->first();
+        $value = (string) ($pengaturan?->getAttribute($field) ?? '');
+        if ($value === '') {
+            return response()->json([
+                'ok' => false,
+                'message' => "{$fieldLabel} belum tersimpan.",
+            ], 404);
+        }
+
+        activity('Akses Kredensial Antrian BPJS')
+            ->causedBy($user)
+            ->withProperties([
+                'field' => $field,
+                'action' => $action,
+                'authorized' => true,
+            ])
+            ->log('User '.$user->name.' telah '.$actionLabel.' '.$fieldLabel.' Antrian BPJS');
+
+        return response()->json([
+            'ok' => true,
+            'field' => $field,
+            'value' => $value,
+        ]);
     }
 
     public function testKoneksi(): JsonResponse
@@ -551,28 +653,175 @@ class AntrianRiltController extends Controller
         ]);
     }
 
+    public function logAksesKredensial(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-antrian');
+
+        $validated = $request->validate([
+            'field' => 'required|in:userKey,secretKey',
+            'action' => 'required|in:lihat,salin',
+        ]);
+
+        $fieldLabel = $validated['field'] === 'userKey' ? 'User Key' : 'Secret Key';
+        $actionLabel = $validated['action'] === 'lihat' ? 'melihat' : 'menyalin';
+        $user = auth()->user();
+
+        activity('Akses Kredensial Antrian BPJS')
+            ->causedBy($user)
+            ->withProperties([
+                'field' => $validated['field'],
+                'action' => $validated['action'],
+            ])
+            ->log('User '.$user->name.' telah '.$actionLabel.' '.$fieldLabel.' Antrian BPJS');
+
+        return response()->json(['ok' => true]);
+    }
+
+    /**
+     * Lengkapi nama pasien dari tabel lokal pasiens tanpa N+1 query.
+     *
+     * @param  array<int, array<string, mixed>>  $antrians
+     * @return array<int, array<string, mixed>>
+     */
+    private function enrichNamaPasien(array $antrians): array
+    {
+        if ($antrians === []) {
+            return [];
+        }
+
+        $norms = [];
+        $nokas = [];
+        $niks = [];
+
+        foreach ($antrians as $item) {
+            $norm = trim((string) ($item['norekammedis'] ?? ''));
+            $noka = trim((string) ($item['nokapst'] ?? ''));
+            $nik = trim((string) ($item['nik'] ?? ''));
+            if ($norm !== '') {
+                $norms[$norm] = true;
+            }
+            if ($noka !== '') {
+                $nokas[$noka] = true;
+            }
+            if ($nik !== '') {
+                $niks[$nik] = true;
+            }
+        }
+
+        $namaByNorm = [];
+        $namaByNoka = [];
+        $namaByNik = [];
+
+        if ($norms !== [] || $nokas !== [] || $niks !== []) {
+            $pasiens = Pasien::query()
+                ->select(['norm', 'nomorkartu', 'nik', 'nama'])
+                ->whereNotNull('nama')
+                ->where('nama', '!=', '')
+                ->where(function ($query) use ($norms, $nokas, $niks): void {
+                    $hasCondition = false;
+                    if ($norms !== []) {
+                        $query->whereIn('norm', array_keys($norms));
+                        $hasCondition = true;
+                    }
+                    if ($nokas !== []) {
+                        $query->{$hasCondition ? 'orWhereIn' : 'whereIn'}('nomorkartu', array_keys($nokas));
+                        $hasCondition = true;
+                    }
+                    if ($niks !== []) {
+                        $query->{$hasCondition ? 'orWhereIn' : 'whereIn'}('nik', array_keys($niks));
+                    }
+                })
+                ->get();
+
+            foreach ($pasiens as $pasien) {
+                $norm = trim((string) ($pasien->norm ?? ''));
+                $noka = trim((string) ($pasien->nomorkartu ?? ''));
+                $nik = trim((string) ($pasien->nik ?? ''));
+                $nama = trim((string) ($pasien->nama ?? ''));
+                if ($norm !== '' && $nama !== '' && ! isset($namaByNorm[$norm])) {
+                    $namaByNorm[$norm] = $nama;
+                }
+                if ($noka !== '' && $nama !== '' && ! isset($namaByNoka[$noka])) {
+                    $namaByNoka[$noka] = $nama;
+                }
+                if ($nik !== '' && $nama !== '' && ! isset($namaByNik[$nik])) {
+                    $namaByNik[$nik] = $nama;
+                }
+            }
+        }
+
+        foreach ($antrians as &$item) {
+            $norm = trim((string) ($item['norekammedis'] ?? ''));
+            $noka = trim((string) ($item['nokapst'] ?? ''));
+            $nik = trim((string) ($item['nik'] ?? ''));
+
+            $resolved = $namaByNorm[$norm]
+                ?? $namaByNoka[$noka]
+                ?? $namaByNik[$nik]
+                ?? null;
+
+            if ($resolved !== null) {
+                $item['nama'] = (string) $resolved;
+            }
+        }
+        unset($item);
+
+        return $antrians;
+    }
+
     /**
      * @return array{0: array<int, array<string, mixed>>, 1: string|null}
      */
     private function fetchRefPoli(): array
     {
-        $cached = Cache::get('bpjs_antrian_ref_poli');
+        return $this->fetchCachedRef(
+            'bpjs_antrian_ref_poli',
+            fn () => (new AntrianController)->ref_poli(),
+            'Gagal memuat referensi poliklinik BPJS.',
+        );
+    }
+
+    /**
+     * @return array{0: array<int, array<string, mixed>>, 1: string|null}
+     */
+    private function fetchRefDokter(): array
+    {
+        return $this->fetchCachedRef(
+            'bpjs_antrian_ref_dokter',
+            fn () => (new AntrianController)->ref_dokter(),
+            'Gagal memuat referensi dokter BPJS.',
+        );
+    }
+
+    /**
+     * @param  callable(): mixed  $fetcher
+     * @return array{0: array<int, array<string, mixed>>, 1: string|null}
+     */
+    private function fetchCachedRef(string $cacheKey, callable $fetcher, string $fallbackMessage): array
+    {
+        $cached = Cache::get($cacheKey);
         if ($cached !== null) {
             return [json_decode(json_encode($cached), true) ?? [], null];
         }
 
         try {
-            $res = (new AntrianController)->ref_poli();
+            $res = $fetcher();
             if (($res->metadata->code ?? null) == 200 && is_array($res->response ?? null)) {
                 $data = json_decode(json_encode($res->response), true) ?? [];
-                Cache::put('bpjs_antrian_ref_poli', $data, now()->addMinutes(30));
+                Cache::put($cacheKey, $data, now()->addMinutes(30));
 
                 return [$data, null];
             }
 
-            return [[], (string) ($res->metadata->message ?? 'Gagal memuat referensi poliklinik BPJS.')];
+            return [[], (string) ($res->metadata->message ?? $fallbackMessage)];
         } catch (\Throwable $e) {
-            return [[], 'Gagal menghubungi BPJS Antrian: '.$e->getMessage()];
+            Log::error('Gagal memuat referensi BPJS Antrian.', [
+                'cache_key' => $cacheKey,
+                'exception' => $e::class,
+                'code' => $e->getCode(),
+            ]);
+
+            return [[], 'Gagal menghubungi layanan BPJS Antrian.'];
         }
     }
 }

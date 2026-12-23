@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
+import { showRiltToast } from '@/lib/toast';
 
 type DokterItem = {
     kodedokter?: string | number;
@@ -30,11 +31,26 @@ export default function RefDokterIndex({ dokters, errorMsg }: Props) {
 
     const refresh = () => {
         router.get(
-            '/rilt/bpjs/antrian/refdokter',
+            '/bpjs/antrian/refdokter',
             { refresh: 1 },
             {
                 preserveScroll: true,
                 onStart: () => setRefreshing(true),
+                onSuccess: (page) => {
+                    const nextError = (page.props.errorMsg as string | null | undefined) ?? null;
+                    if (nextError) {
+                        showRiltToast('error', nextError);
+                        return;
+                    }
+                    const rows = (page.props.dokters as DokterItem[] | undefined) ?? [];
+                    showRiltToast(
+                        rows.length > 0 ? 'success' : 'info',
+                        rows.length > 0
+                            ? `Referensi dokter berhasil dimuat (${rows.length} data).`
+                            : 'Proses selesai, tidak ada data dokter ditemukan.',
+                    );
+                },
+                onError: () => showRiltToast('error', 'Gagal memperbarui referensi dokter dari BPJS.'),
                 onFinish: () => setRefreshing(false),
             },
         );

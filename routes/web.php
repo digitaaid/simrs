@@ -44,19 +44,6 @@ use App\Livewire\Antrian\AnjunganAntrianUmum;
 use App\Livewire\Antrian\DaftarAntrian;
 use App\Livewire\Apotek\PenjualanObat;
 use App\Livewire\Apoteker\ApotekerIndex;
-use App\Livewire\Bpjs\Antrian\AntreanBelumLayani;
-use App\Livewire\Bpjs\Antrian\AntreanDokter;
-use App\Livewire\Bpjs\Antrian\AntreanKodebooking;
-use App\Livewire\Bpjs\Antrian\AntreanTanggal;
-use App\Livewire\Bpjs\Antrian\DashboardBulan;
-use App\Livewire\Bpjs\Antrian\DashboardTanggal;
-use App\Livewire\Bpjs\Antrian\ListTaskid;
-use App\Livewire\Bpjs\Antrian\PengaturanAntrianIndex;
-use App\Livewire\Bpjs\Antrian\RefDokter;
-use App\Livewire\Bpjs\Antrian\RefJadwalDokter;
-use App\Livewire\Bpjs\Antrian\RefPesertaFingerprint;
-use App\Livewire\Bpjs\Antrian\RefPoliklinik;
-use App\Livewire\Bpjs\Antrian\RefPoliklinikFingerprint;
 use App\Livewire\Bpjs\Aplicares\KetersediaanKamarIndex;
 use App\Livewire\Bpjs\Aplicares\ReferensiKamarIndex;
 use App\Livewire\Bpjs\Vclaim\LembarPengajuanKlaim;
@@ -379,21 +366,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:bpjs-antrian'])->group(function () {
         Route::get('bpjs/aplicare/refkelas', ReferensiKamarIndex::class)->name('aplicare.refkelas');
         Route::get('bpjs/aplicare/ketersediaankamar', KetersediaanKamarIndex::class)->name('aplicare.ketersediaankamar');
-    });
-    Route::middleware(['can:bpjs-antrian'])->group(function () {
-        Route::get('bpjs/antrian/pengaturan', PengaturanAntrianIndex::class)->name('pengaturan.antrian.index');
-        Route::get('bpjs/antrian/refpoliklinik', RefPoliklinik::class)->name('antrian.refpoliklinik');
-        Route::get('bpjs/antrian/refdokter', RefDokter::class)->name('antrian.refdokter');
-        Route::get('bpjs/antrian/refjadwaldokter', RefJadwalDokter::class)->name('antrian.refjadwaldokter');
-        Route::get('bpjs/antrian/refpoliklinik-fingerprint', RefPoliklinikFingerprint::class)->name('antrian.refpoliklinik.fingerprint');
-        Route::get('bpjs/antrian/refpeserta-fingerprint', RefPesertaFingerprint::class)->name('antrian.refpeserta.fingerprint');
-        Route::get('bpjs/antrian/listtaskid', ListTaskid::class)->name('antrian.listtaskid');
-        Route::get('bpjs/antrian/dashboardtanggal', DashboardTanggal::class)->name('antrian.dashboardtanggal');
-        Route::get('bpjs/antrian/dashboardbulan', DashboardBulan::class)->name('antrian.dashboardbulan');
-        Route::get('bpjs/antrian/antreantanggal', AntreanTanggal::class)->name('antrian.antreantanggal');
-        Route::get('bpjs/antrian/antreankodebooking/{kodebooking}', AntreanKodebooking::class)->name('antrian.antreankodebooking');
-        Route::get('bpjs/antrian/antreanbelumlayani', AntreanBelumLayani::class)->name('antrian.antreanbelumlayani');
-        Route::get('bpjs/antrian/antreandokter', AntreanDokter::class)->name('antrian.antreandokter');
     });
     Route::middleware(['can:bpjs-vclaim'])->group(function () {
         Route::get('lpk', LembarPengajuanKlaim::class)->name('vclaim.lpk');

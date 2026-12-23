@@ -1068,7 +1068,7 @@ return [
                     'can' => 'bpjs-antrian',
                 ],
                 [
-                    'text' => 'Dasboard Tanggal',
+                    'text' => 'Dashboard Tanggal',
                     'icon' => 'fas fa-calendar-day',
                     'url' => 'bpjs/antrian/dashboardtanggal',
                     'shift' => 'ml-2',
@@ -1098,13 +1098,13 @@ return [
                 [
                     'text' => 'Antrian Per Kodebooking',
                     'icon' => 'fas fa-calendar-day',
-                    'url' => 'bpjs/antrian/antreankodebooking/*',
-                    'active' => ['bpjs/antrian/antreankodebooking/*'],
+                    'url' => 'bpjs/antrian/antreankodebooking',
+                    'active' => ['bpjs/antrian/antreankodebooking', 'bpjs/antrian/antreankodebooking/*'],
                     'shift' => 'ml-2',
                     'can' => 'bpjs-antrian',
                 ],
                 [
-                    'text' => 'Antrian Belum  Dilayani',
+                    'text' => 'Antrian Belum Dilayani',
                     'icon' => 'fas fa-calendar-day',
                     'url' => 'bpjs/antrian/antreanbelumlayani',
                     'shift' => 'ml-2',

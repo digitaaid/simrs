@@ -1,27 +1,53 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
+import { useState } from 'react';
+import {
+    AntrianBpjsTable,
+    type AntrianBpjsItem,
+    type DokterRefItem,
+    type PoliRefItem,
+} from '@/components/bpjs/AntrianBpjsTable';
 import { PageCard } from '@/components/ui/PageCard';
-import { riltButtonPrimaryClass, riltButtonSecondaryClass } from '@/components/ui/FormField';
+import { riltButtonPrimaryClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
-
-type AntrianItem = {
-    kodebooking?: string;
-    tanggal?: string;
-    kodepoli?: string;
-    kodedokter?: number | string;
-    jampraktek?: string;
-    norekammedis?: string;
-    nokapst?: string;
-    noantrean?: string;
-    sumberdata?: string;
-    status?: string;
-};
+import { showRiltToast } from '@/lib/toast';
 
 type Props = {
-    antrians: AntrianItem[];
+    antrians: AntrianBpjsItem[];
+    polikliniks?: PoliRefItem[];
+    dokters?: DokterRefItem[];
     errorMsg: string | null;
 };
 
-export default function AntreanBelumLayaniIndex({ antrians, errorMsg }: Props) {
+export default function AntreanBelumLayaniIndex({
+    antrians,
+    polikliniks = [],
+    dokters = [],
+    errorMsg,
+}: Props) {
+    const [loading, setLoading] = useState(false);
+
+    const reload = () => {
+        router.reload({
+            onStart: () => setLoading(true),
+            onSuccess: (page) => {
+                const nextError = (page.props.errorMsg as string | null | undefined) ?? null;
+                if (nextError) {
+                    showRiltToast('error', nextError);
+                    return;
+                }
+                const rows = (page.props.antrians as AntrianBpjsItem[] | undefined) ?? [];
+                showRiltToast(
+                    rows.length > 0 ? 'success' : 'info',
+                    rows.length > 0
+                        ? `Antrian belum dilayani berhasil dimuat (${rows.length} antrean).`
+                        : 'Proses selesai, tidak ada antrean yang belum dilayani.',
+                );
+            },
+            onError: () => showRiltToast('error', 'Gagal memuat ulang antrian belum dilayani dari BPJS.'),
+            onFinish: () => setLoading(false),
+        });
+    };
+
     return (
         <AppLayout
             title="Antrian Belum Dilayani BPJS"
@@ -38,8 +64,8 @@ export default function AntreanBelumLayaniIndex({ antrians, errorMsg }: Props) {
                 title="Antrian Belum Dilayani"
                 subtitle={`${antrians.length} antrean aktif`}
                 actions={
-                    <button type="button" onClick={() => router.reload()} className={riltButtonPrimaryClass}>
-                        Muat Ulang
+                    <button type="button" disabled={loading} onClick={reload} className={riltButtonPrimaryClass}>
+                        {loading ? 'Memuat…' : 'Muat Ulang'}
                     </button>
                 }
             >
@@ -49,56 +75,13 @@ export default function AntreanBelumLayaniIndex({ antrians, errorMsg }: Props) {
                     </div>
                 )}
 
-                <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
-                    <table className="w-full min-w-[760px] text-left text-xs">
-                        <thead className="bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                            <tr>
-                                <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Kodebooking</th>
-                                <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Tanggal</th>
-                                <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">No Antrean</th>
-                                <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Poli / Dokter</th>
-                                <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">No RM / Noka</th>
-                                <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Status</th>
-                                <th className="border-b border-slate-200 px-3 py-2 text-center font-semibold dark:border-slate-700">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {antrians.map((item, idx) => (
-                                <tr key={`${item.kodebooking}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                                    <td className="border-b border-slate-100 px-3 py-2 font-mono font-semibold text-teal-700 dark:border-slate-800 dark:text-teal-400">
-                                        {item.kodebooking}
-                                    </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{item.tanggal ?? '-'}</td>
-                                    <td className="border-b border-slate-100 px-3 py-2 font-semibold dark:border-slate-800">
-                                        {item.noantrean ?? '-'}
-                                    </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
-                                        {item.kodepoli} · Dokter {item.kodedokter} ({item.jampraktek})
-                                    </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 font-mono dark:border-slate-800">
-                                        RM: {item.norekammedis ?? '-'} / {item.nokapst ?? '-'}
-                                    </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{item.status ?? '-'}</td>
-                                    <td className="border-b border-slate-100 px-3 py-2 text-center dark:border-slate-800">
-                                        <Link
-                                            href={`/rilt/bpjs/antrian/antreankodebooking/${encodeURIComponent(String(item.kodebooking ?? ''))}`}
-                                            className={riltButtonSecondaryClass}
-                                        >
-                                            Detail
-                                        </Link>
-                                    </td>
-                                </tr>
-                            ))}
-                            {antrians.length === 0 && (
-                                <tr>
-                                    <td colSpan={7} className="p-8 text-center text-slate-500">
-                                        Tidak ada antrean yang belum dilayani.
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
-                </div>
+                <AntrianBpjsTable
+                    antrians={antrians}
+                    polikliniks={polikliniks}
+                    dokters={dokters}
+                    showTanggal
+                    emptyMessage="Tidak ada antrean yang belum dilayani."
+                />
             </PageCard>
         </AppLayout>
     );

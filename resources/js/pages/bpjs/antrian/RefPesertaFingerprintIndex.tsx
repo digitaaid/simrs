@@ -3,6 +3,7 @@ import { FormEvent, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
+import { showRiltToast } from '@/lib/toast';
 
 type Props = {
     filters: {
@@ -21,13 +22,34 @@ type Props = {
 export default function RefPesertaFingerprintIndex({ filters, peserta, errorMsg }: Props) {
     const [identitas, setIdentitas] = useState(filters.identitas);
     const [noidentitas, setNoidentitas] = useState(filters.noidentitas);
+    const [loading, setLoading] = useState(false);
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/bpjs/antrian/refpeserta-fingerprint',
+            '/bpjs/antrian/refpeserta-fingerprint',
             { identitas, noidentitas },
-            { preserveState: true, preserveScroll: true, replace: true },
+            {
+                preserveState: true,
+                preserveScroll: true,
+                replace: true,
+                onStart: () => setLoading(true),
+                onSuccess: (page) => {
+                    const nextError = (page.props.errorMsg as string | null | undefined) ?? null;
+                    if (nextError) {
+                        showRiltToast('error', nextError);
+                        return;
+                    }
+                    const nextPeserta = page.props.peserta as Props['peserta'];
+                    if (nextPeserta) {
+                        showRiltToast('success', 'Status fingerprint peserta berhasil dimuat.');
+                    } else {
+                        showRiltToast('info', 'Proses selesai, data fingerprint peserta tidak ditemukan.');
+                    }
+                },
+                onError: () => showRiltToast('error', 'Gagal memeriksa status fingerprint peserta.'),
+                onFinish: () => setLoading(false),
+            },
         );
     };
 
@@ -72,8 +94,8 @@ export default function RefPesertaFingerprintIndex({ filters, peserta, errorMsg 
                     </label>
 
                     <div className="flex items-end">
-                        <button type="submit" className={riltButtonPrimaryClass}>
-                            Cek Fingerprint
+                        <button type="submit" disabled={loading} className={riltButtonPrimaryClass}>
+                            {loading ? 'Memeriksa…' : 'Cek Fingerprint'}
                         </button>
                     </div>
                 </form>

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
+import { showRiltToast } from '@/lib/toast';
 
 type PoliFpItem = {
     kodepoli?: string;
@@ -34,11 +35,26 @@ export default function RefPoliklinikFingerprintIndex({ polikliniks, errorMsg }:
 
     const refresh = () => {
         router.get(
-            '/rilt/bpjs/antrian/refpoliklinik-fingerprint',
+            '/bpjs/antrian/refpoliklinik-fingerprint',
             { refresh: 1 },
             {
                 preserveScroll: true,
                 onStart: () => setRefreshing(true),
+                onSuccess: (page) => {
+                    const nextError = (page.props.errorMsg as string | null | undefined) ?? null;
+                    if (nextError) {
+                        showRiltToast('error', nextError);
+                        return;
+                    }
+                    const rows = (page.props.polikliniks as PoliFpItem[] | undefined) ?? [];
+                    showRiltToast(
+                        rows.length > 0 ? 'success' : 'info',
+                        rows.length > 0
+                            ? `Poliklinik fingerprint berhasil dimuat (${rows.length} data).`
+                            : 'Proses selesai, tidak ada poliklinik fingerprint ditemukan.',
+                    );
+                },
+                onError: () => showRiltToast('error', 'Gagal memperbarui poliklinik fingerprint dari BPJS.'),
                 onFinish: () => setRefreshing(false),
             },
         );

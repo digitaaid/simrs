@@ -26,8 +26,6 @@ import pengetesanDatabase from './pengetesan-database'
 import profilE0c6b8 from './profil'
 import inacbg from './inacbg'
 import aplicare from './aplicare'
-import antrian from './antrian'
-import pengaturan from './pengaturan'
 import vclaim from './vclaim'
 import satusehat from './satusehat'
 import pegawai from './pegawai'
@@ -101,7 +99,7 @@ monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 })
 
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:426
  * @route '/rilt'
  */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +113,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:426
  * @route '/rilt'
  */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -123,7 +121,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:426
  * @route '/rilt'
  */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -131,7 +129,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:426
  * @route '/rilt'
  */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -183,7 +181,7 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:434
  * @route '/rilt/adminlte-components'
  */
 export const adminlteComponents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -197,7 +195,7 @@ adminlteComponents.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:434
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.url = (options?: RouteQueryOptions) => {
@@ -205,7 +203,7 @@ adminlteComponents.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:434
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -213,7 +211,7 @@ adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:434
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -609,7 +607,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:597
+ * @see routes/web.php:569
  * @route '/rilt/{module}'
  */
 export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -623,7 +621,7 @@ fallback.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:597
+ * @see routes/web.php:569
  * @route '/rilt/{module}'
  */
 fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -650,7 +648,7 @@ fallback.url = (args: { module: string | number } | [module: string | number ] |
 }
 
 /**
- * @see routes/web.php:597
+ * @see routes/web.php:569
  * @route '/rilt/{module}'
  */
 fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -658,7 +656,7 @@ fallback.get = (args: { module: string | number } | [module: string | number ] |
     method: 'get',
 })
 /**
- * @see routes/web.php:597
+ * @see routes/web.php:569
  * @route '/rilt/{module}'
  */
 fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -697,8 +695,6 @@ pengetesanDatabase: Object.assign(pengetesanDatabase, pengetesanDatabase),
 profil: Object.assign(profil, profilE0c6b8),
 inacbg: Object.assign(inacbg, inacbg),
 aplicare: Object.assign(aplicare, aplicare),
-antrian: Object.assign(antrian, antrian),
-pengaturan: Object.assign(pengaturan, pengaturan),
 vclaim: Object.assign(vclaim, vclaim),
 satusehat: Object.assign(satusehat, satusehat),
 pegawai: Object.assign(pegawai, pegawai),

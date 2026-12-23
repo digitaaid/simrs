@@ -1,8 +1,10 @@
 import { Head, router } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
+import { DateInput } from '@/components/ui/DateInput';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
+import { showRiltToast } from '@/lib/toast';
 
 type DashboardItem = {
     kdppk?: string;
@@ -31,16 +33,57 @@ type Props = {
     errorMsg: string | null;
 };
 
+function formatDurationHms(seconds?: number): string {
+    const total = Math.max(0, Math.round(Number(seconds ?? 0) || 0));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const secs = total % 60;
+    return [hours, minutes, secs].map((unit) => String(unit).padStart(2, '0')).join(':');
+}
+
+function getTotalAvgSeconds(row: DashboardItem): number {
+    return (
+        Number(row.avg_waktu_task1 ?? 0) +
+        Number(row.avg_waktu_task2 ?? 0) +
+        Number(row.avg_waktu_task3 ?? 0) +
+        Number(row.avg_waktu_task4 ?? 0) +
+        Number(row.avg_waktu_task5 ?? 0) +
+        Number(row.avg_waktu_task6 ?? 0)
+    );
+}
+
 export default function DashboardTanggalIndex({ filters, antrians, errorMsg }: Props) {
     const [tanggal, setTanggal] = useState(filters.tanggal);
     const [waktu, setWaktu] = useState(filters.waktu);
+    const [loading, setLoading] = useState(false);
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/bpjs/antrian/dashboardtanggal',
+            '/bpjs/antrian/dashboardtanggal',
             { tanggal, waktu },
-            { preserveState: true, preserveScroll: true, replace: true },
+            {
+                preserveState: true,
+                preserveScroll: true,
+                replace: true,
+                onStart: () => setLoading(true),
+                onSuccess: (page) => {
+                    const nextError = (page.props.errorMsg as string | null | undefined) ?? null;
+                    if (nextError) {
+                        showRiltToast('error', nextError);
+                        return;
+                    }
+                    const rows = (page.props.antrians as DashboardItem[] | undefined) ?? [];
+                    showRiltToast(
+                        rows.length > 0 ? 'success' : 'info',
+                        rows.length > 0
+                            ? `Dashboard tanggal berhasil dimuat (${rows.length} poliklinik).`
+                            : 'Proses selesai, tidak ada data dashboard pada tanggal ini.',
+                    );
+                },
+                onError: () => showRiltToast('error', 'Gagal memuat dashboard tanggal dari BPJS.'),
+                onFinish: () => setLoading(false),
+            },
         );
     };
 
@@ -61,16 +104,17 @@ export default function DashboardTanggalIndex({ filters, antrians, errorMsg }: P
                     onSubmit={submit}
                     className="mb-4 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/40 sm:grid-cols-3"
                 >
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                        Tanggal
-                        <input
-                            type="date"
-                            className={`${riltInputClass} mt-1`}
+                    <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <label htmlFor="dashboard-tanggal">Tanggal</label>
+                        <DateInput
+                            id="dashboard-tanggal"
+                            className="mt-1 font-normal"
                             value={tanggal}
-                            onChange={(e) => setTanggal(e.target.value)}
-                            required
+                            onChange={setTanggal}
+                            clearable={false}
+                            placeholder="Pilih tanggal..."
                         />
-                    </label>
+                    </div>
 
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                         Sumber Waktu
@@ -85,8 +129,8 @@ export default function DashboardTanggalIndex({ filters, antrians, errorMsg }: P
                     </label>
 
                     <div className="flex items-end">
-                        <button type="submit" className={riltButtonPrimaryClass}>
-                            Tampilkan Dashboard
+                        <button type="submit" disabled={loading} className={riltButtonPrimaryClass}>
+                            {loading ? 'Memuat…' : 'Tampilkan Dashboard'}
                         </button>
                     </div>
                 </form>
@@ -103,12 +147,34 @@ export default function DashboardTanggalIndex({ filters, antrians, errorMsg }: P
                             <tr>
                                 <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">Poliklinik</th>
                                 <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">Jml Antrean</th>
-                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">Avg Task 1</th>
-                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">Avg Task 2</th>
-                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">Avg Task 3</th>
-                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">Avg Task 4</th>
-                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">Avg Task 5</th>
-                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">Avg Task 6</th>
+                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">
+                                    <div>Avg Task 1</div>
+                                    <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">Tunggu Pendaftaran</div>
+                                </th>
+                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">
+                                    <div>Avg Task 2</div>
+                                    <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">Pelayanan Pendaftaran</div>
+                                </th>
+                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">
+                                    <div>Avg Task 3</div>
+                                    <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">Tunggu Poliklinik</div>
+                                </th>
+                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">
+                                    <div>Avg Task 4</div>
+                                    <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">Pelayanan Poliklinik</div>
+                                </th>
+                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">
+                                    <div>Avg Task 5</div>
+                                    <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">Tunggu Farmasi</div>
+                                </th>
+                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">
+                                    <div>Avg Task 6</div>
+                                    <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">Pelayanan Farmasi</div>
+                                </th>
+                                <th className="border-b border-slate-200 px-3 py-2 text-right font-semibold dark:border-slate-700">
+                                    <div>Avg Total</div>
+                                    <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">Waktu Total Pelayanan</div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -120,29 +186,32 @@ export default function DashboardTanggalIndex({ filters, antrians, errorMsg }: P
                                     <td className="border-b border-slate-100 px-3 py-2 text-right font-bold dark:border-slate-800">
                                         {row.jumlah_antrean ?? 0}
                                     </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 text-right dark:border-slate-800">
-                                        {row.avg_waktu_task1 ?? 0} dtk
+                                    <td className="border-b border-slate-100 px-3 py-2 text-right font-mono dark:border-slate-800">
+                                        {formatDurationHms(row.avg_waktu_task1)}
                                     </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 text-right dark:border-slate-800">
-                                        {row.avg_waktu_task2 ?? 0} dtk
+                                    <td className="border-b border-slate-100 px-3 py-2 text-right font-mono dark:border-slate-800">
+                                        {formatDurationHms(row.avg_waktu_task2)}
                                     </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 text-right dark:border-slate-800">
-                                        {row.avg_waktu_task3 ?? 0} dtk
+                                    <td className="border-b border-slate-100 px-3 py-2 text-right font-mono dark:border-slate-800">
+                                        {formatDurationHms(row.avg_waktu_task3)}
                                     </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 text-right dark:border-slate-800">
-                                        {row.avg_waktu_task4 ?? 0} dtk
+                                    <td className="border-b border-slate-100 px-3 py-2 text-right font-mono dark:border-slate-800">
+                                        {formatDurationHms(row.avg_waktu_task4)}
                                     </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 text-right dark:border-slate-800">
-                                        {row.avg_waktu_task5 ?? 0} dtk
+                                    <td className="border-b border-slate-100 px-3 py-2 text-right font-mono dark:border-slate-800">
+                                        {formatDurationHms(row.avg_waktu_task5)}
                                     </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 text-right dark:border-slate-800">
-                                        {row.avg_waktu_task6 ?? 0} dtk
+                                    <td className="border-b border-slate-100 px-3 py-2 text-right font-mono dark:border-slate-800">
+                                        {formatDurationHms(row.avg_waktu_task6)}
+                                    </td>
+                                    <td className="border-b border-slate-100 px-3 py-2 text-right font-mono font-bold dark:border-slate-800">
+                                        {formatDurationHms(getTotalAvgSeconds(row))}
                                     </td>
                                 </tr>
                             ))}
                             {antrians.length === 0 && (
                                 <tr>
-                                    <td colSpan={8} className="p-8 text-center text-slate-500">
+                                    <td colSpan={9} className="p-8 text-center text-slate-500">
                                         Belum ada data dashboard. Pilih tanggal lalu klik Tampilkan Dashboard.
                                     </td>
                                 </tr>

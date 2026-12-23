@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronDownIcon, SearchIcon, XIcon } from '@/components/layout/Icons';
 
 export interface ComboboxOption {
@@ -40,11 +41,49 @@ export function Combobox({
     className = '',
 }: ComboboxProps) {
     const containerRef = useRef<HTMLDivElement>(null);
+    const popoverRef = useRef<HTMLDivElement>(null);
     const searchRef = useRef<HTMLInputElement>(null);
 
     const [open, setOpen] = useState(false);
+    const [popoverPos, setPopoverPos] = useState<{
+        top: number;
+        left: number;
+        width: number;
+    } | null>(null);
     const [query, setQuery] = useState('');
     const [highlighted, setHighlighted] = useState(0);
+
+    const updatePosition = useCallback(() => {
+        const el = containerRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const estimatedHeight = popoverRef.current?.offsetHeight || 280;
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const openAbove = spaceBelow < estimatedHeight + 8 && rect.top > estimatedHeight + 8;
+
+        const top = openAbove
+            ? Math.max(8, rect.top - estimatedHeight - 6)
+            : rect.bottom + 6;
+        const width = Math.max(rect.width, 180);
+        const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+        setPopoverPos({ top, left, width });
+    }, []);
+
+    useLayoutEffect(() => {
+        if (!open) {
+            setPopoverPos(null);
+            return;
+        }
+        updatePosition();
+        const raf = window.requestAnimationFrame(updatePosition);
+        window.addEventListener('scroll', updatePosition, true);
+        window.addEventListener('resize', updatePosition);
+        return () => {
+            window.cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', updatePosition, true);
+            window.removeEventListener('resize', updatePosition);
+        };
+    }, [open, updatePosition]);
 
     const selectedOption = useMemo(
         () => options.find((opt) => String(opt.value) === String(value ?? '')),
@@ -78,7 +117,12 @@ export function Combobox({
     useEffect(() => {
         if (!open) return;
         const handleOutside = (e: MouseEvent) => {
-            if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+            const target = e.target as Node;
+            if (
+                containerRef.current &&
+                !containerRef.current.contains(target) &&
+                (!popoverRef.current || !popoverRef.current.contains(target))
+            ) {
                 setOpen(false);
             }
         };
@@ -159,8 +203,21 @@ export function Combobox({
                 )}
             </div>
 
-            {open && !disabled && (
-                <div className="absolute right-0 left-0 z-50 mt-1.5 overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
+            {open &&
+                !disabled &&
+                popoverPos &&
+                createPortal(
+                    <div
+                        ref={popoverRef}
+                        style={{
+                            position: 'fixed',
+                            top: popoverPos.top,
+                            left: popoverPos.left,
+                            width: popoverPos.width,
+                            zIndex: 9999,
+                        }}
+                        className="overflow-hidden rounded-xl border border-line bg-surface shadow-xl"
+                    >
                     <div className="flex items-center gap-2 border-b border-line px-2.5 py-2">
                         <SearchIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                         <input
@@ -218,8 +275,9 @@ export function Combobox({
                             })
                         )}
                     </ul>
-                </div>
-            )}
+                </div>,
+                    document.body,
+                )}
         </div>
     );
 }
