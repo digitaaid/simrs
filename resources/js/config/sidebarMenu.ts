@@ -15,7 +15,6 @@ import {
     SettingsIcon,
     ShieldCheckIcon,
     SirenIcon,
-    SparklesIcon,
     StethoscopeIcon,
     UserPlusIcon,
     UsersIcon,
@@ -76,13 +75,6 @@ export const sidebarMenu: SidebarMenuEntry[] = [
     {
         type: 'header',
         label: 'Menu Utama',
-    },
-    {
-        type: 'link',
-        label: 'RILT Base',
-        href: '/rilt',
-        icon: SparklesIcon,
-        active: ['/rilt', '/rilt/check'],
     },
     // DASHBOARD
     {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, router } from '@inertiajs/react';
+import { router } from '@inertiajs/react';
 import {
     LogOutIcon,
     MaximizeIcon,
@@ -89,12 +89,6 @@ export function TopNavbar({
                     >
                         Dashboard (AdminLTE)
                     </a>
-                    <Link
-                        href="/rilt"
-                        className="inline-flex min-h-9 items-center transition hover:text-brand"
-                    >
-                        RILT Base
-                    </Link>
                 </nav>
             </div>
 

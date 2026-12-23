@@ -331,12 +331,6 @@ return [
             'text' => 'Menu Utama',
 
         ],
-        [
-            'text' => 'RILT Base',
-            'url' => 'rilt',
-            'icon' => 'fas fa-bolt',
-            'active' => ['rilt', 'rilt/*'],
-        ],
         // DASHBOARD
         [
             'text' => 'Dashboard',
