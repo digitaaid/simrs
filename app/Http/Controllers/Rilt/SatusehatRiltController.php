@@ -15,6 +15,7 @@ use App\Http\Controllers\SatuSehatController;
 use App\Models\Dokter;
 use App\Models\Kunjungan;
 use App\Models\Pasien;
+use App\Models\Pengaturan;
 use App\Models\PengaturanSatuSehat;
 use App\Models\Unit;
 use App\Support\ApiAuditLogger;
@@ -499,28 +500,133 @@ class SatusehatRiltController extends Controller
         }
     }
 
-    public function practitionerSync(Request $request): RedirectResponse
+    public function practitionerSync(Request $request): RedirectResponse|JsonResponse
     {
         $this->authorize('satusehat');
 
         $dokter = Dokter::query()->find($request->input('id'));
         if (! $dokter || empty($dokter->nik)) {
-            return back()->with('error', 'Dokter tidak ditemukan atau belum memiliki NIK.');
+            $message = 'Dokter tidak ditemukan atau belum memiliki NIK.';
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'code' => 422,
+                    'not_found' => false,
+                    'message' => $message,
+                ], 422);
+            }
+
+            return back()->with('error', $message);
         }
 
         try {
-            $res = (new PractitionerController)->practitioner_by_nik(new Request(['nik' => $dokter->nik]));
-            $ihs = data_get($res, 'response.entry.0.resource.id');
-            if ((int) data_get($res, 'metadata.code') === 200 && $ihs) {
-                $dokter->update(['idpractitioner' => $ihs]);
+            $nik = trim((string) $dokter->nik);
+            $res = (new PractitionerController)->practitioner_by_nik(new Request(['nik' => $nik]));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            $ihs = trim((string) data_get($res, 'response.entry.0.resource.id', ''));
 
-                return back()->with('success', "IHS Practitioner {$dokter->nama} ({$ihs}) berhasil disimpan.");
+            if ($code === 200 && $ihs !== '') {
+                $dokter->update(['idpractitioner' => $ihs]);
+                $message = "Practitioner ID {$dokter->nama} ({$ihs}) berhasil disimpan.";
+
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'ok' => true,
+                        'code' => 200,
+                        'not_found' => false,
+                        'message' => $message,
+                        'idpractitioner' => $ihs,
+                    ]);
+                }
+
+                return back()->with('success', $message);
             }
 
-            return back()->with('error', (string) data_get($res, 'metadata.message', 'Practitioner tidak ditemukan di SatuSehat.'));
+            $message = (string) data_get($res, 'metadata.message', 'Data Practitioner Tidak Ditemukan Di Server Satu Sehat.');
+            $isNotFound = $code === 404 || ($code === 200 && $ihs === '') || str_contains(mb_strtolower($message), 'tidak ditemukan');
+            if ($code === 200 && $ihs === '') {
+                $message = 'Data Practitioner Tidak Ditemukan Di Server Satu Sehat.';
+            }
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'code' => $isNotFound ? 404 : $code,
+                    'not_found' => $isNotFound,
+                    'message' => $message,
+                ], $isNotFound ? 404 : 500);
+            }
+
+            return back()->with('error', $message);
         } catch (\Throwable $e) {
-            return back()->with('error', 'Gagal sync Practitioner: '.$e->getMessage());
+            $message = 'Gagal mengambil Practitioner ID: '.$e->getMessage();
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'code' => 500,
+                    'not_found' => false,
+                    'message' => $message,
+                ], 500);
+            }
+
+            return back()->with('error', $message);
         }
+    }
+
+    public function practitionerLogNikAccess(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $validated = $request->validate([
+            'action' => ['required', 'in:reveal,copy'],
+            'field' => ['nullable', 'in:nik,idpractitioner'],
+            'source' => ['required', 'in:table,lookup_input,lookup_modal'],
+            'id' => ['nullable', 'integer'],
+            'norm' => ['nullable', 'string'],
+        ]);
+
+        $user = auth()->user();
+        if ($user === null) {
+            return response()->json(['ok' => false], 401);
+        }
+
+        $action = (string) $validated['action'];
+        $field = (string) ($validated['field'] ?? 'nik');
+        $source = (string) $validated['source'];
+        $dokterId = $validated['id'] ?? (isset($validated['norm']) && ctype_digit($validated['norm']) ? (int) $validated['norm'] : null);
+        $dokter = $dokterId !== null ? Dokter::query()->find($dokterId) : null;
+
+        $fieldLabel = $field === 'idpractitioner' ? 'Practitioner ID' : 'NIK dokter/nakes';
+        $logName = $field === 'idpractitioner'
+            ? 'Keamanan - Akses Practitioner ID SATUSEHAT'
+            : 'Keamanan - Akses NIK Practitioner SATUSEHAT';
+
+        $sourceLabels = [
+            'table' => 'tabel dokter',
+            'lookup_input' => 'form cek langsung',
+            'lookup_modal' => 'modal hasil lookup',
+        ];
+        $sourceLabel = $sourceLabels[$source] ?? $source;
+        $actionLabel = $action === 'copy' ? 'menyalin' : 'melihat nilai penuh';
+
+        $logger = activity($logName)
+            ->causedBy($user)
+            ->withProperties([
+                'module' => 'SATUSEHAT',
+                'page' => 'Practitioner',
+                'field' => $field,
+                'action' => $action,
+                'source' => $source,
+                'authorized' => true,
+            ]);
+
+        if ($dokter !== null) {
+            $logger->performedOn($dokter);
+        }
+
+        $logger->log("User {$user->name} {$actionLabel} {$fieldLabel} pada halaman SATUSEHAT Practitioner ({$sourceLabel})");
+
+        return response()->json(['ok' => true]);
     }
 
     public function organization(Request $request): Response
@@ -557,13 +663,54 @@ class SatusehatRiltController extends Controller
         ]);
     }
 
-    public function organizationSync(Request $request): RedirectResponse
+    public function organizationLookup(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $type = (string) $request->input('type', 'name');
+        $value = trim((string) $request->input('value', ''));
+
+        if ($type !== 'partof' && $value === '') {
+            return response()->json([
+                'ok' => false,
+                'message' => $type === 'id'
+                    ? 'Masukkan Organization ID terlebih dahulu.'
+                    : 'Masukkan nama Organization terlebih dahulu.',
+            ], 422);
+        }
+
+        try {
+            $api = new OrganizationController;
+            $res = match ($type) {
+                'id' => $api->organization_by_id(new Request(['id' => $value])),
+                'partof' => $api->organization_search_by_partof(new Request(['partof' => $value])),
+                default => $api->organization_search_by_name(new Request(['name' => $value])),
+            };
+
+            $code = (int) data_get($res, 'metadata.code', 500);
+
+            return response()->json([
+                'ok' => $code === 200,
+                'message' => (string) data_get($res, 'metadata.message', 'Selesai.'),
+                'data' => data_get($res, 'response'),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['ok' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function organizationSync(Request $request): RedirectResponse|JsonResponse
     {
         $this->authorize('satusehat');
 
         $unit = Unit::query()->find($request->input('id'));
         if (! $unit) {
-            return back()->with('error', 'Unit tidak ditemukan.');
+            $message = 'Unit tidak ditemukan.';
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => 404, 'message' => $message], 404);
+            }
+
+            return back()->with('error', $message);
         }
 
         try {
@@ -572,13 +719,185 @@ class SatusehatRiltController extends Controller
                 'nama' => $unit->nama,
             ]));
 
-            if ((int) data_get($res, 'metadata.code') === 200) {
-                return back()->with('success', "Organization unit {$unit->nama} berhasil disinkronkan.");
+            $code = (int) data_get($res, 'metadata.code', 500);
+            if ($code === 200) {
+                $idOrg = $unit->fresh()?->idorganization
+                    ?? data_get($res, 'response.id');
+                $message = $idOrg
+                    ? "Organization unit {$unit->nama} berhasil disinkronkan ({$idOrg})."
+                    : "Organization unit {$unit->nama} berhasil disinkronkan.";
+
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'ok' => true,
+                        'code' => 200,
+                        'message' => $message,
+                        'idorganization' => $idOrg,
+                    ]);
+                }
+
+                return back()->with('success', $message);
             }
 
-            return back()->with('error', (string) data_get($res, 'metadata.message', 'Gagal sync Organization.'));
+            $message = (string) data_get($res, 'metadata.message', 'Gagal sync Organization.');
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => $code, 'message' => $message], 500);
+            }
+
+            return back()->with('error', $message);
         } catch (\Throwable $e) {
-            return back()->with('error', 'Gagal sync Organization: '.$e->getMessage());
+            $message = 'Gagal sync Organization: '.$e->getMessage();
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => 500, 'message' => $message], 500);
+            }
+
+            return back()->with('error', $message);
+        }
+    }
+
+    public function organizationEditPayload(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $unit = Unit::query()->find($request->query('id'));
+        if (! $unit) {
+            return response()->json(['ok' => false, 'message' => 'Unit tidak ditemukan.'], 404);
+        }
+
+        if (empty($unit->idorganization)) {
+            return response()->json(['ok' => false, 'message' => 'Unit ini belum memiliki Organization ID.'], 422);
+        }
+
+        $api = PengaturanSatuSehat::firstOrFail();
+        $pengaturan = Pengaturan::current();
+
+        $payload = [
+            'unit_id' => $unit->id,
+            'id' => (string) $unit->idorganization,
+            'organization_id' => trim((string) ($api->kode ?? '')),
+            'identifier' => (string) $unit->nama,
+            'name' => (string) $unit->nama,
+            'active' => true,
+            'type_code' => 'dept',
+            'type_display' => 'Hospital Department',
+            'phone' => trim((string) ($api->phone ?: $pengaturan->telepon ?: '')),
+            'email' => trim((string) ($api->email ?: $pengaturan->email ?: '')),
+            'url' => trim((string) ($api->url ?: $pengaturan->website ?: '')),
+            'address' => trim((string) ($api->address ?: $pengaturan->alamat ?: '')),
+            'postalCode' => trim((string) ($api->postalCode ?? '')),
+            'province' => trim((string) ($api->province ?? '')),
+            'city' => trim((string) ($api->city ?? '')),
+            'district' => trim((string) ($api->district ?? '')),
+            'village' => trim((string) ($api->village ?? '')),
+        ];
+
+        try {
+            $res = (new OrganizationController)->organization_by_id(new Request(['id' => $unit->idorganization]));
+            if ((int) data_get($res, 'metadata.code') === 200 && data_get($res, 'response.resourceType') === 'Organization') {
+                $remote = data_get($res, 'response');
+                $payload['name'] = (string) (data_get($remote, 'name') ?: $payload['name']);
+                $payload['identifier'] = (string) (data_get($remote, 'identifier.0.value') ?: $payload['identifier']);
+                $payload['active'] = (bool) data_get($remote, 'active', true);
+                $payload['type_code'] = (string) (data_get($remote, 'type.0.coding.0.code') ?: $payload['type_code']);
+                $payload['type_display'] = (string) (data_get($remote, 'type.0.coding.0.display') ?: $payload['type_display']);
+
+                foreach ((array) data_get($remote, 'telecom', []) as $tel) {
+                    $sys = data_get($tel, 'system');
+                    $val = (string) data_get($tel, 'value', '');
+                    if ($sys === 'phone' && $val !== '') {
+                        $payload['phone'] = $val;
+                    } elseif ($sys === 'email' && $val !== '') {
+                        $payload['email'] = $val;
+                    } elseif ($sys === 'url' && $val !== '') {
+                        $payload['url'] = $val;
+                    }
+                }
+
+                $addr = data_get($remote, 'address.0');
+                if ($addr) {
+                    $line0 = (string) data_get($addr, 'line.0', '');
+                    if ($line0 !== '') {
+                        $payload['address'] = $line0;
+                    }
+                    $postal = (string) data_get($addr, 'postalCode', '');
+                    if ($postal !== '') {
+                        $payload['postalCode'] = $postal;
+                    }
+
+                    foreach ((array) data_get($addr, 'extension.0.extension', []) as $ext) {
+                        $url = data_get($ext, 'url');
+                        $valCode = (string) data_get($ext, 'valueCode', '');
+                        if (in_array($url, ['province', 'city', 'district', 'village'], true) && $valCode !== '') {
+                            $payload[$url] = $valCode;
+                        }
+                    }
+                }
+            }
+        } catch (\Throwable) {
+            // Gunakan fallback data lokal & pengaturan bila remote gagal diambil.
+        }
+
+        return response()->json([
+            'ok' => true,
+            'data' => $payload,
+        ]);
+    }
+
+    public function organizationUpdate(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $validated = $request->validate([
+            'unit_id' => ['required', 'integer'],
+            'id' => ['required', 'string'],
+            'organization_id' => ['required', 'string'],
+            'identifier' => ['required', 'string'],
+            'name' => ['required', 'string'],
+            'active' => ['nullable', 'boolean'],
+            'type_code' => ['required', 'string'],
+            'type_display' => ['required', 'string'],
+            'phone' => ['required', 'string'],
+            'email' => ['required', 'email'],
+            'url' => ['required', 'string'],
+            'address' => ['required', 'string'],
+            'postalCode' => ['required', 'string'],
+            'province' => ['required', 'string'],
+            'city' => ['required', 'string'],
+            'district' => ['required', 'string'],
+            'village' => ['required', 'string'],
+        ]);
+
+        $unit = Unit::query()->find($validated['unit_id']);
+        if (! $unit) {
+            return response()->json(['ok' => false, 'message' => 'Unit tidak ditemukan.'], 404);
+        }
+
+        try {
+            $res = (new OrganizationController)->organization_update(new Request($validated));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            if ($code === 200) {
+                $unit->update(['nama' => $validated['name']]);
+
+                return response()->json([
+                    'ok' => true,
+                    'code' => 200,
+                    'message' => "Organization {$validated['name']} berhasil diperbarui di Satu Sehat.",
+                    'data' => data_get($res, 'response'),
+                ]);
+            }
+
+            return response()->json([
+                'ok' => false,
+                'code' => $code,
+                'message' => (string) data_get($res, 'metadata.message', 'Gagal memperbarui Organization.'),
+                'data' => data_get($res, 'response'),
+            ], $code >= 400 && $code < 600 ? $code : 422);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'code' => 500,
+                'message' => 'Gagal update Organization: '.$e->getMessage(),
+            ], 500);
         }
     }
 
@@ -617,13 +936,63 @@ class SatusehatRiltController extends Controller
         ]);
     }
 
-    public function locationSync(Request $request): RedirectResponse
+    public function locationLookup(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $type = (string) $request->input('type', 'name');
+        $value = trim((string) $request->input('value', ''));
+
+        if ($type !== 'organization' && $value === '') {
+            return response()->json([
+                'ok' => false,
+                'message' => $type === 'id'
+                    ? 'Masukkan Location ID terlebih dahulu.'
+                    : 'Masukkan nama Location terlebih dahulu.',
+            ], 422);
+        }
+
+        try {
+            $api = new LocationController;
+            $res = match ($type) {
+                'id' => $api->location_by_id(new Request(['id' => $value])),
+                'organization' => $api->location_search_by_org(new Request(['organization' => $value])),
+                default => $api->location_search_by_name(new Request(['name' => $value])),
+            };
+
+            $code = (int) data_get($res, 'metadata.code', 500);
+
+            return response()->json([
+                'ok' => $code === 200,
+                'message' => (string) data_get($res, 'metadata.message', 'Selesai.'),
+                'data' => data_get($res, 'response'),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['ok' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function locationSync(Request $request): RedirectResponse|JsonResponse
     {
         $this->authorize('satusehat');
 
         $unit = Unit::query()->find($request->input('id'));
         if (! $unit) {
-            return back()->with('error', 'Unit tidak ditemukan.');
+            $message = 'Unit tidak ditemukan.';
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => 404, 'message' => $message], 404);
+            }
+
+            return back()->with('error', $message);
+        }
+
+        if (empty($unit->idorganization)) {
+            $message = "Unit {$unit->nama} belum memiliki Organization ID. Sinkronkan Organization terlebih dahulu.";
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => 422, 'message' => $message], 422);
+            }
+
+            return back()->with('error', $message);
         }
 
         try {
@@ -633,13 +1002,207 @@ class SatusehatRiltController extends Controller
                 'idorganization' => $unit->idorganization,
             ]));
 
-            if ((int) data_get($res, 'metadata.code') === 200) {
-                return back()->with('success', "Location unit {$unit->nama} berhasil disinkronkan.");
+            $code = (int) data_get($res, 'metadata.code', 500);
+            if ($code === 200) {
+                $idLoc = $unit->fresh()?->idlocation
+                    ?? data_get($res, 'response.id');
+                $message = $idLoc
+                    ? "Location unit {$unit->nama} berhasil disinkronkan ({$idLoc})."
+                    : "Location unit {$unit->nama} berhasil disinkronkan.";
+
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'ok' => true,
+                        'code' => 200,
+                        'message' => $message,
+                        'idlocation' => $idLoc,
+                    ]);
+                }
+
+                return back()->with('success', $message);
             }
 
-            return back()->with('error', (string) data_get($res, 'metadata.message', 'Gagal sync Location.'));
+            $message = (string) data_get($res, 'metadata.message', 'Gagal sync Location.');
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => $code, 'message' => $message], 500);
+            }
+
+            return back()->with('error', $message);
         } catch (\Throwable $e) {
-            return back()->with('error', 'Gagal sync Location: '.$e->getMessage());
+            $message = 'Gagal sync Location: '.$e->getMessage();
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => 500, 'message' => $message], 500);
+            }
+
+            return back()->with('error', $message);
+        }
+    }
+
+    public function locationEditPayload(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $unit = Unit::query()->find($request->query('id'));
+        if (! $unit) {
+            return response()->json(['ok' => false, 'message' => 'Unit tidak ditemukan.'], 404);
+        }
+
+        if (empty($unit->idlocation)) {
+            return response()->json(['ok' => false, 'message' => 'Unit ini belum memiliki Location ID.'], 422);
+        }
+
+        $api = PengaturanSatuSehat::firstOrFail();
+        $pengaturan = Pengaturan::current();
+
+        $payload = [
+            'unit_id' => $unit->id,
+            'id' => (string) $unit->idlocation,
+            'organization_id' => trim((string) ($unit->idorganization ?: $api->kode ?: '')),
+            'identifier' => (string) $unit->kode,
+            'name' => (string) $unit->nama,
+            'description' => trim('Unit '.$unit->nama.($unit->lokasi ? ' Lokasi '.$unit->lokasi : '')),
+            'status' => 'active',
+            'physical_type_code' => 'ro',
+            'physical_type_display' => 'Room',
+            'phone' => trim((string) ($api->phone ?: $pengaturan->telepon ?: '')),
+            'email' => trim((string) ($api->email ?: $pengaturan->email ?: '')),
+            'url' => trim((string) ($api->url ?: $pengaturan->website ?: '')),
+            'address' => trim((string) ($api->address ?: $pengaturan->alamat ?: '')),
+            'postalCode' => trim((string) ($api->postalCode ?? '')),
+            'province' => trim((string) ($api->province ?? '')),
+            'city' => trim((string) ($api->city ?? '')),
+            'district' => trim((string) ($api->district ?? '')),
+            'village' => trim((string) ($api->village ?? '')),
+            'rt' => '',
+            'rw' => '',
+            'longitude' => 0.0,
+            'latitude' => 0.0,
+            'altitude' => 0.0,
+        ];
+
+        try {
+            $res = (new LocationController)->location_by_id(new Request(['id' => $unit->idlocation]));
+            if ((int) data_get($res, 'metadata.code') === 200 && data_get($res, 'response.resourceType') === 'Location') {
+                $remote = data_get($res, 'response');
+                $payload['name'] = (string) (data_get($remote, 'name') ?: $payload['name']);
+                $payload['description'] = (string) (data_get($remote, 'description') ?: $payload['description']);
+                $payload['identifier'] = (string) (data_get($remote, 'identifier.0.value') ?: $payload['identifier']);
+                $payload['status'] = (string) (data_get($remote, 'status') ?: $payload['status']);
+                $payload['physical_type_code'] = (string) (data_get($remote, 'physicalType.coding.0.code') ?: $payload['physical_type_code']);
+                $payload['physical_type_display'] = (string) (data_get($remote, 'physicalType.coding.0.display') ?: $payload['physical_type_display']);
+
+                $managingRef = (string) data_get($remote, 'managingOrganization.reference', '');
+                if (str_starts_with($managingRef, 'Organization/')) {
+                    $payload['organization_id'] = substr($managingRef, strlen('Organization/'));
+                }
+
+                $payload['longitude'] = (float) data_get($remote, 'position.longitude', 0);
+                $payload['latitude'] = (float) data_get($remote, 'position.latitude', 0);
+                $payload['altitude'] = (float) data_get($remote, 'position.altitude', 0);
+
+                foreach ((array) data_get($remote, 'telecom', []) as $tel) {
+                    $sys = data_get($tel, 'system');
+                    $val = (string) data_get($tel, 'value', '');
+                    if ($sys === 'phone' && $val !== '') {
+                        $payload['phone'] = $val;
+                    } elseif ($sys === 'email' && $val !== '') {
+                        $payload['email'] = $val;
+                    } elseif ($sys === 'url' && $val !== '') {
+                        $payload['url'] = $val;
+                    }
+                }
+
+                $addr = data_get($remote, 'address');
+                if ($addr) {
+                    $line0 = (string) data_get($addr, 'line.0', '');
+                    if ($line0 !== '') {
+                        $payload['address'] = $line0;
+                    }
+                    $postal = (string) data_get($addr, 'postalCode', '');
+                    if ($postal !== '') {
+                        $payload['postalCode'] = $postal;
+                    }
+
+                    foreach ((array) data_get($addr, 'extension.0.extension', []) as $ext) {
+                        $url = data_get($ext, 'url');
+                        $valCode = (string) data_get($ext, 'valueCode', '');
+                        if (in_array($url, ['province', 'city', 'district', 'village', 'rt', 'rw'], true) && $valCode !== '') {
+                            $payload[$url] = $valCode;
+                        }
+                    }
+                }
+            }
+        } catch (\Throwable) {
+            // Gunakan fallback data lokal & pengaturan bila remote gagal diambil.
+        }
+
+        return response()->json([
+            'ok' => true,
+            'data' => $payload,
+        ]);
+    }
+
+    public function locationUpdate(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $validated = $request->validate([
+            'unit_id' => ['required', 'integer'],
+            'id' => ['required', 'string'],
+            'organization_id' => ['required', 'string'],
+            'identifier' => ['required', 'string'],
+            'name' => ['required', 'string'],
+            'description' => ['required', 'string'],
+            'status' => ['required', 'in:active,suspended,inactive'],
+            'physical_type_code' => ['required', 'string'],
+            'physical_type_display' => ['required', 'string'],
+            'phone' => ['required', 'string'],
+            'email' => ['required', 'email'],
+            'url' => ['required', 'string'],
+            'address' => ['required', 'string'],
+            'postalCode' => ['required', 'string'],
+            'province' => ['required', 'string'],
+            'city' => ['required', 'string'],
+            'district' => ['required', 'string'],
+            'village' => ['required', 'string'],
+            'rt' => ['nullable', 'string'],
+            'rw' => ['nullable', 'string'],
+            'longitude' => ['nullable', 'numeric'],
+            'latitude' => ['nullable', 'numeric'],
+            'altitude' => ['nullable', 'numeric'],
+        ]);
+
+        $unit = Unit::query()->find($validated['unit_id']);
+        if (! $unit) {
+            return response()->json(['ok' => false, 'message' => 'Unit tidak ditemukan.'], 404);
+        }
+
+        try {
+            $res = (new LocationController)->location_update(new Request($validated));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            if ($code === 200) {
+                $unit->update(['nama' => $validated['name']]);
+
+                return response()->json([
+                    'ok' => true,
+                    'code' => 200,
+                    'message' => "Location {$validated['name']} berhasil diperbarui di Satu Sehat.",
+                    'data' => data_get($res, 'response'),
+                ]);
+            }
+
+            return response()->json([
+                'ok' => false,
+                'code' => $code,
+                'message' => (string) data_get($res, 'metadata.message', 'Gagal memperbarui Location.'),
+                'data' => data_get($res, 'response'),
+            ], $code >= 400 && $code < 600 ? $code : 422);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'code' => 500,
+                'message' => 'Gagal update Location: '.$e->getMessage(),
+            ], 500);
         }
     }
 
