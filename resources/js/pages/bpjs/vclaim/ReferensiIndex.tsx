@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
@@ -10,15 +10,15 @@ type Props = {
     today: string;
 };
 
-const REF_TABS: { key: RefType; label: string; placeholder: string }[] = [
-    { key: 'diagnosa', label: 'Diagnosa ICD-10', placeholder: 'Kode/nama diagnosa (min 3 huruf)...' },
-    { key: 'procedure', label: 'Prosedur ICD-9', placeholder: 'Kode/nama prosedur (min 3 huruf)...' },
-    { key: 'poliklinik', label: 'Poliklinik', placeholder: 'Kode/nama poli (min 3 huruf)...' },
-    { key: 'faskes', label: 'Faskes', placeholder: 'Nama faskes (min 3 huruf)...' },
-    { key: 'dokter', label: 'Dokter DPJP', placeholder: 'Kode spesialis (mis. INT, ANA)...' },
-    { key: 'provinsi', label: 'Provinsi', placeholder: 'Langsung klik Cari untuk semua provinsi' },
-    { key: 'kabupaten', label: 'Kabupaten', placeholder: 'Kode provinsi (mis. 32)...' },
-    { key: 'kecamatan', label: 'Kecamatan', placeholder: 'Kode kabupaten...' },
+const REF_TABS: { key: RefType; label: string; placeholder: string; minAutoSearchLength?: number }[] = [
+    { key: 'diagnosa', label: 'Diagnosa ICD-10', placeholder: 'Kode/nama diagnosa (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'procedure', label: 'Prosedur ICD-9', placeholder: 'Kode/nama prosedur (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'poliklinik', label: 'Poliklinik', placeholder: 'Kode/nama poli (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'faskes', label: 'Faskes', placeholder: 'Nama faskes (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'dokter', label: 'Dokter DPJP', placeholder: 'Kode spesialis (mis. INT, ANA)...', minAutoSearchLength: 2 },
+    { key: 'provinsi', label: 'Provinsi', placeholder: 'Otomatis memuat semua provinsi' },
+    { key: 'kabupaten', label: 'Kabupaten', placeholder: 'Kode provinsi (mis. 32)...', minAutoSearchLength: 2 },
+    { key: 'kecamatan', label: 'Kecamatan', placeholder: 'Kode kabupaten...', minAutoSearchLength: 2 },
 ];
 
 function csrfHeaders(): Record<string, string> {
@@ -39,34 +39,103 @@ export default function ReferensiIndex({ today }: Props) {
     const [items, setItems] = useState<Record<string, unknown>[]>([]);
     const [loading, setLoading] = useState(false);
     const [msg, setMsg] = useState<string | null>(null);
+    const abortControllerRef = useRef<AbortController | null>(null);
+    const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const search = async (e: FormEvent) => {
-        e.preventDefault();
-        setLoading(true);
-        setMsg(null);
-        try {
-            const res = await fetch('/rilt/bpjs/vclaim/referensi/search', {
-                method: 'POST',
-                headers: csrfHeaders(),
-                body: JSON.stringify({
-                    type,
-                    q,
-                    extra: { jenisfaskes, jenispelayanan, tanggal },
-                }),
-            });
-            const data = await res.json();
-            setItems(Array.isArray(data.items) ? data.items : []);
-            if (!data.ok) {
-                setMsg(data.message ?? 'Referensi tidak ditemukan.');
+    const performSearch = useCallback(
+        async (searchType: RefType, keyword: string) => {
+            abortControllerRef.current?.abort();
+            const controller = new AbortController();
+            abortControllerRef.current = controller;
+
+            setLoading(true);
+            setMsg(null);
+            try {
+                const res = await fetch('/rilt/bpjs/vclaim/referensi/search', {
+                    method: 'POST',
+                    headers: csrfHeaders(),
+                    signal: controller.signal,
+                    body: JSON.stringify({
+                        type: searchType,
+                        q: keyword,
+                        extra: { jenisfaskes, jenispelayanan, tanggal },
+                    }),
+                });
+                const data = await res.json();
+                if (controller.signal.aborted) {
+                    return;
+                }
+                setItems(Array.isArray(data.items) ? data.items : []);
+                if (!data.ok) {
+                    setMsg(data.message ?? 'Referensi tidak ditemukan.');
+                }
+            } catch (err) {
+                if (err instanceof DOMException && err.name === 'AbortError') {
+                    return;
+                }
+                setMsg('Gagal menghubungi server VClaim.');
+            } finally {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
             }
-        } catch {
-            setMsg('Gagal menghubungi server VClaim.');
-        } finally {
-            setLoading(false);
-        }
-    };
+        },
+        [jenisfaskes, jenispelayanan, tanggal],
+    );
 
     const currentTab = REF_TABS.find((t) => t.key === type)!;
+
+    useEffect(() => {
+        if (debounceRef.current) {
+            clearTimeout(debounceRef.current);
+        }
+
+        if (type === 'provinsi') {
+            void performSearch('provinsi', '');
+            return;
+        }
+
+        const trimmed = q.trim();
+        if (trimmed.length === 0) {
+            abortControllerRef.current?.abort();
+            setItems([]);
+            setMsg(null);
+            setLoading(false);
+            return;
+        }
+
+        const minLen = currentTab.minAutoSearchLength ?? 3;
+        if (trimmed.length < minLen) {
+            return;
+        }
+
+        debounceRef.current = setTimeout(() => {
+            void performSearch(type, trimmed);
+        }, 450);
+
+        return () => {
+            if (debounceRef.current) {
+                clearTimeout(debounceRef.current);
+            }
+        };
+    }, [q, type, currentTab.minAutoSearchLength, performSearch]);
+
+    useEffect(() => {
+        return () => {
+            if (debounceRef.current) {
+                clearTimeout(debounceRef.current);
+            }
+            abortControllerRef.current?.abort();
+        };
+    }, []);
+
+    const search = (e: FormEvent) => {
+        e.preventDefault();
+        if (debounceRef.current) {
+            clearTimeout(debounceRef.current);
+        }
+        void performSearch(type, q.trim());
+    };
 
     return (
         <AppLayout
@@ -87,6 +156,11 @@ export default function ReferensiIndex({ today }: Props) {
                             key={tab.key}
                             type="button"
                             onClick={() => {
+                                if (debounceRef.current) {
+                                    clearTimeout(debounceRef.current);
+                                }
+                                abortControllerRef.current?.abort();
+                                setLoading(false);
                                 setType(tab.key);
                                 setItems([]);
                                 setMsg(null);

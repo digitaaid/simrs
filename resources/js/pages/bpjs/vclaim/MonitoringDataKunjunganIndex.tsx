@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { FormEvent, useMemo, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
+import { DateInput, formatTanggalIndonesia } from '@/components/ui/DateInput';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
 
@@ -38,6 +39,7 @@ export default function MonitoringDataKunjunganIndex({ filters, kunjungans, erro
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
+        if (!tanggal) return;
         router.get(
             '/rilt/bpjs/vclaim/monitoring-data-kunjungan',
             { tanggal, jenispelayanan },
@@ -62,16 +64,18 @@ export default function MonitoringDataKunjunganIndex({ filters, kunjungans, erro
                     onSubmit={submit}
                     className="mb-4 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/40 sm:grid-cols-4"
                 >
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                        Tanggal SEP
-                        <input
-                            type="date"
-                            className={`${riltInputClass} mt-1`}
+                    <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <label htmlFor="kunjungan-tanggal">Tanggal SEP</label>
+                        <DateInput
+                            id="kunjungan-tanggal"
+                            name="tanggal"
+                            className="mt-1 font-normal"
                             value={tanggal}
-                            onChange={(e) => setTanggal(e.target.value)}
-                            required
+                            onChange={setTanggal}
+                            clearable={false}
+                            placeholder="Pilih tanggal SEP"
                         />
-                    </label>
+                    </div>
 
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                         Jenis Pelayanan
@@ -126,7 +130,9 @@ export default function MonitoringDataKunjunganIndex({ filters, kunjungans, erro
                                     <td className="border-b border-slate-100 px-3 py-2 font-mono font-semibold text-teal-700 dark:border-slate-800 dark:text-teal-400">
                                         {item.noSep ?? '-'}
                                     </td>
-                                    <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{item.tglSep ?? '-'}</td>
+                                    <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
+                                        {item.tglSep ? formatTanggalIndonesia(item.tglSep) : '-'}
+                                    </td>
                                     <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
                                         <div className="font-semibold">{item.nama ?? '-'}</div>
                                         <div className="font-mono text-[10px] text-slate-500">{item.noKartu ?? '-'}</div>

@@ -1,11 +1,11 @@
 import { Head, router } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
+import { DateInput, formatTanggalIndonesia } from '@/components/ui/DateInput';
 import {
     riltButtonDangerClass,
     riltButtonPrimaryClass,
     riltButtonSecondaryClass,
-    riltInputClass,
 } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
 
@@ -41,6 +41,7 @@ export default function PrbIndex({ filters, prbList, errorMsg }: Props) {
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
+        if (!tglMulai || !tglAkhir) return;
         router.get(
             '/rilt/vclaim/prb',
             { tglMulai, tglAkhir },
@@ -94,26 +95,32 @@ export default function PrbIndex({ filters, prbList, errorMsg }: Props) {
                     onSubmit={submit}
                     className="mb-4 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/40 sm:grid-cols-3"
                 >
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                        Tanggal Mulai
-                        <input
-                            type="date"
-                            className={`${riltInputClass} mt-1`}
+                    <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <label htmlFor="prb-tgl-mulai">Tanggal Mulai</label>
+                        <DateInput
+                            id="prb-tgl-mulai"
+                            name="tglMulai"
+                            className="mt-1 font-normal"
                             value={tglMulai}
-                            onChange={(e) => setTglMulai(e.target.value)}
-                            required
+                            max={tglAkhir || undefined}
+                            onChange={setTglMulai}
+                            clearable={false}
+                            placeholder="Pilih tanggal mulai"
                         />
-                    </label>
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                        Tanggal Akhir
-                        <input
-                            type="date"
-                            className={`${riltInputClass} mt-1`}
+                    </div>
+                    <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <label htmlFor="prb-tgl-akhir">Tanggal Akhir</label>
+                        <DateInput
+                            id="prb-tgl-akhir"
+                            name="tglAkhir"
+                            className="mt-1 font-normal"
                             value={tglAkhir}
-                            onChange={(e) => setTglAkhir(e.target.value)}
-                            required
+                            min={tglMulai || undefined}
+                            onChange={setTglAkhir}
+                            clearable={false}
+                            placeholder="Pilih tanggal akhir"
                         />
-                    </label>
+                    </div>
                     <div className="flex items-end">
                         <button type="submit" className={riltButtonPrimaryClass}>
                             Cari Data PRB
@@ -144,7 +151,9 @@ export default function PrbIndex({ filters, prbList, errorMsg }: Props) {
                                 <tr key={`${item.noSRB}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
                                     <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
                                         <div className="font-mono font-semibold text-teal-700 dark:text-teal-400">{item.noSRB ?? '-'}</div>
-                                        <div className="text-[10px] text-slate-500">{item.tglSRB ?? '-'}</div>
+                                        <div className="text-[10px] text-slate-500">
+                                            {item.tglSRB ? formatTanggalIndonesia(item.tglSRB) : '-'}
+                                        </div>
                                     </td>
                                     <td className="border-b border-slate-100 px-3 py-2 font-mono dark:border-slate-800">{item.noSEP ?? '-'}</td>
                                     <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">

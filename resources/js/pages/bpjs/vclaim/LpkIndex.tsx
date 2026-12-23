@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
+import { DateInput, formatTanggalIndonesia } from '@/components/ui/DateInput';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
 
@@ -16,6 +17,7 @@ export default function LpkIndex({ filters, lpks, errorMsg }: Props) {
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
+        if (!tanggal) return;
         router.get(
             '/rilt/lpk',
             { tanggal, jenispelayanan },
@@ -40,16 +42,18 @@ export default function LpkIndex({ filters, lpks, errorMsg }: Props) {
                     onSubmit={submit}
                     className="mb-4 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/40 sm:grid-cols-3"
                 >
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                        Tanggal Masuk
-                        <input
-                            type="date"
-                            className={`${riltInputClass} mt-1`}
+                    <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <label htmlFor="lpk-tanggal">Tanggal Masuk</label>
+                        <DateInput
+                            id="lpk-tanggal"
+                            name="tanggal"
+                            className="mt-1 font-normal"
                             value={tanggal}
-                            onChange={(e) => setTanggal(e.target.value)}
-                            required
+                            onChange={setTanggal}
+                            clearable={false}
+                            placeholder="Pilih tanggal masuk"
                         />
-                    </label>
+                    </div>
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                         Jenis Pelayanan
                         <select
@@ -97,7 +101,7 @@ export default function LpkIndex({ filters, lpks, errorMsg }: Props) {
                                             {String(item.noSep ?? '-')}
                                         </td>
                                         <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
-                                            {String(item.tglMasuk ?? '-')} / {String(item.tglKeluar ?? '-')}
+                                            {item.tglMasuk ? formatTanggalIndonesia(String(item.tglMasuk)) : '-'} / {item.tglKeluar ? formatTanggalIndonesia(String(item.tglKeluar)) : '-'}
                                         </td>
                                         <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
                                             {String(peserta.nama ?? '-')} ({String(peserta.noKartu ?? '-')})
