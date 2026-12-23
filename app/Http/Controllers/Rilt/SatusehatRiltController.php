@@ -14,11 +14,14 @@ use App\Http\Controllers\PractitionerController;
 use App\Http\Controllers\SatuSehatController;
 use App\Models\Dokter;
 use App\Models\Kunjungan;
+use App\Models\KunjunganDiagnosa;
 use App\Models\Pasien;
 use App\Models\Pengaturan;
 use App\Models\PengaturanSatuSehat;
+use App\Models\SatusehatLog;
 use App\Models\Unit;
 use App\Support\ApiAuditLogger;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -1214,7 +1217,29 @@ class SatusehatRiltController extends Controller
         $search = trim((string) $request->query('search', ''));
         $filterSync = (string) $request->query('filterSync', '');
 
-        $query = Kunjungan::with(['pasien', 'units', 'dokters'])
+        $api = PengaturanSatuSehat::resolveCredentials();
+        $pengaturan = Pengaturan::query()->first();
+        $defaultOrganizationId = trim((string) ($api['organization_id'] ?: ($pengaturan?->idorganization ?? '')));
+
+        $baseQuery = Kunjungan::query()->whereDate('tgl_masuk', $tanggal);
+        $totalAll = (clone $baseQuery)->count();
+        $syncedAll = (clone $baseQuery)
+            ->whereNotNull('idencounter')
+            ->where('idencounter', '!=', '')
+            ->count();
+        $unsyncedAll = max(0, $totalAll - $syncedAll);
+
+        $readyAll = 0;
+        if ($defaultOrganizationId !== '') {
+            $readyAll = (clone $baseQuery)
+                ->where(static fn ($q) => $q->whereNull('idencounter')->orWhere('idencounter', ''))
+                ->whereHas('pasien', static fn ($q) => $q->whereNotNull('idpatient')->where('idpatient', '!=', ''))
+                ->whereHas('dokters', static fn ($q) => $q->whereNotNull('idpractitioner')->where('idpractitioner', '!=', ''))
+                ->whereHas('units', static fn ($q) => $q->whereNotNull('idlocation')->where('idlocation', '!=', ''))
+                ->count();
+        }
+
+        $query = Kunjungan::with(['pasien', 'units', 'dokters', 'diagnosas', 'asesmenrajal'])
             ->whereDate('tgl_masuk', $tanggal);
 
         if ($search !== '') {
@@ -1242,6 +1267,262 @@ class SatusehatRiltController extends Controller
                 'search' => $search,
                 'filterSync' => $filterSync,
             ],
+            'stats' => [
+                'total' => $totalAll,
+                'synced' => $syncedAll,
+                'unsynced' => $unsyncedAll,
+                'ready' => $readyAll,
+            ],
+            'defaultOrganizationId' => $defaultOrganizationId,
+        ]);
+    }
+
+    /**
+     * Bangun data default FHIR R4 Encounter dari record Kunjungan lokal.
+     *
+     * @return array<string, mixed>
+     */
+    private function buildEncounterPayloadDefaults(Kunjungan $kunjungan): array
+    {
+        $kunjungan->loadMissing(['pasien', 'units', 'dokters', 'diagnosas', 'asesmenrajal']);
+        $api = PengaturanSatuSehat::resolveCredentials();
+        $pengaturan = Pengaturan::query()->first();
+
+        $orgId = trim((string) ($api['organization_id'] ?: ($pengaturan?->idorganization ?? '')));
+        $unitNama = (string) ($kunjungan->units?->nama ?? '');
+        $isIgd = str_contains(strtolower($unitNama), 'igd') || str_contains(strtolower($unitNama), 'gawat darurat');
+
+        $classCode = $isIgd ? 'EMER' : 'AMB';
+        $classDisplay = $isIgd ? 'emergency' : 'ambulatory';
+
+        $startIso = '';
+        if (! empty($kunjungan->tgl_masuk)) {
+            $startIso = Carbon::parse($kunjungan->tgl_masuk, 'Asia/Jakarta')->toIso8601String();
+        }
+        $endIso = '';
+        if (! empty($kunjungan->tgl_pulang)) {
+            $endIso = Carbon::parse($kunjungan->tgl_pulang, 'Asia/Jakarta')->toIso8601String();
+        }
+
+        $diagnosis = [];
+        $rank = 1;
+        foreach ($kunjungan->diagnosas as $diag) {
+            $condId = trim((string) ($diag->id_condition ?? ''));
+            $icdCode = trim((string) ($diag->kode_icd10 ?? ''));
+            if ($condId === '' && $icdCode === '') {
+                continue;
+            }
+            $diagnosis[] = [
+                'condition_id' => $condId,
+                'icd_code' => $icdCode,
+                'display' => trim((string) ($diag->nama_icd10 ?: $icdCode)),
+                'use_code' => 'DD',
+                'use_display' => 'Discharge diagnosis',
+                'rank' => $rank++,
+            ];
+        }
+
+        if ($diagnosis === [] && $kunjungan->asesmenrajal) {
+            $asesmen = $kunjungan->asesmenrajal;
+            $icd1 = $this->parseAsesmenIcd($asesmen->icd1, $asesmen->idc1_text ?: $asesmen->diagnosa_dokter);
+            if ($icd1 !== null) {
+                $diagnosis[] = [
+                    'condition_id' => '',
+                    'icd_code' => $icd1['code'],
+                    'display' => $icd1['display'],
+                    'use_code' => 'DD',
+                    'use_display' => 'Discharge diagnosis',
+                    'rank' => $rank++,
+                ];
+            }
+            $icd2 = $this->parseAsesmenIcd($asesmen->icd2, $asesmen->icd2_text);
+            if ($icd2 !== null) {
+                $diagnosis[] = [
+                    'condition_id' => '',
+                    'icd_code' => $icd2['code'],
+                    'display' => $icd2['display'],
+                    'use_code' => 'CM',
+                    'use_display' => 'Comorbidity diagnosis',
+                    'rank' => $rank++,
+                ];
+            }
+        }
+
+        return [
+            'kode' => (string) $kunjungan->kode,
+            'id' => (string) ($kunjungan->idencounter ?? ''),
+            'organization_id' => $orgId,
+            'encounter_id' => (string) $kunjungan->kode,
+            'status' => $endIso !== '' ? 'finished' : 'arrived',
+            'class_code' => $classCode,
+            'class_display' => $classDisplay,
+            'patient_id' => (string) ($kunjungan->pasien?->idpatient ?? ''),
+            'patient_name' => (string) ($kunjungan->pasien?->nama ?: $kunjungan->nama),
+            'practitioner_id' => (string) ($kunjungan->dokters?->idpractitioner ?? ''),
+            'practitioner_name' => trim(str_replace(["\u{00C2}\u{00A0}", "\u{00A0}"], ' ', (string) ($kunjungan->dokters?->nama ?: ($kunjungan->dokters?->namadokter ?? '')))),
+            'location_id' => (string) ($kunjungan->units?->idlocation ?? ''),
+            'location_name' => $unitNama,
+            'start' => $startIso,
+            'end' => $endIso,
+            'diagnosis' => $diagnosis,
+        ];
+    }
+
+    /**
+     * Parse nilai icd1/icd2 dari AsesmenRajal (menangani format "C50 - Nama" dan string "null").
+     *
+     * @return array{code: string, display: string}|null
+     */
+    private function parseAsesmenIcd(?string $rawCode, ?string $rawText): ?array
+    {
+        $clean = static function (?string $v): string {
+            $t = trim((string) $v);
+
+            return ($t === '' || strtolower($t) === 'null' || $t === '-') ? '' : $t;
+        };
+
+        $codeStr = $clean($rawCode);
+        $textStr = $clean($rawText);
+
+        if ($codeStr === '' && $textStr === '') {
+            return null;
+        }
+
+        if ($codeStr !== '') {
+            if (preg_match('/^([A-Za-z][0-9A-Za-z.]+)\s*[-–|:]\s*(.+)$/u', $codeStr, $m)) {
+                return [
+                    'code' => trim($m[1]),
+                    'display' => $textStr !== '' ? $textStr : trim($m[2]),
+                ];
+            }
+
+            return [
+                'code' => $codeStr,
+                'display' => $textStr !== '' ? $textStr : $codeStr,
+            ];
+        }
+
+        return [
+            'code' => '',
+            'display' => $textStr,
+        ];
+    }
+
+    public function encounterEditPayload(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $kode = trim((string) $request->query('kode', ''));
+        $idencounter = trim((string) $request->query('idencounter', ''));
+
+        $kunjungan = null;
+        if ($kode !== '') {
+            $kunjungan = Kunjungan::with(['pasien', 'units', 'dokters'])->firstWhere('kode', $kode);
+        } elseif ($idencounter !== '') {
+            $kunjungan = Kunjungan::with(['pasien', 'units', 'dokters'])->firstWhere('idencounter', $idencounter);
+        }
+
+        if (! $kunjungan) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Data kunjungan tidak ditemukan.',
+            ], 404);
+        }
+
+        $payload = $this->buildEncounterPayloadDefaults($kunjungan);
+        $isRemote = false;
+
+        if ($payload['id'] !== '') {
+            try {
+                $res = (new EncounterController)->encounter_get_id($payload['id']);
+                $code = (int) data_get($res, 'metadata.code', 500);
+                $remote = data_get($res, 'response');
+
+                if ($code === 200 && $remote) {
+                    $isRemote = true;
+                    $status = (string) data_get($remote, 'status', '');
+                    if ($status !== '') {
+                        $payload['status'] = $status;
+                    }
+                    $classCode = (string) data_get($remote, 'class.code', '');
+                    if ($classCode !== '') {
+                        $payload['class_code'] = $classCode;
+                    }
+                    $classDisplay = (string) data_get($remote, 'class.display', '');
+                    if ($classDisplay !== '') {
+                        $payload['class_display'] = $classDisplay;
+                    }
+                    $subjectRef = (string) data_get($remote, 'subject.reference', '');
+                    if (str_starts_with($subjectRef, 'Patient/')) {
+                        $payload['patient_id'] = substr($subjectRef, strlen('Patient/'));
+                    }
+                    $subjectDisplay = (string) data_get($remote, 'subject.display', '');
+                    if ($subjectDisplay !== '') {
+                        $payload['patient_name'] = $subjectDisplay;
+                    }
+                    $practRef = (string) data_get($remote, 'participant.0.individual.reference', '');
+                    if (str_starts_with($practRef, 'Practitioner/')) {
+                        $payload['practitioner_id'] = substr($practRef, strlen('Practitioner/'));
+                    }
+                    $practDisplay = (string) data_get($remote, 'participant.0.individual.display', '');
+                    if ($practDisplay !== '') {
+                        $payload['practitioner_name'] = $practDisplay;
+                    }
+                    $locRef = (string) data_get($remote, 'location.0.location.reference', '');
+                    if (str_starts_with($locRef, 'Location/')) {
+                        $payload['location_id'] = substr($locRef, strlen('Location/'));
+                    }
+                    $locDisplay = (string) data_get($remote, 'location.0.location.display', '');
+                    if ($locDisplay !== '') {
+                        $payload['location_name'] = $locDisplay;
+                    }
+                    $orgRef = (string) data_get($remote, 'serviceProvider.reference', '');
+                    if (str_starts_with($orgRef, 'Organization/')) {
+                        $payload['organization_id'] = substr($orgRef, strlen('Organization/'));
+                    }
+                    $identifierVal = (string) data_get($remote, 'identifier.0.value', '');
+                    if ($identifierVal !== '') {
+                        $payload['encounter_id'] = $identifierVal;
+                    }
+                    $periodStart = (string) data_get($remote, 'period.start', '');
+                    if ($periodStart !== '') {
+                        $payload['start'] = $periodStart;
+                    }
+                    $periodEnd = (string) data_get($remote, 'period.end', '');
+                    if ($periodEnd !== '') {
+                        $payload['end'] = $periodEnd;
+                    }
+                    $remoteDiagnosis = data_get($remote, 'diagnosis', []);
+                    if (is_array($remoteDiagnosis) && $remoteDiagnosis !== []) {
+                        $parsedDiag = [];
+                        foreach ($remoteDiagnosis as $idx => $d) {
+                            $ref = (string) data_get($d, 'condition.reference', '');
+                            $condId = str_starts_with($ref, 'Condition/') ? substr($ref, strlen('Condition/')) : $ref;
+                            if ($condId === '') {
+                                continue;
+                            }
+                            $parsedDiag[] = [
+                                'condition_id' => $condId,
+                                'display' => (string) data_get($d, 'condition.display', ''),
+                                'use_code' => (string) data_get($d, 'use.coding.0.code', 'DD'),
+                                'use_display' => (string) data_get($d, 'use.coding.0.display', 'Discharge diagnosis'),
+                                'rank' => (int) data_get($d, 'rank', $idx + 1),
+                            ];
+                        }
+                        if ($parsedDiag !== []) {
+                            $payload['diagnosis'] = $parsedDiag;
+                        }
+                    }
+                }
+            } catch (\Throwable) {
+                // Gunakan fallback data lokal bila remote gagal diambil.
+            }
+        }
+
+        return response()->json([
+            'ok' => true,
+            'is_remote' => $isRemote,
+            'data' => $payload,
         ]);
     }
 
@@ -1264,28 +1545,287 @@ class SatusehatRiltController extends Controller
         ]);
     }
 
-    public function encounterSend(Request $request): RedirectResponse
+    public function encounterSend(Request $request): JsonResponse|RedirectResponse
     {
         $this->authorize('satusehat');
 
         $kode = trim((string) $request->input('kode', ''));
         $kunjungan = Kunjungan::with(['pasien', 'units', 'dokters'])->firstWhere('kode', $kode);
         if (! $kunjungan) {
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'message' => 'Data kunjungan tidak ditemukan.'], 404);
+            }
+
             return back()->with('error', 'Data kunjungan tidak ditemukan.');
         }
 
-        try {
-            $res = (new EncounterController)->encounter_create(new Request([
-                'kodekunjungan' => $kunjungan->kode,
-            ]));
+        $defaults = $this->buildEncounterPayloadDefaults($kunjungan);
+        $rawDiagnosis = $request->input('diagnosis', $defaults['diagnosis'] ?? []);
+        $payload = [
+            'organization_id' => trim((string) $request->input('organization_id', $defaults['organization_id'])),
+            'encounter_id' => trim((string) $request->input('encounter_id', $defaults['encounter_id'])),
+            'status' => trim((string) $request->input('status', $defaults['status'])),
+            'class_code' => trim((string) $request->input('class_code', $defaults['class_code'])),
+            'class_display' => trim((string) $request->input('class_display', $defaults['class_display'])),
+            'patient_id' => trim((string) $request->input('patient_id', $defaults['patient_id'])),
+            'patient_name' => trim((string) $request->input('patient_name', $defaults['patient_name'])),
+            'practitioner_id' => trim((string) $request->input('practitioner_id', $defaults['practitioner_id'])),
+            'practitioner_name' => trim((string) $request->input('practitioner_name', $defaults['practitioner_name'])),
+            'location_id' => trim((string) $request->input('location_id', $defaults['location_id'])),
+            'location_name' => trim((string) $request->input('location_name', $defaults['location_name'])),
+            'start' => trim((string) $request->input('start', $defaults['start'])),
+            'end' => trim((string) $request->input('end', $defaults['end'])),
+            'diagnosis' => is_array($rawDiagnosis) ? $rawDiagnosis : [],
+        ];
 
-            if ((int) data_get($res, 'metadata.code') === 200) {
-                return back()->with('success', "Encounter untuk kunjungan {$kunjungan->kode} berhasil dikirim ke SatuSehat.");
+        $missing = [];
+        foreach ([
+            'organization_id' => 'Organization ID',
+            'patient_id' => 'Patient IHS',
+            'patient_name' => 'Nama Pasien',
+            'practitioner_id' => 'Practitioner IHS',
+            'practitioner_name' => 'Nama Dokter',
+            'location_id' => 'Location ID',
+            'location_name' => 'Nama Lokasi',
+            'encounter_id' => 'Kode Kunjungan (Identifier)',
+            'start' => 'Waktu Mulai (Period Start)',
+        ] as $key => $label) {
+            if ($payload[$key] === '') {
+                $missing[] = $label;
+            }
+        }
+
+        if ($missing !== []) {
+            $msg = 'Data Encounter belum lengkap: '.implode(', ', $missing).'.';
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => 422, 'message' => $msg], 422);
             }
 
-            return back()->with('error', (string) data_get($res, 'metadata.message', 'Gagal mengirim Encounter.'));
+            return back()->with('error', $msg);
+        }
+
+        $hasBundleConditions = false;
+        foreach ($payload['diagnosis'] as $d) {
+            if (is_array($d) && trim((string) ($d['condition_id'] ?? '')) === '' && trim((string) ($d['icd_code'] ?? '')) !== '') {
+                $hasBundleConditions = true;
+                break;
+            }
+        }
+
+        try {
+            if ($hasBundleConditions) {
+                $bundleRes = (new EncounterController)->encounter_bundle_send(new Request($payload));
+                $success = (bool) ($bundleRes['ok'] ?? false);
+                $code = (int) ($bundleRes['code'] ?? 500);
+                $newId = (string) ($bundleRes['encounter_id'] ?? '');
+                $conditions = (array) ($bundleRes['conditions'] ?? []);
+
+                SatusehatLog::query()->create([
+                    'kunjungan_id' => $kunjungan->id,
+                    'kodekunjungan' => $kunjungan->kode,
+                    'resource_type' => 'Bundle',
+                    'local_table' => 'kunjungans',
+                    'local_id' => $kunjungan->id,
+                    'satusehat_id' => $newId !== '' ? $newId : null,
+                    'method' => 'POST',
+                    'status' => $success ? 'success' : 'failed',
+                    'request_payload' => json_encode($bundleRes['bundle'] ?? $payload),
+                    'response_payload' => json_encode($bundleRes['response'] ?? null),
+                    'error_message' => $success ? null : (string) ($bundleRes['message'] ?? 'Gagal mengirim Bundle.'),
+                    'synced_at' => $success ? now() : null,
+                ]);
+
+                if ($success && $newId !== '') {
+                    $kunjungan->update(['idencounter' => $newId]);
+
+                    foreach ($conditions as $cond) {
+                        $condId = (string) ($cond['id_condition'] ?? '');
+                        $icdCode = (string) ($cond['icd_code'] ?? '');
+                        $display = (string) ($cond['display'] ?? '');
+                        if ($condId === '' || $icdCode === '') {
+                            continue;
+                        }
+
+                        $existingDiag = KunjunganDiagnosa::query()
+                            ->where('kunjungan_id', $kunjungan->id)
+                            ->where('kode_icd10', $icdCode)
+                            ->first();
+
+                        $jenis = (($cond['use_code'] ?? 'DD') === 'CM') ? 'sekunder' : 'primer';
+                        if ($existingDiag) {
+                            $existingDiag->update(['id_condition' => $condId, 'jenis' => $jenis]);
+                        } else {
+                            KunjunganDiagnosa::query()->create([
+                                'kunjungan_id' => $kunjungan->id,
+                                'kodekunjungan' => $kunjungan->kode,
+                                'jenis' => $jenis,
+                                'kode_icd10' => $icdCode,
+                                'nama_icd10' => $display !== '' ? $display : $icdCode,
+                                'verification_status' => 'confirmed',
+                                'id_condition' => $condId,
+                                'user_id' => auth()->id(),
+                            ]);
+                        }
+                    }
+
+                    $msg = (string) ($bundleRes['message'] ?? "Bundle Encounter ({$newId}) berhasil dikirim ke Satu Sehat.");
+                    if ($request->expectsJson()) {
+                        return response()->json([
+                            'ok' => true,
+                            'code' => 200,
+                            'idencounter' => $newId,
+                            'conditions' => $conditions,
+                            'message' => $msg,
+                        ]);
+                    }
+
+                    return back()->with('success', $msg);
+                }
+
+                $errMsg = (string) ($bundleRes['message'] ?? 'Gagal mengirim Bundle Encounter + Condition.');
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'ok' => false,
+                        'code' => $code,
+                        'message' => $errMsg,
+                        'data' => $bundleRes['response'] ?? null,
+                    ], $code >= 400 && $code < 600 ? $code : 422);
+                }
+
+                return back()->with('error', $errMsg);
+            }
+
+            $res = (new EncounterController)->encounter_create(new Request($payload));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            $newId = (string) data_get($res, 'response.id', '');
+            $success = $code === 200 && $newId !== '';
+
+            SatusehatLog::query()->create([
+                'kunjungan_id' => $kunjungan->id,
+                'kodekunjungan' => $kunjungan->kode,
+                'resource_type' => 'Encounter',
+                'local_table' => 'kunjungans',
+                'local_id' => $kunjungan->id,
+                'satusehat_id' => $newId !== '' ? $newId : null,
+                'method' => 'POST',
+                'status' => $success ? 'success' : 'failed',
+                'request_payload' => json_encode($payload),
+                'response_payload' => json_encode(data_get($res, 'response')),
+                'error_message' => $success ? null : (string) data_get($res, 'metadata.message', 'Gagal mengirim Encounter.'),
+                'synced_at' => $success ? now() : null,
+            ]);
+
+            if ($success) {
+                $kunjungan->update(['idencounter' => $newId]);
+                $msg = "Encounter untuk kunjungan {$kunjungan->kode} berhasil dikirim ke Satu Sehat ({$newId}).";
+
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'ok' => true,
+                        'code' => 200,
+                        'idencounter' => $newId,
+                        'message' => $msg,
+                    ]);
+                }
+
+                return back()->with('success', $msg);
+            }
+
+            $errMsg = (string) data_get($res, 'metadata.message', 'Gagal mengirim Encounter.');
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'code' => $code,
+                    'message' => $errMsg,
+                    'data' => data_get($res, 'response'),
+                ], $code >= 400 && $code < 600 ? $code : 422);
+            }
+
+            return back()->with('error', $errMsg);
         } catch (\Throwable $e) {
-            return back()->with('error', 'Gagal mengirim Encounter: '.$e->getMessage());
+            $errMsg = 'Gagal mengirim Encounter: '.$e->getMessage();
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'code' => 500, 'message' => $errMsg], 500);
+            }
+
+            return back()->with('error', $errMsg);
+        }
+    }
+
+    public function encounterUpdate(Request $request): JsonResponse
+    {
+        $this->authorize('satusehat');
+
+        $validated = $request->validate([
+            'kode' => ['required', 'string'],
+            'id' => ['required', 'string'],
+            'organization_id' => ['required', 'string'],
+            'encounter_id' => ['required', 'string'],
+            'status' => ['required', 'in:planned,arrived,triaged,in-progress,onleave,finished,cancelled'],
+            'class_code' => ['required', 'in:AMB,EMER,IMP'],
+            'class_display' => ['required', 'string'],
+            'patient_id' => ['required', 'string'],
+            'patient_name' => ['required', 'string'],
+            'practitioner_id' => ['required', 'string'],
+            'practitioner_name' => ['required', 'string'],
+            'location_id' => ['required', 'string'],
+            'location_name' => ['required', 'string'],
+            'start' => ['required', 'string'],
+            'end' => ['nullable', 'string'],
+            'diagnosis' => ['nullable', 'array'],
+            'diagnosis.*.condition_id' => ['required_with:diagnosis.*', 'string'],
+            'diagnosis.*.display' => ['nullable', 'string'],
+            'diagnosis.*.use_code' => ['nullable', 'string'],
+            'diagnosis.*.use_display' => ['nullable', 'string'],
+            'diagnosis.*.rank' => ['nullable', 'integer', 'min:1'],
+        ]);
+
+        $kunjungan = Kunjungan::query()->firstWhere('kode', $validated['kode']);
+        if (! $kunjungan) {
+            return response()->json(['ok' => false, 'message' => 'Data kunjungan tidak ditemukan.'], 404);
+        }
+
+        try {
+            $res = (new EncounterController)->encounter_update(new Request($validated));
+            $code = (int) data_get($res, 'metadata.code', 500);
+            $success = $code === 200;
+
+            SatusehatLog::query()->create([
+                'kunjungan_id' => $kunjungan->id,
+                'kodekunjungan' => $kunjungan->kode,
+                'resource_type' => 'Encounter',
+                'local_table' => 'kunjungans',
+                'local_id' => $kunjungan->id,
+                'satusehat_id' => $validated['id'],
+                'method' => 'PUT',
+                'status' => $success ? 'success' : 'failed',
+                'request_payload' => json_encode($validated),
+                'response_payload' => json_encode(data_get($res, 'response')),
+                'error_message' => $success ? null : (string) data_get($res, 'metadata.message', 'Gagal memperbarui Encounter.'),
+                'synced_at' => $success ? now() : null,
+            ]);
+
+            if ($success) {
+                return response()->json([
+                    'ok' => true,
+                    'code' => 200,
+                    'message' => "Encounter {$validated['id']} berhasil diperbarui di Satu Sehat.",
+                    'data' => data_get($res, 'response'),
+                ]);
+            }
+
+            return response()->json([
+                'ok' => false,
+                'code' => $code,
+                'message' => (string) data_get($res, 'metadata.message', 'Gagal memperbarui Encounter.'),
+                'data' => data_get($res, 'response'),
+            ], $code >= 400 && $code < 600 ? $code : 422);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'code' => 500,
+                'message' => 'Gagal update Encounter: '.$e->getMessage(),
+            ], 500);
         }
     }
 
@@ -1599,6 +2139,53 @@ class SatusehatRiltController extends Controller
 
         $level = (string) $request->query('level', '');
         $parentCode = trim((string) $request->query('parent_code', ''));
+
+        if ($level === 'kelurahan_search') {
+            $q = trim((string) $request->query('q', ''));
+            if (mb_strlen($q) < 2) {
+                return response()->json(['items' => []]);
+            }
+
+            $like = '%'.$q.'%';
+            $items = Kelurahan::query()
+                ->with(['district.city.province'])
+                ->where(static function ($query) use ($like): void {
+                    $query->where('name', 'like', $like)
+                        ->orWhere('code', 'like', $like);
+                })
+                ->orderBy('name')
+                ->limit(30)
+                ->get();
+
+            return response()->json([
+                'items' => $items
+                    ->map(static fn (Kelurahan $item): array => [
+                        'code' => (string) $item->code,
+                        'name' => (string) $item->name,
+                        'district_code' => (string) ($item->district?->code ?? ''),
+                        'district_name' => (string) ($item->district?->name ?? ''),
+                        'city_code' => (string) ($item->district?->city?->code ?? ''),
+                        'city_name' => (string) ($item->district?->city?->name ?? ''),
+                        'province_code' => (string) ($item->district?->city?->province?->code ?? ''),
+                        'province_name' => (string) ($item->district?->city?->province?->name ?? ''),
+                    ])
+                    ->values()
+                    ->all(),
+            ]);
+        }
+
+        if ($level === 'provinsi') {
+            $items = Provinsi::query()
+                ->orderBy('name')
+                ->get(['code', 'name']);
+
+            return response()->json([
+                'items' => $items
+                    ->map(static fn ($item): array => ['code' => (string) $item->code, 'name' => (string) $item->name])
+                    ->values()
+                    ->all(),
+            ]);
+        }
 
         if ($parentCode === '') {
             return response()->json(['items' => []]);

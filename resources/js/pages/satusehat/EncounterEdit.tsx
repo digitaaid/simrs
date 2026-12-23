@@ -8,7 +8,8 @@ type LogRow = {
     resource_type?: string;
     status?: string;
     created_at?: string;
-    message?: string;
+    message?: string | null;
+    error_message?: string | null;
 };
 
 type KunjunganDetail = {
@@ -108,7 +109,7 @@ export default function EncounterEdit({ idencounter, kunjungan }: Props) {
                                                 {log.resource_type ?? '-'}
                                             </td>
                                             <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{log.status ?? '-'}</td>
-                                            <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{log.message ?? '-'}</td>
+                                            <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{log.error_message || log.message || '-'}</td>
                                         </tr>
                                     ))}
                                     {(kunjungan.satusehat_logs ?? []).length === 0 && (

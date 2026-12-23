@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:477
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:480
  * @route '/rilt/satusehat/practitioner/lookup'
  */
 export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ lookup.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:477
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:480
  * @route '/rilt/satusehat/practitioner/lookup'
  */
 lookup.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ lookup.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:477
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:480
  * @route '/rilt/satusehat/practitioner/lookup'
  */
 lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:503
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:506
  * @route '/rilt/satusehat/practitioner/sync'
  */
 export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ sync.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:503
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:506
  * @route '/rilt/satusehat/practitioner/sync'
  */
 sync.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ sync.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:503
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:506
  * @route '/rilt/satusehat/practitioner/sync'
  */
 sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -69,7 +69,7 @@ sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::logNikAccess
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:576
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:579
  * @route '/rilt/satusehat/practitioner/log-nik-access'
  */
 export const logNikAccess = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -84,7 +84,7 @@ logNikAccess.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::logNikAccess
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:576
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:579
  * @route '/rilt/satusehat/practitioner/log-nik-access'
  */
 logNikAccess.url = (options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ logNikAccess.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::logNikAccess
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:576
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:579
  * @route '/rilt/satusehat/practitioner/log-nik-access'
  */
 logNikAccess.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

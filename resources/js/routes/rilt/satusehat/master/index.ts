@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::execute
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:53
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:56
  * @route '/rilt/satusehat/master-resource/execute'
  */
 export const execute = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ execute.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::execute
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:53
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:56
  * @route '/rilt/satusehat/master-resource/execute'
  */
 execute.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ execute.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::execute
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:53
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:56
  * @route '/rilt/satusehat/master-resource/execute'
  */
 execute.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

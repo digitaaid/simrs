@@ -57,10 +57,14 @@ Route::middleware(['can:satusehat'])->group(function () {
 
     Route::get('rilt/satusehat/encounter', [SatusehatRiltController::class, 'encounter'])
         ->name('rilt.satusehat.encounter');
-    Route::get('rilt/satusehat/encounter/{idencounter}', [SatusehatRiltController::class, 'encounterEdit'])
-        ->name('rilt.satusehat.encounter.edit');
+    Route::get('rilt/satusehat/encounter/edit-payload', [SatusehatRiltController::class, 'encounterEditPayload'])
+        ->name('rilt.satusehat.encounter.edit-payload');
     Route::post('rilt/satusehat/encounter/send', [SatusehatRiltController::class, 'encounterSend'])
         ->name('rilt.satusehat.encounter.send');
+    Route::post('rilt/satusehat/encounter/update', [SatusehatRiltController::class, 'encounterUpdate'])
+        ->name('rilt.satusehat.encounter.update');
+    Route::get('rilt/satusehat/encounter/{idencounter}', [SatusehatRiltController::class, 'encounterEdit'])
+        ->name('rilt.satusehat.encounter.edit');
 
     Route::get('rilt/satusehat/condition', [SatusehatRiltController::class, 'condition'])
         ->name('rilt.satusehat.condition');

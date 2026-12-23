@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:939
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:942
  * @route '/rilt/satusehat/location/lookup'
  */
 export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ lookup.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:939
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:942
  * @route '/rilt/satusehat/location/lookup'
  */
 lookup.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ lookup.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::lookup
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:939
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:942
  * @route '/rilt/satusehat/location/lookup'
  */
 lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:975
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:978
  * @route '/rilt/satusehat/location/sync'
  */
 export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ sync.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:975
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:978
  * @route '/rilt/satusehat/location/sync'
  */
 sync.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ sync.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::sync
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:975
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:978
  * @route '/rilt/satusehat/location/sync'
  */
 sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -69,7 +69,7 @@ sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::editPayload
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1041
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1044
  * @route '/rilt/satusehat/location/edit-payload'
  */
 export const editPayload = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -84,7 +84,7 @@ editPayload.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::editPayload
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1041
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1044
  * @route '/rilt/satusehat/location/edit-payload'
  */
 editPayload.url = (options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ editPayload.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::editPayload
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1041
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1044
  * @route '/rilt/satusehat/location/edit-payload'
  */
 editPayload.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -102,7 +102,7 @@ editPayload.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::editPayload
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1041
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1044
  * @route '/rilt/satusehat/location/edit-payload'
  */
 editPayload.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -112,7 +112,7 @@ editPayload.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::update
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1145
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1148
  * @route '/rilt/satusehat/location/update'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::update
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1145
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1148
  * @route '/rilt/satusehat/location/update'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -136,7 +136,7 @@ update.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\SatusehatRiltController::update
- * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1145
+ * @see app/Http/Controllers/Rilt/SatusehatRiltController.php:1148
  * @route '/rilt/satusehat/location/update'
  */
 update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
