@@ -164,6 +164,52 @@ export interface PenunjangItem {
     created_at: string | null;
 }
 
+export interface PenunjangBerkasItem {
+    id: number;
+    nama: string;
+    label: string | null;
+    type: string;
+    is_image: boolean;
+    is_pdf: boolean;
+    is_kunjungan_ini: boolean;
+    kode_kunjungan: string | null;
+    fileurl: string | null;
+    created_at: string | null;
+}
+
+export interface PenunjangExpertiseData {
+    sudah_diisi: boolean;
+    waktu_simpan: string | null;
+    pic_simpan: string | null;
+    pemeriksaan_lab: string;
+    pemeriksaan_rad: string;
+    pemeriksaan_penunjang: string;
+    terisi_dari_riwayat: boolean;
+    last_asesmen_id: number | null;
+    riwayat_sumber_tanggal: string | null;
+    riwayat_sumber_petugas: string | null;
+    riwayat_expertise: {
+        pemeriksaan_lab: string;
+        pemeriksaan_rad: string;
+        pemeriksaan_penunjang: string;
+    } | null;
+}
+
+export interface PenunjangHasilItem {
+    id: number;
+    norm: string;
+    nama: string;
+    nik: string;
+    nomorkartu: string;
+    tanggal: string;
+    pemeriksaan: string;
+    hasil: string;
+    filename: string;
+    fileurl: string | null;
+    is_image: boolean;
+    pic: string;
+}
+
 export interface ResepItem {
     id: number;
     nama: string;
