@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:423
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:431
  * @route '/rilt/farmasi/narkotika-sipnap/sp'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:423
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:431
  * @route '/rilt/farmasi/narkotika-sipnap/sp'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:423
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:431
  * @route '/rilt/farmasi/narkotika-sipnap/sp'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::print
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:491
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:507
  * @route '/rilt/farmasi/narkotika-sipnap/sp/{pemesanan}/print'
  */
 export const print = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -50,7 +50,7 @@ print.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::print
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:491
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:507
  * @route '/rilt/farmasi/narkotika-sipnap/sp/{pemesanan}/print'
  */
 print.url = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -83,7 +83,7 @@ print.url = (args: { pemesanan: number | { id: number } } | [pemesanan: number |
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::print
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:491
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:507
  * @route '/rilt/farmasi/narkotika-sipnap/sp/{pemesanan}/print'
  */
 print.get = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -92,7 +92,7 @@ print.get = (args: { pemesanan: number | { id: number } } | [pemesanan: number |
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::print
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:491
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:507
  * @route '/rilt/farmasi/narkotika-sipnap/sp/{pemesanan}/print'
  */
 print.head = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

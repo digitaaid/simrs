@@ -306,14 +306,22 @@ class FarmasiLaporanRiltController extends Controller
 
             foreach ($data['items'] as $item) {
                 $obat = Obat::findOrFail($item['obat_id']);
+                $harga = (float) ($obat->harga_beli ?? 0);
+                $jumlah = (int) $item['jumlah'];
                 PemesananObatDetail::create([
                     'pemesanan_obat_id' => $po->id,
                     'obat_id' => $obat->id,
                     'nama' => $obat->nama,
+                    'kekuatan' => (string) ($obat->kekuatan ?? '-'),
+                    'zat_aktif' => (string) ($obat->zat_aktif ?? '-'),
                     'satuan' => $obat->satuan ?: 'pcs',
-                    'jumlah' => (int) $item['jumlah'],
-                    'harga' => (float) ($obat->harga_beli ?? 0),
+                    'kemasan' => (string) ($obat->kemasan ?? $obat->satuan ?: 'pcs'),
+                    'jumlah' => $jumlah,
+                    'harga' => $harga,
+                    'total' => $jumlah * $harga,
                     'status' => '1',
+                    'pic' => $actor->name,
+                    'user' => (string) $actor->id,
                 ]);
             }
         });
@@ -470,14 +478,22 @@ class FarmasiLaporanRiltController extends Controller
 
             foreach ($data['items'] as $item) {
                 $obat = Obat::findOrFail($item['obat_id']);
+                $harga = (float) ($obat->harga_beli ?? 0);
+                $jumlah = (int) $item['jumlah'];
                 PemesananObatDetail::create([
                     'pemesanan_obat_id' => $po->id,
                     'obat_id' => $obat->id,
                     'nama' => $obat->nama,
+                    'kekuatan' => (string) ($obat->kekuatan ?? '-'),
+                    'zat_aktif' => (string) ($obat->zat_aktif ?? '-'),
                     'satuan' => $obat->satuan ?: 'pcs',
-                    'jumlah' => (int) $item['jumlah'],
-                    'harga' => (float) ($obat->harga_beli ?? 0),
+                    'kemasan' => (string) ($obat->kemasan ?? $obat->satuan ?: 'pcs'),
+                    'jumlah' => $jumlah,
+                    'harga' => $harga,
+                    'total' => $jumlah * $harga,
                     'status' => '1',
+                    'pic' => $actor->name,
+                    'user' => (string) $actor->id,
                 ]);
             }
         });

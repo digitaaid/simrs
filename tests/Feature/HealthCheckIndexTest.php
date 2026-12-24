@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Livewire\Admin\HealthCheckIndex;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Livewire\Livewire;
 use Spatie\Health\Models\HealthCheckResultHistoryItem;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
@@ -44,10 +42,9 @@ class HealthCheckIndexTest extends TestCase
 
         $initialCount = HealthCheckResultHistoryItem::count();
 
-        Livewire::actingAs($admin)
-            ->test(HealthCheckIndex::class)
-            ->call('runChecksNow')
-            ->assertDispatched('health-toast');
+        $this->actingAs($admin)
+            ->post(route('rilt.health-check.run'))
+            ->assertRedirect();
 
         $this->assertGreaterThan($initialCount, HealthCheckResultHistoryItem::count());
     }

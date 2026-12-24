@@ -487,7 +487,7 @@ farmasiKlinis.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::narkotikaSipnap
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:327
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:335
  * @route '/rilt/farmasi/narkotika-sipnap'
  */
 export const narkotikaSipnap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -502,7 +502,7 @@ narkotikaSipnap.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::narkotikaSipnap
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:327
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:335
  * @route '/rilt/farmasi/narkotika-sipnap'
  */
 narkotikaSipnap.url = (options?: RouteQueryOptions) => {
@@ -511,7 +511,7 @@ narkotikaSipnap.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::narkotikaSipnap
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:327
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:335
  * @route '/rilt/farmasi/narkotika-sipnap'
  */
 narkotikaSipnap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -520,7 +520,7 @@ narkotikaSipnap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiLaporanRiltController::narkotikaSipnap
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:327
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiLaporanRiltController.php:335
  * @route '/rilt/farmasi/narkotika-sipnap'
  */
 narkotikaSipnap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
