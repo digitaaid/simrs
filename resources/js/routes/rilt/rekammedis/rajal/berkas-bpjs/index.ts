@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 import sep from './sep'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::detail
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2501
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2600
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs'
  */
 export const detail = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -17,7 +17,7 @@ detail.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::detail
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2501
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2600
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs'
  */
 detail.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -45,7 +45,7 @@ detail.url = (args: { kodebooking: string | number } | [kodebooking: string | nu
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::detail
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2501
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2600
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs'
  */
 detail.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -54,7 +54,7 @@ detail.get = (args: { kodebooking: string | number } | [kodebooking: string | nu
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::detail
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2501
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2600
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs'
  */
 detail.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -64,7 +64,7 @@ detail.head = (args: { kodebooking: string | number } | [kodebooking: string | n
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::peserta
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2567
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2666
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/peserta'
  */
 export const peserta = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -79,7 +79,7 @@ peserta.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::peserta
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2567
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2666
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/peserta'
  */
 peserta.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -107,7 +107,7 @@ peserta.url = (args: { kodebooking: string | number } | [kodebooking: string | n
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::peserta
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2567
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2666
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/peserta'
  */
 peserta.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -117,7 +117,7 @@ peserta.post = (args: { kodebooking: string | number } | [kodebooking: string | 
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::rujukan
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2602
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2701
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/rujukan'
  */
 export const rujukan = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -132,7 +132,7 @@ rujukan.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::rujukan
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2602
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2701
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/rujukan'
  */
 rujukan.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -160,7 +160,7 @@ rujukan.url = (args: { kodebooking: string | number } | [kodebooking: string | n
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::rujukan
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2602
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2701
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/rujukan'
  */
 rujukan.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -170,7 +170,7 @@ rujukan.post = (args: { kodebooking: string | number } | [kodebooking: string | 
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sepHistori
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2650
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2749
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/sep-histori'
  */
 export const sepHistori = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -185,7 +185,7 @@ sepHistori.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sepHistori
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2650
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2749
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/sep-histori'
  */
 sepHistori.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -213,7 +213,7 @@ sepHistori.url = (args: { kodebooking: string | number } | [kodebooking: string 
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sepHistori
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2650
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2749
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/sep-histori'
  */
 sepHistori.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

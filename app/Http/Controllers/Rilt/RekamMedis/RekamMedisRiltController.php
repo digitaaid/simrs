@@ -24,7 +24,10 @@ use App\Models\Pasien;
 use App\Models\Pengaturan;
 use App\Models\PengaturanSatuSehat;
 use App\Models\Perawat;
+use App\Models\ResepFarmasi;
 use App\Models\ResepFarmasiDetail;
+use App\Models\ResepObat;
+use App\Models\ResepObatDetail;
 use App\Models\Tindakan;
 use App\Models\Unit;
 use App\Services\KartuStokService;
@@ -863,38 +866,143 @@ class RekamMedisRiltController extends Controller
 
         $cppts = [];
         if ($pasien) {
-            $cppts = Kunjungan::with([
+            $kunjunganHistory = Kunjungan::with([
                 'units:kode,nama',
                 'dokters:kode,nama',
                 'jaminans:kode,nama',
-                'asesmenrajal:id,kunjungan_id,keluhan_utama,diagnosa_dokter,icd1,icd2,icd9,pic_dokter,pic_perawat,waktu_asesmen_dokter',
             ])
                 ->where('norm', $pasien->norm)
                 ->orderByDesc('tgl_masuk')
                 ->limit(25)
-                ->get()
-                ->map(fn (Kunjungan $k) => [
-                    'id' => $k->id,
-                    'kode' => $k->kode,
-                    'counter' => $k->counter,
-                    'is_current' => $kunjungan && $k->id === $kunjungan->id,
-                    'tgl_masuk' => $k->tgl_masuk ? Carbon::parse($k->tgl_masuk)->format('d/m/Y H:i') : '-',
-                    'unit' => $k->units?->nama ?? $k->unit ?? '-',
-                    'dokter' => $k->dokters?->nama ?? $k->dokter ?? '-',
-                    'jaminan' => $k->jaminans?->nama ?? $k->jaminan ?? '-',
-                    'sep' => $k->sep ?: null,
-                    'diagnosa_awal' => $k->diagnosa_awal ?: null,
-                    'keluhan_utama' => $k->asesmenrajal?->keluhan_utama ?: null,
-                    'diagnosa_dokter' => $k->asesmenrajal?->diagnosa_dokter ?: null,
-                    'icd1' => $k->asesmenrajal?->icd1 ?: null,
-                    'icd2' => $k->asesmenrajal?->icd2 ?: null,
-                    'icd9' => $k->asesmenrajal?->icd9 ?: null,
-                    'pic_dokter' => $k->asesmenrajal?->pic_dokter ?: null,
-                    'pic_perawat' => $k->asesmenrajal?->pic_perawat ?: null,
-                ])
+                ->get();
+
+            $kunjunganIds = $kunjunganHistory
+                ->pluck('id')
+                ->map(fn ($id): string => (string) $id)
+                ->all();
+
+            $asesmenMap = collect();
+            $resepObatMap = collect();
+            $resepObatDetailMap = collect();
+            $resepFarmasiMap = collect();
+            $resepFarmasiDetailMap = collect();
+
+            if (! empty($kunjunganIds)) {
+                $asesmenMap = AsesmenRajal::whereIn('kunjungan_id', $kunjunganIds)
+                    ->get()
+                    ->keyBy(fn ($item): string => (string) $item->kunjungan_id);
+                $resepObatMap = ResepObat::whereIn('kunjungan_id', $kunjunganIds)
+                    ->get()
+                    ->keyBy(fn ($item): string => (string) $item->kunjungan_id);
+                $resepObatDetailMap = ResepObatDetail::whereIn('kunjungan_id', $kunjunganIds)
+                    ->get()
+                    ->groupBy(fn ($item): string => (string) $item->kunjungan_id);
+                $resepFarmasiMap = ResepFarmasi::whereIn('kunjungan_id', $kunjunganIds)
+                    ->get()
+                    ->keyBy(fn ($item): string => (string) $item->kunjungan_id);
+                $resepFarmasiDetailMap = ResepFarmasiDetail::whereIn('kunjungan_id', $kunjunganIds)
+                    ->get()
+                    ->groupBy(fn ($item): string => (string) $item->kunjungan_id);
+            }
+
+            $formatResepDetail = static fn ($item): array => [
+                'id' => (int) $item->id,
+                'nama' => (string) ($item->nama ?? '-'),
+                'jumlah' => $item->jumlah,
+                'frekuensi' => $item->frekuensi ?: null,
+                'waktu' => $item->waktu ?: null,
+                'keterangan' => $item->keterangan ?: null,
+            ];
+
+            $cppts = $kunjunganHistory
+                ->map(function (Kunjungan $k) use (
+                    $kunjungan,
+                    $asesmenMap,
+                    $resepObatMap,
+                    $resepObatDetailMap,
+                    $resepFarmasiMap,
+                    $resepFarmasiDetailMap,
+                    $formatResepDetail
+                ): array {
+                    $key = (string) $k->id;
+                    $a = $asesmenMap->get($key);
+                    $ro = $resepObatMap->get($key);
+                    $roDetails = $resepObatDetailMap->get($key, collect());
+                    $rf = $resepFarmasiMap->get($key);
+                    $rfDetails = $resepFarmasiDetailMap->get($key, collect());
+
+                    return [
+                        'id' => $k->id,
+                        'kode' => $k->kode,
+                        'counter' => $k->counter,
+                        'is_current' => $kunjungan && $k->id === $kunjungan->id,
+                        'status' => (int) ($k->status ?? 0),
+                        'tgl_masuk' => $k->tgl_masuk ? Carbon::parse($k->tgl_masuk)->format('d/m/Y H:i') : '-',
+                        'unit' => $k->units?->nama ?? $k->unit ?? '-',
+                        'dokter' => $k->dokters?->nama ?? $k->dokter ?? '-',
+                        'jaminan' => $k->jaminans?->nama ?? $k->jaminan ?? '-',
+                        'sep' => $k->sep ?: null,
+                        'diagnosa_awal' => $k->diagnosa_awal ?: null,
+                        // Perawat
+                        'keluhan_utama' => $a?->keluhan_utama ?: null,
+                        'riwayat_pengobatan' => $a?->riwayat_pengobatan ?: null,
+                        'riwayat_penyakit' => $a?->riwayat_penyakit ?: null,
+                        'riwayat_alergi' => $a?->riwayat_alergi ?: null,
+                        'denyut_jantung' => $a?->denyut_jantung ?: null,
+                        'pernapasan' => $a?->pernapasan ?: null,
+                        'sistole' => $a?->sistole ?: null,
+                        'distole' => $a?->distole ?: null,
+                        'suhu' => $a?->suhu ?: null,
+                        'berat_badan' => $a?->berat_badan ?: null,
+                        'tinggi_badan' => $a?->tinggi_badan ?: null,
+                        'bsa' => $a?->bsa ?: null,
+                        'tingkat_kesadaran' => $a?->tingkat_kesadaran ?: null,
+                        'pemeriksaan_fisik_perawat' => $a?->pemeriksaan_fisik_perawat ?: null,
+                        'diagnosa_keperawatan' => $a?->diagnosa_keperawatan ?: null,
+                        'rencana_keperawatan' => $a?->rencana_keperawatan ?: null,
+                        'tindakan_keperawatan' => $a?->tindakan_keperawatan ?: null,
+                        'evaluasi_keperawatan' => $a?->evaluasi_keperawatan ?: null,
+                        'pic_perawat' => $a?->pic_perawat ?: null,
+                        'waktu_asesmen_perawat' => $a?->waktu_asesmen_perawat ?: null,
+                        // Dokter
+                        'pemeriksaan_fisik_dokter' => $a?->pemeriksaan_fisik_dokter ?: null,
+                        'diagnosa' => $a?->diagnosa ?: null,
+                        'icd1' => $a?->icd1 ?: null,
+                        'icd2' => $a?->icd2 ?: null,
+                        'icd9' => $a?->icd9 ?: null,
+                        'diagnosa_dokter' => $a?->diagnosa_dokter ?: null,
+                        'rencana_medis' => $a?->rencana_medis ?: null,
+                        'tindakan_medis' => $a?->tindakan_medis ?: null,
+                        'instruksi_medis' => $a?->instruksi_medis ?: null,
+                        'pic_dokter' => $a?->pic_dokter ?: null,
+                        'waktu_asesmen_dokter' => $a?->waktu_asesmen_dokter ?: null,
+                        'resep_obat_kode' => $ro?->kode ?: null,
+                        'resep_obat_details' => $roDetails->map($formatResepDetail)->values()->all(),
+                        // Penunjang
+                        'pemeriksaan_lab' => $a?->pemeriksaan_lab ?: null,
+                        'pemeriksaan_rad' => $a?->pemeriksaan_rad ?: null,
+                        'pemeriksaan_penunjang' => $a?->pemeriksaan_penunjang ?: null,
+                        // Farmasi
+                        'resep_farmasi_kode' => $rf?->kode ?: ($ro?->kode ?: null),
+                        'resep_farmasi_details' => $rfDetails->map($formatResepDetail)->values()->all(),
+                    ];
+                })
                 ->values()
                 ->all();
         }
+
+        $episodeLayanans = $kunjungan
+            ? $this->serializeEpisodeLayanans($kunjungan)
+            : $antrian->layanans->map(fn ($l) => [
+                'id' => $l->id,
+                'kode' => $l->kode ?? null,
+                'nama' => $l->nama,
+                'klasifikasi' => $l->klasifikasi ?? null,
+                'tarif' => (float) ($l->harga ?? 0),
+                'jumlah' => (int) ($l->jumlah ?? 1),
+                'subtotal' => (float) ($l->subtotal ?? ((float) ($l->harga ?? 0) * (int) ($l->jumlah ?? 1))),
+                'pic' => $l->pic ?? null,
+            ])->values()->all();
 
         $resepHeader = $antrian->resepobat ?? $kunjungan?->resepobat;
         $resepFarmasi = $antrian->resepfarmasi ?? $kunjungan?->resepfarmasi;
@@ -1002,7 +1110,7 @@ class RekamMedisRiltController extends Controller
                 'unit' => $kunjungan?->units?->nama ?? $antrian->namapoli ?? $antrian->kodepoli,
                 'dokter' => $kunjungan?->dokters?->nama ?? $antrian->namadokter,
                 'jaminan' => $kunjungan?->jaminans?->nama ?? $kunjungan?->jaminan,
-                'layanans_count' => (int) ($antrian->layanans_count ?? $antrian->layanans->count()),
+                'layanans_count' => count($episodeLayanans),
             ],
             'pasien' => $pasien ? [
                 'id' => $pasien->id,
@@ -1047,16 +1155,7 @@ class RekamMedisRiltController extends Controller
                 'alasan_tidak_kontrol' => $sk?->alasan_tidak_kontrol ?? null,
             ],
             'cppts' => $cppts,
-            'layanans' => $antrian->layanans->map(fn ($l) => [
-                'id' => $l->id,
-                'kode' => $l->kode ?? null,
-                'nama' => $l->nama,
-                'klasifikasi' => $l->klasifikasi ?? null,
-                'tarif' => (float) ($l->harga ?? 0),
-                'jumlah' => (int) ($l->jumlah ?? 1),
-                'subtotal' => (float) ($l->subtotal ?? ((float) ($l->harga ?? 0) * (int) ($l->jumlah ?? 1))),
-                'pic' => $l->pic ?? null,
-            ])->values()->all(),
+            'layanans' => $episodeLayanans,
             'penunjangs' => ($kunjungan?->penunjangOrders ?? collect())->map(fn ($o) => [
                 'id' => $o->id,
                 'jenis' => $o->jenis ?? '-',

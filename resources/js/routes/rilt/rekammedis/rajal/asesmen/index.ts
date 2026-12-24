@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::save
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1226
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1325
  * @route '/rekam-medis/rajal/{kodebooking}/asesmen'
  */
 export const save = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::save
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1226
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1325
  * @route '/rekam-medis/rajal/{kodebooking}/asesmen'
  */
 save.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ save.url = (args: { kodebooking: string | number } | [kodebooking: string | numb
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::save
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1226
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1325
  * @route '/rekam-medis/rajal/{kodebooking}/asesmen'
  */
 save.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

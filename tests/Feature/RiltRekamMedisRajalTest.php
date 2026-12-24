@@ -95,4 +95,72 @@ class RiltRekamMedisRajalTest extends TestCase
             ->getJson(route('rilt.rekammedis.rajal.resep-preview', 'KODE_TIDAK_ADA_XYZ'))
             ->assertNotFound();
     }
+
+    public function test_rilt_rekam_medis_rajal_edit_includes_complete_cppt_and_medication_history(): void
+    {
+        $user = $this->createUserWithPermission('rekam-medis');
+        $antrian = Antrian::query()
+            ->whereHas('kunjungan')
+            ->whereHas('pasien')
+            ->orderByDesc('id')
+            ->first();
+
+        if (! $antrian) {
+            $this->markTestSkipped('Tidak ada data antrian dengan kunjungan dan pasien di database.');
+        }
+
+        $this->actingAs($user)
+            ->get(route('rilt.rekammedis.rajal.edit', $antrian->kodebooking))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('rekammedis/RekamMedisRajalEdit')
+                ->has('cppts.0', fn (Assert $cppt) => $cppt
+                    ->hasAll([
+                        'id',
+                        'kode',
+                        'status',
+                        'tgl_masuk',
+                        'unit',
+                        'dokter',
+                        'keluhan_utama',
+                        'riwayat_pengobatan',
+                        'riwayat_penyakit',
+                        'riwayat_alergi',
+                        'denyut_jantung',
+                        'pernapasan',
+                        'sistole',
+                        'distole',
+                        'suhu',
+                        'berat_badan',
+                        'tinggi_badan',
+                        'bsa',
+                        'tingkat_kesadaran',
+                        'pemeriksaan_fisik_perawat',
+                        'diagnosa_keperawatan',
+                        'rencana_keperawatan',
+                        'tindakan_keperawatan',
+                        'evaluasi_keperawatan',
+                        'pic_perawat',
+                        'waktu_asesmen_perawat',
+                        'pemeriksaan_fisik_dokter',
+                        'diagnosa',
+                        'icd1',
+                        'icd2',
+                        'icd9',
+                        'diagnosa_dokter',
+                        'rencana_medis',
+                        'tindakan_medis',
+                        'instruksi_medis',
+                        'pic_dokter',
+                        'waktu_asesmen_dokter',
+                        'resep_obat_kode',
+                        'resep_obat_details',
+                        'pemeriksaan_lab',
+                        'pemeriksaan_rad',
+                        'pemeriksaan_penunjang',
+                        'resep_farmasi_kode',
+                        'resep_farmasi_details',
+                    ])
+                    ->etc()));
+    }
 }

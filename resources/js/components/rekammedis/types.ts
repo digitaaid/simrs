@@ -78,24 +78,69 @@ export interface BerkasBpjsData {
     alasan_tidak_kontrol: string | null;
 }
 
+export interface CpptResepDetail {
+    id: number;
+    nama: string;
+    jumlah: number | string | null;
+    frekuensi: string | null;
+    waktu: string | null;
+    keterangan: string | null;
+}
+
 export interface CpptItem {
     id: number;
     kode: string;
     counter: number | null;
     is_current: boolean;
+    status: number;
     tgl_masuk: string;
     unit: string;
     dokter: string;
     jaminan: string;
     sep: string | null;
     diagnosa_awal: string | null;
+    // Perawat
     keluhan_utama: string | null;
-    diagnosa_dokter: string | null;
+    riwayat_pengobatan: string | null;
+    riwayat_penyakit: string | null;
+    riwayat_alergi: string | null;
+    denyut_jantung: string | number | null;
+    pernapasan: string | number | null;
+    sistole: string | number | null;
+    distole: string | number | null;
+    suhu: string | number | null;
+    berat_badan: string | number | null;
+    tinggi_badan: string | number | null;
+    bsa: string | number | null;
+    tingkat_kesadaran: string | null;
+    pemeriksaan_fisik_perawat: string | null;
+    diagnosa_keperawatan: string | null;
+    rencana_keperawatan: string | null;
+    tindakan_keperawatan: string | null;
+    evaluasi_keperawatan: string | null;
+    pic_perawat: string | null;
+    waktu_asesmen_perawat: string | null;
+    // Dokter
+    pemeriksaan_fisik_dokter: string | null;
+    diagnosa: string | null;
     icd1: string | null;
     icd2: string | null;
     icd9: string | null;
+    diagnosa_dokter: string | null;
+    rencana_medis: string | null;
+    tindakan_medis: string | null;
+    instruksi_medis: string | null;
     pic_dokter: string | null;
-    pic_perawat: string | null;
+    waktu_asesmen_dokter: string | null;
+    resep_obat_kode: string | null;
+    resep_obat_details: CpptResepDetail[];
+    // Penunjang
+    pemeriksaan_lab: string | null;
+    pemeriksaan_rad: string | null;
+    pemeriksaan_penunjang: string | null;
+    // Farmasi
+    resep_farmasi_kode: string | null;
+    resep_farmasi_details: CpptResepDetail[];
 }
 
 export interface LayananItem {
