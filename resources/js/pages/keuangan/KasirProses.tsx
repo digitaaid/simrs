@@ -73,15 +73,15 @@ export default function KasirProses({
     const [showNotaPreview, setShowNotaPreview] = useState(false);
 
     const backHref = tanggalBack
-        ? `/rilt/pelayanan-kasir?tanggal=${encodeURIComponent(tanggalBack)}`
-        : '/rilt/pelayanan-kasir';
+        ? `/pelayanan-kasir?tanggal=${encodeURIComponent(tanggalBack)}`
+        : '/pelayanan-kasir';
 
     const notaUrl = `/print/notarajalf/${encodeURIComponent(kunjungan.kode)}`;
 
     const handleVerifikasi = () => {
         setBusy(true);
         router.post(
-            `/rilt/pelayanan-kasir/proses/${encodeURIComponent(kunjungan.kode)}/verifikasi`,
+            `/pelayanan-kasir/proses/${encodeURIComponent(kunjungan.kode)}/verifikasi`,
             {},
             {
                 preserveScroll: true,

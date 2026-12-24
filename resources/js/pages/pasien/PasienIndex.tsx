@@ -286,7 +286,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
             if (!parent) return [] as WilayahItem[];
             try {
                 const res = await fetch(
-                    `/rilt/pasien/wilayah?level=${encodeURIComponent(level)}&parent=${encodeURIComponent(parent)}`,
+                    `/pasien/wilayah?level=${encodeURIComponent(level)}&parent=${encodeURIComponent(parent)}`,
                 );
                 return res.ok ? ((await res.json()) as WilayahItem[]) : [];
             } catch {
@@ -359,7 +359,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
 
     const submitEdit = (e: React.FormEvent) => {
         e.preventDefault();
-        editForm.post('/rilt/pasien', {
+        editForm.post('/pasien', {
             preserveScroll: true,
             preserveState: true,
             onSuccess: () => {
@@ -382,7 +382,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
         try {
             const csrf =
                 document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
-            const res = await fetch('/rilt/pasien/lookup-bpjs', {
+            const res = await fetch('/pasien/lookup-bpjs', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -428,7 +428,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
         try {
             const csrf =
                 document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
-            const res = await fetch('/rilt/pasien/lookup-satusehat', {
+            const res = await fetch('/pasien/lookup-satusehat', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -455,7 +455,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
         (params: Partial<Filters>) => {
             const next: Filters = { ...filters, ...params };
             router.get(
-                '/rilt/pasien',
+                '/pasien',
                 {
                     search: next.search || undefined,
                     sort: next.sort,
@@ -519,7 +519,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
     const confirmDelete = () => {
         if (!deleteTarget) return;
         setDeleteBusy(true);
-        router.delete(`/rilt/pasien/${deleteTarget.id}`, {
+        router.delete(`/pasien/${deleteTarget.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', `Data pasien ${deleteTarget.nama} berhasil dihapus.`);
@@ -541,7 +541,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
         setImportError(null);
         setImportBusy(true);
         router.post(
-            '/rilt/pasien/import',
+            '/pasien/import',
             { file: importFile },
             {
                 forceFormData: true,
@@ -583,7 +583,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
     };
 
     const openPrintLabel = useCallback((norm: string) => {
-        const url = `/rilt/pasien/print-label?norm=${encodeURIComponent(norm)}`;
+        const url = `/pasien/print-label?norm=${encodeURIComponent(norm)}`;
         window.open(
             url,
             'printLabelPasien',
@@ -894,7 +894,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
                             Import Excel
                         </Button>
                         <a
-                            href="/rilt/pasien/export"
+                            href="/pasien/export"
                             className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-surface px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-1 focus-visible:outline-none dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:min-h-7"
                         >
                             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -905,7 +905,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
                             Export Excel
                         </a>
                         <Link
-                            href="/rilt/pasien/create"
+                            href="/pasien/create"
                             className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-brand px-3 py-1 text-xs font-medium text-white transition hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:ring-offset-1 focus-visible:outline-none sm:min-h-7"
                         >
                             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1099,7 +1099,7 @@ export default function PasienIndex({ pasiens, provinsis, filters }: Props) {
                                 </Button>
                             ) : (
                                 <Link
-                                    href="/rilt/pasien/create"
+                                    href="/pasien/create"
                                     className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-hover"
                                 >
                                     + Tambah Pasien Pertama

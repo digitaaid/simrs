@@ -131,7 +131,7 @@ export default function AbsensiProses({ shift, kantor, warning }: Props) {
         }
         setBusy(true);
         router.post(
-            `/rilt/absensi-proses/${shift.id}/${type}`,
+            `/absensi-proses/${shift.id}/${type}`,
             {
                 latitude: coords.lat,
                 longitude: coords.lng,

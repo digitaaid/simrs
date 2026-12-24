@@ -57,7 +57,7 @@ export default function JaminanIndex({ jaminans, search: initialSearch }: Props)
 
     const visitSearch = (q: string) => {
         router.get(
-            '/rilt/jaminan',
+            '/jaminan',
             { search: q || undefined },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -94,7 +94,7 @@ export default function JaminanIndex({ jaminans, search: initialSearch }: Props)
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        form.post('/rilt/jaminan', {
+        form.post('/jaminan', {
             preserveScroll: true,
             onSuccess: () => {
                 setShowModal(false);
@@ -106,7 +106,7 @@ export default function JaminanIndex({ jaminans, search: initialSearch }: Props)
 
     const toggleStatus = (j: JaminanRow) => {
         router.post(
-            '/rilt/jaminan',
+            '/jaminan',
             {
                 id: j.id,
                 kode: j.kode,
@@ -128,7 +128,7 @@ export default function JaminanIndex({ jaminans, search: initialSearch }: Props)
     const confirmDelete = () => {
         if (!deleteTarget) return;
         setDeleteBusy(true);
-        router.delete(`/rilt/jaminan/${deleteTarget.id}`, {
+        router.delete(`/jaminan/${deleteTarget.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', 'Data jaminan berhasil dihapus.');
@@ -148,7 +148,7 @@ export default function JaminanIndex({ jaminans, search: initialSearch }: Props)
         setImporting(true);
         setImportError(null);
         router.post(
-            '/rilt/jaminan/import',
+            '/jaminan/import',
             { file: importFile },
             {
                 forceFormData: true,
@@ -187,7 +187,7 @@ export default function JaminanIndex({ jaminans, search: initialSearch }: Props)
                             Import Excel
                         </Button>
                         <a
-                            href="/rilt/jaminan/export"
+                            href="/jaminan/export"
                             onClick={(e) => {
                                 if (!confirm('Export seluruh data jaminan ke Excel?')) {
                                     e.preventDefault();

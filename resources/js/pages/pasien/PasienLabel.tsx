@@ -126,7 +126,7 @@ export default function PasienLabel({ identitas, noidentitas, pasien }: Props) {
             return;
         }
         router.get(
-            '/rilt/label-pasien',
+            '/label-pasien',
             { identitas: type, noidentitas: trimmed },
             {
                 preserveState: true,
@@ -141,7 +141,7 @@ export default function PasienLabel({ identitas, noidentitas, pasien }: Props) {
         setValue('');
         setShowPdfPreview(false);
         router.get(
-            '/rilt/label-pasien',
+            '/label-pasien',
             {},
             {
                 preserveState: true,
@@ -154,7 +154,7 @@ export default function PasienLabel({ identitas, noidentitas, pasien }: Props) {
     };
 
     const printUrl = pasien
-        ? `/rilt/pasien/print-label?norm=${encodeURIComponent(pasien.norm)}`
+        ? `/pasien/print-label?norm=${encodeURIComponent(pasien.norm)}`
         : '';
 
     const activeMeta = IDENTITY_META[type] ?? IDENTITY_META.norm;
@@ -168,7 +168,7 @@ export default function PasienLabel({ identitas, noidentitas, pasien }: Props) {
             title="Label Pasien"
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
-                { label: 'Pasien', href: '/rilt/pasien' },
+                { label: 'Pasien', href: '/pasien' },
                 { label: 'Label Pasien' },
             ]}
         >
@@ -181,7 +181,7 @@ export default function PasienLabel({ identitas, noidentitas, pasien }: Props) {
                     subtitle="Pilih jenis identitas lalu masukkan nomor pasien untuk melihat pratinjau dan mencetak label."
                     actions={
                         <Link
-                            href="/rilt/pasien"
+                            href="/pasien"
                             className="inline-flex min-h-8 items-center justify-center rounded-lg border border-slate-300 bg-surface px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:min-h-7"
                         >
                             Daftar Pasien
@@ -297,7 +297,7 @@ export default function PasienLabel({ identitas, noidentitas, pasien }: Props) {
                         actions={
                             <>
                                 <Link
-                                    href={`/rilt/pasien/edit/${encodeURIComponent(pasien.norm)}`}
+                                    href={`/pasien/edit/${encodeURIComponent(pasien.norm)}`}
                                     className="inline-flex min-h-8 items-center justify-center rounded-lg border border-slate-300 bg-surface px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:min-h-7"
                                 >
                                     Edit Pasien

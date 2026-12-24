@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::tindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:26
- * @route '/rilt/tindakan'
+ * @route '/tindakan'
  */
 export const tindakan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: tindakan.url(options),
@@ -11,13 +11,13 @@ export const tindakan = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
 
 tindakan.definition = {
     methods: ["get","head"],
-    url: '/rilt/tindakan',
+    url: '/tindakan',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::tindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:26
- * @route '/rilt/tindakan'
+ * @route '/tindakan'
  */
 tindakan.url = (options?: RouteQueryOptions) => {
     return tindakan.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ tindakan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::tindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:26
- * @route '/rilt/tindakan'
+ * @route '/tindakan'
  */
 tindakan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: tindakan.url(options),
@@ -35,7 +35,7 @@ tindakan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::tindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:26
- * @route '/rilt/tindakan'
+ * @route '/tindakan'
  */
 tindakan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: tindakan.url(options),
@@ -45,7 +45,7 @@ tindakan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::saveTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:67
- * @route '/rilt/tindakan'
+ * @route '/tindakan'
  */
 export const saveTindakan = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveTindakan.url(options),
@@ -54,13 +54,13 @@ export const saveTindakan = (options?: RouteQueryOptions): RouteDefinition<'post
 
 saveTindakan.definition = {
     methods: ["post"],
-    url: '/rilt/tindakan',
+    url: '/tindakan',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::saveTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:67
- * @route '/rilt/tindakan'
+ * @route '/tindakan'
  */
 saveTindakan.url = (options?: RouteQueryOptions) => {
     return saveTindakan.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ saveTindakan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::saveTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:67
- * @route '/rilt/tindakan'
+ * @route '/tindakan'
  */
 saveTindakan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveTindakan.url(options),
@@ -79,7 +79,7 @@ saveTindakan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::importTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:114
- * @route '/rilt/tindakan/import'
+ * @route '/tindakan/import'
  */
 export const importTindakan = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importTindakan.url(options),
@@ -88,13 +88,13 @@ export const importTindakan = (options?: RouteQueryOptions): RouteDefinition<'po
 
 importTindakan.definition = {
     methods: ["post"],
-    url: '/rilt/tindakan/import',
+    url: '/tindakan/import',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::importTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:114
- * @route '/rilt/tindakan/import'
+ * @route '/tindakan/import'
  */
 importTindakan.url = (options?: RouteQueryOptions) => {
     return importTindakan.definition.url + queryParams(options)
@@ -103,7 +103,7 @@ importTindakan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::importTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:114
- * @route '/rilt/tindakan/import'
+ * @route '/tindakan/import'
  */
 importTindakan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importTindakan.url(options),
@@ -113,7 +113,7 @@ importTindakan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::exportTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:122
- * @route '/rilt/tindakan/export'
+ * @route '/tindakan/export'
  */
 export const exportTindakan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportTindakan.url(options),
@@ -122,13 +122,13 @@ export const exportTindakan = (options?: RouteQueryOptions): RouteDefinition<'ge
 
 exportTindakan.definition = {
     methods: ["get","head"],
-    url: '/rilt/tindakan/export',
+    url: '/tindakan/export',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::exportTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:122
- * @route '/rilt/tindakan/export'
+ * @route '/tindakan/export'
  */
 exportTindakan.url = (options?: RouteQueryOptions) => {
     return exportTindakan.definition.url + queryParams(options)
@@ -137,7 +137,7 @@ exportTindakan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::exportTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:122
- * @route '/rilt/tindakan/export'
+ * @route '/tindakan/export'
  */
 exportTindakan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportTindakan.url(options),
@@ -146,7 +146,7 @@ exportTindakan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::exportTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:122
- * @route '/rilt/tindakan/export'
+ * @route '/tindakan/export'
  */
 exportTindakan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: exportTindakan.url(options),
@@ -156,7 +156,7 @@ exportTindakan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::destroyTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:107
- * @route '/rilt/tindakan/{tindakan}'
+ * @route '/tindakan/{tindakan}'
  */
 export const destroyTindakan = (args: { tindakan: number | { id: number } } | [tindakan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyTindakan.url(args, options),
@@ -165,13 +165,13 @@ export const destroyTindakan = (args: { tindakan: number | { id: number } } | [t
 
 destroyTindakan.definition = {
     methods: ["delete"],
-    url: '/rilt/tindakan/{tindakan}',
+    url: '/tindakan/{tindakan}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::destroyTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:107
- * @route '/rilt/tindakan/{tindakan}'
+ * @route '/tindakan/{tindakan}'
  */
 destroyTindakan.url = (args: { tindakan: number | { id: number } } | [tindakan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -204,7 +204,7 @@ destroyTindakan.url = (args: { tindakan: number | { id: number } } | [tindakan: 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::destroyTindakan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:107
- * @route '/rilt/tindakan/{tindakan}'
+ * @route '/tindakan/{tindakan}'
  */
 destroyTindakan.delete = (args: { tindakan: number | { id: number } } | [tindakan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyTindakan.url(args, options),
@@ -214,7 +214,7 @@ destroyTindakan.delete = (args: { tindakan: number | { id: number } } | [tindaka
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::jaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:130
- * @route '/rilt/jaminan'
+ * @route '/jaminan'
  */
 export const jaminan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: jaminan.url(options),
@@ -223,13 +223,13 @@ export const jaminan = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 jaminan.definition = {
     methods: ["get","head"],
-    url: '/rilt/jaminan',
+    url: '/jaminan',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::jaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:130
- * @route '/rilt/jaminan'
+ * @route '/jaminan'
  */
 jaminan.url = (options?: RouteQueryOptions) => {
     return jaminan.definition.url + queryParams(options)
@@ -238,7 +238,7 @@ jaminan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::jaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:130
- * @route '/rilt/jaminan'
+ * @route '/jaminan'
  */
 jaminan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: jaminan.url(options),
@@ -247,7 +247,7 @@ jaminan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::jaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:130
- * @route '/rilt/jaminan'
+ * @route '/jaminan'
  */
 jaminan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: jaminan.url(options),
@@ -257,7 +257,7 @@ jaminan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::saveJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:154
- * @route '/rilt/jaminan'
+ * @route '/jaminan'
  */
 export const saveJaminan = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveJaminan.url(options),
@@ -266,13 +266,13 @@ export const saveJaminan = (options?: RouteQueryOptions): RouteDefinition<'post'
 
 saveJaminan.definition = {
     methods: ["post"],
-    url: '/rilt/jaminan',
+    url: '/jaminan',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::saveJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:154
- * @route '/rilt/jaminan'
+ * @route '/jaminan'
  */
 saveJaminan.url = (options?: RouteQueryOptions) => {
     return saveJaminan.definition.url + queryParams(options)
@@ -281,7 +281,7 @@ saveJaminan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::saveJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:154
- * @route '/rilt/jaminan'
+ * @route '/jaminan'
  */
 saveJaminan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveJaminan.url(options),
@@ -291,7 +291,7 @@ saveJaminan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::importJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:185
- * @route '/rilt/jaminan/import'
+ * @route '/jaminan/import'
  */
 export const importJaminan = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importJaminan.url(options),
@@ -300,13 +300,13 @@ export const importJaminan = (options?: RouteQueryOptions): RouteDefinition<'pos
 
 importJaminan.definition = {
     methods: ["post"],
-    url: '/rilt/jaminan/import',
+    url: '/jaminan/import',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::importJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:185
- * @route '/rilt/jaminan/import'
+ * @route '/jaminan/import'
  */
 importJaminan.url = (options?: RouteQueryOptions) => {
     return importJaminan.definition.url + queryParams(options)
@@ -315,7 +315,7 @@ importJaminan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::importJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:185
- * @route '/rilt/jaminan/import'
+ * @route '/jaminan/import'
  */
 importJaminan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importJaminan.url(options),
@@ -325,7 +325,7 @@ importJaminan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::exportJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:193
- * @route '/rilt/jaminan/export'
+ * @route '/jaminan/export'
  */
 export const exportJaminan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportJaminan.url(options),
@@ -334,13 +334,13 @@ export const exportJaminan = (options?: RouteQueryOptions): RouteDefinition<'get
 
 exportJaminan.definition = {
     methods: ["get","head"],
-    url: '/rilt/jaminan/export',
+    url: '/jaminan/export',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::exportJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:193
- * @route '/rilt/jaminan/export'
+ * @route '/jaminan/export'
  */
 exportJaminan.url = (options?: RouteQueryOptions) => {
     return exportJaminan.definition.url + queryParams(options)
@@ -349,7 +349,7 @@ exportJaminan.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::exportJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:193
- * @route '/rilt/jaminan/export'
+ * @route '/jaminan/export'
  */
 exportJaminan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportJaminan.url(options),
@@ -358,7 +358,7 @@ exportJaminan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::exportJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:193
- * @route '/rilt/jaminan/export'
+ * @route '/jaminan/export'
  */
 exportJaminan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: exportJaminan.url(options),
@@ -368,7 +368,7 @@ exportJaminan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::destroyJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:178
- * @route '/rilt/jaminan/{jaminan}'
+ * @route '/jaminan/{jaminan}'
  */
 export const destroyJaminan = (args: { jaminan: number | { id: number } } | [jaminan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyJaminan.url(args, options),
@@ -377,13 +377,13 @@ export const destroyJaminan = (args: { jaminan: number | { id: number } } | [jam
 
 destroyJaminan.definition = {
     methods: ["delete"],
-    url: '/rilt/jaminan/{jaminan}',
+    url: '/jaminan/{jaminan}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::destroyJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:178
- * @route '/rilt/jaminan/{jaminan}'
+ * @route '/jaminan/{jaminan}'
  */
 destroyJaminan.url = (args: { jaminan: number | { id: number } } | [jaminan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -416,7 +416,7 @@ destroyJaminan.url = (args: { jaminan: number | { id: number } } | [jaminan: num
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\MasterKeuanganRiltController::destroyJaminan
  * @see app/Http/Controllers/Rilt/Keuangan/MasterKeuanganRiltController.php:178
- * @route '/rilt/jaminan/{jaminan}'
+ * @route '/jaminan/{jaminan}'
  */
 destroyJaminan.delete = (args: { jaminan: number | { id: number } } | [jaminan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyJaminan.url(args, options),

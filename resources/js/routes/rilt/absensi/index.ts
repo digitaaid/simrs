@@ -3,7 +3,7 @@ import proses30ac47 from './proses'
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::proses
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:30
- * @route '/rilt/absensi-proses'
+ * @route '/absensi-proses'
  */
 export const proses = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: proses.url(options),
@@ -12,13 +12,13 @@ export const proses = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 
 proses.definition = {
     methods: ["get","head"],
-    url: '/rilt/absensi-proses',
+    url: '/absensi-proses',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::proses
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:30
- * @route '/rilt/absensi-proses'
+ * @route '/absensi-proses'
  */
 proses.url = (options?: RouteQueryOptions) => {
     return proses.definition.url + queryParams(options)
@@ -27,7 +27,7 @@ proses.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::proses
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:30
- * @route '/rilt/absensi-proses'
+ * @route '/absensi-proses'
  */
 proses.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: proses.url(options),
@@ -36,7 +36,7 @@ proses.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::proses
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:30
- * @route '/rilt/absensi-proses'
+ * @route '/absensi-proses'
  */
 proses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: proses.url(options),

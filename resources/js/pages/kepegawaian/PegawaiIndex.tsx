@@ -122,7 +122,7 @@ export default function PegawaiIndex({ pegawais, filters }: Props) {
         (params: Partial<Filters>) => {
             const next: Filters = { ...filters, ...params };
             router.get(
-                '/rilt/pegawai',
+                '/pegawai',
                 {
                     search: next.search || undefined,
                     status: next.status || undefined,
@@ -173,7 +173,7 @@ export default function PegawaiIndex({ pegawais, filters }: Props) {
     const confirmDelete = () => {
         if (!deleteTarget) return;
         setDeleteBusy(true);
-        router.delete(`/rilt/pegawai/${deleteTarget.id}`, {
+        router.delete(`/pegawai/${deleteTarget.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', `Data pegawai ${deleteTarget.name} berhasil dihapus.`);
@@ -193,7 +193,7 @@ export default function PegawaiIndex({ pegawais, filters }: Props) {
                 render: (row) => (
                     <div className="space-y-0.5">
                         <Link
-                            href={`/rilt/pegawai/edit/${row.id}`}
+                            href={`/pegawai/edit/${row.id}`}
                             className="font-semibold text-slate-900 transition hover:text-brand dark:text-slate-100"
                         >
                             {row.name}
@@ -275,7 +275,7 @@ export default function PegawaiIndex({ pegawais, filters }: Props) {
                 render: (row) => (
                     <div className="inline-flex gap-1">
                         <Link
-                            href={`/rilt/pegawai/edit/${row.id}`}
+                            href={`/pegawai/edit/${row.id}`}
                             className="inline-flex min-h-7 items-center rounded-lg border border-brand-soft-border bg-brand-soft px-2.5 py-0.5 text-[11px] font-medium text-brand-soft-text hover:opacity-85"
                         >
                             Edit
@@ -324,7 +324,7 @@ export default function PegawaiIndex({ pegawais, filters }: Props) {
                 noPadding
                 actions={
                     <Link
-                        href="/rilt/pegawai/create"
+                        href="/pegawai/create"
                         className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1 text-xs font-medium text-white transition hover:bg-brand-hover sm:min-h-7"
                     >
                         + Tambah Pegawai
@@ -434,7 +434,7 @@ export default function PegawaiIndex({ pegawais, filters }: Props) {
                                 renderMobileActions={(row) => (
                                     <>
                                         <Link
-                                            href={`/rilt/pegawai/edit/${row.id}`}
+                                            href={`/pegawai/edit/${row.id}`}
                                             className="inline-flex min-h-8 items-center rounded-lg border border-brand-soft-border bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-soft-text"
                                         >
                                             Edit

@@ -137,7 +137,7 @@ export default function TransaksiKasirIndex({
     const visit = (next: Partial<Props['filters']>) => {
         const merged = { ...filters, ...next };
         router.get(
-            '/rilt/keuangan/transaksi-kasir',
+            '/keuangan/transaksi-kasir',
             {
                 tgl_awal: merged.tgl_awal,
                 tgl_akhir: merged.tgl_akhir,
@@ -267,7 +267,7 @@ export default function TransaksiKasirIndex({
 
     const submitBayar = (e: React.FormEvent) => {
         e.preventDefault();
-        bayarForm.post('/rilt/keuangan/transaksi-kasir/bayar', {
+        bayarForm.post('/keuangan/transaksi-kasir/bayar', {
             preserveScroll: true,
             onSuccess: () => {
                 setBayarTarget(null);
@@ -291,7 +291,7 @@ export default function TransaksiKasirIndex({
     const submitPelunasan = (e: React.FormEvent) => {
         e.preventDefault();
         if (!pelunasanTarget) return;
-        pelunasanForm.post(`/rilt/keuangan/transaksi-kasir/${pelunasanTarget.id}/pelunasan`, {
+        pelunasanForm.post(`/keuangan/transaksi-kasir/${pelunasanTarget.id}/pelunasan`, {
             preserveScroll: true,
             onSuccess: () => {
                 setPelunasanTarget(null);
@@ -307,7 +307,7 @@ export default function TransaksiKasirIndex({
         if (!batalTarget) return;
         setBatalBusy(true);
         router.post(
-            `/rilt/keuangan/transaksi-kasir/${batalTarget.id}/batal`,
+            `/keuangan/transaksi-kasir/${batalTarget.id}/batal`,
             { alasan_batal: alasanBatal.trim() || undefined },
             {
                 preserveScroll: true,

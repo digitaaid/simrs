@@ -17,11 +17,11 @@ export default function HomeIndex({ userName, stats }: Props) {
         { label: 'Pendaftaran Rajal', href: '/rilt/rajal/pendaftaran' },
         { label: 'Pendaftaran IGD', href: '/rilt/igd/pendaftaran' },
         { label: 'Pendaftaran Ranap', href: '/rilt/ranap/pendaftaran' },
-        { label: 'Pelayanan Kasir', href: '/rilt/pelayanan-kasir' },
+        { label: 'Pelayanan Kasir', href: '/pelayanan-kasir' },
         { label: 'Penerimaan Resep', href: '/rilt/farmasi/penerimaan-resep' },
-        { label: 'Data Pasien', href: '/rilt/pasien' },
+        { label: 'Data Pasien', href: '/pasien' },
         { label: 'Dashboard Rajal', href: '/rilt/dashboard' },
-        { label: 'Proses Absensi', href: '/rilt/absensi-proses' },
+        { label: 'Proses Absensi', href: '/absensi-proses' },
     ];
 
     return (

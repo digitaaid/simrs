@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:455
- * @route '/rilt/laporan-absensi'
+ * @route '/laporan-absensi'
  */
 export const absensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: absensi.url(options),
@@ -11,13 +11,13 @@ export const absensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 absensi.definition = {
     methods: ["get","head"],
-    url: '/rilt/laporan-absensi',
+    url: '/laporan-absensi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:455
- * @route '/rilt/laporan-absensi'
+ * @route '/laporan-absensi'
  */
 absensi.url = (options?: RouteQueryOptions) => {
     return absensi.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ absensi.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:455
- * @route '/rilt/laporan-absensi'
+ * @route '/laporan-absensi'
  */
 absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: absensi.url(options),
@@ -35,7 +35,7 @@ absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:455
- * @route '/rilt/laporan-absensi'
+ * @route '/laporan-absensi'
  */
 absensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: absensi.url(options),

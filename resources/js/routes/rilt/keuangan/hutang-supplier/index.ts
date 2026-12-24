@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::store
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:136
- * @route '/rilt/keuangan/hutang-supplier'
+ * @route '/keuangan/hutang-supplier'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
@@ -11,13 +11,13 @@ export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 
 store.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/hutang-supplier',
+    url: '/keuangan/hutang-supplier',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::store
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:136
- * @route '/rilt/keuangan/hutang-supplier'
+ * @route '/keuangan/hutang-supplier'
  */
 store.url = (options?: RouteQueryOptions) => {
     return store.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ store.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::store
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:136
- * @route '/rilt/keuangan/hutang-supplier'
+ * @route '/keuangan/hutang-supplier'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
@@ -36,7 +36,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::bayar
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:210
- * @route '/rilt/keuangan/hutang-supplier/{hutang}/bayar'
+ * @route '/keuangan/hutang-supplier/{hutang}/bayar'
  */
 export const bayar = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: bayar.url(args, options),
@@ -45,13 +45,13 @@ export const bayar = (args: { hutang: number | { id: number } } | [hutang: numbe
 
 bayar.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/hutang-supplier/{hutang}/bayar',
+    url: '/keuangan/hutang-supplier/{hutang}/bayar',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::bayar
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:210
- * @route '/rilt/keuangan/hutang-supplier/{hutang}/bayar'
+ * @route '/keuangan/hutang-supplier/{hutang}/bayar'
  */
 bayar.url = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -84,7 +84,7 @@ bayar.url = (args: { hutang: number | { id: number } } | [hutang: number | { id:
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::bayar
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:210
- * @route '/rilt/keuangan/hutang-supplier/{hutang}/bayar'
+ * @route '/keuangan/hutang-supplier/{hutang}/bayar'
  */
 bayar.post = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: bayar.url(args, options),
@@ -94,7 +94,7 @@ bayar.post = (args: { hutang: number | { id: number } } | [hutang: number | { id
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::batal
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:317
- * @route '/rilt/keuangan/hutang-supplier/{hutang}/batal'
+ * @route '/keuangan/hutang-supplier/{hutang}/batal'
  */
 export const batal = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batal.url(args, options),
@@ -103,13 +103,13 @@ export const batal = (args: { hutang: number | { id: number } } | [hutang: numbe
 
 batal.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/hutang-supplier/{hutang}/batal',
+    url: '/keuangan/hutang-supplier/{hutang}/batal',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::batal
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:317
- * @route '/rilt/keuangan/hutang-supplier/{hutang}/batal'
+ * @route '/keuangan/hutang-supplier/{hutang}/batal'
  */
 batal.url = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -142,7 +142,7 @@ batal.url = (args: { hutang: number | { id: number } } | [hutang: number | { id:
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\HutangSupplierController::batal
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:317
- * @route '/rilt/keuangan/hutang-supplier/{hutang}/batal'
+ * @route '/keuangan/hutang-supplier/{hutang}/batal'
  */
 batal.post = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batal.url(args, options),

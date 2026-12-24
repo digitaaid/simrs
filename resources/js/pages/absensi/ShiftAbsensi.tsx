@@ -63,7 +63,7 @@ export default function ShiftAbsensi({ shifts }: Props) {
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        form.post('/rilt/shift-absensi', {
+        form.post('/shift-absensi', {
             preserveScroll: true,
             onSuccess: () => {
                 setShowModal(false);
@@ -76,7 +76,7 @@ export default function ShiftAbsensi({ shifts }: Props) {
     const confirmDelete = () => {
         if (!deleteTarget) return;
         setDeleteBusy(true);
-        router.delete(`/rilt/shift-absensi/${deleteTarget.id}`, {
+        router.delete(`/shift-absensi/${deleteTarget.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', `Jadwal shift ${deleteTarget.nama} dihapus.`);
@@ -96,7 +96,7 @@ export default function ShiftAbsensi({ shifts }: Props) {
         setImporting(true);
         setImportError(null);
         router.post(
-            '/rilt/shift-absensi/import',
+            '/shift-absensi/import',
             { file: importFile },
             {
                 forceFormData: true,
@@ -135,7 +135,7 @@ export default function ShiftAbsensi({ shifts }: Props) {
                             Import Excel
                         </Button>
                         <a
-                            href="/rilt/shift-absensi/export"
+                            href="/shift-absensi/export"
                             onClick={(e) => {
                                 if (!confirm('Export seluruh jadwal shift absensi ke Excel?')) {
                                     e.preventDefault();

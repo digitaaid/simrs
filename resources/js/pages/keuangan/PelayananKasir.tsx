@@ -146,7 +146,7 @@ export default function PelayananKasir({
         const merged = { ...filters, ...next };
         const nextTab = next.tab ?? tab;
         router.get(
-            '/rilt/pelayanan-kasir',
+            '/pelayanan-kasir',
             {
                 tab: nextTab !== 'pelayanan' ? nextTab : undefined,
                 tanggal: merged.tanggal,
@@ -183,7 +183,7 @@ export default function PelayananKasir({
 
     const submitOpen = (e: React.FormEvent) => {
         e.preventDefault();
-        openForm.post('/rilt/pelayanan-kasir/open', {
+        openForm.post('/pelayanan-kasir/open', {
             preserveScroll: true,
             onSuccess: () => {
                 setShowOpen(false);
@@ -196,7 +196,7 @@ export default function PelayananKasir({
 
     const submitClose = (e: React.FormEvent) => {
         e.preventDefault();
-        closeForm.post('/rilt/pelayanan-kasir/close', {
+        closeForm.post('/pelayanan-kasir/close', {
             preserveScroll: true,
             onSuccess: () => {
                 setShowClose(false);
@@ -452,7 +452,7 @@ export default function PelayananKasir({
                                                                     Nota
                                                                 </a>
                                                                 <Link
-                                                                    href={`/rilt/pelayanan-kasir/proses/${encodeURIComponent(k.kode)}?tanggal=${encodeURIComponent(filters.tanggal)}`}
+                                                                    href={`/pelayanan-kasir/proses/${encodeURIComponent(k.kode)}?tanggal=${encodeURIComponent(filters.tanggal)}`}
                                                                     className="inline-flex min-h-7 items-center rounded-lg bg-brand px-2.5 py-0.5 text-[11px] font-medium text-white hover:bg-brand-hover"
                                                                 >
                                                                     Proses

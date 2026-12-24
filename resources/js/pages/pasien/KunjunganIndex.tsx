@@ -212,7 +212,7 @@ export default function KunjunganIndex({ kunjungans, filters, units, jaminans }:
         (params: Partial<Filters>) => {
             const next: Filters = { ...filters, ...params };
             router.get(
-                '/rilt/kunjungan-pasien',
+                '/kunjungan-pasien',
                 {
                     search: next.search || undefined,
                     tanggal: next.tanggal || undefined,
@@ -282,7 +282,7 @@ export default function KunjunganIndex({ kunjungans, filters, units, jaminans }:
     const confirmDelete = () => {
         if (!deleteTarget) return;
         setDeleteBusy(true);
-        router.delete(`/rilt/kunjungan-pasien/${deleteTarget.id}`, {
+        router.delete(`/kunjungan-pasien/${deleteTarget.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', `Data kunjungan ${deleteTarget.kode} berhasil dihapus.`);
@@ -427,7 +427,7 @@ export default function KunjunganIndex({ kunjungans, filters, units, jaminans }:
                             </svg>
                         </Button>
                         <Link
-                            href={`/rilt/kunjungan-pasien/edit/${row.id}`}
+                            href={`/kunjungan-pasien/edit/${row.id}`}
                             title="Edit kunjungan"
                             aria-label={`Edit kunjungan ${row.kode}`}
                             className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-brand-soft-border bg-brand-soft text-brand-soft-text transition hover:opacity-85"
@@ -474,7 +474,7 @@ export default function KunjunganIndex({ kunjungans, filters, units, jaminans }:
             title="Data Kunjungan Pasien"
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
-                { label: 'Pasien', href: '/rilt/pasien' },
+                { label: 'Pasien', href: '/pasien' },
                 { label: 'Data Kunjungan Pasien' },
             ]}
         >
@@ -491,7 +491,7 @@ export default function KunjunganIndex({ kunjungans, filters, units, jaminans }:
                 noPadding
                 actions={
                     <Link
-                        href="/rilt/kunjungan-pasien/create"
+                        href="/kunjungan-pasien/create"
                         className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-brand px-3 py-1 text-xs font-medium text-white transition hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:ring-offset-1 focus-visible:outline-none sm:min-h-7"
                     >
                         <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -729,7 +729,7 @@ export default function KunjunganIndex({ kunjungans, filters, units, jaminans }:
                                 </Button>
                             ) : (
                                 <Link
-                                    href="/rilt/kunjungan-pasien/create"
+                                    href="/kunjungan-pasien/create"
                                     className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-hover"
                                 >
                                     + Tambah Kunjungan
@@ -808,7 +808,7 @@ export default function KunjunganIndex({ kunjungans, filters, units, jaminans }:
                                             </svg>
                                         </Button>
                                         <Link
-                                            href={`/rilt/kunjungan-pasien/edit/${row.id}`}
+                                            href={`/kunjungan-pasien/edit/${row.id}`}
                                             title="Edit kunjungan"
                                             aria-label={`Edit kunjungan ${row.kode}`}
                                             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-brand-soft-border bg-brand-soft text-brand-soft-text"
@@ -879,7 +879,7 @@ export default function KunjunganIndex({ kunjungans, filters, units, jaminans }:
                                 Tutup
                             </Button>
                             <Link
-                                href={`/rilt/kunjungan-pasien/edit/${detailTarget.id}`}
+                                href={`/kunjungan-pasien/edit/${detailTarget.id}`}
                                 className="inline-flex min-h-8 items-center justify-center rounded-lg bg-brand px-3 py-1 text-xs font-medium text-white transition hover:bg-brand-hover"
                             >
                                 Edit Kunjungan

@@ -75,7 +75,7 @@ export default function ShiftPegawaiEdit({ pegawai, bulan, records, shifts, user
 
     const switchParams = (nextUserId: number, nextBulan: string) => {
         router.get(
-            '/rilt/shift-pegawai-edit',
+            '/shift-pegawai-edit',
             { kode: nextUserId, bulan: nextBulan },
             { preserveState: false },
         );
@@ -83,7 +83,7 @@ export default function ShiftPegawaiEdit({ pegawai, bulan, records, shifts, user
 
     const submitBulk = (e: React.FormEvent) => {
         e.preventDefault();
-        bulkForm.post('/rilt/shift-pegawai-edit/bulk', {
+        bulkForm.post('/shift-pegawai-edit/bulk', {
             preserveScroll: true,
             onSuccess: () => showRiltToast('success', 'Jadwal shift rentang tanggal berhasil disimpan.'),
             onError: () => showRiltToast('error', 'Periksa kembali rentang tanggal dan shift.'),
@@ -101,7 +101,7 @@ export default function ShiftPegawaiEdit({ pegawai, bulan, records, shifts, user
         if (!editTarget) return;
         setEditBusy(true);
         router.post(
-            '/rilt/shift-pegawai',
+            '/shift-pegawai',
             {
                 id: editTarget.id,
                 user_id: pegawai.id,
@@ -122,7 +122,7 @@ export default function ShiftPegawaiEdit({ pegawai, bulan, records, shifts, user
 
     const handleReset = (id: number, type: 'masuk' | 'pulang') => {
         router.post(
-            `/rilt/shift-pegawai-edit/${id}/reset-${type}`,
+            `/shift-pegawai-edit/${id}/reset-${type}`,
             {},
             {
                 preserveScroll: true,
@@ -139,7 +139,7 @@ export default function ShiftPegawaiEdit({ pegawai, bulan, records, shifts, user
     const confirmDelete = () => {
         if (!deleteTarget) return;
         setDeleteBusy(true);
-        router.delete(`/rilt/shift-pegawai-edit/${deleteTarget.id}`, {
+        router.delete(`/shift-pegawai-edit/${deleteTarget.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', 'Jadwal shift berhasil dihapus.');
@@ -156,7 +156,7 @@ export default function ShiftPegawaiEdit({ pegawai, bulan, records, shifts, user
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
                 { label: 'Absensi' },
-                { label: 'Absensi Pegawai', href: `/rilt/shift-pegawai?bulan=${encodeURIComponent(bulan)}` },
+                { label: 'Absensi Pegawai', href: `/shift-pegawai?bulan=${encodeURIComponent(bulan)}` },
                 { label: pegawai.name },
             ]}
         >
@@ -169,7 +169,7 @@ export default function ShiftPegawaiEdit({ pegawai, bulan, records, shifts, user
                     actions={
                         <div className="flex flex-wrap gap-1.5">
                             <a
-                                href={`/rilt/print-laporan-absensi?user=${pegawai.id}&bulan=${encodeURIComponent(bulan)}`}
+                                href={`/print-laporan-absensi?user=${pegawai.id}&bulan=${encodeURIComponent(bulan)}`}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="inline-flex min-h-7 items-center rounded-lg border border-slate-300 bg-surface px-2.5 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
@@ -177,7 +177,7 @@ export default function ShiftPegawaiEdit({ pegawai, bulan, records, shifts, user
                                 Cetak PDF
                             </a>
                             <Link
-                                href={`/rilt/shift-pegawai?bulan=${encodeURIComponent(bulan)}`}
+                                href={`/shift-pegawai?bulan=${encodeURIComponent(bulan)}`}
                                 className="inline-flex min-h-7 items-center rounded-lg border border-slate-300 bg-surface px-2.5 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                             >
                                 Kembali

@@ -13,10 +13,12 @@ use App\Http\Controllers\PcareController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\PublicStorageController;
 use App\Http\Controllers\RekamMedisController;
+use App\Http\Controllers\Rilt\Absensi\AbsensiController as RiltAbsensiController;
 use App\Http\Controllers\Rilt\Admin\WilayahIndonesiaRiltController;
 use App\Http\Controllers\Rilt\DiagnosaRiltController;
 use App\Http\Controllers\Rilt\KeperawatanRajalController as RiltKeperawatanRajalController;
 use App\Http\Controllers\Rilt\MonitoringRajalRiltController;
+use App\Http\Controllers\Rilt\Pasien\PasienRiltController as RiltPasienController;
 use App\Http\Controllers\Rilt\PemakaianBmhpRajalController;
 use App\Http\Controllers\Rilt\PendaftaranRajalController as RiltPendaftaranRajalController;
 use App\Http\Controllers\Rilt\PendaftaranRajalProsesController as RiltPendaftaranRajalProsesController;
@@ -27,13 +29,6 @@ use App\Http\Controllers\RiltCheckController;
 use App\Http\Controllers\SepController;
 use App\Http\Controllers\SuratKontrolController;
 use App\Http\Controllers\UiModeController;
-use App\Livewire\Absensi\AbsensiProses;
-use App\Livewire\Absensi\LaporanAbsensi;
-use App\Livewire\Absensi\LokasiAbsensi;
-use App\Livewire\Absensi\LokasiSaya;
-use App\Livewire\Absensi\ShiftAbsensi;
-use App\Livewire\Absensi\ShiftPegawai;
-use App\Livewire\Absensi\ShiftPegawaiEdit;
 use App\Livewire\Admin\LaravelSettingsIndex;
 use App\Livewire\Admin\WilayahIndonesia;
 use App\Livewire\Antrian\AnjunganAntrian;
@@ -43,8 +38,6 @@ use App\Livewire\Antrian\AnjunganAntrianMandiri;
 use App\Livewire\Antrian\AnjunganAntrianUmum;
 use App\Livewire\Antrian\DaftarAntrian;
 use App\Livewire\Apotek\PenjualanObat;
-use App\Livewire\Apoteker\ApotekerIndex;
-use App\Livewire\Dokter\DokterIndex;
 use App\Livewire\Farmasi\LaporanObatPasienIndex;
 use App\Livewire\Farmasi\LaporanPengeluaranObatIndex;
 use App\Livewire\Farmasi\LaporanResepIndex;
@@ -65,30 +58,14 @@ use App\Livewire\Igd\PemeriksaanIgdProses;
 use App\Livewire\Igd\PendaftaranIgd;
 use App\Livewire\Igd\PendaftaranIgdProses;
 use App\Livewire\Jadwaldokter\JadwalDokterIndex;
-use App\Livewire\Jaminan\JaminanIndex;
 use App\Livewire\Kamarbed\KamarBedIndex;
-use App\Livewire\Kasir\PelayananKasir;
 use App\Livewire\Kemoterapi\KemoterapiIndex;
-use App\Livewire\Keuangan\EksekutifDashboard;
-use App\Livewire\Keuangan\LaporanKeuanganIndex;
-use App\Livewire\Keuangan\ManajemenKeuanganIndex;
-use App\Livewire\Keuangan\PayrollKepegawaianIndex;
-use App\Livewire\Keuangan\TransaksiKasirIndex;
-use App\Livewire\Kunjungan\KunjunganForm;
-use App\Livewire\Kunjungan\KunjunganIndex;
 use App\Livewire\Laboratorium\HasilLaboratoriumIndex;
-use App\Livewire\Pasien\PasienForm;
-use App\Livewire\Pasien\PasienIndex;
-use App\Livewire\Pasien\PasienLabel;
-use App\Livewire\Pegawai\PegawaiForm;
-use App\Livewire\Pegawai\PegawaiIndex;
 use App\Livewire\Pendaftaran\DashboardPendaftaran;
 use App\Livewire\Pendaftaran\MonitoringRajal;
 use App\Livewire\Penunjang\FileUploadPasienIndex;
 use App\Livewire\Penunjang\HasilPenunjangIndex;
 use App\Livewire\Perawat\PemakaianBmhpIndex;
-use App\Livewire\Perawat\PerawatIndex;
-use App\Livewire\Perawat\TindakanIndex;
 use App\Livewire\Radiologi\HasilRadiologiIndex;
 use App\Livewire\Rajal\CasemixRajal;
 use App\Livewire\Rajal\FarmasiRajal;
@@ -173,40 +150,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('pengaturan-spatie', LaravelSettingsIndex::class)->name('pengaturan.spatie.index');
     });
 
-    Route::middleware(['can:data-pegawai'])->get('pegawai', PegawaiIndex::class)->name('pegawai.index');
-    Route::middleware(['can:data-pegawai'])->get('pegawai/create', PegawaiForm::class)->name('pegawai.create');
-    Route::middleware(['can:data-pegawai'])->get('pegawai/edit/{id}', PegawaiForm::class)->name('pegawai.edit');
+    Route::middleware(['can:data-absensi'])->get('print-laporan-absensi', [RiltAbsensiController::class, 'printLaporan'])->name('print.laporan.absensi');
 
-    Route::middleware(['can:data-absensi'])->get('absensi-proses', AbsensiProses::class)->name('absensi.proses');
-    Route::middleware(['can:data-absensi'])->put('absensi-masuk/{id}', [AbsensiProses::class, 'masuk'])->name('absensi.masuk');
-    Route::middleware(['can:data-absensi'])->put('absensi-pulang/{id}', [AbsensiProses::class, 'pulang'])->name('absensi.pulang');
-    Route::middleware(['can:data-absensi'])->get('laporan-absensi', LaporanAbsensi::class)->name('laporan.absensi');
-    Route::middleware(['can:data-absensi'])->get('print-laporan-absensi', [LaporanAbsensi::class, 'print'])->name('print.laporan.absensi');
-    Route::middleware(['can:data-absensi'])->get('lokasi-saya', LokasiSaya::class)->name('lokasi.saya');
-    Route::middleware(['can:data-absensi'])->get('lokasi-absensi', LokasiAbsensi::class)->name('lokasi.absensi');
-    Route::middleware(['can:data-absensi'])->get('shift-absensi', ShiftAbsensi::class)->name('shift.absensi');
-    Route::middleware(['can:data-absensi'])->get('shift-pegawai', ShiftPegawai::class)->name('shift.pegawai');
-    Route::middleware(['can:data-absensi'])->get('shift-pegawai-edit', ShiftPegawaiEdit::class)->name('shift.pegawai.edit');
-
-    Route::middleware(['can:data-pasien'])->get('pasien', PasienIndex::class)->name('pasien.index');
-    Route::middleware(['can:data-pasien'])->get('label-pasien', PasienLabel::class)->name('pasien.label');
-    Route::middleware(['can:data-pasien'])->get('pasien/print_label_pasien', [PasienLabel::class, 'print_label'])->name('print.label.pasien');
-    Route::middleware(['can:data-pasien'])->get('pasien/create', PasienForm::class)->name('pasien.create');
-    Route::middleware(['can:data-pasien'])->get('pasien/edit/{norm}', PasienForm::class)->name('pasien.edit');
-    Route::middleware(['can:data-pasien'])->get('kunjungan-pasien', KunjunganIndex::class)->name('kunjungan-pasien.index');
-    Route::middleware(['can:data-pasien'])->get('kunjungan-pasien/create', KunjunganForm::class)->name('kunjungan-pasien.create');
-    Route::middleware(['can:data-pasien'])->get('kunjungan-pasien/edit/{id}', KunjunganForm::class)->name('kunjungan-pasien.edit');
+    Route::middleware(['can:data-pasien'])->get('pasien/print_label_pasien', [RiltPasienController::class, 'printLabel'])->name('print.label.pasien');
     Route::middleware(['can:laboratorium'])->get('laboratorium', HasilLaboratoriumIndex::class)->name('laboratorium.index');
     Route::middleware(['can:radiologi'])->get('radiologi', HasilRadiologiIndex::class)->name('radiologi.index');
     Route::get('penunjang-lainnya', HasilPenunjangIndex::class)->name('penunjang-lainnya.index');
     Route::get('upload-berkas', FileUploadPasienIndex::class)->name('upload-berkas.index');
 
     Route::middleware(['can:data-unit'])->get('unit', UnitIndex::class)->name('unit.index');
-    Route::middleware(['can:data-dokter'])->get('dokter', DokterIndex::class)->name('dokter.index');
-    Route::middleware(['can:data-perawat'])->get('perawat', PerawatIndex::class)->name('perawat.index');
-    Route::middleware(['can:data-apoteker'])->get('apoteker', ApotekerIndex::class)->name('apoteker.index');
-    Route::middleware(['can:data-tindakan'])->get('tindakan', TindakanIndex::class)->name('tindakan.index');
-    Route::middleware(['can:data-jaminan'])->get('jaminan', JaminanIndex::class)->name('jaminan.index');
     Route::middleware(['can:rajal-pendaftaran'])->get('/rilt/monitoring-rajal', [MonitoringRajalRiltController::class, 'index'])->name('rilt.monitoring-rajal.index');
 
     Route::middleware(['can:data-diagnosa'])
@@ -296,20 +248,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
     Route::get('kemoterapi/print/{kode}', [KemoterapiController::class, 'print'])->name('print.kemoterapi');
 
-    // Pelayanan Kasir Terpadu (Rajal, Ranap & IGD) + Shift & Laporan Kasir
+    // Laporan Kasir (proses pelayanan-kasir kini ditangani routes/rilt/keuangan.php)
     Route::middleware([PermissionMiddleware::class.':kasir|rajal-kasir|ranap-kasir|igd-kasir|keuangan'])->group(function () {
-        Route::get('pelayanan-kasir', PelayananKasir::class)->name('pelayanan-kasir.index');
-        Route::get('pelayanan-kasir/proses/{kodebooking}', KasirIgdProses::class)->name('kasir.proses');
         Route::get('pelayanan-kasir/laporan/print/{id}', [KasirController::class, 'printLaporanKasir'])->name('kasir.laporan.print');
     });
 
-    // Modul Keuangan (Standar SATUSEHAT SIMRS)
+    // Endpoint cetak & export Keuangan (dipakai oleh halaman RILT)
     Route::middleware(['can:keuangan'])->prefix('keuangan')->name('keuangan.')->group(function () {
-        Route::get('dashboard', EksekutifDashboard::class)->name('dashboard');
-        Route::get('transaksi-kasir', TransaksiKasirIndex::class)->name('transaksi.kasir');
-        Route::get('manajemen', ManajemenKeuanganIndex::class)->name('manajemen');
-        Route::get('kepegawaian', PayrollKepegawaianIndex::class)->name('kepegawaian');
-        Route::get('laporan', LaporanKeuanganIndex::class)->name('laporan');
         Route::get('print/kwitansi/{id}', [KeuanganController::class, 'printKwitansi'])->name('print.kwitansi');
         Route::get('print/slip-gaji/{id}', [KeuanganController::class, 'printSlipGaji'])->name('print.slip');
         Route::get('print/laporan', [KeuanganController::class, 'printLaporan'])->name('print.laporan');

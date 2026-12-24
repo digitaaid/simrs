@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 
 Route::middleware([PermissionMiddleware::class.':kasir|rajal-kasir|ranap-kasir|igd-kasir|keuangan'])
-    ->prefix('rilt/pelayanan-kasir')
+    ->prefix('pelayanan-kasir')
     ->name('rilt.pelayanan-kasir.')
     ->group(function () {
         Route::get('/', [KasirRiltController::class, 'index'])->name('index');
@@ -22,7 +22,7 @@ Route::middleware([PermissionMiddleware::class.':kasir|rajal-kasir|ranap-kasir|i
     });
 
 Route::middleware([PermissionMiddleware::class.':keuangan|keuangan-dashboard|keuangan-transaksi|keuangan-jurnal|keuangan-coa|keuangan-void|keuangan-payroll|keuangan-payroll-approve|keuangan-laporan'])
-    ->prefix('rilt/keuangan')
+    ->prefix('keuangan')
     ->name('rilt.keuangan.')
     ->group(function () {
         Route::get('/dashboard', [KeuanganRiltController::class, 'dashboard'])
@@ -93,7 +93,7 @@ Route::middleware([PermissionMiddleware::class.':keuangan|keuangan-dashboard|keu
             ->name('hutang-supplier.batal');
     });
 
-Route::middleware(['can:data-tindakan'])->prefix('rilt/tindakan')->name('rilt.tindakan.')->group(function () {
+Route::middleware(['can:data-tindakan'])->prefix('tindakan')->name('rilt.tindakan.')->group(function () {
     Route::get('/', [MasterKeuanganRiltController::class, 'tindakan'])->name('index');
     Route::post('/', [MasterKeuanganRiltController::class, 'saveTindakan'])->name('save');
     Route::post('/import', [MasterKeuanganRiltController::class, 'importTindakan'])->name('import');
@@ -101,7 +101,7 @@ Route::middleware(['can:data-tindakan'])->prefix('rilt/tindakan')->name('rilt.ti
     Route::delete('/{tindakan}', [MasterKeuanganRiltController::class, 'destroyTindakan'])->whereNumber('tindakan')->name('destroy');
 });
 
-Route::middleware(['can:data-jaminan'])->prefix('rilt/jaminan')->name('rilt.jaminan.')->group(function () {
+Route::middleware(['can:data-jaminan'])->prefix('jaminan')->name('rilt.jaminan.')->group(function () {
     Route::get('/', [MasterKeuanganRiltController::class, 'jaminan'])->name('index');
     Route::post('/', [MasterKeuanganRiltController::class, 'saveJaminan'])->name('save');
     Route::post('/import', [MasterKeuanganRiltController::class, 'importJaminan'])->name('import');

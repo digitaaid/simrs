@@ -143,7 +143,7 @@ export default function AkuntansiIndex({
 
     const applyFilters = (overrides: Record<string, string | number> = {}) => {
         router.get(
-            '/rilt/keuangan/akuntansi',
+            '/keuangan/akuntansi',
             {
                 tab,
                 tgl_awal: tglAwal,
@@ -165,7 +165,7 @@ export default function AkuntansiIndex({
     const submitReverse = (e: React.FormEvent) => {
         e.preventDefault();
         if (!reverseTarget) return;
-        reverseForm.post(`/rilt/keuangan/akuntansi/jurnal/${reverseTarget.id}/reverse`, {
+        reverseForm.post(`/keuangan/akuntansi/jurnal/${reverseTarget.id}/reverse`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', 'Jurnal pembalik berhasil diproses.');
@@ -178,7 +178,7 @@ export default function AkuntansiIndex({
 
     const submitClosePeriode = (e: React.FormEvent) => {
         e.preventDefault();
-        closeForm.post('/rilt/keuangan/akuntansi/tutup-buku', {
+        closeForm.post('/keuangan/akuntansi/tutup-buku', {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', 'Permintaan tutup buku periode diproses.');

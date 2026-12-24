@@ -3491,6 +3491,394 @@ RedirectController436febf096a31a3b4225225a84c0e990.query = (options?: RouteQuery
     method: 'query',
 })
 
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+const RedirectControllerc65955f92cafd2a9c58ab84bf6286026 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'get',
+})
+
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/lokasi-pegawai',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url = (options?: RouteQueryOptions) => {
+    return RedirectControllerc65955f92cafd2a9c58ab84bf6286026.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-pegawai'
+ */
+RedirectControllerc65955f92cafd2a9c58ab84bf6286026.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectControllerc65955f92cafd2a9c58ab84bf6286026.url(options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+const RedirectController9fa62869718ab4664efa19116d120e93 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'get',
+})
+
+RedirectController9fa62869718ab4664efa19116d120e93.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/lokasi-pegawai',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.url = (options?: RouteQueryOptions) => {
+    return RedirectController9fa62869718ab4664efa19116d120e93.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-pegawai'
+ */
+RedirectController9fa62869718ab4664efa19116d120e93.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectController9fa62869718ab4664efa19116d120e93.url(options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+const RedirectController4a8104c4a1d43ce515e8b727bbc5aab2 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'get',
+})
+
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/lokasi-index',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url = (options?: RouteQueryOptions) => {
+    return RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/lokasi-index'
+ */
+RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectController4a8104c4a1d43ce515e8b727bbc5aab2.url(options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+const RedirectControllerd4dc310d7e5dd92db13056376b5748fe = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'get',
+})
+
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/lokasi-index',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url = (options?: RouteQueryOptions) => {
+    return RedirectControllerd4dc310d7e5dd92db13056376b5748fe.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/lokasi-index'
+ */
+RedirectControllerd4dc310d7e5dd92db13056376b5748fe.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectControllerd4dc310d7e5dd92db13056376b5748fe.url(options),
+    method: 'query',
+})
+
 /**
 * Multiple routes resolve to \Illuminate\Routing\RedirectController::RedirectController, so this export is a
 * dictionary keyed by URI rather than a callable, with the verbs prefixed where two routes share a URI.
@@ -3534,6 +3922,10 @@ const RedirectController = {
     '/rilt/satusehat/encounter': RedirectController2c0ff450c4a21eea4499dea98193e185,
     '/rilt/satusehat/condition': RedirectController241fa843da84b96227c820f91f9d5117,
     '/rilt/satusehat/pengaturan': RedirectController436febf096a31a3b4225225a84c0e990,
+    '/lokasi-pegawai': RedirectControllerc65955f92cafd2a9c58ab84bf6286026,
+    '/rilt/lokasi-pegawai': RedirectController9fa62869718ab4664efa19116d120e93,
+    '/lokasi-index': RedirectController4a8104c4a1d43ce515e8b727bbc5aab2,
+    '/rilt/lokasi-index': RedirectControllerd4dc310d7e5dd92db13056376b5748fe,
 }
 
 export default RedirectController

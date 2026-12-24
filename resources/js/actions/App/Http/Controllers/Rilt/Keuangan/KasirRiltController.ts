@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::index
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:34
- * @route '/rilt/pelayanan-kasir'
+ * @route '/pelayanan-kasir'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/pelayanan-kasir',
+    url: '/pelayanan-kasir',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::index
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:34
- * @route '/rilt/pelayanan-kasir'
+ * @route '/pelayanan-kasir'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::index
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:34
- * @route '/rilt/pelayanan-kasir'
+ * @route '/pelayanan-kasir'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::index
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:34
- * @route '/rilt/pelayanan-kasir'
+ * @route '/pelayanan-kasir'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::openShift
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:183
- * @route '/rilt/pelayanan-kasir/open'
+ * @route '/pelayanan-kasir/open'
  */
 export const openShift = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: openShift.url(options),
@@ -54,13 +54,13 @@ export const openShift = (options?: RouteQueryOptions): RouteDefinition<'post'> 
 
 openShift.definition = {
     methods: ["post"],
-    url: '/rilt/pelayanan-kasir/open',
+    url: '/pelayanan-kasir/open',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::openShift
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:183
- * @route '/rilt/pelayanan-kasir/open'
+ * @route '/pelayanan-kasir/open'
  */
 openShift.url = (options?: RouteQueryOptions) => {
     return openShift.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ openShift.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::openShift
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:183
- * @route '/rilt/pelayanan-kasir/open'
+ * @route '/pelayanan-kasir/open'
  */
 openShift.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: openShift.url(options),
@@ -79,7 +79,7 @@ openShift.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::closeShift
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:204
- * @route '/rilt/pelayanan-kasir/close'
+ * @route '/pelayanan-kasir/close'
  */
 export const closeShift = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: closeShift.url(options),
@@ -88,13 +88,13 @@ export const closeShift = (options?: RouteQueryOptions): RouteDefinition<'post'>
 
 closeShift.definition = {
     methods: ["post"],
-    url: '/rilt/pelayanan-kasir/close',
+    url: '/pelayanan-kasir/close',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::closeShift
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:204
- * @route '/rilt/pelayanan-kasir/close'
+ * @route '/pelayanan-kasir/close'
  */
 closeShift.url = (options?: RouteQueryOptions) => {
     return closeShift.definition.url + queryParams(options)
@@ -103,7 +103,7 @@ closeShift.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::closeShift
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:204
- * @route '/rilt/pelayanan-kasir/close'
+ * @route '/pelayanan-kasir/close'
  */
 closeShift.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: closeShift.url(options),
@@ -113,7 +113,7 @@ closeShift.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::proses
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:230
- * @route '/rilt/pelayanan-kasir/proses/{kodebooking}'
+ * @route '/pelayanan-kasir/proses/{kodebooking}'
  */
 export const proses = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: proses.url(args, options),
@@ -122,13 +122,13 @@ export const proses = (args: { kodebooking: string | number } | [kodebooking: st
 
 proses.definition = {
     methods: ["get","head"],
-    url: '/rilt/pelayanan-kasir/proses/{kodebooking}',
+    url: '/pelayanan-kasir/proses/{kodebooking}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::proses
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:230
- * @route '/rilt/pelayanan-kasir/proses/{kodebooking}'
+ * @route '/pelayanan-kasir/proses/{kodebooking}'
  */
 proses.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -156,7 +156,7 @@ proses.url = (args: { kodebooking: string | number } | [kodebooking: string | nu
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::proses
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:230
- * @route '/rilt/pelayanan-kasir/proses/{kodebooking}'
+ * @route '/pelayanan-kasir/proses/{kodebooking}'
  */
 proses.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: proses.url(args, options),
@@ -165,7 +165,7 @@ proses.get = (args: { kodebooking: string | number } | [kodebooking: string | nu
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::proses
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:230
- * @route '/rilt/pelayanan-kasir/proses/{kodebooking}'
+ * @route '/pelayanan-kasir/proses/{kodebooking}'
  */
 proses.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: proses.url(args, options),
@@ -175,7 +175,7 @@ proses.head = (args: { kodebooking: string | number } | [kodebooking: string | n
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::verifikasi
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:301
- * @route '/rilt/pelayanan-kasir/proses/{kodebooking}/verifikasi'
+ * @route '/pelayanan-kasir/proses/{kodebooking}/verifikasi'
  */
 export const verifikasi = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: verifikasi.url(args, options),
@@ -184,13 +184,13 @@ export const verifikasi = (args: { kodebooking: string | number } | [kodebooking
 
 verifikasi.definition = {
     methods: ["post"],
-    url: '/rilt/pelayanan-kasir/proses/{kodebooking}/verifikasi',
+    url: '/pelayanan-kasir/proses/{kodebooking}/verifikasi',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::verifikasi
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:301
- * @route '/rilt/pelayanan-kasir/proses/{kodebooking}/verifikasi'
+ * @route '/pelayanan-kasir/proses/{kodebooking}/verifikasi'
  */
 verifikasi.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -218,7 +218,7 @@ verifikasi.url = (args: { kodebooking: string | number } | [kodebooking: string 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KasirRiltController::verifikasi
  * @see app/Http/Controllers/Rilt/Keuangan/KasirRiltController.php:301
- * @route '/rilt/pelayanan-kasir/proses/{kodebooking}/verifikasi'
+ * @route '/pelayanan-kasir/proses/{kodebooking}/verifikasi'
  */
 verifikasi.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: verifikasi.url(args, options),

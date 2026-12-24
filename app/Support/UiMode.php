@@ -58,9 +58,9 @@ class UiMode
             'monitoring-rajal' => '/rilt/monitoring-rajal',
             'diagnosa' => '/rilt/diagnosa',
             'bank-darah' => '/rilt/bank-darah',
-            'lembur-index' => '/rilt/lembur-index',
-            'lokasi-pegawai' => '/rilt/lokasi-pegawai',
-            'lokasi-index' => '/rilt/lokasi-index',
+            'lembur-index' => '/lembur-index',
+            'lokasi-pegawai' => '/lembur-pegawai',
+            'lokasi-index' => '/cuti-index',
         ];
     }
 

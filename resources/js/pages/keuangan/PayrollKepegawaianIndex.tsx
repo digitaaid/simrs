@@ -87,7 +87,7 @@ export default function PayrollKepegawaianIndex({ slips, summary, filters }: Pro
     const visit = (next: Partial<Props['filters']>) => {
         const merged = { ...filters, ...next };
         router.get(
-            '/rilt/keuangan/kepegawaian',
+            '/keuangan/kepegawaian',
             {
                 periode: merged.periode,
                 search: merged.search || undefined,
@@ -110,7 +110,7 @@ export default function PayrollKepegawaianIndex({ slips, summary, filters }: Pro
     const handleGenerate = () => {
         setGenerating(true);
         router.post(
-            '/rilt/keuangan/kepegawaian/generate',
+            '/keuangan/kepegawaian/generate',
             { periode, persen_jasa_medis: persenJasa },
             {
                 preserveScroll: true,
@@ -165,7 +165,7 @@ export default function PayrollKepegawaianIndex({ slips, summary, filters }: Pro
 
     const submitSlip = (e: React.FormEvent) => {
         e.preventDefault();
-        form.post('/rilt/keuangan/kepegawaian/slip', {
+        form.post('/keuangan/kepegawaian/slip', {
             preserveScroll: true,
             onSuccess: () => {
                 setShowModal(false);
@@ -177,7 +177,7 @@ export default function PayrollKepegawaianIndex({ slips, summary, filters }: Pro
 
     const handleSetujui = (s: SlipRow) => {
         router.post(
-            `/rilt/keuangan/kepegawaian/${s.id}/setujui`,
+            `/keuangan/kepegawaian/${s.id}/setujui`,
             {},
             {
                 preserveScroll: true,
@@ -188,7 +188,7 @@ export default function PayrollKepegawaianIndex({ slips, summary, filters }: Pro
 
     const handleBayar = (s: SlipRow) => {
         router.post(
-            `/rilt/keuangan/kepegawaian/${s.id}/bayar`,
+            `/keuangan/kepegawaian/${s.id}/bayar`,
             {},
             {
                 preserveScroll: true,
@@ -200,7 +200,7 @@ export default function PayrollKepegawaianIndex({ slips, summary, filters }: Pro
     const confirmDelete = () => {
         if (!deleteTarget) return;
         setDeleteBusy(true);
-        router.delete(`/rilt/keuangan/kepegawaian/${deleteTarget.id}`, {
+        router.delete(`/keuangan/kepegawaian/${deleteTarget.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', `Slip ${deleteTarget.no_slip} berhasil dihapus.`);

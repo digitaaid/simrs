@@ -68,6 +68,8 @@ trait LogsSimrsActivity
         'KeuanganPayroll' => 'Payroll Keuangan',
         'KasirShift' => 'Shift Kasir',
         'KasirLaporan' => 'Laporan Kasir',
+        'Lembur' => 'Pengajuan Lembur',
+        'Cuti' => 'Pengajuan Cuti',
         'Bed' => 'Master Bed',
         'FrekuensiObat' => 'Frekuensi Obat',
         'HasilLaboratorium' => 'Hasil Laboratorium',

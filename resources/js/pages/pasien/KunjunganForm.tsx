@@ -117,7 +117,7 @@ export default function KunjunganForm({
         setSearching(true);
         try {
             const res = await fetch(
-                `/rilt/kunjungan-pasien/cari-pasien?q=${encodeURIComponent(keyword)}`,
+                `/kunjungan-pasien/cari-pasien?q=${encodeURIComponent(keyword)}`,
             );
             const items: PasienSearchItem[] = res.ok ? await res.json() : [];
             if (items.length === 1) {
@@ -154,7 +154,7 @@ export default function KunjunganForm({
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        post('/rilt/kunjungan-pasien', {
+        post('/kunjungan-pasien', {
             onSuccess: () => showRiltToast('success', 'Data kunjungan berhasil disimpan.'),
             onError: () =>
                 showRiltToast('error', 'Periksa kembali kolom yang masih kosong atau belum valid.'),
@@ -168,8 +168,8 @@ export default function KunjunganForm({
             title={title}
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
-                { label: 'Pasien', href: '/rilt/pasien' },
-                { label: 'Kunjungan', href: '/rilt/kunjungan-pasien' },
+                { label: 'Pasien', href: '/pasien' },
+                { label: 'Kunjungan', href: '/kunjungan-pasien' },
                 { label: isEdit ? 'Edit' : 'Tambah' },
             ]}
         >
@@ -183,7 +183,7 @@ export default function KunjunganForm({
                 }
                 actions={
                     <Link
-                        href="/rilt/kunjungan-pasien"
+                        href="/kunjungan-pasien"
                         className="inline-flex min-h-8 items-center justify-center rounded-lg border border-slate-300 bg-surface px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:min-h-7"
                     >
                         Kembali ke Daftar
@@ -585,7 +585,7 @@ export default function KunjunganForm({
 
                     <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
                         <Link
-                            href="/rilt/kunjungan-pasien"
+                            href="/kunjungan-pasien"
                             className="inline-flex min-h-8 items-center justify-center rounded-lg border border-slate-300 bg-surface px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
                             Batal

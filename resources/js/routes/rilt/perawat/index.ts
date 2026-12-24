@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::index
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:99
- * @route '/rilt/perawat'
+ * @route '/perawat'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/perawat',
+    url: '/perawat',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::index
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:99
- * @route '/rilt/perawat'
+ * @route '/perawat'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::index
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:99
- * @route '/rilt/perawat'
+ * @route '/perawat'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::index
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:99
- * @route '/rilt/perawat'
+ * @route '/perawat'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::save
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:107
- * @route '/rilt/perawat'
+ * @route '/perawat'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -54,13 +54,13 @@ export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 save.definition = {
     methods: ["post"],
-    url: '/rilt/perawat',
+    url: '/perawat',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::save
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:107
- * @route '/rilt/perawat'
+ * @route '/perawat'
  */
 save.url = (options?: RouteQueryOptions) => {
     return save.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ save.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::save
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:107
- * @route '/rilt/perawat'
+ * @route '/perawat'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -79,7 +79,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::toggle
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:115
- * @route '/rilt/perawat/{perawat}/toggle-status'
+ * @route '/perawat/{perawat}/toggle-status'
  */
 export const toggle = (args: { perawat: number | { id: number } } | [perawat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: toggle.url(args, options),
@@ -88,13 +88,13 @@ export const toggle = (args: { perawat: number | { id: number } } | [perawat: nu
 
 toggle.definition = {
     methods: ["post"],
-    url: '/rilt/perawat/{perawat}/toggle-status',
+    url: '/perawat/{perawat}/toggle-status',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::toggle
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:115
- * @route '/rilt/perawat/{perawat}/toggle-status'
+ * @route '/perawat/{perawat}/toggle-status'
  */
 toggle.url = (args: { perawat: number | { id: number } } | [perawat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -127,7 +127,7 @@ toggle.url = (args: { perawat: number | { id: number } } | [perawat: number | { 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::toggle
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:115
- * @route '/rilt/perawat/{perawat}/toggle-status'
+ * @route '/perawat/{perawat}/toggle-status'
  */
 toggle.post = (args: { perawat: number | { id: number } } | [perawat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: toggle.url(args, options),
@@ -137,7 +137,7 @@ toggle.post = (args: { perawat: number | { id: number } } | [perawat: number | {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::sync
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:134
- * @route '/rilt/perawat/sync-satusehat'
+ * @route '/perawat/sync-satusehat'
  */
 export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: sync.url(options),
@@ -146,13 +146,13 @@ export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 sync.definition = {
     methods: ["post"],
-    url: '/rilt/perawat/sync-satusehat',
+    url: '/perawat/sync-satusehat',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::sync
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:134
- * @route '/rilt/perawat/sync-satusehat'
+ * @route '/perawat/sync-satusehat'
  */
 sync.url = (options?: RouteQueryOptions) => {
     return sync.definition.url + queryParams(options)
@@ -161,7 +161,7 @@ sync.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::sync
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:134
- * @route '/rilt/perawat/sync-satusehat'
+ * @route '/perawat/sync-satusehat'
  */
 sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: sync.url(options),
@@ -171,7 +171,7 @@ sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::lookup
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:185
- * @route '/rilt/perawat/lookup-practitioner'
+ * @route '/perawat/lookup-practitioner'
  */
 export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookup.url(options),
@@ -180,13 +180,13 @@ export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 lookup.definition = {
     methods: ["post"],
-    url: '/rilt/perawat/lookup-practitioner',
+    url: '/perawat/lookup-practitioner',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::lookup
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:185
- * @route '/rilt/perawat/lookup-practitioner'
+ * @route '/perawat/lookup-practitioner'
  */
 lookup.url = (options?: RouteQueryOptions) => {
     return lookup.definition.url + queryParams(options)
@@ -195,7 +195,7 @@ lookup.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::lookup
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:185
- * @route '/rilt/perawat/lookup-practitioner'
+ * @route '/perawat/lookup-practitioner'
  */
 lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookup.url(options),
@@ -205,7 +205,7 @@ lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::destroy
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:123
- * @route '/rilt/perawat/{perawat}'
+ * @route '/perawat/{perawat}'
  */
 export const destroy = (args: { perawat: number | { id: number } } | [perawat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
@@ -214,13 +214,13 @@ export const destroy = (args: { perawat: number | { id: number } } | [perawat: n
 
 destroy.definition = {
     methods: ["delete"],
-    url: '/rilt/perawat/{perawat}',
+    url: '/perawat/{perawat}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::destroy
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:123
- * @route '/rilt/perawat/{perawat}'
+ * @route '/perawat/{perawat}'
  */
 destroy.url = (args: { perawat: number | { id: number } } | [perawat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -253,7 +253,7 @@ destroy.url = (args: { perawat: number | { id: number } } | [perawat: number | {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::destroy
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:123
- * @route '/rilt/perawat/{perawat}'
+ * @route '/perawat/{perawat}'
  */
 destroy.delete = (args: { perawat: number | { id: number } } | [perawat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),

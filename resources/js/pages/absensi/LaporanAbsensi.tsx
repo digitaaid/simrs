@@ -56,7 +56,7 @@ export default function LaporanAbsensi({ rows, filters, users }: Props) {
     const visit = (next: Partial<Props['filters']>) => {
         const merged = { ...filters, ...next };
         router.get(
-            '/rilt/laporan-absensi',
+            '/laporan-absensi',
             {
                 user_id: merged.user_id,
                 bulan: merged.bulan || undefined,
@@ -65,7 +65,7 @@ export default function LaporanAbsensi({ rows, filters, users }: Props) {
         );
     };
 
-    const printHref = `/rilt/print-laporan-absensi?user=${filters.user_id}${
+    const printHref = `/print-laporan-absensi?user=${filters.user_id}${
         filters.bulan ? `&bulan=${encodeURIComponent(filters.bulan)}` : ''
     }`;
 

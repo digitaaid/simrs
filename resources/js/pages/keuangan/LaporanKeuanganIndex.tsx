@@ -75,7 +75,7 @@ export default function LaporanKeuanganIndex({
     const applyFilter = (e: React.FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/keuangan/laporan',
+            '/keuangan/laporan',
             { tgl_awal: awal, tgl_akhir: akhir },
             {
                 preserveState: true,

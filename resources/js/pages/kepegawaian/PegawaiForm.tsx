@@ -60,7 +60,7 @@ export default function PegawaiForm({ pegawai }: Props) {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        post('/rilt/pegawai', {
+        post('/pegawai', {
             onSuccess: () =>
                 showRiltToast(
                     'success',
@@ -79,7 +79,7 @@ export default function PegawaiForm({ pegawai }: Props) {
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
                 { label: 'Kepegawaian' },
-                { label: 'Data Pegawai', href: '/rilt/pegawai' },
+                { label: 'Data Pegawai', href: '/pegawai' },
                 { label: isEdit ? 'Edit' : 'Tambah' },
             ]}
         >
@@ -90,7 +90,7 @@ export default function PegawaiForm({ pegawai }: Props) {
                 subtitle="NIK yang sama dengan master Dokter / Perawat / Apoteker otomatis terhubung ke ID Practitioner SatuSehat."
                 actions={
                     <Link
-                        href="/rilt/pegawai"
+                        href="/pegawai"
                         className="inline-flex min-h-8 items-center rounded-lg border border-slate-300 bg-surface px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:min-h-7"
                     >
                         Kembali
@@ -299,7 +299,7 @@ export default function PegawaiForm({ pegawai }: Props) {
 
                     <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
                         <Link
-                            href="/rilt/pegawai"
+                            href="/pegawai"
                             className="inline-flex min-h-8 items-center rounded-lg border border-slate-300 bg-surface px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
                             Batal

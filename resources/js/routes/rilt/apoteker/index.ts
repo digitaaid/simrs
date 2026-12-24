@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::index
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:142
- * @route '/rilt/apoteker'
+ * @route '/apoteker'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/apoteker',
+    url: '/apoteker',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::index
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:142
- * @route '/rilt/apoteker'
+ * @route '/apoteker'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::index
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:142
- * @route '/rilt/apoteker'
+ * @route '/apoteker'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::index
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:142
- * @route '/rilt/apoteker'
+ * @route '/apoteker'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::save
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:150
- * @route '/rilt/apoteker'
+ * @route '/apoteker'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -54,13 +54,13 @@ export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 save.definition = {
     methods: ["post"],
-    url: '/rilt/apoteker',
+    url: '/apoteker',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::save
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:150
- * @route '/rilt/apoteker'
+ * @route '/apoteker'
  */
 save.url = (options?: RouteQueryOptions) => {
     return save.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ save.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::save
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:150
- * @route '/rilt/apoteker'
+ * @route '/apoteker'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -79,7 +79,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::toggle
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:158
- * @route '/rilt/apoteker/{apoteker}/toggle-status'
+ * @route '/apoteker/{apoteker}/toggle-status'
  */
 export const toggle = (args: { apoteker: number | { id: number } } | [apoteker: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: toggle.url(args, options),
@@ -88,13 +88,13 @@ export const toggle = (args: { apoteker: number | { id: number } } | [apoteker: 
 
 toggle.definition = {
     methods: ["post"],
-    url: '/rilt/apoteker/{apoteker}/toggle-status',
+    url: '/apoteker/{apoteker}/toggle-status',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::toggle
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:158
- * @route '/rilt/apoteker/{apoteker}/toggle-status'
+ * @route '/apoteker/{apoteker}/toggle-status'
  */
 toggle.url = (args: { apoteker: number | { id: number } } | [apoteker: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -127,7 +127,7 @@ toggle.url = (args: { apoteker: number | { id: number } } | [apoteker: number | 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::toggle
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:158
- * @route '/rilt/apoteker/{apoteker}/toggle-status'
+ * @route '/apoteker/{apoteker}/toggle-status'
  */
 toggle.post = (args: { apoteker: number | { id: number } } | [apoteker: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: toggle.url(args, options),
@@ -137,7 +137,7 @@ toggle.post = (args: { apoteker: number | { id: number } } | [apoteker: number |
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::sync
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:177
- * @route '/rilt/apoteker/sync-satusehat'
+ * @route '/apoteker/sync-satusehat'
  */
 export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: sync.url(options),
@@ -146,13 +146,13 @@ export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 sync.definition = {
     methods: ["post"],
-    url: '/rilt/apoteker/sync-satusehat',
+    url: '/apoteker/sync-satusehat',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::sync
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:177
- * @route '/rilt/apoteker/sync-satusehat'
+ * @route '/apoteker/sync-satusehat'
  */
 sync.url = (options?: RouteQueryOptions) => {
     return sync.definition.url + queryParams(options)
@@ -161,7 +161,7 @@ sync.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::sync
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:177
- * @route '/rilt/apoteker/sync-satusehat'
+ * @route '/apoteker/sync-satusehat'
  */
 sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: sync.url(options),
@@ -171,7 +171,7 @@ sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::lookup
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:185
- * @route '/rilt/apoteker/lookup-practitioner'
+ * @route '/apoteker/lookup-practitioner'
  */
 export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookup.url(options),
@@ -180,13 +180,13 @@ export const lookup = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 lookup.definition = {
     methods: ["post"],
-    url: '/rilt/apoteker/lookup-practitioner',
+    url: '/apoteker/lookup-practitioner',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::lookup
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:185
- * @route '/rilt/apoteker/lookup-practitioner'
+ * @route '/apoteker/lookup-practitioner'
  */
 lookup.url = (options?: RouteQueryOptions) => {
     return lookup.definition.url + queryParams(options)
@@ -195,7 +195,7 @@ lookup.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::lookup
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:185
- * @route '/rilt/apoteker/lookup-practitioner'
+ * @route '/apoteker/lookup-practitioner'
  */
 lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookup.url(options),
@@ -205,7 +205,7 @@ lookup.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::destroy
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:166
- * @route '/rilt/apoteker/{apoteker}'
+ * @route '/apoteker/{apoteker}'
  */
 export const destroy = (args: { apoteker: number | { id: number } } | [apoteker: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
@@ -214,13 +214,13 @@ export const destroy = (args: { apoteker: number | { id: number } } | [apoteker:
 
 destroy.definition = {
     methods: ["delete"],
-    url: '/rilt/apoteker/{apoteker}',
+    url: '/apoteker/{apoteker}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::destroy
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:166
- * @route '/rilt/apoteker/{apoteker}'
+ * @route '/apoteker/{apoteker}'
  */
 destroy.url = (args: { apoteker: number | { id: number } } | [apoteker: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -253,7 +253,7 @@ destroy.url = (args: { apoteker: number | { id: number } } | [apoteker: number |
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\TenagaMedisController::destroy
  * @see app/Http/Controllers/Rilt/Kepegawaian/TenagaMedisController.php:166
- * @route '/rilt/apoteker/{apoteker}'
+ * @route '/apoteker/{apoteker}'
  */
 destroy.delete = (args: { apoteker: number | { id: number } } | [apoteker: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),

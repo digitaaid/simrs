@@ -52,7 +52,7 @@ export default function LokasiAbsensi({ lokasi }: Props) {
 
     const confirmSave = () => {
         setShowConfirm(false);
-        post('/rilt/lokasi-absensi', {
+        post('/lokasi-absensi', {
             preserveScroll: true,
             onSuccess: () => showRiltToast('success', 'Lokasi absensi kantor berhasil disimpan.'),
             onError: () => showRiltToast('error', 'Periksa kembali koordinat dan radius.'),

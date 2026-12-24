@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::index
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:26
- * @route '/rilt/keuangan/akuntansi'
+ * @route '/keuangan/akuntansi'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/keuangan/akuntansi',
+    url: '/keuangan/akuntansi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::index
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:26
- * @route '/rilt/keuangan/akuntansi'
+ * @route '/keuangan/akuntansi'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::index
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:26
- * @route '/rilt/keuangan/akuntansi'
+ * @route '/keuangan/akuntansi'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::index
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:26
- * @route '/rilt/keuangan/akuntansi'
+ * @route '/keuangan/akuntansi'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::reverseJurnal
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
- * @route '/rilt/keuangan/akuntansi/jurnal/{jurnal}/reverse'
+ * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
 export const reverseJurnal = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reverseJurnal.url(args, options),
@@ -54,13 +54,13 @@ export const reverseJurnal = (args: { jurnal: number | { id: number } } | [jurna
 
 reverseJurnal.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/akuntansi/jurnal/{jurnal}/reverse',
+    url: '/keuangan/akuntansi/jurnal/{jurnal}/reverse',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::reverseJurnal
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
- * @route '/rilt/keuangan/akuntansi/jurnal/{jurnal}/reverse'
+ * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
 reverseJurnal.url = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -93,7 +93,7 @@ reverseJurnal.url = (args: { jurnal: number | { id: number } } | [jurnal: number
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::reverseJurnal
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
- * @route '/rilt/keuangan/akuntansi/jurnal/{jurnal}/reverse'
+ * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
 reverseJurnal.post = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reverseJurnal.url(args, options),
@@ -103,7 +103,7 @@ reverseJurnal.post = (args: { jurnal: number | { id: number } } | [jurnal: numbe
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::closePeriode
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:312
- * @route '/rilt/keuangan/akuntansi/tutup-buku'
+ * @route '/keuangan/akuntansi/tutup-buku'
  */
 export const closePeriode = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: closePeriode.url(options),
@@ -112,13 +112,13 @@ export const closePeriode = (options?: RouteQueryOptions): RouteDefinition<'post
 
 closePeriode.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/akuntansi/tutup-buku',
+    url: '/keuangan/akuntansi/tutup-buku',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::closePeriode
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:312
- * @route '/rilt/keuangan/akuntansi/tutup-buku'
+ * @route '/keuangan/akuntansi/tutup-buku'
  */
 closePeriode.url = (options?: RouteQueryOptions) => {
     return closePeriode.definition.url + queryParams(options)
@@ -127,7 +127,7 @@ closePeriode.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\AkuntansiRiltController::closePeriode
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:312
- * @route '/rilt/keuangan/akuntansi/tutup-buku'
+ * @route '/keuangan/akuntansi/tutup-buku'
  */
 closePeriode.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: closePeriode.url(options),

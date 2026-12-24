@@ -681,7 +681,7 @@ export default function RekamMedisRajalEdit({
                             title={`Data Pasien (${pasiencount} Pasien Terdaftar)`}
                             actions={
                                 <Link
-                                    href="/rilt/pasien"
+                                    href="/pasien"
                                     className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
                                 >
                                     Kelola Data Pasien

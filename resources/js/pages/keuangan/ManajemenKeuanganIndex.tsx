@@ -142,7 +142,7 @@ export default function ManajemenKeuanganIndex({
         const merged = { ...filters, ...next };
         const nextTab = next.tab ?? tab;
         router.get(
-            '/rilt/keuangan/manajemen',
+            '/keuangan/manajemen',
             {
                 tab: nextTab !== 'jurnal' ? nextTab : undefined,
                 tgl_awal: merged.tgl_awal,
@@ -189,7 +189,7 @@ export default function ManajemenKeuanganIndex({
 
     const submitTx = (e: React.FormEvent) => {
         e.preventDefault();
-        txForm.post('/rilt/keuangan/manajemen/tx', {
+        txForm.post('/keuangan/manajemen/tx', {
             preserveScroll: true,
             onSuccess: () => {
                 setShowTxModal(false);
@@ -229,7 +229,7 @@ export default function ManajemenKeuanganIndex({
 
     const submitCoa = (e: React.FormEvent) => {
         e.preventDefault();
-        coaForm.post('/rilt/keuangan/manajemen/coa', {
+        coaForm.post('/keuangan/manajemen/coa', {
             preserveScroll: true,
             onSuccess: () => {
                 setShowCoaModal(false);
@@ -253,7 +253,7 @@ export default function ManajemenKeuanganIndex({
     const submitPelunasan = (e: React.FormEvent) => {
         e.preventDefault();
         if (!pelunasanTarget) return;
-        pelunasanForm.post(`/rilt/keuangan/transaksi-kasir/${pelunasanTarget.id}/pelunasan`, {
+        pelunasanForm.post(`/keuangan/transaksi-kasir/${pelunasanTarget.id}/pelunasan`, {
             preserveScroll: true,
             onSuccess: () => {
                 setPelunasanTarget(null);
@@ -267,7 +267,7 @@ export default function ManajemenKeuanganIndex({
         if (!batalTarget) return;
         setBatalBusy(true);
         router.post(
-            `/rilt/keuangan/manajemen/tx/${batalTarget.id}/batal`,
+            `/keuangan/manajemen/tx/${batalTarget.id}/batal`,
             {},
             {
                 preserveScroll: true,

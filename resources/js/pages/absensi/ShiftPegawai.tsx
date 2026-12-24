@@ -60,7 +60,7 @@ export default function ShiftPegawai({
 
     const visit = (nextBulan: string, nextSearch: string) => {
         router.get(
-            '/rilt/shift-pegawai',
+            '/shift-pegawai',
             { bulan: nextBulan, search: nextSearch || undefined },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -93,7 +93,7 @@ export default function ShiftPegawai({
         if (!cell) return;
         setBusy(true);
         router.post(
-            '/rilt/shift-pegawai',
+            '/shift-pegawai',
             {
                 id: cell.id,
                 user_id: cell.user_id,
@@ -184,13 +184,13 @@ export default function ShiftPegawai({
                                             </div>
                                             <div className="mt-1 flex gap-1.5 text-[10px]">
                                                 <Link
-                                                    href={`/rilt/shift-pegawai-edit?kode=${u.id}&bulan=${encodeURIComponent(initialBulan)}`}
+                                                    href={`/shift-pegawai-edit?kode=${u.id}&bulan=${encodeURIComponent(initialBulan)}`}
                                                     className="rounded border border-brand-soft-border bg-brand-soft px-1.5 py-0.5 font-medium text-brand-soft-text hover:opacity-85"
                                                 >
                                                     Jadwal
                                                 </Link>
                                                 <a
-                                                    href={`/rilt/print-laporan-absensi?user=${u.id}&bulan=${encodeURIComponent(initialBulan)}`}
+                                                    href={`/print-laporan-absensi?user=${u.id}&bulan=${encodeURIComponent(initialBulan)}`}
                                                     target="_blank"
                                                     rel="noreferrer"
                                                     className="rounded border border-slate-200 px-1.5 py-0.5 font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300"

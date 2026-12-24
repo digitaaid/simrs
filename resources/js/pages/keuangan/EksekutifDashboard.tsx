@@ -96,7 +96,7 @@ export default function EksekutifDashboard({
 
     const applyPreset = (key: string) => {
         router.get(
-            '/rilt/keuangan/dashboard',
+            '/keuangan/dashboard',
             { preset: key },
             {
                 preserveState: false,
@@ -109,7 +109,7 @@ export default function EksekutifDashboard({
     const applyRange = (e: React.FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/keuangan/dashboard',
+            '/keuangan/dashboard',
             { preset: 'custom', tgl_awal: awal, tgl_akhir: akhir },
             {
                 preserveState: true,
@@ -228,7 +228,7 @@ export default function EksekutifDashboard({
                             <span>Kasir lunas: {rp(summary.total_kas_masuk_kasir)}</span>
                         </div>
                         <Link
-                            href="/rilt/keuangan/transaksi-kasir"
+                            href="/keuangan/transaksi-kasir"
                             className="mt-2 inline-block text-[11px] font-medium text-emerald-800 hover:underline dark:text-emerald-200"
                         >
                             Buka Transaksi Kasir &rarr;
@@ -246,7 +246,7 @@ export default function EksekutifDashboard({
                             Payroll dibayar: {rp(summary.total_payroll_dibayar)}
                         </div>
                         <Link
-                            href="/rilt/keuangan/manajemen"
+                            href="/keuangan/manajemen"
                             className="mt-2 inline-block text-[11px] font-medium text-rose-800 hover:underline dark:text-rose-200"
                         >
                             Buka Manajemen Keuangan &rarr;
@@ -288,7 +288,7 @@ export default function EksekutifDashboard({
                             Rata-rata/Kunjungan: {rp(summary.rata_rata_revenue)}
                         </div>
                         <Link
-                            href={`/rilt/keuangan/laporan?tgl_awal=${encodeURIComponent(tgl_awal)}&tgl_akhir=${encodeURIComponent(tgl_akhir)}`}
+                            href={`/keuangan/laporan?tgl_awal=${encodeURIComponent(tgl_awal)}&tgl_akhir=${encodeURIComponent(tgl_akhir)}`}
                             className={`mt-2 inline-block text-[11px] font-medium hover:underline ${
                                 isSurplus
                                     ? 'text-sky-800 dark:text-sky-200'
@@ -311,7 +311,7 @@ export default function EksekutifDashboard({
                             {summary.jumlah_transaksi_kasir.toLocaleString('id-ID')} kwitansi
                         </div>
                         <Link
-                            href="/rilt/keuangan/manajemen?tab=piutang"
+                            href="/keuangan/manajemen?tab=piutang"
                             className="mt-2 inline-block text-[11px] font-medium text-violet-800 hover:underline dark:text-violet-200"
                         >
                             Kelola Piutang &rarr;

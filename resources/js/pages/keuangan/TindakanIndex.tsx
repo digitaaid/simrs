@@ -93,7 +93,7 @@ export default function TindakanIndex({ tindakans, search: initialSearch }: Prop
 
     const visitSearch = (q: string) => {
         router.get(
-            '/rilt/tindakan',
+            '/tindakan',
             { search: q || undefined },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -150,7 +150,7 @@ export default function TindakanIndex({ tindakans, search: initialSearch }: Prop
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        form.post('/rilt/tindakan', {
+        form.post('/tindakan', {
             preserveScroll: true,
             onSuccess: () => {
                 setShowModal(false);
@@ -162,7 +162,7 @@ export default function TindakanIndex({ tindakans, search: initialSearch }: Prop
 
     const toggleStatus = (t: TindakanRow) => {
         router.post(
-            '/rilt/tindakan',
+            '/tindakan',
             {
                 id: t.id,
                 nama: t.nama,
@@ -191,7 +191,7 @@ export default function TindakanIndex({ tindakans, search: initialSearch }: Prop
     const confirmDelete = () => {
         if (!deleteTarget) return;
         setDeleteBusy(true);
-        router.delete(`/rilt/tindakan/${deleteTarget.id}`, {
+        router.delete(`/tindakan/${deleteTarget.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', 'Tarif tindakan berhasil dihapus.');
@@ -211,7 +211,7 @@ export default function TindakanIndex({ tindakans, search: initialSearch }: Prop
         setImporting(true);
         setImportError(null);
         router.post(
-            '/rilt/tindakan/import',
+            '/tindakan/import',
             { file: importFile },
             {
                 forceFormData: true,
@@ -255,7 +255,7 @@ export default function TindakanIndex({ tindakans, search: initialSearch }: Prop
                             Import Excel
                         </Button>
                         <a
-                            href="/rilt/tindakan/export"
+                            href="/tindakan/export"
                             onClick={(e) => {
                                 if (!confirm('Export seluruh data tarif tindakan ke Excel?')) {
                                     e.preventDefault();

@@ -574,13 +574,29 @@ class AbsensiController extends Controller
             return back()->with('error', 'Lokasi Anda berada di luar radius kantor ('.round($jarakMeter).' m > '.$lokasi->radius.' m).');
         }
 
+        if ($type === 'masuk' && $shiftPegawai->absensi_masuk !== null) {
+            return back()->with('error', 'Absensi masuk untuk shift ini sudah tercatat.');
+        }
+
+        if ($type === 'pulang' && $shiftPegawai->absensi_masuk === null) {
+            return back()->with('error', 'Silakan lakukan absensi masuk terlebih dahulu sebelum absensi pulang.');
+        }
+
+        if ($type === 'pulang' && $shiftPegawai->absensi_pulang !== null) {
+            return back()->with('error', 'Absensi pulang untuk shift ini sudah tercatat.');
+        }
+
         $parts = explode(';base64,', $data['foto_absensi'], 2);
         if (count($parts) !== 2) {
             return back()->with('error', 'Format foto absensi tidak valid.');
         }
+        $allowedPrefixes = ['data:image/png', 'data:image/jpeg', 'data:image/jpg', 'data:image/webp'];
+        if (! in_array(strtolower(trim($parts[0])), $allowedPrefixes, true)) {
+            return back()->with('error', 'Tipe file foto absensi harus PNG, JPEG, atau WEBP.');
+        }
         $decoded = base64_decode($parts[1], true);
-        if ($decoded === false) {
-            return back()->with('error', 'Data foto absensi tidak dapat didekode.');
+        if ($decoded === false || strlen($decoded) > 5 * 1024 * 1024) {
+            return back()->with('error', 'Data foto absensi tidak valid atau melebihi 5 MB.');
         }
 
         $folder = $type === 'masuk' ? 'foto_absensi_masuk' : 'foto_absensi_pulang';
@@ -592,8 +608,14 @@ class AbsensiController extends Controller
             ? $shiftPegawai->tanggal->format('Y-m-d')
             : (string) $shiftPegawai->tanggal;
 
+        $jadwalMasuk = strtotime($tanggalShift.' '.$shiftPegawai->jam_masuk);
+        $jadwalPulang = strtotime($tanggalShift.' '.$shiftPegawai->jam_pulang);
+        // Mendukung shift lintas tengah malam (misal 22:00 - 06:00)
+        if ($jadwalPulang <= $jadwalMasuk) {
+            $jadwalPulang = strtotime('+1 day', $jadwalPulang);
+        }
+
         if ($type === 'masuk') {
-            $jadwalMasuk = strtotime($tanggalShift.' '.$shiftPegawai->jam_masuk);
             $diff = $now->timestamp - $jadwalMasuk;
             $shiftPegawai->update([
                 'lat_masuk' => (string) $data['latitude'],
@@ -608,7 +630,6 @@ class AbsensiController extends Controller
             return back()->with('success', 'Berhasil melakukan absensi masuk.');
         }
 
-        $jadwalPulang = strtotime($tanggalShift.' '.$shiftPegawai->jam_pulang);
         $diff = $now->timestamp - $jadwalPulang;
         $shiftPegawai->update([
             'lat_pulang' => (string) $data['latitude'],

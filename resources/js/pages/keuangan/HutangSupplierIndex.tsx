@@ -108,7 +108,7 @@ export default function HutangSupplierIndex({
 
     const applyFilter = () => {
         router.get(
-            '/rilt/keuangan/hutang-supplier',
+            '/keuangan/hutang-supplier',
             { status, search },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -125,7 +125,7 @@ export default function HutangSupplierIndex({
 
     const submitCreate = (e: React.FormEvent) => {
         e.preventDefault();
-        createForm.post('/rilt/keuangan/hutang-supplier', {
+        createForm.post('/keuangan/hutang-supplier', {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', 'Faktur hutang supplier berhasil dicatat.');
@@ -139,7 +139,7 @@ export default function HutangSupplierIndex({
     const submitBayar = (e: React.FormEvent) => {
         e.preventDefault();
         if (!bayarTarget) return;
-        bayarForm.post(`/rilt/keuangan/hutang-supplier/${bayarTarget.id}/bayar`, {
+        bayarForm.post(`/keuangan/hutang-supplier/${bayarTarget.id}/bayar`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', 'Pembayaran hutang berhasil diproses.');
@@ -153,7 +153,7 @@ export default function HutangSupplierIndex({
     const submitBatal = (e: React.FormEvent) => {
         e.preventDefault();
         if (!batalTarget) return;
-        batalForm.post(`/rilt/keuangan/hutang-supplier/${batalTarget.id}/batal`, {
+        batalForm.post(`/keuangan/hutang-supplier/${batalTarget.id}/batal`, {
             preserveScroll: true,
             onSuccess: () => {
                 showRiltToast('success', 'Faktur hutang dibatalkan.');
