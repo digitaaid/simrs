@@ -94,7 +94,7 @@ monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 })
 
 /**
- * @see routes/web.php:321
+ * @see routes/web.php:322
  * @route '/rilt'
  */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -108,7 +108,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:321
+ * @see routes/web.php:322
  * @route '/rilt'
  */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -116,7 +116,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:321
+ * @see routes/web.php:322
  * @route '/rilt'
  */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -124,7 +124,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:321
+ * @see routes/web.php:322
  * @route '/rilt'
  */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -176,7 +176,7 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:329
+ * @see routes/web.php:330
  * @route '/rilt/adminlte-components'
  */
 export const adminlteComponents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -190,7 +190,7 @@ adminlteComponents.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:329
+ * @see routes/web.php:330
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.url = (options?: RouteQueryOptions) => {
@@ -198,7 +198,7 @@ adminlteComponents.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:329
+ * @see routes/web.php:330
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -206,7 +206,7 @@ adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/web.php:329
+ * @see routes/web.php:330
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -259,7 +259,7 @@ displayranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1979
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2849
  * @route '/rilt/casemix'
  */
 export const casemix = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -274,7 +274,7 @@ casemix.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1979
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2849
  * @route '/rilt/casemix'
  */
 casemix.url = (options?: RouteQueryOptions) => {
@@ -283,7 +283,7 @@ casemix.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1979
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2849
  * @route '/rilt/casemix'
  */
 casemix.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -292,7 +292,7 @@ casemix.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1979
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2849
  * @route '/rilt/casemix'
  */
 casemix.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -559,7 +559,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:464
+ * @see routes/web.php:465
  * @route '/rilt/{module}'
  */
 export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -573,7 +573,7 @@ fallback.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:464
+ * @see routes/web.php:465
  * @route '/rilt/{module}'
  */
 fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -600,7 +600,7 @@ fallback.url = (args: { module: string | number } | [module: string | number ] |
 }
 
 /**
- * @see routes/web.php:464
+ * @see routes/web.php:465
  * @route '/rilt/{module}'
  */
 fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -608,7 +608,7 @@ fallback.get = (args: { module: string | number } | [module: string | number ] |
     method: 'get',
 })
 /**
- * @see routes/web.php:464
+ * @see routes/web.php:465
  * @route '/rilt/{module}'
  */
 fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

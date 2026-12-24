@@ -4,10 +4,10 @@ import label from './label'
 import riwayat from './riwayat'
 import triase from './triase'
 import asesmen from './asesmen'
+import berkas from './berkas'
 import observasi from './observasi'
 import discharge from './discharge'
 import resume from './resume'
-import berkas from './berkas'
 import spri from './spri'
 import implementasi from './implementasi'
 import grafik from './grafik'
@@ -785,10 +785,10 @@ notarajal: Object.assign(notarajal, notarajal),
 notarajalf: Object.assign(notarajalf, notarajalf),
 triase: Object.assign(triase, triase),
 asesmen: Object.assign(asesmen, asesmen),
+berkas: Object.assign(berkas, berkas),
 observasi: Object.assign(observasi, observasi),
 discharge: Object.assign(discharge, discharge),
 resume: Object.assign(resume, resume),
-berkas: Object.assign(berkas, berkas),
 spri: Object.assign(spri, spri),
 implementasi: Object.assign(implementasi, implementasi),
 grafik: Object.assign(grafik, grafik),

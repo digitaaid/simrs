@@ -306,6 +306,7 @@ Route::get('igd/asesmen/print/{kodebooking}', [RekamMedisController::class, 'pri
 Route::get('igd/asesmen-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_keperawatan_igd'])->name('print.asesmen.keperawatan.igd');
 Route::get('rajal/asesmen-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_keperawatan_rajal'])->name('print.asesmen.keperawatan.rajal');
 Route::get('rajal/asesmen-medis/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_medis_rajal'])->name('print.asesmen.medis.rajal');
+Route::get('rajal/berkas/print/{kodebooking}', [RekamMedisController::class, 'print_berkas_rajal'])->name('print.berkas.rajal');
 Route::get('igd/observasi/print/{kodebooking}', [RekamMedisController::class, 'print_observasi_igd'])->name('print.observasi.igd');
 Route::get('igd/discharge-planning/print/{kodebooking}', [RekamMedisController::class, 'print_discharge_planning_igd'])->name('print.discharge.planning.igd');
 Route::get('igd/resume-medis/print/{kodebooking}', [RekamMedisController::class, 'print_resume_medis_igd'])->name('print.resume.medis.igd');

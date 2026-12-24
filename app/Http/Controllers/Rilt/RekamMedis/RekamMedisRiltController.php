@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Rilt\RekamMedis;
 
 use App\Http\Controllers\AntrianController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\IcareController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\VclaimController;
 use App\Models\Antrian;
@@ -17,11 +18,16 @@ use App\Models\JadwalDokter;
 use App\Models\Jaminan;
 use App\Models\Kunjungan;
 use App\Models\KunjunganDiagnosa;
+use App\Models\Layanan;
+use App\Models\Obat;
 use App\Models\Pasien;
 use App\Models\Pengaturan;
 use App\Models\PengaturanSatuSehat;
+use App\Models\Perawat;
 use App\Models\ResepFarmasiDetail;
+use App\Models\Tindakan;
 use App\Models\Unit;
+use App\Services\KartuStokService;
 use App\Services\SatusehatIgdBundleService;
 use App\Services\SatusehatRajalBundleService;
 use App\Services\TerminologiService;
@@ -30,6 +36,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -614,6 +621,7 @@ class RekamMedisRiltController extends Controller
                 'resep_farmasi' => route('print.resepfarmasi', $kodeResep),
                 'copy_resep' => route('print.copy_resep', $kodeResep),
                 'nota' => route('print.notarajalf', $target->kodebooking ?: $antrian->kodebooking),
+                'berkas_rajal' => route('print.berkas.rajal', $target->kodebooking ?: $antrian->kodebooking),
             ],
         ]);
     }
@@ -1843,6 +1851,868 @@ class RekamMedisRiltController extends Controller
         $antrian->update(['taskid' => 3, 'taskid3' => now(), 'panggil' => 0, 'user1' => $actorId]);
 
         return back()->with('success', "Antrian {$antrian->nomorantrean} selesai pendaftaran.");
+    }
+
+    /**
+     * Validasi & ambil URL iframe I-Care JKN (cached 5 menit, setara Livewire ModalIcare).
+     */
+    public function rajalIcare(Request $request, string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('pasien:id,norm,nomorkartu')->where('kodebooking', $kodebooking)->firstOrFail();
+
+        if (! config('bpjs.icare_jkn')) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Fitur I-Care JKN sedang dinonaktifkan pada konfigurasi BPJS.',
+            ], 422);
+        }
+
+        if ($antrian->jenispasien !== 'JKN') {
+            return response()->json([
+                'ok' => false,
+                'message' => 'I-Care JKN hanya tersedia untuk pasien dengan jenis jaminan JKN.',
+            ], 422);
+        }
+
+        $nomorkartu = trim((string) ($antrian->nomorkartu ?: $antrian->pasien?->nomorkartu));
+        $kodedokter = trim((string) ($antrian->kodedokter ?? ''));
+
+        if ($nomorkartu === '' || $kodedokter === '') {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Nomor kartu BPJS atau kode dokter BPJS belum lengkap pada antrian ini.',
+            ], 422);
+        }
+
+        $force = $request->boolean('force');
+        $cacheKey = 'icare_jkn:'.md5($nomorkartu.'|'.$kodedokter);
+
+        if (! $force) {
+            $cached = Cache::get($cacheKey);
+            if (is_array($cached) && ! empty($cached['url'])) {
+                return response()->json([
+                    'ok' => true,
+                    'url' => (string) $cached['url'],
+                    'cached' => true,
+                ]);
+            }
+        }
+
+        try {
+            $api = new IcareController;
+            $res = $api->icare(new Request([
+                'nomorkartu' => $nomorkartu,
+                'kodedokter' => $kodedokter,
+            ]));
+
+            if (($res->metadata->code ?? null) == 200 && ! empty($res->response->url)) {
+                $url = (string) $res->response->url;
+                Cache::put($cacheKey, ['url' => $url], now()->addMinutes(5));
+
+                return response()->json([
+                    'ok' => true,
+                    'url' => $url,
+                    'cached' => false,
+                ]);
+            }
+
+            return response()->json([
+                'ok' => false,
+                'message' => (string) ($res->metadata->message ?? 'Gagal memuat I-Care JKN.'),
+            ], 422);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Terjadi kesalahan saat menghubungi layanan I-Care JKN.',
+            ], 500);
+        }
+    }
+
+    /**
+     * Daftar klasifikasi standar E-Klaim untuk layanan/tindakan.
+     *
+     * @return array<int, string>
+     */
+    protected function layananKlasifikasiOptions(): array
+    {
+        return [
+            'Prosedur Non Bedah',
+            'Prosedur Bedah',
+            'Konsultasi',
+            'Tenaga Ahli',
+            'Keperawatan',
+            'Penunjang',
+            'Radiologi',
+            'Laboratorium',
+            'Pelayanan Darah',
+            'Rehabilitasi',
+            'Kamar',
+            'Akomodasi',
+            'Rawat Intensif',
+            'Obat',
+            'Obat Kronis',
+            'Obat Kemoterapi',
+            'Alkes',
+            'BMHP',
+            'Sewa Alat',
+        ];
+    }
+
+    protected function userHasPrivilegedLayananRole(): bool
+    {
+        $user = auth()->user();
+        if (! $user) {
+            return false;
+        }
+
+        $privilegedRoles = [
+            'admin super',
+            'super admin',
+            'superadmin',
+            'casemix',
+            'rekam medis',
+            'rekammedis',
+        ];
+
+        return $user->getRoleNames()
+            ->map(fn ($role) => strtolower(trim((string) $role)))
+            ->intersect($privilegedRoles)
+            ->isNotEmpty();
+    }
+
+    protected function userCanEditKeuanganLayanan(): bool
+    {
+        $user = auth()->user();
+        if (! $user) {
+            return false;
+        }
+
+        $keuanganRoles = [
+            'keuangan',
+            'casemix',
+            'rekam medis',
+            'rekammedis',
+            'admin super',
+            'super admin',
+            'superadmin',
+        ];
+
+        return $user->getRoleNames()
+            ->map(fn ($role) => strtolower(trim((string) $role)))
+            ->intersect($keuanganRoles)
+            ->isNotEmpty();
+    }
+
+    protected function canModifyLayanan(?Layanan $layanan): bool
+    {
+        if (! $layanan || ! auth()->check()) {
+            return false;
+        }
+
+        if ($this->userHasPrivilegedLayananRole()) {
+            return true;
+        }
+
+        return (string) $layanan->user === (string) auth()->id();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function resolveDefaultPelaksana(Kunjungan $kunjungan): array
+    {
+        $userId = auth()->id();
+
+        if ($userId) {
+            $perawat = Perawat::where('status', 1)->where('user_id', $userId)->first();
+            if ($perawat) {
+                return [
+                    'type' => 'perawat',
+                    'id' => $perawat->id,
+                    'user_id' => $perawat->user_id,
+                    'nama' => $perawat->nama,
+                ];
+            }
+
+            $dokter = Dokter::where('status', 1)->where('user_id', $userId)->first();
+            if ($dokter) {
+                return [
+                    'type' => 'dokter',
+                    'id' => $dokter->id,
+                    'user_id' => $dokter->user_id,
+                    'nama' => $dokter->nama,
+                ];
+            }
+        }
+
+        if (! empty($kunjungan->dokter)) {
+            $dokterKunjungan = Dokter::where('status', 1)
+                ->where('kode', $kunjungan->dokter)
+                ->first();
+            if ($dokterKunjungan) {
+                return [
+                    'type' => 'dokter',
+                    'id' => $dokterKunjungan->id,
+                    'user_id' => $dokterKunjungan->user_id,
+                    'nama' => $dokterKunjungan->nama,
+                ];
+            }
+        }
+
+        return [
+            'type' => null,
+            'id' => null,
+            'user_id' => $userId,
+            'nama' => auth()->user()?->name,
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    protected function serializeEpisodeLayanans(Kunjungan $kunjungan): array
+    {
+        $isPrivileged = $this->userHasPrivilegedLayananRole();
+        $canEditKeuangan = $this->userCanEditKeuanganLayanan();
+        $currentUserId = auth()->check() ? (string) auth()->id() : null;
+
+        return $kunjungan->episodeLayanans()->map(function (Layanan $value) use ($isPrivileged, $canEditKeuangan, $currentUserId) {
+            $pelaksanaKey = '';
+            if (! empty($value->pelaksana_type) && ! empty($value->pelaksana_id)) {
+                $pelaksanaKey = $value->pelaksana_type.':'.$value->pelaksana_id;
+            }
+            $asalUnit = $value->kunjungan?->units?->nama;
+            if (! $asalUnit) {
+                $asalUnit = match ((string) $value->kunjungan?->jeniskunjungan) {
+                    '5' => 'IGD',
+                    '6' => 'Rawat Inap',
+                    default => 'Rawat Jalan',
+                };
+            }
+
+            return [
+                'id' => $value->id,
+                'kode' => $value->kode ?? null,
+                'kunjungan_id' => $value->kunjungan_id,
+                'asal_unit' => $asalUnit,
+                'nama' => (string) ($value->nama ?? ''),
+                'tarif_id' => $value->tarif_id,
+                'klasifikasi' => (string) ($value->klasifikasi ?: 'Prosedur Non Bedah'),
+                'kode_icd9' => (string) ($value->kode_icd9 ?? ''),
+                'tarif' => (float) ($value->harga ?? 0),
+                'jumlah' => (int) ($value->jumlah ?? 1),
+                'diskon' => (float) ($value->diskon ?? 0),
+                'subtotal' => (float) ($value->subtotal ?? ((float) ($value->harga ?? 0) * (int) ($value->jumlah ?? 1))),
+                'pelaksana' => (string) ($value->pelaksana ?? ''),
+                'pelaksana_key' => $pelaksanaKey,
+                'pic' => (string) ($value->pic ?? ''),
+                'bmhp_ditelaah' => ! empty($value->bmhp_ditelaah_at),
+                'can_edit' => $currentUserId !== null && ($isPrivileged || (string) $value->user === $currentUserId),
+                'can_edit_keuangan' => $canEditKeuangan,
+            ];
+        })->values()->all();
+    }
+
+    /**
+     * Ambil daftar layanan & tindakan episode + opsi klasifikasi/pelaksana.
+     */
+    public function rajalLayananList(string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+        $kunjungan = $antrian->kunjungan;
+        if (! $kunjungan) {
+            return response()->json([
+                'ok' => true,
+                'layanans' => [],
+                'klasifikasiOptions' => $this->layananKlasifikasiOptions(),
+                'pelaksanaOptions' => [],
+                'canEditKeuangan' => $this->userCanEditKeuanganLayanan(),
+            ]);
+        }
+
+        $pelaksanaOptions = Cache::remember('rilt:layanan_pelaksana_options', 300, function () {
+            $dokters = Dokter::where('status', 1)
+                ->orderBy('nama')
+                ->get(['id', 'nama'])
+                ->map(fn ($d) => ['value' => 'dokter:'.$d->id, 'label' => $d->nama, 'group' => 'Dokter']);
+            $perawats = Perawat::where('status', 1)
+                ->orderBy('nama')
+                ->get(['id', 'nama'])
+                ->map(fn ($p) => ['value' => 'perawat:'.$p->id, 'label' => $p->nama, 'group' => 'Perawat']);
+
+            return $dokters->concat($perawats)->values()->all();
+        });
+
+        return response()->json([
+            'ok' => true,
+            'layanans' => $this->serializeEpisodeLayanans($kunjungan),
+            'klasifikasiOptions' => $this->layananKlasifikasiOptions(),
+            'pelaksanaOptions' => $pelaksanaOptions,
+            'canEditKeuangan' => $this->userCanEditKeuanganLayanan(),
+        ]);
+    }
+
+    /**
+     * Cari master Tindakan / Tarif untuk input layanan.
+     */
+    public function rajalCariTindakan(Request $request, string $kodebooking): JsonResponse
+    {
+        $q = trim((string) $request->query('q', ''));
+        $items = Tindakan::query()
+            ->when($q !== '', fn ($query) => $query->where('nama', 'like', "%{$q}%"))
+            ->orderBy('nama')
+            ->limit(25)
+            ->get(['id', 'nama', 'klasifikasi', 'jenispasien', 'harga', 'kode_icd9'])
+            ->map(fn ($t) => [
+                'id' => $t->id,
+                'nama' => (string) $t->nama,
+                'klasifikasi' => (string) ($t->klasifikasi ?: 'Prosedur Non Bedah'),
+                'jenispasien' => (string) ($t->jenispasien ?? ''),
+                'harga' => (float) ($t->harga ?? 0),
+                'kode_icd9' => (string) ($t->kode_icd9 ?? ''),
+            ])
+            ->values()
+            ->all();
+
+        return response()->json(['items' => $items]);
+    }
+
+    /**
+     * Cari master BMHP / Alkes dari tabel obats.
+     */
+    public function rajalCariBmhp(Request $request, string $kodebooking): JsonResponse
+    {
+        $q = trim((string) $request->query('q', ''));
+        $items = Obat::where('status', 1)
+            ->whereIn('jenisobat', ['BMHP', 'Alkes'])
+            ->when($q !== '', fn ($query) => $query->where('nama', 'like', "%{$q}%"))
+            ->orderBy('nama')
+            ->limit(30)
+            ->get(['id', 'nama', 'satuan', 'stok_aktual', 'harga_jual', 'harga_bpjs'])
+            ->map(fn ($o) => [
+                'id' => $o->id,
+                'nama' => (string) $o->nama,
+                'satuan' => (string) ($o->satuan ?? ''),
+                'stok_aktual' => (int) ($o->stok_aktual ?? 0),
+                'harga_jual' => (float) ($o->harga_jual ?? 0),
+                'harga_bpjs' => (float) ($o->harga_bpjs ?? 0),
+            ])
+            ->values()
+            ->all();
+
+        return response()->json(['items' => $items]);
+    }
+
+    /**
+     * Tambah tindakan / layanan baru atau pemakaian BMHP pada kunjungan.
+     */
+    public function rajalLayananStore(Request $request, string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+        $kunjungan = $antrian->kunjungan;
+        if (! $kunjungan) {
+            return response()->json(['ok' => false, 'message' => 'Kunjungan belum dibuat untuk antrian ini.'], 422);
+        }
+
+        $jenis = (string) $request->input('jenis', 'tindakan');
+        $hasPelaksanaType = Schema::hasColumn('layanans', 'pelaksana_type');
+        $default = $this->resolveDefaultPelaksana($kunjungan);
+
+        if ($jenis === 'bmhp') {
+            $data = $request->validate([
+                'obat_id' => ['required', 'integer', 'exists:obats,id'],
+                'jumlah' => ['required', 'integer', 'min:1'],
+                'depo' => ['required', 'string', 'max:50'],
+            ]);
+
+            DB::transaction(function () use ($data, $kunjungan, $antrian, $default, $hasPelaksanaType): void {
+                $obat = Obat::findOrFail($data['obat_id']);
+                $isBpjs = in_array((string) $kunjungan->jaminan, ['00002', 'BPJS', 'JKN'], true);
+                $harga = (float) ($isBpjs && $obat->harga_bpjs ? $obat->harga_bpjs : ($obat->harga_jual ?? 0));
+                $qty = (int) $data['jumlah'];
+
+                $payload = [
+                    'kodekunjungan' => $kunjungan->kode,
+                    'kunjungan_id' => $kunjungan->id,
+                    'kodebooking' => $antrian->kodebooking,
+                    'antrian_id' => $antrian->id,
+                    'obat_id' => $obat->id,
+                    'depo' => $data['depo'],
+                    'nama' => $obat->nama,
+                    'harga' => $harga,
+                    'jumlah' => $qty,
+                    'diskon' => 0,
+                    'subtotal' => $harga * $qty,
+                    'klasifikasi' => 'BMHP',
+                    'jaminan' => $kunjungan->jaminan,
+                    'status' => '1',
+                    'pelaksana' => $default['nama'],
+                    'pic' => auth()->user()?->name ?? 'System',
+                    'user' => (string) (auth()->id() ?? '0'),
+                    'keterangan' => 'Pemakaian BMHP ('.$data['depo'].')',
+                    'tgl_input' => now(),
+                    'waktu_mulai' => now(),
+                    'waktu_selesai' => now(),
+                ];
+
+                if ($hasPelaksanaType) {
+                    $payload['pelaksana_type'] = $default['type'];
+                    $payload['pelaksana_id'] = $default['id'];
+                    $payload['pelaksana_user_id'] = $default['user_id'];
+                }
+
+                Layanan::create($payload);
+            });
+
+            return response()->json([
+                'ok' => true,
+                'message' => 'Pemakaian BMHP berhasil dicatat & dikirim ke Farmasi untuk ditelaah.',
+                'layanans' => $this->serializeEpisodeLayanans($kunjungan),
+            ]);
+        }
+
+        $data = $request->validate([
+            'tarif_id' => ['nullable', 'integer', 'exists:tindakans,id'],
+            'nama' => ['nullable', 'string', 'max:255'],
+            'klasifikasi' => ['nullable', 'string', 'max:100'],
+            'kode_icd9' => ['nullable', 'string', 'max:30'],
+            'harga' => ['nullable', 'numeric', 'min:0'],
+            'jumlah' => ['nullable', 'integer', 'min:1'],
+            'diskon' => ['nullable', 'numeric', 'min:0', 'max:100'],
+        ]);
+
+        $klasifikasiOptions = $this->layananKlasifikasiOptions();
+        $tarif = ! empty($data['tarif_id']) ? Tindakan::find($data['tarif_id']) : null;
+        $nama = trim((string) ($tarif?->nama ?? $data['nama'] ?? ''));
+        if ($nama === '') {
+            return response()->json(['ok' => false, 'message' => 'Pilih tindakan atau isi nama layanan terlebih dahulu.'], 422);
+        }
+
+        $klasifikasiRaw = (string) ($tarif?->klasifikasi ?? $data['klasifikasi'] ?? 'Prosedur Non Bedah');
+        $klasifikasi = in_array($klasifikasiRaw, $klasifikasiOptions, true) ? $klasifikasiRaw : 'Prosedur Non Bedah';
+        $harga = (float) ($tarif?->harga ?? ($this->userCanEditKeuanganLayanan() ? ($data['harga'] ?? 0) : 0));
+        $jumlah = max(1, (int) ($data['jumlah'] ?? 1));
+        $diskon = min(100, max(0, (float) ($data['diskon'] ?? 0)));
+        $subtotal = ($harga * $jumlah) * (1 - ($diskon / 100));
+
+        $payload = [
+            'kodekunjungan' => $kunjungan->kode,
+            'kunjungan_id' => $kunjungan->id,
+            'kodebooking' => $antrian->kodebooking,
+            'antrian_id' => $antrian->id,
+            'tarif_id' => $tarif?->id,
+            'nama' => $nama,
+            'klasifikasi' => $klasifikasi,
+            'kode_icd9' => $tarif?->kode_icd9 ?? ($data['kode_icd9'] ?? null),
+            'kode_snomed' => $tarif?->kode_snomed ?? null,
+            'harga' => $harga,
+            'jumlah' => $jumlah,
+            'diskon' => $diskon,
+            'subtotal' => $subtotal,
+            'jaminan' => $kunjungan->jaminan,
+            'pelaksana' => $default['nama'],
+            'pic' => auth()->user()?->name ?? 'System',
+            'user' => auth()->id(),
+            'tgl_input' => now(),
+            'waktu_mulai' => now(),
+            'waktu_selesai' => now(),
+        ];
+
+        if ($hasPelaksanaType) {
+            $payload['pelaksana_type'] = $default['type'];
+            $payload['pelaksana_id'] = $default['id'];
+            $payload['pelaksana_user_id'] = $default['user_id'];
+        }
+
+        Layanan::create($payload);
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Tindakan atau layanan berhasil ditambahkan.',
+            'layanans' => $this->serializeEpisodeLayanans($kunjungan),
+        ]);
+    }
+
+    /**
+     * Perbarui layanan / tindakan pada kunjungan.
+     */
+    public function rajalLayananUpdate(Request $request, string $kodebooking, Layanan $layanan): JsonResponse
+    {
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+        $kunjungan = $antrian->kunjungan;
+        if (! $kunjungan) {
+            return response()->json(['ok' => false, 'message' => 'Kunjungan tidak ditemukan.'], 404);
+        }
+
+        if (! $this->canModifyLayanan($layanan)) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Hanya user yang menambahkan layanan ini (atau role Admin Super, Casemix, dan Rekam Medis) yang dapat mengubahnya.',
+            ], 403);
+        }
+
+        $data = $request->validate([
+            'nama' => ['sometimes', 'string', 'max:255'],
+            'klasifikasi' => ['sometimes', 'string', 'max:100'],
+            'kode_icd9' => ['nullable', 'string', 'max:30'],
+            'harga' => ['sometimes', 'numeric', 'min:0'],
+            'jumlah' => ['sometimes', 'integer', 'min:1'],
+            'diskon' => ['sometimes', 'numeric', 'min:0', 'max:100'],
+            'pelaksana_key' => ['nullable', 'string', 'max:50'],
+        ]);
+
+        if (array_key_exists('nama', $data) && trim((string) $data['nama']) !== '') {
+            $layanan->nama = trim((string) $data['nama']);
+        }
+        if (array_key_exists('klasifikasi', $data)) {
+            $layanan->klasifikasi = in_array($data['klasifikasi'], $this->layananKlasifikasiOptions(), true)
+                ? $data['klasifikasi']
+                : 'Prosedur Non Bedah';
+        }
+        if (array_key_exists('kode_icd9', $data)) {
+            $layanan->kode_icd9 = trim((string) ($data['kode_icd9'] ?? '')) ?: null;
+        }
+        if (array_key_exists('harga', $data) && $this->userCanEditKeuanganLayanan()) {
+            $layanan->harga = (float) $data['harga'];
+        }
+        if (array_key_exists('jumlah', $data)) {
+            $layanan->jumlah = max(1, (int) $data['jumlah']);
+        }
+        if (array_key_exists('diskon', $data)) {
+            $layanan->diskon = min(100, max(0, (float) $data['diskon']));
+        }
+        if (array_key_exists('pelaksana_key', $data) && str_contains((string) $data['pelaksana_key'], ':')) {
+            [$pType, $pId] = explode(':', (string) $data['pelaksana_key'], 2);
+            if ($pType === 'dokter') {
+                $doc = Dokter::find((int) $pId);
+                if ($doc) {
+                    $layanan->pelaksana = $doc->nama;
+                    if (Schema::hasColumn('layanans', 'pelaksana_type')) {
+                        $layanan->pelaksana_type = 'dokter';
+                        $layanan->pelaksana_id = $doc->id;
+                        $layanan->pelaksana_user_id = $doc->user_id;
+                    }
+                }
+            } elseif ($pType === 'perawat') {
+                $nurse = Perawat::find((int) $pId);
+                if ($nurse) {
+                    $layanan->pelaksana = $nurse->nama;
+                    if (Schema::hasColumn('layanans', 'pelaksana_type')) {
+                        $layanan->pelaksana_type = 'perawat';
+                        $layanan->pelaksana_id = $nurse->id;
+                        $layanan->pelaksana_user_id = $nurse->user_id;
+                    }
+                }
+            }
+        }
+
+        $harga = (float) ($layanan->harga ?? 0);
+        $jumlah = max(1, (int) ($layanan->jumlah ?? 1));
+        $diskon = min(100, max(0, (float) ($layanan->diskon ?? 0)));
+        $layanan->subtotal = ($harga * $jumlah) * (1 - ($diskon / 100));
+        if (empty($layanan->user) || (string) $layanan->user === (string) auth()->id()) {
+            $layanan->pic = auth()->user()?->name;
+            $layanan->user = auth()->id();
+        }
+        $layanan->save();
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Layanan berhasil diperbarui.',
+            'layanans' => $this->serializeEpisodeLayanans($kunjungan),
+        ]);
+    }
+
+    /**
+     * Hapus layanan / tindakan (termasuk koreksi stok bila BMHP sudah ditelaah).
+     */
+    public function rajalLayananDestroy(string $kodebooking, Layanan $layanan): JsonResponse
+    {
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+        $kunjungan = $antrian->kunjungan;
+        if (! $kunjungan) {
+            return response()->json(['ok' => false, 'message' => 'Kunjungan tidak ditemukan.'], 404);
+        }
+
+        if (! $this->canModifyLayanan($layanan)) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Hanya user yang menambahkan layanan ini (atau role Admin Super, Casemix, dan Rekam Medis) yang dapat menghapusnya.',
+            ], 403);
+        }
+
+        try {
+            DB::transaction(function () use ($layanan): void {
+                if (! empty($layanan->bmhp_ditelaah_at) && ! empty($layanan->obat_id) && (int) $layanan->jumlah > 0) {
+                    app(KartuStokService::class)->catatMutasi(
+                        obatId: (int) $layanan->obat_id,
+                        jenisMutasi: 'KOREKSI',
+                        masuk: (int) $layanan->jumlah,
+                        stokObatId: $layanan->stok_obat_id ? (int) $layanan->stok_obat_id : null,
+                        referensiTipe: 'Layanan',
+                        referensiId: $layanan->id,
+                        referensiKode: $layanan->kodekunjungan,
+                        depo: $layanan->depo ?: 'FARMASI UTAMA',
+                        keterangan: 'Batal pemakaian BMHP ('.$layanan->nama.')',
+                        enforceNonNegative: false,
+                        adjustBatchSisa: true
+                    );
+                }
+
+                $layanan->delete();
+            });
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Gagal menghapus layanan/BMHP: '.$e->getMessage(),
+            ], 500);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Tindakan atau layanan berhasil dihapus.',
+            'layanans' => $this->serializeEpisodeLayanans($kunjungan),
+        ]);
+    }
+
+    /**
+     * Ambil detail live SEP & Surat Kontrol dari BPJS VClaim.
+     */
+    public function rajalBerkasBpjsDetail(string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with(['kunjungan.suratKontrol', 'pasien'])->where('kodebooking', $kodebooking)->firstOrFail();
+        $kunjungan = $antrian->kunjungan;
+        $api = new VclaimController;
+
+        $noSep = trim((string) ($kunjungan?->sep ?: ($antrian->sep ?? '')));
+        $sepDetail = null;
+        $sepDetailError = null;
+
+        if ($noSep !== '') {
+            try {
+                $resSep = $api->sep_nomor(new Request(['noSep' => $noSep]));
+                if (($resSep->metadata->code ?? null) == '200' && isset($resSep->response)) {
+                    $sepDetail = json_decode(json_encode($resSep->response), true);
+                } else {
+                    $sepDetailError = (string) ($resSep->metadata->message ?? 'Gagal mengambil detail SEP dari VClaim.');
+                }
+            } catch (\Throwable $e) {
+                $sepDetailError = 'Gagal memuat detail SEP dari VClaim.';
+            }
+        }
+
+        $sk = $kunjungan?->suratKontrol;
+        $surkonNomor = null;
+        $surkonSumber = null;
+        if ($sk && method_exists($sk, 'isDibuat') && $sk->isDibuat() && ! empty($sk->noSuratKontrol)) {
+            $surkonNomor = trim((string) $sk->noSuratKontrol);
+            $surkonSumber = 'Surat Kontrol Kunjungan';
+        } elseif (! empty($sepDetail['kontrol']['noSurat'])) {
+            $surkonNomor = trim((string) $sepDetail['kontrol']['noSurat']);
+            $surkonSumber = 'Kontrol / SPRI di SEP';
+        } elseif (! empty($antrian->nomorsuratkontrol)) {
+            $surkonNomor = trim((string) $antrian->nomorsuratkontrol);
+            $surkonSumber = 'Antrian';
+        }
+
+        $surkonDetail = null;
+        $surkonDetailError = null;
+        if ($surkonNomor) {
+            try {
+                $resSurkon = $api->suratkontrol_nomor(new Request(['noSuratKontrol' => $surkonNomor]));
+                if (($resSurkon->metadata->code ?? null) == '200' && isset($resSurkon->response)) {
+                    $surkonDetail = json_decode(json_encode($resSurkon->response), true);
+                } else {
+                    $surkonDetailError = (string) ($resSurkon->metadata->message ?? 'Gagal mengambil detail Surat Kontrol dari VClaim.');
+                }
+            } catch (\Throwable $e) {
+                $surkonDetailError = 'Gagal memuat detail Surat Kontrol dari VClaim.';
+            }
+        }
+
+        return response()->json([
+            'ok' => true,
+            'sep_detail' => $sepDetail,
+            'sep_detail_error' => $sepDetailError,
+            'surkon_nomor' => $surkonNomor,
+            'surkon_sumber' => $surkonSumber,
+            'surkon_detail' => $surkonDetail,
+            'surkon_detail_error' => $surkonDetailError,
+        ]);
+    }
+
+    /**
+     * Cek data kepesertaan BPJS dari VClaim.
+     */
+    public function rajalBpjsPeserta(string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('pasien')->where('kodebooking', $kodebooking)->firstOrFail();
+        $noBpjs = trim((string) ($antrian->pasien?->nomorkartu ?: $antrian->nomorkartu));
+        if ($noBpjs === '') {
+            return response()->json(['ok' => false, 'message' => 'Nomor kartu BPJS pasien tidak ditemukan.'], 422);
+        }
+
+        try {
+            $api = new VclaimController;
+            $res = $api->peserta_nomorkartu(new Request([
+                'nomorkartu' => $noBpjs,
+                'tanggal' => now()->format('Y-m-d'),
+            ]));
+
+            if (($res->metadata->code ?? null) == '200' && isset($res->response->peserta)) {
+                return response()->json([
+                    'ok' => true,
+                    'peserta' => json_decode(json_encode($res->response->peserta), true),
+                    'message' => (string) ($res->metadata->message ?? 'Data peserta berhasil dimuat.'),
+                ]);
+            }
+
+            return response()->json([
+                'ok' => false,
+                'message' => (string) ($res->metadata->message ?? 'Gagal mengambil data peserta.'),
+            ], 422);
+        } catch (\Throwable $e) {
+            return response()->json(['ok' => false, 'message' => 'Gagal menghubungi layanan VClaim BPJS.'], 500);
+        }
+    }
+
+    /**
+     * Ambil histori rujukan FKTP & RS peserta dari VClaim.
+     */
+    public function rajalBpjsRujukan(string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('pasien')->where('kodebooking', $kodebooking)->firstOrFail();
+        $noBpjs = trim((string) ($antrian->pasien?->nomorkartu ?: $antrian->nomorkartu));
+        if ($noBpjs === '') {
+            return response()->json(['ok' => false, 'message' => 'Nomor kartu BPJS pasien tidak ditemukan.'], 422);
+        }
+
+        try {
+            $api = new VclaimController;
+            $req = new Request(['nomorkartu' => $noBpjs]);
+
+            $rujukans = [];
+            $rujukanrs = [];
+
+            $resFktp = $api->rujukan_peserta($req);
+            if (($resFktp->metadata->code ?? null) == '200') {
+                $rujukans = json_decode(json_encode((array) ($resFktp->response->rujukan ?? [])), true) ?? [];
+            }
+
+            $resRs = $api->rujukan_rs_peserta($req);
+            if (($resRs->metadata->code ?? null) == '200') {
+                $rujukanrs = json_decode(json_encode((array) ($resRs->response->rujukan ?? [])), true) ?? [];
+            }
+
+            if (count($rujukans) === 0 && count($rujukanrs) === 0) {
+                return response()->json([
+                    'ok' => false,
+                    'rujukans' => [],
+                    'rujukanrs' => [],
+                    'message' => (string) ($resFktp->metadata->message ?? $resRs->metadata->message ?? 'Data rujukan tidak ditemukan.'),
+                ]);
+            }
+
+            return response()->json([
+                'ok' => true,
+                'rujukans' => $rujukans,
+                'rujukanrs' => $rujukanrs,
+                'message' => 'Data rujukan peserta berhasil dimuat.',
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['ok' => false, 'message' => 'Gagal menghubungi layanan VClaim BPJS.'], 500);
+        }
+    }
+
+    /**
+     * Ambil histori SEP peserta (90 hari terakhir) dari VClaim.
+     */
+    public function rajalBpjsSepHistori(Request $request, string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('pasien')->where('kodebooking', $kodebooking)->firstOrFail();
+        $noBpjs = trim((string) ($antrian->pasien?->nomorkartu ?: $antrian->nomorkartu));
+        if ($noBpjs === '') {
+            return response()->json(['ok' => false, 'message' => 'Nomor kartu BPJS pasien tidak ditemukan.'], 422);
+        }
+
+        try {
+            $api = new VclaimController;
+            $res = $api->monitoring_pelayanan_peserta(new Request([
+                'nomorkartu' => $noBpjs,
+                'tanggalMulai' => now()->subDays(90)->format('Y-m-d'),
+                'tanggalAkhir' => now()->format('Y-m-d'),
+            ]));
+
+            if (($res->metadata->code ?? null) == '200') {
+                $seps = json_decode(json_encode((array) ($res->response->histori ?? [])), true) ?? [];
+
+                return response()->json([
+                    'ok' => true,
+                    'seps' => $seps,
+                    'message' => count($seps) > 0 ? 'Data histori SEP berhasil dimuat.' : 'Tidak ada data SEP dalam 90 hari terakhir.',
+                ]);
+            }
+
+            return response()->json([
+                'ok' => false,
+                'seps' => [],
+                'message' => (string) ($res->metadata->message ?? 'Gagal mengambil histori SEP peserta.'),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['ok' => false, 'message' => 'Gagal menghubungi layanan VClaim BPJS.'], 500);
+        }
+    }
+
+    /**
+     * Hapus SEP BPJS melalui VClaim dan sinkronkan status kunjungan/antrian.
+     */
+    public function rajalBpjsHapusSep(Request $request, string $kodebooking): JsonResponse
+    {
+        $data = $request->validate([
+            'noSep' => ['required', 'string', 'max:50'],
+        ]);
+
+        $noSep = trim($data['noSep']);
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+
+        try {
+            $api = new VclaimController;
+            $res = $api->sep_delete(new Request([
+                'noSep' => $noSep,
+                'user' => auth()->user()?->name ?? 'system',
+            ]));
+
+            if (($res->metadata->code ?? null) == '200') {
+                if ($antrian->kunjungan && $antrian->kunjungan->sep === $noSep) {
+                    $antrian->kunjungan->update([
+                        'sep' => null,
+                        'nomorreferensi' => null,
+                    ]);
+                }
+                if ($antrian->sep === $noSep) {
+                    $antrian->update([
+                        'sep' => null,
+                        'nomorreferensi' => null,
+                        'nomorsuratkontrol' => null,
+                        'nomorrujukan' => null,
+                    ]);
+                }
+
+                activity('sep_delete')->log('Menghapus SEP BPJS pada modul Rekam Medis RILT.');
+
+                return response()->json([
+                    'ok' => true,
+                    'message' => (string) ($res->metadata->message ?? 'SEP berhasil dihapus.'),
+                ]);
+            }
+
+            return response()->json([
+                'ok' => false,
+                'message' => (string) ($res->metadata->message ?? 'Gagal menghapus SEP.'),
+            ], 422);
+        } catch (\Throwable $e) {
+            return response()->json(['ok' => false, 'message' => 'Gagal menghubungi layanan VClaim BPJS.'], 500);
+        }
     }
 
     /**

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\RekamMedisController::ranap
- * @see app/Http/Controllers/RekamMedisController.php:411
+ * @see app/Http/Controllers/RekamMedisController.php:519
  * @route '/ranap/spri/print/{id}'
  */
 export const ranap = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ ranap.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::ranap
- * @see app/Http/Controllers/RekamMedisController.php:411
+ * @see app/Http/Controllers/RekamMedisController.php:519
  * @route '/ranap/spri/print/{id}'
  */
 ranap.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ ranap.url = (args: { id: string | number } | [id: string | number ] | string | n
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::ranap
- * @see app/Http/Controllers/RekamMedisController.php:411
+ * @see app/Http/Controllers/RekamMedisController.php:519
  * @route '/ranap/spri/print/{id}'
  */
 ranap.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ ranap.get = (args: { id: string | number } | [id: string | number ] | string | n
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::ranap
- * @see app/Http/Controllers/RekamMedisController.php:411
+ * @see app/Http/Controllers/RekamMedisController.php:519
  * @route '/ranap/spri/print/{id}'
  */
 ranap.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

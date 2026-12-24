@@ -30,6 +30,24 @@ Route::middleware(['can:rekam-medis'])->prefix('rilt/rekam-medis')->name('rilt.r
     Route::get('/rajal/{kodebooking}/cari-icd10', [RekamMedisRiltController::class, 'rajalCariIcd10'])->name('rajal.cari-icd10');
     Route::get('/rajal/{kodebooking}/cari-terminologi', [RekamMedisRiltController::class, 'rajalCariTerminologi'])->name('rajal.cari-terminologi');
 
+    // I-Care JKN
+    Route::post('/rajal/{kodebooking}/icare', [RekamMedisRiltController::class, 'rajalIcare'])->name('rajal.icare');
+
+    // Layanan & Tindakan (+ BMHP)
+    Route::get('/rajal/{kodebooking}/layanan', [RekamMedisRiltController::class, 'rajalLayananList'])->name('rajal.layanan.index');
+    Route::get('/rajal/{kodebooking}/layanan/cari-tindakan', [RekamMedisRiltController::class, 'rajalCariTindakan'])->name('rajal.layanan.cari-tindakan');
+    Route::get('/rajal/{kodebooking}/layanan/cari-bmhp', [RekamMedisRiltController::class, 'rajalCariBmhp'])->name('rajal.layanan.cari-bmhp');
+    Route::post('/rajal/{kodebooking}/layanan', [RekamMedisRiltController::class, 'rajalLayananStore'])->name('rajal.layanan.store');
+    Route::patch('/rajal/{kodebooking}/layanan/{layanan}', [RekamMedisRiltController::class, 'rajalLayananUpdate'])->whereNumber('layanan')->name('rajal.layanan.update');
+    Route::delete('/rajal/{kodebooking}/layanan/{layanan}', [RekamMedisRiltController::class, 'rajalLayananDestroy'])->whereNumber('layanan')->name('rajal.layanan.destroy');
+
+    // Berkas BPJS Kunjungan (VClaim)
+    Route::get('/rajal/{kodebooking}/berkas-bpjs', [RekamMedisRiltController::class, 'rajalBerkasBpjsDetail'])->name('rajal.berkas-bpjs.detail');
+    Route::post('/rajal/{kodebooking}/berkas-bpjs/peserta', [RekamMedisRiltController::class, 'rajalBpjsPeserta'])->name('rajal.berkas-bpjs.peserta');
+    Route::post('/rajal/{kodebooking}/berkas-bpjs/rujukan', [RekamMedisRiltController::class, 'rajalBpjsRujukan'])->name('rajal.berkas-bpjs.rujukan');
+    Route::post('/rajal/{kodebooking}/berkas-bpjs/sep-histori', [RekamMedisRiltController::class, 'rajalBpjsSepHistori'])->name('rajal.berkas-bpjs.sep-histori');
+    Route::delete('/rajal/{kodebooking}/berkas-bpjs/sep', [RekamMedisRiltController::class, 'rajalBpjsHapusSep'])->name('rajal.berkas-bpjs.sep.destroy');
+
     // Rawat Inap
     Route::get('/ranap', [RekamMedisRiltController::class, 'ranap'])->name('ranap');
     Route::get('/ranap/edit/{kodebooking}', [RekamMedisRiltController::class, 'ranapEdit'])->name('ranap.edit');

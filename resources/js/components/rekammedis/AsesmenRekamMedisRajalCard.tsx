@@ -146,7 +146,7 @@ export function AsesmenRekamMedisRajalCard({
                         type="button"
                         onClick={onRequestBundle}
                         disabled={sendingBundle}
-                        className="rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+                        className="rounded bg-brand px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-hover disabled:opacity-60"
                     >
                         {sendingBundle ? 'Mengirim...' : 'Kirim Bundle SatuSehat'}
                     </button>
@@ -225,7 +225,7 @@ export function AsesmenRekamMedisRajalCard({
             <form onSubmit={onSubmit} className="space-y-4">
                 {/* 1. Data Kunjungan (Encounter SatuSehat) */}
                 <div className="rounded border border-t-2 border-slate-200 border-t-blue-600 p-3">
-                    <h4 className="mb-2 text-xs font-bold text-blue-700">
+                    <h4 className="mb-2 text-xs font-bold text-brand-soft-text">
                         Data Kunjungan (Encounter SatuSehat)
                     </h4>
                     <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-3">
@@ -1219,7 +1219,7 @@ export function AsesmenRekamMedisRajalCard({
                                 href={resepInfo.print_resep_url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-xs font-medium text-blue-600 hover:underline"
+                                className="text-xs font-medium text-brand hover:underline"
                             >
                                 Cetak Resep
                             </a>

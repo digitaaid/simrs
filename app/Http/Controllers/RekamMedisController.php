@@ -306,6 +306,114 @@ class RekamMedisController extends Controller
         return $pdf->stream('Asesmen-Medis-Rajal-'.$antrian->kodebooking.'.pdf');
     }
 
+    public function print_berkas_rajal($kodebooking)
+    {
+        $antrian = Antrian::with([
+            'pasien',
+            'kunjungan.units',
+            'kunjungan.dokters',
+            'kunjungan.jaminans',
+            'kunjungan.layanans',
+            'kunjungan.asesmenrajal',
+            'kunjungan.resepobat',
+            'kunjungan.resepobatdetails',
+            'kunjungan.resepfarmasi.apoteker',
+            'kunjungan.resepfarmasidetails',
+            'kunjungan.penunjangOrders',
+            'kunjungan.pic4',
+            'units',
+            'dokters',
+            'asesmenrajal',
+            'resepobat',
+            'resepobatdetails',
+            'resepfarmasi.apoteker',
+            'resepfarmasidetails',
+            'pic4',
+        ])->where('kodebooking', $kodebooking)->firstOrFail();
+
+        $kunjungan = $antrian->kunjungan;
+        $pasien = $antrian->pasien;
+        $asesmen = $kunjungan?->asesmenrajal ?? $antrian->asesmenrajal;
+        $namaDokter = $kunjungan?->dokters?->nama ?? $antrian->dokters?->nama ?? $antrian->namadokter ?? '-';
+
+        // Ambil data SEP & Peserta dari VClaim bila tersedia (graceful fallback bila gagal)
+        $sep = null;
+        $peserta = null;
+        $noSep = trim((string) ($kunjungan?->sep ?: ($antrian->sep ?? '')));
+        if ($noSep !== '') {
+            try {
+                $vclaim = new VclaimController;
+                $resSep = $vclaim->sep_nomor(new Request(['noSep' => $noSep]));
+                if (($resSep->metadata->code ?? null) == 200 && isset($resSep->response)) {
+                    $sep = $resSep->response;
+                    $peserta = $sep->peserta ?? null;
+                    if (! empty($peserta->noKartu)) {
+                        $resPeserta = $vclaim->peserta_nomorkartu(new Request([
+                            'nomorkartu' => $peserta->noKartu,
+                            'tanggal' => $sep->tglSep ?? now()->format('Y-m-d'),
+                        ]));
+                        if (($resPeserta->metadata->code ?? null) == 200 && isset($resPeserta->response->peserta)) {
+                            $peserta = $resPeserta->response->peserta;
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {
+                $sep = null;
+                $peserta = null;
+            }
+        }
+
+        // Resep (prioritaskan realisasi farmasi, fallback resep dokter)
+        $farmasiDetails = ($kunjungan?->resepfarmasidetails && $kunjungan->resepfarmasidetails->count())
+            ? $kunjungan->resepfarmasidetails->filter(fn ($d) => ! $d->isTebusLuar())->values()
+            : (($antrian->resepfarmasidetails && $antrian->resepfarmasidetails->count())
+                ? $antrian->resepfarmasidetails->filter(fn ($d) => ! $d->isTebusLuar())->values()
+                : collect());
+
+        $hasFarmasi = ($kunjungan?->resepfarmasi !== null) || ($antrian->resepfarmasi !== null) || $farmasiDetails->isNotEmpty();
+        $resepFarmasi = $kunjungan?->resepfarmasi ?? $antrian->resepfarmasi;
+        $resepobat = $resepFarmasi ?? $kunjungan?->resepobat ?? $antrian->resepobat;
+        $resepobatdetails = $hasFarmasi
+            ? $farmasiDetails
+            : ($kunjungan?->resepobatdetails && $kunjungan->resepobatdetails->count()
+                ? $kunjungan->resepobatdetails
+                : ($antrian->resepobatdetails ?? collect()));
+
+        $layanans = $kunjungan ? $kunjungan->episodeLayanans() : ($antrian->layanans ?? collect());
+        $penunjangs = $kunjungan?->penunjangOrders ?? collect();
+
+        $namaPetugas = $kunjungan?->pic4?->name ?? $antrian->pic4?->name ?? auth()->user()?->name ?? '-';
+        $namaFarmasi = $resepFarmasi?->nama_apoteker ?? $resepFarmasi?->apoteker?->name ?? '-';
+
+        $ttdpasien = 'data:image/png;base64,'.base64_encode(QrCode::format('png')->size(150)->generate($antrian->nama ?? '-'));
+        $ttdpetugas = 'data:image/png;base64,'.base64_encode(QrCode::format('png')->size(150)->generate($namaPetugas));
+        $ttdfarmasi = 'data:image/png;base64,'.base64_encode(QrCode::format('png')->size(150)->generate($namaFarmasi !== '-' ? $namaFarmasi : 'Petugas Farmasi'));
+        $qrUrl = 'data:image/png;base64,'.base64_encode(QrCode::format('png')->size(150)->generate(route('print.berkas.rajal', $antrian->kodebooking)));
+
+        $pdf = Pdf::loadView('print.pdf_berkas_rajal', compact(
+            'antrian',
+            'kunjungan',
+            'pasien',
+            'asesmen',
+            'namaDokter',
+            'namaPetugas',
+            'namaFarmasi',
+            'sep',
+            'peserta',
+            'resepobat',
+            'resepFarmasi',
+            'resepobatdetails',
+            'layanans',
+            'penunjangs',
+            'ttdpasien',
+            'ttdpetugas',
+            'ttdfarmasi',
+            'qrUrl',
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Berkas-Rajal-'.$antrian->kodebooking.'.pdf');
+    }
+
     public function print_observasi_igd($kodebooking)
     {
         $kunjungan = Kunjungan::with(['pasien', 'dokters', 'observasiigds'])

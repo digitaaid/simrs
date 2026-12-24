@@ -1,6 +1,9 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import React, { FormEvent, useEffect, useState } from 'react';
 import { AsesmenRekamMedisRajalCard } from '@/components/rekammedis/AsesmenRekamMedisRajalCard';
+import { BerkasBpjsCard } from '@/components/rekammedis/BerkasBpjsCard';
+import { IcareJknCard } from '@/components/rekammedis/IcareJknCard';
+import { LayananTindakanCard } from '@/components/rekammedis/LayananTindakanCard';
 import type {
     AntrianData,
     AsesmenData,
@@ -60,15 +63,15 @@ function getTaskBadge(taskid: number): { label: string; cls: string } {
         case 1:
             return { label: '1. Tunggu Pendaftaran', cls: 'bg-amber-500 text-white' };
         case 2:
-            return { label: '2. Proses Pendaftaran', cls: 'bg-blue-600 text-white' };
+            return { label: '2. Proses Pendaftaran', cls: 'bg-brand text-white' };
         case 3:
             return { label: '3. Tunggu Dokter', cls: 'bg-amber-500 text-white' };
         case 4:
-            return { label: '4. Pelayanan Dokter', cls: 'bg-blue-600 text-white' };
+            return { label: '4. Pelayanan Dokter', cls: 'bg-brand text-white' };
         case 5:
             return { label: '5. Tunggu Farmasi', cls: 'bg-amber-500 text-white' };
         case 6:
-            return { label: '6. Pelayanan Farmasi', cls: 'bg-blue-600 text-white' };
+            return { label: '6. Pelayanan Farmasi', cls: 'bg-brand text-white' };
         case 7:
             return { label: '7. Selesai', cls: 'bg-emerald-600 text-white' };
         case 99:
@@ -326,8 +329,8 @@ export default function RekamMedisRajalEdit({
     const navItemClass = (id: string) =>
         `flex items-center justify-between gap-2 rounded px-3 py-2 text-xs font-medium transition ${
             activeSection === id
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-700 hover:bg-slate-100 hover:text-blue-700'
+                ? 'bg-brand text-white shadow-sm'
+                : 'text-slate-700 hover:bg-brand-soft hover:text-brand-soft-text dark:text-slate-200 dark:hover:bg-brand-soft'
         }`;
 
     return (
@@ -345,8 +348,8 @@ export default function RekamMedisRajalEdit({
                 {/* LEFT STICKY SIDEBAR (matching Livewire col-md-3 onepage-nav) */}
                 <aside className="space-y-3 lg:sticky lg:top-4 lg:col-span-3 lg:self-start">
                     {/* Label Pasien Ringkas */}
-                    <div className="overflow-hidden rounded-lg border border-blue-200 bg-white shadow-sm">
-                        <div className="bg-blue-600 px-3 py-2 text-white">
+                    <div className="overflow-hidden rounded-lg border border-brand-soft-border bg-white shadow-sm dark:bg-slate-900">
+                        <div className="bg-brand px-3 py-2 text-white">
                             <div className="flex items-center justify-between gap-2">
                                 <span className="font-mono text-xs font-semibold">
                                     RM: {antrian.norm || '-'}
@@ -388,8 +391,8 @@ export default function RekamMedisRajalEdit({
                     </div>
 
                     {/* Kartu Navigasi */}
-                    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-                        <div className="border-b border-slate-200 bg-slate-600 px-3 py-2 text-xs font-semibold text-white">
+                    <div className="overflow-hidden rounded-lg border border-brand-soft-border bg-white shadow-sm dark:bg-slate-900">
+                        <div className="border-b border-brand-soft-border bg-brand px-3 py-2 text-xs font-semibold text-white">
                             Navigasi
                         </div>
                         <nav className="space-y-0.5 p-1.5">
@@ -571,7 +574,7 @@ export default function RekamMedisRajalEdit({
                                     type="button"
                                     disabled={actionLoading}
                                     onClick={() => runAction('panggil')}
-                                    className="rounded bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+                                    className="rounded bg-brand px-2.5 py-1 text-xs font-medium text-white hover:bg-brand-hover disabled:opacity-60"
                                 >
                                     Panggil Pendaftaran
                                 </button>
@@ -603,8 +606,8 @@ export default function RekamMedisRajalEdit({
                                 Versi Livewire
                             </a>
                             {actionLoading && (
-                                <span className="inline-flex items-center gap-1 text-[11px] text-blue-600">
-                                    <span className="h-3 w-3 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+                                <span className="inline-flex items-center gap-1 text-[11px] text-brand">
+                                    <span className="h-3 w-3 animate-spin rounded-full border-2 border-brand border-t-transparent" />
                                     Loading...
                                 </span>
                             )}
@@ -788,48 +791,10 @@ export default function RekamMedisRajalEdit({
 
                     {kunjungan && pasien && antrian.jenispasien === 'JKN' && (
                         <section id="berkasbpjs" className="scroll-mt-4">
-                            <PageCard title="Berkas BPJS Kunjungan">
-                                <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-3">
-                                    <div>
-                                        <div className="text-slate-500">No SEP</div>
-                                        <div className="font-mono font-semibold text-slate-800">
-                                            {berkasBpjs.sep || (
-                                                <span className="text-red-600">Belum Ada SEP</span>
-                                            )}
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div className="text-slate-500">Nomor Referensi / Rujukan</div>
-                                        <div className="font-mono text-slate-800">
-                                            {berkasBpjs.nomorreferensi || berkasBpjs.nomorrujukan || '-'}
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div className="text-slate-500">Surat Kontrol</div>
-                                        <div>
-                                            {berkasBpjs.surkon_status === 'dibuat' ? (
-                                                <span className="rounded bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-700">
-                                                    {berkasBpjs.no_surat_kontrol || 'Dibuat'}{' '}
-                                                    {berkasBpjs.tgl_rencana_kontrol
-                                                        ? `(${berkasBpjs.tgl_rencana_kontrol})`
-                                                        : ''}
-                                                </span>
-                                            ) : berkasBpjs.surkon_status === 'tidak_kontrol' ? (
-                                                <span className="rounded bg-sky-100 px-2 py-0.5 font-semibold text-sky-700">
-                                                    Tidak Kontrol
-                                                    {berkasBpjs.alasan_tidak_kontrol
-                                                        ? ` — ${berkasBpjs.alasan_tidak_kontrol}`
-                                                        : ''}
-                                                </span>
-                                            ) : (
-                                                <span className="rounded bg-red-100 px-2 py-0.5 font-semibold text-red-700">
-                                                    Belum Ada Surat Kontrol
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            </PageCard>
+                            <BerkasBpjsCard
+                                kodebooking={antrian.kodebooking}
+                                berkasBpjs={berkasBpjs}
+                            />
                         </section>
                     )}
 
@@ -849,8 +814,8 @@ export default function RekamMedisRajalEdit({
                                                     key={c.id}
                                                     className={`overflow-hidden rounded border text-xs ${
                                                         c.is_current
-                                                            ? 'border-blue-300 bg-blue-50/30'
-                                                            : 'border-slate-200 bg-white'
+                                                            ? 'border-brand-soft-border bg-brand-soft'
+                                                            : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'
                                                     }`}
                                                 >
                                                     <button
@@ -871,7 +836,7 @@ export default function RekamMedisRajalEdit({
                                                                 {c.unit} • {c.dokter}
                                                             </span>
                                                             {c.is_current && (
-                                                                <span className="rounded bg-blue-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                                                <span className="rounded bg-brand px-1.5 py-0.5 text-[10px] font-semibold text-white">
                                                                     Kunjungan Ini
                                                                 </span>
                                                             )}
@@ -934,63 +899,10 @@ export default function RekamMedisRajalEdit({
 
                     {kunjungan && (
                         <section id="layanan" className="scroll-mt-4">
-                            <PageCard title={`Layanan & Tindakan (${layanans.length})`}>
-                                <ResponsiveTable>
-                                    <table className="w-full text-left text-xs">
-                                        <thead>
-                                            <tr className="border-b bg-slate-50 text-slate-600">
-                                                <th className="p-2">Nama Layanan</th>
-                                                <th className="p-2">Klasifikasi</th>
-                                                <th className="p-2">Qty</th>
-                                                <th className="p-2 text-right">Tarif</th>
-                                                <th className="p-2 text-right">Subtotal</th>
-                                                <th className="p-2">PIC</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {layanans.length === 0 ? (
-                                                <tr>
-                                                    <td colSpan={6} className="p-3 text-center text-slate-500">
-                                                        Belum ada layanan/tindakan.
-                                                    </td>
-                                                </tr>
-                                            ) : (
-                                                layanans.map((l) => (
-                                                    <tr key={l.id} className="border-b">
-                                                        <td className="p-2 font-medium">{l.nama}</td>
-                                                        <td className="p-2 text-slate-500">
-                                                            {l.klasifikasi || '-'}
-                                                        </td>
-                                                        <td className="p-2">{l.jumlah}</td>
-                                                        <td className="p-2 text-right">
-                                                            {formatRupiah(l.tarif)}
-                                                        </td>
-                                                        <td className="p-2 text-right font-medium">
-                                                            {formatRupiah(l.subtotal)}
-                                                        </td>
-                                                        <td className="p-2 text-slate-500">
-                                                            {l.pic || '-'}
-                                                        </td>
-                                                    </tr>
-                                                ))
-                                            )}
-                                        </tbody>
-                                        {layanans.length > 0 && (
-                                            <tfoot>
-                                                <tr className="bg-slate-50 font-semibold">
-                                                    <td colSpan={4} className="p-2 text-right">
-                                                        Total
-                                                    </td>
-                                                    <td className="p-2 text-right text-blue-700">
-                                                        {formatRupiah(totalLayanan)}
-                                                    </td>
-                                                    <td />
-                                                </tr>
-                                            </tfoot>
-                                        )}
-                                    </table>
-                                </ResponsiveTable>
-                            </PageCard>
+                            <LayananTindakanCard
+                                kodebooking={antrian.kodebooking}
+                                initialLayanans={layanans}
+                            />
                         </section>
                     )}
 
@@ -1019,22 +931,12 @@ export default function RekamMedisRajalEdit({
                     )}
 
                     <section id="icare" className="scroll-mt-4">
-                        <PageCard title="I-Care JKN">
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-                                <div>
-                                    Riwayat pelayanan pasien BPJS (I-Care JKN). No Kartu:{' '}
-                                    <span className="font-mono font-semibold text-slate-800">
-                                        {pasien?.nomorkartu || antrian.nomorkartu || '-'}
-                                    </span>
-                                </div>
-                                <a
-                                    href={urls.livewire + '#icare'}
-                                    className="rounded border border-blue-300 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100"
-                                >
-                                    Buka Validasi I-Care di Livewire
-                                </a>
-                            </div>
-                        </PageCard>
+                        <IcareJknCard
+                            kodebooking={antrian.kodebooking}
+                            jenispasien={antrian.jenispasien}
+                            nomorkartu={pasien?.nomorkartu || antrian.nomorkartu}
+                            kodedokter={antrian.kodedokter}
+                        />
                     </section>
 
                     <section id="pemeriksaanpenunjang" className="scroll-mt-4">

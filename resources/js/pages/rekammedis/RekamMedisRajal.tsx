@@ -110,6 +110,7 @@ interface ResepPreviewData {
         resep_farmasi: string;
         copy_resep: string;
         nota: string;
+        berkas_rajal: string;
     };
 }
 
@@ -1094,6 +1095,14 @@ export default function RekamMedisRajal({
                     <>
                         {resepData && (
                             <>
+                                <a
+                                    href={resepData.print_urls.berkas_rajal}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="rounded-lg bg-brand px-2.5 py-1.5 text-xs font-medium text-white hover:bg-brand-hover"
+                                >
+                                    Print Berkas Rajal
+                                </a>
                                 <button
                                     type="button"
                                     onClick={() => openPopupWindow(resepData.print_urls.copy_resep, 'PrintCopyResepWindow')}

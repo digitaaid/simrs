@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\RekamMedisController::igd
- * @see app/Http/Controllers/RekamMedisController.php:323
+ * @see app/Http/Controllers/RekamMedisController.php:431
  * @route '/igd/discharge-planning/print/{kodebooking}'
  */
 export const igd = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ igd.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::igd
- * @see app/Http/Controllers/RekamMedisController.php:323
+ * @see app/Http/Controllers/RekamMedisController.php:431
  * @route '/igd/discharge-planning/print/{kodebooking}'
  */
 igd.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ igd.url = (args: { kodebooking: string | number } | [kodebooking: string | numbe
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::igd
- * @see app/Http/Controllers/RekamMedisController.php:323
+ * @see app/Http/Controllers/RekamMedisController.php:431
  * @route '/igd/discharge-planning/print/{kodebooking}'
  */
 igd.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ igd.get = (args: { kodebooking: string | number } | [kodebooking: string | numbe
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::igd
- * @see app/Http/Controllers/RekamMedisController.php:323
+ * @see app/Http/Controllers/RekamMedisController.php:431
  * @route '/igd/discharge-planning/print/{kodebooking}'
  */
 igd.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
