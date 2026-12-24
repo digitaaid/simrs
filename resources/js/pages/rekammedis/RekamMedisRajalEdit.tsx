@@ -2,6 +2,7 @@ import { Head, Link, router, useForm } from '@inertiajs/react';
 import React, { FormEvent, useEffect, useState } from 'react';
 import { AsesmenRekamMedisRajalCard } from '@/components/rekammedis/AsesmenRekamMedisRajalCard';
 import { BerkasBpjsCard } from '@/components/rekammedis/BerkasBpjsCard';
+import { CpptRajalCard } from '@/components/rekammedis/CpptRajalCard';
 import { IcareJknCard } from '@/components/rekammedis/IcareJknCard';
 import { LayananTindakanCard } from '@/components/rekammedis/LayananTindakanCard';
 import type {
@@ -108,6 +109,9 @@ export default function RekamMedisRajalEdit({
     const totalLayanan = layanans.reduce((acc, item) => acc + item.subtotal, 0);
 
     const [activeSection, setActiveSection] = useState<string>('identitas');
+    const [layananCount, setLayananCount] = useState<number>(
+        layanans.length > 0 ? layanans.length : antrian.layanans_count,
+    );
     const [confirmAction, setConfirmAction] = useState<'selesai' | 'batal' | 'bundle' | null>(null);
     const [actionLoading, setActionLoading] = useState(false);
     const [sendingBundle, setSendingBundle] = useState(false);
@@ -115,9 +119,6 @@ export default function RekamMedisRajalEdit({
         type: 'success' | 'error';
         message: string;
     } | null>(null);
-    const [expandedCpptId, setExpandedCpptId] = useState<number | null>(
-        cppts.find((c) => c.is_current)?.id ?? cppts[0]?.id ?? null,
-    );
 
     const form = useForm<AsesmenFormData>({
         sumber_data: asesmen.sumber_data,
@@ -488,7 +489,7 @@ export default function RekamMedisRajalEdit({
                                     >
                                         <span>Layanan &amp; Tindakan</span>
                                         <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                                            {antrian.layanans_count} Layanan
+                                            {layananCount} Layanan
                                         </span>
                                     </a>
                                     <a
@@ -801,100 +802,10 @@ export default function RekamMedisRajalEdit({
 
                     {kunjungan && (
                         <section id="cppt" className="scroll-mt-4">
-                            <PageCard title={`CPPT / Riwayat Kunjungan (${cppts.length})`}>
-                                {cppts.length === 0 ? (
-                                    <div className="text-center text-xs text-slate-500">
-                                        Belum ada riwayat kunjungan.
-                                    </div>
-                                ) : (
-                                    <div className="space-y-2">
-                                        {cppts.map((c) => {
-                                            const isOpen = expandedCpptId === c.id;
-                                            return (
-                                                <div
-                                                    key={c.id}
-                                                    className={`overflow-hidden rounded border text-xs ${
-                                                        c.is_current
-                                                            ? 'border-brand-soft-border bg-brand-soft'
-                                                            : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'
-                                                    }`}
-                                                >
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            setExpandedCpptId(isOpen ? null : c.id)
-                                                        }
-                                                        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left hover:bg-slate-50"
-                                                    >
-                                                        <div className="flex flex-wrap items-center gap-2">
-                                                            <span className="font-semibold text-slate-800">
-                                                                {c.tgl_masuk}
-                                                            </span>
-                                                            <span className="font-mono text-[11px] text-slate-500">
-                                                                {c.kode}
-                                                            </span>
-                                                            <span className="text-slate-600">
-                                                                {c.unit} • {c.dokter}
-                                                            </span>
-                                                            {c.is_current && (
-                                                                <span className="rounded bg-brand px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                                                                    Kunjungan Ini
-                                                                </span>
-                                                            )}
-                                                        </div>
-                                                        <span className="text-[11px] text-slate-500">
-                                                            {isOpen ? 'Tutup' : 'Detail'}
-                                                        </span>
-                                                    </button>
-                                                    {isOpen && (
-                                                        <div className="grid grid-cols-1 gap-2 border-t border-slate-200 bg-white px-3 py-2.5 md:grid-cols-3">
-                                                            <div>
-                                                                <div className="text-slate-500">
-                                                                    Keluhan / Diagnosa
-                                                                </div>
-                                                                <div>
-                                                                    <strong>S:</strong>{' '}
-                                                                    {c.keluhan_utama || '-'}
-                                                                </div>
-                                                                <div>
-                                                                    <strong>A:</strong>{' '}
-                                                                    {c.diagnosa_dokter ||
-                                                                        c.diagnosa_awal ||
-                                                                        '-'}
-                                                                </div>
-                                                            </div>
-                                                            <div className="font-mono text-[11px]">
-                                                                <div className="font-sans text-slate-500">
-                                                                    ICD-10 / ICD-9
-                                                                </div>
-                                                                <div>1: {c.icd1 || '-'}</div>
-                                                                {c.icd2 && <div>2: {c.icd2}</div>}
-                                                                {c.icd9 && <div>9: {c.icd9}</div>}
-                                                            </div>
-                                                            <div className="text-[11px] text-slate-600">
-                                                                <div className="text-slate-500">
-                                                                    PIC &amp; Berkas
-                                                                </div>
-                                                                <div>
-                                                                    Perawat: {c.pic_perawat || '-'}
-                                                                </div>
-                                                                <div>
-                                                                    Dokter: {c.pic_dokter || '-'}
-                                                                </div>
-                                                                {c.sep && (
-                                                                    <div className="font-mono">
-                                                                        SEP: {c.sep}
-                                                                    </div>
-                                                                )}
-                                                            </div>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
-                                )}
-                            </PageCard>
+                            <CpptRajalCard
+                                cppts={cppts}
+                                totalKunjungan={pasien?.kunjungans_count ?? cppts.length}
+                            />
                         </section>
                     )}
 
@@ -903,6 +814,7 @@ export default function RekamMedisRajalEdit({
                             <LayananTindakanCard
                                 kodebooking={antrian.kodebooking}
                                 initialLayanans={layanans}
+                                onCountChange={setLayananCount}
                             />
                         </section>
                     )}

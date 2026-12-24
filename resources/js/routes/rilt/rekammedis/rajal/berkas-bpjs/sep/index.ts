@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::destroy
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2689
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2788
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/sep'
  */
 export const destroy = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -16,7 +16,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::destroy
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2689
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2788
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/sep'
  */
 destroy.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ destroy.url = (args: { kodebooking: string | number } | [kodebooking: string | n
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::destroy
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2689
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2788
  * @route '/rekam-medis/rajal/{kodebooking}/berkas-bpjs/sep'
  */
 destroy.delete = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sync
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2953
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3052
  * @route '/casemix/{kodebooking}/sync'
  */
 export const sync = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ sync.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sync
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2953
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3052
  * @route '/casemix/{kodebooking}/sync'
  */
 sync.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ sync.url = (args: { kodebooking: string | number } | [kodebooking: string | numb
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sync
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2953
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3052
  * @route '/casemix/{kodebooking}/sync'
  */
 sync.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
