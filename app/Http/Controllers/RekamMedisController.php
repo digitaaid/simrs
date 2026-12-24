@@ -411,7 +411,12 @@ class RekamMedisController extends Controller
             'qrUrl',
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->stream('Berkas-Rajal-'.$antrian->kodebooking.'.pdf');
+        $safeNoSep = preg_replace('/[^A-Za-z0-9._-]/', '', $noSep) ?? '';
+        $filename = $safeNoSep !== ''
+            ? $safeNoSep.'.pdf'
+            : 'Berkas-Rajal-'.$antrian->kodebooking.'.pdf';
+
+        return $pdf->stream($filename);
     }
 
     public function print_observasi_igd($kodebooking)
