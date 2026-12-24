@@ -64,7 +64,7 @@ class RiltRekamMedisRajalTest extends TestCase
         $user = $this->createUserWithPermission('rekam-medis');
 
         $this->actingAs($user)
-            ->get('/rilt/rekam-medis/rajal?tanggalperiksa=&search=ZZZNONEXISTENT999')
+            ->get(route('rilt.rekammedis.rajal', ['tanggalperiksa' => '', 'search' => 'ZZZNONEXISTENT999']))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('rekammedis/RekamMedisRajal')

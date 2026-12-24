@@ -14,6 +14,7 @@ use App\Models\Soap;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class SpatieActivityLogTest extends TestCase
@@ -126,7 +127,13 @@ class SpatieActivityLogTest extends TestCase
 
     public function test_log_aktifitas_and_log_index_livewire_components_render(): void
     {
-        $user = User::factory()->create(['username' => 'test_'.uniqid(), 'phone' => '081200000000']);
+        $user = User::factory()->create([
+            'username' => 'test_'.uniqid(),
+            'phone' => '081200000000',
+            'email_verified_at' => now(),
+        ]);
+        Permission::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        $user->givePermissionTo('admin');
         $this->actingAs($user);
 
         activity('Login Berhasil')

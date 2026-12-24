@@ -72,7 +72,7 @@ class AbsensiExtraRiltController extends Controller
     {
         $user = $request->user();
         $isOwner = $lembur->user_id === $user->id;
-        $isAdmin = $user->hasPermissionTo('data-absensi');
+        $isAdmin = $user->checkPermissionTo('data-absensi');
 
         if (! $isOwner && ! $isAdmin) {
             abort(403, 'Anda tidak berhak membatalkan pengajuan lembur ini.');
@@ -165,7 +165,7 @@ class AbsensiExtraRiltController extends Controller
     {
         $user = $request->user();
         $isOwner = $cuti->user_id === $user->id;
-        $isAdmin = $user->hasPermissionTo('data-absensi');
+        $isAdmin = $user->checkPermissionTo('data-absensi');
 
         if (! $isOwner && ! $isAdmin) {
             abort(403, 'Anda tidak berhak membatalkan pengajuan cuti ini.');
