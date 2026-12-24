@@ -5,6 +5,7 @@ import { BerkasBpjsCard } from '@/components/rekammedis/BerkasBpjsCard';
 import { CpptRajalCard } from '@/components/rekammedis/CpptRajalCard';
 import { IcareJknCard } from '@/components/rekammedis/IcareJknCard';
 import { LayananTindakanCard } from '@/components/rekammedis/LayananTindakanCard';
+import { PemeriksaanPenunjangCard } from '@/components/rekammedis/PemeriksaanPenunjangCard';
 import type {
     AntrianData,
     AsesmenData,
@@ -15,6 +16,8 @@ import type {
     KunjunganData,
     LayananItem,
     PasienData,
+    PenunjangBerkasItem,
+    PenunjangExpertiseData,
     PenunjangItem,
     RegPatientDefaults,
     ResepInfo,
@@ -28,7 +31,6 @@ import {
     riltButtonSecondaryClass,
 } from '@/components/ui/FormField';
 import { PageCard } from '@/components/ui/PageCard';
-import { ResponsiveTable } from '@/components/ui/ResponsiveTable';
 import AppLayout from '@/layouts/AppLayout';
 import { showRiltToast } from '@/lib/toast';
 
@@ -41,6 +43,8 @@ interface Props {
     cppts: CpptItem[];
     layanans: LayananItem[];
     penunjangs: PenunjangItem[];
+    penunjangBerkas: PenunjangBerkasItem[];
+    penunjangExpertise: PenunjangExpertiseData;
     reseps: ResepItem[];
     resepInfo: ResepInfo | null;
     spri: SpriData | null;
@@ -96,6 +100,8 @@ export default function RekamMedisRajalEdit({
     cppts,
     layanans,
     penunjangs,
+    penunjangBerkas,
+    penunjangExpertise,
     reseps,
     resepInfo,
     spri,
@@ -111,6 +117,9 @@ export default function RekamMedisRajalEdit({
     const [activeSection, setActiveSection] = useState<string>('identitas');
     const [layananCount, setLayananCount] = useState<number>(
         layanans.length > 0 ? layanans.length : antrian.layanans_count,
+    );
+    const [penunjangBerkasCount, setPenunjangBerkasCount] = useState<number>(
+        penunjangBerkas.length,
     );
     const [confirmAction, setConfirmAction] = useState<'selesai' | 'batal' | 'bundle' | null>(null);
     const [actionLoading, setActionLoading] = useState(false);
@@ -514,9 +523,9 @@ export default function RekamMedisRajalEdit({
                                 className={navItemClass('pemeriksaanpenunjang')}
                             >
                                 <span>Pemeriksaan Penunjang</span>
-                                {penunjangs.length > 0 && (
+                                {penunjangBerkasCount > 0 && (
                                     <span className="rounded bg-sky-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                                        {penunjangs.length}
+                                        {penunjangBerkasCount}
                                     </span>
                                 )}
                             </a>
@@ -853,40 +862,13 @@ export default function RekamMedisRajalEdit({
                     </section>
 
                     <section id="pemeriksaanpenunjang" className="scroll-mt-4">
-                        <PageCard title={`Pemeriksaan Penunjang (${penunjangs.length})`}>
-                            <ResponsiveTable>
-                                <table className="w-full text-left text-xs">
-                                    <thead>
-                                        <tr className="border-b bg-slate-50 text-slate-600">
-                                            <th className="p-2">Jenis</th>
-                                            <th className="p-2">Nama Pemeriksaan</th>
-                                            <th className="p-2">Hasil</th>
-                                            <th className="p-2">Interpretasi</th>
-                                            <th className="p-2">Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {penunjangs.length === 0 ? (
-                                            <tr>
-                                                <td colSpan={5} className="p-3 text-center text-slate-500">
-                                                    Belum ada order pemeriksaan penunjang.
-                                                </td>
-                                            </tr>
-                                        ) : (
-                                            penunjangs.map((p) => (
-                                                <tr key={p.id} className="border-b">
-                                                    <td className="p-2 uppercase">{p.jenis}</td>
-                                                    <td className="p-2 font-medium">{p.nama_pemeriksaan}</td>
-                                                    <td className="p-2">{p.nilai_hasil || '-'}</td>
-                                                    <td className="p-2">{p.interpretasi || '-'}</td>
-                                                    <td className="p-2">{p.status || '-'}</td>
-                                                </tr>
-                                            ))
-                                        )}
-                                    </tbody>
-                                </table>
-                            </ResponsiveTable>
-                        </PageCard>
+                        <PemeriksaanPenunjangCard
+                            kodebooking={antrian.kodebooking}
+                            initialBerkas={penunjangBerkas}
+                            initialExpertise={penunjangExpertise}
+                            penunjangOrders={penunjangs}
+                            onBerkasCountChange={setPenunjangBerkasCount}
+                        />
                     </section>
 
                     {/* Modular Asesmen Rekam Medis Rajal Component */}

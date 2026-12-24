@@ -14,6 +14,10 @@ use App\Models\AsesmenIgd;
 use App\Models\AsesmenRajal;
 use App\Models\Bed;
 use App\Models\Dokter;
+use App\Models\FileUploadPasien;
+use App\Models\HasilLaboratorium;
+use App\Models\HasilPenunjang;
+use App\Models\HasilRadiologi;
 use App\Models\JadwalDokter;
 use App\Models\Jaminan;
 use App\Models\Kunjungan;
@@ -41,6 +45,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 use Laravolt\Indonesia\Models\Kabupaten;
@@ -1165,6 +1171,8 @@ class RekamMedisRiltController extends Controller
                 'status' => $o->status ?? null,
                 'created_at' => $o->created_at ? $o->created_at->format('d/m/Y H:i') : null,
             ])->values()->all(),
+            'penunjangBerkas' => $this->serializePenunjangBerkas($antrian),
+            'penunjangExpertise' => $this->serializePenunjangExpertise($antrian),
             'reseps' => $antrian->resepobatdetails->map(fn ($r) => [
                 'id' => $r->id,
                 'nama' => $r->nama,
@@ -3101,5 +3109,612 @@ class RekamMedisRiltController extends Controller
         }
 
         return back()->with('error', $msg ?: 'Gagal sinkronisasi Task ID ke BPJS.');
+    }
+
+    /**
+     * Ambil data Pemeriksaan Penunjang (upload berkas + expertise + riwayat).
+     */
+    public function rajalPenunjangShow(string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+
+        return response()->json([
+            'ok' => true,
+            'berkas_pasiens' => $this->serializePenunjangBerkas($antrian),
+            'expertise' => $this->serializePenunjangExpertise($antrian),
+        ]);
+    }
+
+    /**
+     * Simpan expertise laboratorium, radiologi, & penunjang lainnya ke AsesmenRajal.
+     */
+    public function rajalPenunjangSaveExpertise(Request $request, string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+        $kunjungan = $antrian->kunjungan;
+        if (! $kunjungan) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Kunjungan pasien belum tersedia.',
+            ], 422);
+        }
+
+        $validated = $request->validate([
+            'pemeriksaan_lab' => ['nullable', 'string'],
+            'pemeriksaan_rad' => ['nullable', 'string'],
+            'pemeriksaan_penunjang' => ['nullable', 'string'],
+        ]);
+
+        $user = $request->user();
+        AsesmenRajal::updateOrCreate([
+            'antrian_id' => $antrian->id,
+            'kodebooking' => $antrian->kodebooking,
+            'kunjungan_id' => $kunjungan->id,
+            'kodekunjungan' => $kunjungan->kode,
+        ], [
+            'pemeriksaan_lab' => filled($validated['pemeriksaan_lab'] ?? null) ? trim((string) $validated['pemeriksaan_lab']) : null,
+            'pemeriksaan_rad' => filled($validated['pemeriksaan_rad'] ?? null) ? trim((string) $validated['pemeriksaan_rad']) : null,
+            'pemeriksaan_penunjang' => filled($validated['pemeriksaan_penunjang'] ?? null) ? trim((string) $validated['pemeriksaan_penunjang']) : null,
+            'waktu_asesmen_penunjang' => now(),
+            'pic_penunjang' => $user?->name,
+            'user_penunjang' => $user?->id,
+            'counter' => $kunjungan->counter,
+            'norm' => $kunjungan->norm,
+            'nama' => $kunjungan->nama,
+            'tgl_lahir' => $kunjungan->tgl_lahir,
+            'gender' => $kunjungan->gender,
+        ]);
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Expertise laboratorium, radiologi, & penunjang lainnya berhasil disimpan.',
+            'expertise' => $this->serializePenunjangExpertise($antrian),
+        ]);
+    }
+
+    /**
+     * Unggah berkas penunjang pasien (FileUploadPasien).
+     */
+    public function rajalPenunjangUploadBerkas(Request $request, string $kodebooking): JsonResponse
+    {
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+
+        $validated = $request->validate([
+            'nama' => ['required', 'string', 'max:255'],
+            'label' => ['nullable', 'string', 'max:100'],
+            'file' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png,webp,doc,docx', 'max:10240'],
+        ], [
+            'nama.required' => 'Nama berkas wajib diisi.',
+            'file.required' => 'File berkas wajib dipilih.',
+            'file.mimes' => 'Format file harus PDF, JPG, JPEG, PNG, WEBP, DOC, atau DOCX.',
+            'file.max' => 'Ukuran file maksimal 10 MB.',
+        ]);
+
+        $kunjungan = $antrian->kunjungan;
+        $norm = trim((string) ($antrian->norm ?: $kunjungan?->norm ?: ''));
+        $uploadedFile = $request->file('file');
+        $ext = strtolower($uploadedFile->getClientOriginalExtension() ?: 'file');
+        $safeName = Str::slug(pathinfo($validated['nama'], PATHINFO_FILENAME)) ?: 'berkas';
+        $filename = now()->format('YmdHis').'_'.Str::random(6).'_'.$safeName.'.'.$ext;
+        $storedPath = $uploadedFile->storeAs('file-upload-pasien', $filename, 'public');
+
+        $label = trim((string) ($validated['label'] ?? ''));
+
+        FileUploadPasien::create([
+            'kunjungan_id' => $kunjungan?->id,
+            'kodekunjungan' => $kunjungan?->kode ?: null,
+            'kodebooking' => $antrian->kodebooking ?: ($kunjungan?->kode ?: null),
+            'antrian_id' => $antrian->id,
+            'norm' => $norm !== '' ? $norm : null,
+            'namapasien' => $kunjungan?->nama ?: ($antrian->nama ?: '-'),
+            'nama' => $validated['nama'],
+            'label' => $label !== '' ? $label : null,
+            'type' => $ext,
+            'fileurl' => $storedPath,
+        ]);
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Berkas penunjang pasien berhasil diunggah.',
+            'berkas_pasiens' => $this->serializePenunjangBerkas($antrian),
+        ], 201);
+    }
+
+    /**
+     * Hapus berkas penunjang pasien (FileUploadPasien).
+     */
+    public function rajalPenunjangDeleteBerkas(string $kodebooking, int $berkas): JsonResponse
+    {
+        $antrian = Antrian::with('kunjungan')->where('kodebooking', $kodebooking)->firstOrFail();
+        $item = FileUploadPasien::findOrFail($berkas);
+
+        if (! $this->berkasMilikAntrian($antrian, $item)) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Anda tidak memiliki akses untuk menghapus berkas ini.',
+            ], 403);
+        }
+
+        if ($item->fileurl && ! Str::startsWith((string) $item->fileurl, ['http://', 'https://'])) {
+            Storage::disk('public')->delete($item->fileurl);
+        }
+        $item->delete();
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Berkas pasien berhasil dihapus.',
+            'berkas_pasiens' => $this->serializePenunjangBerkas($antrian),
+        ]);
+    }
+
+    /**
+     * Ambil daftar riwayat Hasil Laboratorium / Radiologi / Penunjang Lainnya.
+     */
+    public function rajalPenunjangHasilIndex(Request $request, string $kodebooking, string $jenis): JsonResponse
+    {
+        $antrian = Antrian::with(['kunjungan.pasien', 'pasien'])->where('kodebooking', $kodebooking)->firstOrFail();
+        $config = $this->resolveHasilPenunjangConfig($jenis);
+        $modelClass = $config['model'];
+        $folder = $config['folder'];
+
+        $identity = $this->resolvePenunjangPatientIdentity($antrian);
+        $normVariants = $identity['norm_variants'];
+        $nik = $identity['nik'];
+        $nomorkartu = $identity['nomorkartu'];
+
+        if (empty($normVariants) && ($nik === '' || $nik === '-') && ($nomorkartu === '' || $nomorkartu === '-')) {
+            return response()->json([
+                'ok' => true,
+                'items' => [],
+                'meta' => ['current_page' => 1, 'last_page' => 1, 'total' => 0],
+                'defaults' => [
+                    'norm' => $identity['norm'],
+                    'nama' => $identity['nama'],
+                    'nik' => $nik,
+                    'nomorkartu' => $nomorkartu,
+                ],
+            ]);
+        }
+
+        $page = max(1, (int) $request->query('page', 1));
+        $paginator = $modelClass::where(function ($query) use ($normVariants, $nik, $nomorkartu) {
+            if (! empty($normVariants)) {
+                $query->whereIn('norm', $normVariants);
+            }
+            if ($nik !== '' && $nik !== '-') {
+                $query->orWhere('nik', $nik);
+            }
+            if ($nomorkartu !== '' && $nomorkartu !== '-') {
+                $query->orWhere('nomorkartu', $nomorkartu);
+            }
+        })
+            ->orderByDesc('tanggal')
+            ->orderByDesc('id')
+            ->paginate(10, ['*'], 'page', $page);
+
+        $items = collect($paginator->items())->map(function ($item) use ($request, $folder) {
+            $resolvedUrl = $this->resolveHasilPenunjangFileUrl($item, $folder, $request);
+            $source = (string) ($item->filename ?: parse_url((string) $resolvedUrl, PHP_URL_PATH));
+            $ext = strtolower(pathinfo($source, PATHINFO_EXTENSION));
+            $isImage = in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'], true);
+
+            return [
+                'id' => $item->id,
+                'norm' => (string) ($item->norm ?? ''),
+                'nama' => (string) ($item->nama ?? ''),
+                'nik' => (string) ($item->nik ?? ''),
+                'nomorkartu' => (string) ($item->nomorkartu ?? ''),
+                'tanggal' => $item->tanggal instanceof Carbon
+                    ? $item->tanggal->format('Y-m-d')
+                    : (string) ($item->tanggal ?? ''),
+                'pemeriksaan' => (string) ($item->pemeriksaan ?? ''),
+                'hasil' => (string) ($item->hasil ?? ''),
+                'filename' => (string) ($item->filename ?? ''),
+                'fileurl' => $resolvedUrl,
+                'is_image' => $isImage,
+                'pic' => (string) ($item->pic ?? ''),
+            ];
+        })->values()->all();
+
+        return response()->json([
+            'ok' => true,
+            'items' => $items,
+            'meta' => [
+                'current_page' => $paginator->currentPage(),
+                'last_page' => $paginator->lastPage(),
+                'total' => $paginator->total(),
+            ],
+            'defaults' => [
+                'norm' => $identity['norm'],
+                'nama' => $identity['nama'],
+                'nik' => $nik,
+                'nomorkartu' => $nomorkartu,
+            ],
+        ]);
+    }
+
+    /**
+     * Simpan atau perbarui Hasil Laboratorium / Radiologi / Penunjang Lainnya.
+     */
+    public function rajalPenunjangHasilStore(Request $request, string $kodebooking, string $jenis): JsonResponse
+    {
+        $antrian = Antrian::with(['kunjungan.pasien', 'pasien'])->where('kodebooking', $kodebooking)->firstOrFail();
+        $config = $this->resolveHasilPenunjangConfig($jenis);
+        $modelClass = $config['model'];
+        $folder = $config['folder'];
+        $prefix = $config['prefix'];
+
+        $validated = $request->validate([
+            'id' => ['nullable', 'integer'],
+            'tanggal' => ['required', 'date'],
+            'norm' => ['nullable', 'string', 'max:50'],
+            'nama' => ['nullable', 'string', 'max:255'],
+            'nik' => ['nullable', 'string', 'max:50'],
+            'nomorkartu' => ['nullable', 'string', 'max:50'],
+            'pemeriksaan' => ['required', 'string'],
+            'hasil' => ['required', 'string'],
+            'file' => ['nullable', 'file', 'max:10240'],
+        ], [
+            'tanggal.required' => 'Tanggal periksa wajib diisi.',
+            'pemeriksaan.required' => 'Pemeriksaan wajib diisi.',
+            'hasil.required' => 'Hasil/Expertise wajib diisi.',
+            'file.max' => 'Ukuran file maksimal 10 MB.',
+        ]);
+
+        $identity = $this->resolvePenunjangPatientIdentity($antrian);
+        $record = null;
+        if (! empty($validated['id'])) {
+            $record = $modelClass::find($validated['id']);
+            if (! $record) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'Data tidak ditemukan.',
+                ], 404);
+            }
+            if (! $this->hasilMilikPasien($record, $identity)) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'Anda tidak memiliki akses untuk mengubah data ini.',
+                ], 403);
+            }
+        }
+
+        $norm = trim((string) ($validated['norm'] ?? $identity['norm']));
+        $nama = trim((string) ($validated['nama'] ?? $identity['nama']));
+        $nik = trim((string) ($validated['nik'] ?? $identity['nik']));
+        $nomorkartu = trim((string) ($validated['nomorkartu'] ?? $identity['nomorkartu']));
+
+        $filename = $record?->filename ?? '';
+        $fileurl = $record?->fileurl ?? '';
+
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+            $safeNama = str_replace(['/', '\\', '?', '#', '%'], '_', $nama);
+            $ext = $file->getClientOriginalExtension();
+            $filename = $norm.'_'.$safeNama.'_'.$prefix.'_'.$validated['tanggal'].now()->format('dmY_His').($ext ? '.'.$ext : '');
+            $file->storeAs($folder, $filename, 'public');
+            $fileurl = asset('storage/'.$folder.'/'.rawurlencode($filename));
+        }
+
+        $user = $request->user();
+        $payload = [
+            'nama' => $nama,
+            'norm' => $norm,
+            'nik' => $nik,
+            'nomorkartu' => $nomorkartu,
+            'tanggal' => $validated['tanggal'],
+            'filename' => $filename,
+            'fileurl' => $fileurl,
+            'pemeriksaan' => $validated['pemeriksaan'],
+            'hasil' => $validated['hasil'],
+            'user' => (string) $user->id,
+            'pic' => (string) $user->name,
+        ];
+
+        if ($record) {
+            $record->update($payload);
+        } else {
+            $modelClass::create($payload);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Data berhasil disimpan.',
+        ]);
+    }
+
+    /**
+     * Hapus Hasil Laboratorium / Radiologi / Penunjang Lainnya.
+     */
+    public function rajalPenunjangHasilDestroy(string $kodebooking, string $jenis, int $id): JsonResponse
+    {
+        $antrian = Antrian::with(['kunjungan.pasien', 'pasien'])->where('kodebooking', $kodebooking)->firstOrFail();
+        $config = $this->resolveHasilPenunjangConfig($jenis);
+        $modelClass = $config['model'];
+        $record = $modelClass::find($id);
+
+        if (! $record) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Data tidak ditemukan.',
+            ], 404);
+        }
+
+        $identity = $this->resolvePenunjangPatientIdentity($antrian);
+        if (! $this->hasilMilikPasien($record, $identity)) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Anda tidak memiliki akses untuk menghapus data ini.',
+            ], 403);
+        }
+
+        $record->delete();
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Data berhasil dihapus.',
+        ]);
+    }
+
+    /**
+     * @return array{model: class-string, folder: string, prefix: string}
+     */
+    private function resolveHasilPenunjangConfig(string $jenis): array
+    {
+        return match ($jenis) {
+            'laboratorium' => [
+                'model' => HasilLaboratorium::class,
+                'folder' => 'laboratorium',
+                'prefix' => 'LAB',
+            ],
+            'radiologi' => [
+                'model' => HasilRadiologi::class,
+                'folder' => 'radiologi',
+                'prefix' => 'RAD',
+            ],
+            default => [
+                'model' => HasilPenunjang::class,
+                'folder' => 'penunjang',
+                'prefix' => 'FILE',
+            ],
+        };
+    }
+
+    /**
+     * @return array{norm: string, nama: string, nik: string, nomorkartu: string, norm_variants: array<int, string>}
+     */
+    private function resolvePenunjangPatientIdentity(Antrian $antrian): array
+    {
+        $kunjungan = $antrian->kunjungan;
+        $pasien = $kunjungan?->pasien ?? $antrian->pasien;
+
+        $norm = trim((string) ($pasien?->norm ?? $kunjungan?->norm ?? $antrian->norm ?? ''));
+        $nik = trim((string) ($pasien?->nik ?? $kunjungan?->nik ?? $antrian->nik ?? ''));
+        $nomorkartu = trim((string) ($pasien?->nomorkartu ?? $kunjungan?->nomorkartu ?? $antrian->nomorkartu ?? ''));
+        $nama = trim((string) ($pasien?->nama ?? $kunjungan?->nama ?? $antrian->nama ?? ''));
+
+        $normVariants = [];
+        if ($norm !== '' && $norm !== '-') {
+            $normVariants[] = $norm;
+            if (ctype_digit($norm)) {
+                $unpadded = ltrim($norm, '0') ?: '0';
+                $normVariants[] = $unpadded;
+                $normVariants[] = str_pad($unpadded, 6, '0', STR_PAD_LEFT);
+            }
+            $normVariants = array_values(array_unique($normVariants));
+        }
+
+        return [
+            'norm' => $norm,
+            'nama' => $nama,
+            'nik' => $nik,
+            'nomorkartu' => $nomorkartu,
+            'norm_variants' => $normVariants,
+        ];
+    }
+
+    /**
+     * @param  array{norm_variants: array<int, string>, nik: string, nomorkartu: string}  $identity
+     */
+    private function hasilMilikPasien(object $record, array $identity): bool
+    {
+        $recordNorm = trim((string) ($record->norm ?? ''));
+        if ($recordNorm !== '' && in_array($recordNorm, $identity['norm_variants'], true)) {
+            return true;
+        }
+        $recordNik = trim((string) ($record->nik ?? ''));
+        if ($recordNik !== '' && $identity['nik'] !== '' && $identity['nik'] !== '-' && $recordNik === $identity['nik']) {
+            return true;
+        }
+        $recordNoka = trim((string) ($record->nomorkartu ?? ''));
+
+        return $recordNoka !== '' && $identity['nomorkartu'] !== '' && $identity['nomorkartu'] !== '-' && $recordNoka === $identity['nomorkartu'];
+    }
+
+    private function resolveHasilPenunjangFileUrl(object $item, string $folder, Request $request): ?string
+    {
+        $filename = ltrim(trim((string) ($item->filename ?? '')), '/');
+        $rawFileUrl = trim((string) ($item->fileurl ?? ''));
+
+        if ($filename !== '' && Storage::disk('public')->exists($folder.'/'.$filename)) {
+            return asset('storage/'.$folder.'/'.rawurlencode($filename));
+        }
+
+        if ($filename !== '' && Storage::disk('public')->exists('public/'.$folder.'/'.$filename)) {
+            return asset('storage/public/'.$folder.'/'.rawurlencode($filename));
+        }
+
+        if ($rawFileUrl !== '') {
+            $normalizedUrl = str_replace('/public/storage/', '/storage/', $rawFileUrl);
+            $normalizedUrl = str_replace(' ', '%20', $normalizedUrl);
+            $parsed = parse_url($normalizedUrl);
+            $reqHost = preg_replace('/^www\./i', '', (string) $request->getHost());
+            $urlHost = preg_replace('/^www\./i', '', (string) ($parsed['host'] ?? ''));
+
+            if ($urlHost !== '' && strcasecmp($reqHost, $urlHost) === 0) {
+                $path = $parsed['path'] ?? '';
+                $query = isset($parsed['query']) ? '?'.$parsed['query'] : '';
+
+                return $request->getSchemeAndHttpHost().$path.$query;
+            }
+
+            return $normalizedUrl;
+        }
+
+        if ($filename !== '') {
+            return asset('storage/'.$folder.'/'.rawurlencode($filename));
+        }
+
+        return null;
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function serializePenunjangBerkas(Antrian $antrian): array
+    {
+        $norm = trim((string) ($antrian->norm ?: $antrian->kunjungan?->norm ?: ''));
+        $kunjunganId = $antrian->kunjungan_id ?? $antrian->kunjungan?->id;
+        $kodeKunjungan = $antrian->kunjungan?->kode;
+        $kodeBooking = $antrian->kodebooking;
+
+        return FileUploadPasien::query()
+            ->where(function ($q) use ($norm, $kunjunganId, $kodeKunjungan, $kodeBooking) {
+                $hasCondition = false;
+                if ($norm !== '') {
+                    $q->where('norm', $norm);
+                    $hasCondition = true;
+                }
+                if ($kunjunganId) {
+                    $hasCondition ? $q->orWhere('kunjungan_id', $kunjunganId) : $q->where('kunjungan_id', $kunjunganId);
+                    $hasCondition = true;
+                }
+                if ($kodeKunjungan) {
+                    $hasCondition ? $q->orWhere('kodekunjungan', $kodeKunjungan) : $q->where('kodekunjungan', $kodeKunjungan);
+                    $hasCondition = true;
+                }
+                if ($kodeBooking) {
+                    $hasCondition ? $q->orWhere('kodebooking', $kodeBooking) : $q->where('kodebooking', $kodeBooking);
+                    $hasCondition = true;
+                }
+                if (! $hasCondition) {
+                    $q->whereRaw('1 = 0');
+                }
+            })
+            ->orderByDesc('created_at')
+            ->get()
+            ->map(function (FileUploadPasien $berkas) use ($antrian) {
+                $typeLower = strtolower((string) ($berkas->type ?? ''));
+                $isKunjunganIni = ($antrian->kunjungan_id && (int) $berkas->kunjungan_id === (int) $antrian->kunjungan_id)
+                    || ($antrian->id && (int) $berkas->antrian_id === (int) $antrian->id);
+
+                return [
+                    'id' => $berkas->id,
+                    'nama' => (string) $berkas->nama,
+                    'label' => $berkas->label ? (string) $berkas->label : null,
+                    'type' => $typeLower ?: 'file',
+                    'is_image' => in_array($typeLower, ['jpg', 'jpeg', 'png', 'webp'], true),
+                    'is_pdf' => $typeLower === 'pdf',
+                    'is_kunjungan_ini' => $isKunjunganIni,
+                    'kode_kunjungan' => $berkas->kodekunjungan ?: ($berkas->kodebooking ?: null),
+                    'fileurl' => $berkas->resolvedFileUrl() ?: null,
+                    'created_at' => $berkas->created_at?->format('d/m/Y H:i'),
+                ];
+            })
+            ->values()
+            ->all();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function serializePenunjangExpertise(Antrian $antrian): array
+    {
+        $currentAsesmen = AsesmenRajal::where('antrian_id', (string) $antrian->id)->first();
+        $sudahDiisi = filled($currentAsesmen?->pemeriksaan_lab)
+            || filled($currentAsesmen?->pemeriksaan_rad)
+            || filled($currentAsesmen?->pemeriksaan_penunjang)
+            || ! empty($currentAsesmen?->waktu_asesmen_penunjang);
+
+        $norm = trim((string) ($antrian->norm ?: $antrian->kunjungan?->norm ?: ''));
+        $lastAsesmen = null;
+        if ($norm !== '') {
+            $lastAsesmen = AsesmenRajal::where('norm', $norm)
+                ->where('antrian_id', '!=', (string) $antrian->id)
+                ->when($antrian->kodebooking, function ($query) use ($antrian) {
+                    $query->where(function ($q) use ($antrian) {
+                        $q->whereNull('kodebooking')
+                            ->orWhere('kodebooking', '!=', $antrian->kodebooking);
+                    });
+                })
+                ->where(function ($query) {
+                    $query->where(fn ($q) => $q->whereNotNull('pemeriksaan_lab')->where('pemeriksaan_lab', '!=', ''))
+                        ->orWhere(fn ($q) => $q->whereNotNull('pemeriksaan_rad')->where('pemeriksaan_rad', '!=', ''))
+                        ->orWhere(fn ($q) => $q->whereNotNull('pemeriksaan_penunjang')->where('pemeriksaan_penunjang', '!=', ''));
+                })
+                ->orderByDesc('id')
+                ->first();
+        }
+
+        $riwayatSumberTanggal = null;
+        $riwayatSumberPetugas = null;
+        if ($lastAsesmen) {
+            $waktuSumber = $lastAsesmen->waktu_asesmen_penunjang
+                ?? $lastAsesmen->waktu_asesmen_dokter
+                ?? $lastAsesmen->waktu_asesmen_perawat
+                ?? $lastAsesmen->updated_at
+                ?? $lastAsesmen->created_at;
+            $riwayatSumberTanggal = $waktuSumber
+                ? Carbon::parse($waktuSumber)->format('d-m-Y H:i').' WIB'
+                : null;
+            $riwayatSumberPetugas = $lastAsesmen->pic_penunjang
+                ?: ($lastAsesmen->pic_dokter ?: ($lastAsesmen->pic_perawat ?: null));
+        }
+
+        $waktuSimpan = $currentAsesmen?->waktu_asesmen_penunjang
+            ? Carbon::parse($currentAsesmen->waktu_asesmen_penunjang)->format('d-m-Y H:i').' WIB'
+            : null;
+        $picSimpan = $currentAsesmen?->pic_penunjang
+            ?: ($sudahDiisi ? ($currentAsesmen?->pic_perawat ?: $currentAsesmen?->pic_dokter) : null);
+
+        $terisiDariRiwayat = ! $sudahDiisi && $lastAsesmen !== null;
+        $source = $sudahDiisi ? $currentAsesmen : ($lastAsesmen ?: null);
+
+        return [
+            'sudah_diisi' => $sudahDiisi,
+            'waktu_simpan' => $waktuSimpan,
+            'pic_simpan' => $picSimpan,
+            'pemeriksaan_lab' => (string) ($source?->pemeriksaan_lab ?? ''),
+            'pemeriksaan_rad' => (string) ($source?->pemeriksaan_rad ?? ''),
+            'pemeriksaan_penunjang' => (string) ($source?->pemeriksaan_penunjang ?? ''),
+            'terisi_dari_riwayat' => $terisiDariRiwayat,
+            'last_asesmen_id' => $lastAsesmen?->id,
+            'riwayat_sumber_tanggal' => $riwayatSumberTanggal,
+            'riwayat_sumber_petugas' => $riwayatSumberPetugas,
+            'riwayat_expertise' => $lastAsesmen ? [
+                'pemeriksaan_lab' => (string) ($lastAsesmen->pemeriksaan_lab ?? ''),
+                'pemeriksaan_rad' => (string) ($lastAsesmen->pemeriksaan_rad ?? ''),
+                'pemeriksaan_penunjang' => (string) ($lastAsesmen->pemeriksaan_penunjang ?? ''),
+            ] : null,
+        ];
+    }
+
+    private function berkasMilikAntrian(Antrian $antrian, FileUploadPasien $item): bool
+    {
+        $norm = trim((string) ($antrian->norm ?: $antrian->kunjungan?->norm ?: ''));
+        if ($norm !== '' && (string) $item->norm === $norm) {
+            return true;
+        }
+
+        $kunjunganId = $antrian->kunjungan_id ?? $antrian->kunjungan?->id;
+        if ($kunjunganId && (int) $item->kunjungan_id === (int) $kunjunganId) {
+            return true;
+        }
+
+        if ($antrian->id && (int) $item->antrian_id === (int) $antrian->id) {
+            return true;
+        }
+
+        return (bool) ($antrian->kodebooking && (string) $item->kodebooking === (string) $antrian->kodebooking);
     }
 }

@@ -48,6 +48,15 @@ Route::middleware(['can:rekam-medis'])->prefix('rekam-medis')->name('rilt.rekamm
     Route::post('/rajal/{kodebooking}/berkas-bpjs/sep-histori', [RekamMedisRiltController::class, 'rajalBpjsSepHistori'])->name('rajal.berkas-bpjs.sep-histori');
     Route::delete('/rajal/{kodebooking}/berkas-bpjs/sep', [RekamMedisRiltController::class, 'rajalBpjsHapusSep'])->name('rajal.berkas-bpjs.sep.destroy');
 
+    // Pemeriksaan Penunjang (Berkas, Lab, Rad, Penunjang Lainnya, Expertise)
+    Route::get('/rajal/{kodebooking}/penunjang', [RekamMedisRiltController::class, 'rajalPenunjangShow'])->name('rajal.penunjang.show');
+    Route::post('/rajal/{kodebooking}/penunjang/expertise', [RekamMedisRiltController::class, 'rajalPenunjangSaveExpertise'])->name('rajal.penunjang.expertise.save');
+    Route::post('/rajal/{kodebooking}/penunjang/berkas', [RekamMedisRiltController::class, 'rajalPenunjangUploadBerkas'])->name('rajal.penunjang.berkas.store');
+    Route::delete('/rajal/{kodebooking}/penunjang/berkas/{berkas}', [RekamMedisRiltController::class, 'rajalPenunjangDeleteBerkas'])->whereNumber('berkas')->name('rajal.penunjang.berkas.destroy');
+    Route::get('/rajal/{kodebooking}/penunjang/hasil/{jenis}', [RekamMedisRiltController::class, 'rajalPenunjangHasilIndex'])->whereIn('jenis', ['laboratorium', 'radiologi', 'penunjang'])->name('rajal.penunjang.hasil.index');
+    Route::post('/rajal/{kodebooking}/penunjang/hasil/{jenis}', [RekamMedisRiltController::class, 'rajalPenunjangHasilStore'])->whereIn('jenis', ['laboratorium', 'radiologi', 'penunjang'])->name('rajal.penunjang.hasil.store');
+    Route::delete('/rajal/{kodebooking}/penunjang/hasil/{jenis}/{id}', [RekamMedisRiltController::class, 'rajalPenunjangHasilDestroy'])->whereIn('jenis', ['laboratorium', 'radiologi', 'penunjang'])->whereNumber('id')->name('rajal.penunjang.hasil.destroy');
+
     // Rawat Inap
     Route::get('/ranap', [RekamMedisRiltController::class, 'ranap'])->name('ranap');
     Route::get('/ranap/edit/{kodebooking}', [RekamMedisRiltController::class, 'ranapEdit'])->name('ranap.edit');
