@@ -98,7 +98,7 @@ class CentralizedJsonLoggingTest extends TestCase
             $this->assertSame('satusehat', $decoded['context']['provider']);
             $this->assertSame('POST', $decoded['context']['method']);
             $this->assertSame('/fhir-r4/v1/Encounter', $decoded['context']['endpoint']);
-            $this->assertSame('simrs-client-01', $decoded['context']['client_id']);
+            $this->assertSame('sim*********-01', $decoded['context']['client_id']);
             $this->assertSame(201, $decoded['context']['status_response']);
             $this->assertSame(124.57, $decoded['context']['duration_ms']);
             $this->assertSame('Encounter', $decoded['context']['resource_type']);

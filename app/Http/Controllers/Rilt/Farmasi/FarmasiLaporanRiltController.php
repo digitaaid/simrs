@@ -256,7 +256,7 @@ class FarmasiLaporanRiltController extends Controller
             'nearEdBatches' => $nearEdBatches,
             'lowStockObats' => $lowStockObats,
             'suppliers' => SupplierObat::orderBy('nama')->get(['id', 'nama']),
-            'depos' => [StokObat::DEPO_FARMASI, StokObat::DEPO_IGD, StokObat::DEPO_RAJAL, StokObat::DEPO_RANAP],
+            'depos' => array_keys(StokObat::DEPOS),
             'summary' => $summary,
             'filters' => ['bulan_ed' => $bulanEd, 'depo' => $depo, 'search' => $search],
         ]);
@@ -461,7 +461,7 @@ class FarmasiLaporanRiltController extends Controller
                 'nohp_supplier' => $supplier->nohp ?: $supplier->kontak ?: '-',
                 'nama_sarana' => config('app.name', 'Klinik Utama'),
                 'alamat_sarana' => '-',
-                'no_izin_sarana' => $data['no_izin_sarana'] ?: '-',
+                'no_izin_sarana' => ($data['no_izin_sarana'] ?? null) ?: '-',
                 'apoteker' => $apoteker?->nama ?? $actor->name,
                 'status' => '1',
                 'pic' => $actor->name,

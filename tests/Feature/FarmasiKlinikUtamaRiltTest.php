@@ -93,6 +93,11 @@ class FarmasiKlinikUtamaRiltTest extends TestCase
         $user = $this->createFarmasiUser();
 
         $resep = ResepObat::create([
+            'kunjungan_id' => '0',
+            'kodekunjungan' => 'KJ-TEST',
+            'antrian_id' => '0',
+            'kodebooking' => 'KB-TEST',
+            'counter' => '1',
             'kode' => 'RSP-TEST-'.uniqid(),
             'waktu' => now(),
             'norm' => '000999',
