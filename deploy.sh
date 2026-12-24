@@ -8,6 +8,8 @@ set -euo pipefail
 #
 # Opsional (untuk shared hosting / cPanel dengan document root terpisah):
 #   PUBLIC_HTML_DIR="$HOME/public_html" ./deploy.sh [branch]
+# Opsional (lewati build Vite jika aset sudah di-build di CI / lokal):
+#   SKIP_NPM=1 ./deploy.sh [branch]
 # ==============================================================================
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -52,6 +54,20 @@ fi
 
 echo ">> Menjalankan migrasi database..."
 php artisan migrate --force
+
+if [[ "${SKIP_NPM:-0}" != "1" ]] && [[ -f "package.json" ]]; then
+    if command -v npm >/dev/null 2>&1; then
+        echo ">> Membangun aset frontend (npm ci && npm run build)..."
+        if [[ -f "package-lock.json" ]]; then
+            npm ci
+        else
+            npm install
+        fi
+        npm run build
+    else
+        echo "   (npm tidak tersedia — melewati build frontend, pastikan public/build sudah terbaru)"
+    fi
+fi
 
 if [[ -n "${PUBLIC_HTML_DIR:-}" ]]; then
     echo ">> Menyinkronkan aset public ke ${PUBLIC_HTML_DIR}..."
