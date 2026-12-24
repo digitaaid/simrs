@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsSimrsActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -11,19 +13,20 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $norm
  * @property string|null $nik
  * @property string|null $nomorkartu
- * @property \Illuminate\Support\Carbon $tanggal
+ * @property Carbon $tanggal
  * @property string $filename
  * @property string $fileurl
  * @property string $pemeriksaan
  * @property string $hasil
  * @property string $user
  * @property string $pic
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 class HasilRadiologi extends Model
 {
     use HasFactory;
-    protected $guarded = ['id'];
+    use LogsSimrsActivity;
 
+    protected $guarded = ['id'];
 }

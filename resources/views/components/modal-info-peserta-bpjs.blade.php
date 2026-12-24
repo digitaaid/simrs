@@ -27,7 +27,7 @@
                     <span class="badge badge-light text-dark ml-1 text-monospace">{{ $peserta->noKartu ?? '-' }}</span>
                 </div>
                 <div class="small">
-                    NIK: <span class="text-monospace">{{ $peserta->nik ?? '-' }}</span>
+                    NIK: <x-masked-nik :value="$peserta->nik" />
                     | Faskes 1: <strong>{{ $peserta->provUmum->nmProvider ?? '-' }}</strong>
                 </div>
             </div>
@@ -62,7 +62,7 @@
                             </tr>
                             <tr>
                                 <th class="bg-light">NIK</th>
-                                <td class="text-monospace">{{ $peserta->nik ?? '-' }}</td>
+                                <td class="text-monospace"><x-masked-nik :value="$peserta->nik" /></td>
                             </tr>
                             <tr>
                                 <th class="bg-light">Nama Lengkap</th>

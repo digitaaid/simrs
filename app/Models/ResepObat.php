@@ -57,6 +57,11 @@ class ResepObat extends Model
         return $this->hasMany(ResepObatDetail::class, 'resep_id', 'id');
     }
 
+    public function telaahResep()
+    {
+        return $this->hasOne(TelaahResep::class, 'resep_obat_id', 'id');
+    }
+
     public function resepfarmasi()
     {
         return $this->hasOne(ResepFarmasi::class, 'kode', 'kode');

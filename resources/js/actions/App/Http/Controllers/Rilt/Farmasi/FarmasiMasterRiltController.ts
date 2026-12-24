@@ -468,7 +468,7 @@ obat.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:186
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:190
  * @route '/rilt/farmasi/obat'
  */
 export const saveObat = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -483,7 +483,7 @@ saveObat.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:186
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:190
  * @route '/rilt/farmasi/obat'
  */
 saveObat.url = (options?: RouteQueryOptions) => {
@@ -492,7 +492,7 @@ saveObat.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:186
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:190
  * @route '/rilt/farmasi/obat'
  */
 saveObat.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -502,7 +502,7 @@ saveObat.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::destroyObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:224
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:232
  * @route '/rilt/farmasi/obat/{obat}'
  */
 export const destroyObat = (args: { obat: number | { id: number } } | [obat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -517,7 +517,7 @@ destroyObat.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::destroyObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:224
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:232
  * @route '/rilt/farmasi/obat/{obat}'
  */
 destroyObat.url = (args: { obat: number | { id: number } } | [obat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -550,7 +550,7 @@ destroyObat.url = (args: { obat: number | { id: number } } | [obat: number | { i
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::destroyObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:224
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:232
  * @route '/rilt/farmasi/obat/{obat}'
  */
 destroyObat.delete = (args: { obat: number | { id: number } } | [obat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -560,7 +560,7 @@ destroyObat.delete = (args: { obat: number | { id: number } } | [obat: number | 
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::importObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:231
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
  * @route '/rilt/farmasi/obat/import'
  */
 export const importObat = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -575,7 +575,7 @@ importObat.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::importObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:231
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
  * @route '/rilt/farmasi/obat/import'
  */
 importObat.url = (options?: RouteQueryOptions) => {
@@ -584,7 +584,7 @@ importObat.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::importObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:231
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
  * @route '/rilt/farmasi/obat/import'
  */
 importObat.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -594,7 +594,7 @@ importObat.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::exportObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:247
  * @route '/rilt/farmasi/obat/export'
  */
 export const exportObat = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -609,7 +609,7 @@ exportObat.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::exportObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:247
  * @route '/rilt/farmasi/obat/export'
  */
 exportObat.url = (options?: RouteQueryOptions) => {
@@ -618,7 +618,7 @@ exportObat.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::exportObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:247
  * @route '/rilt/farmasi/obat/export'
  */
 exportObat.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -627,7 +627,7 @@ exportObat.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::exportObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:247
  * @route '/rilt/farmasi/obat/export'
  */
 exportObat.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -637,7 +637,7 @@ exportObat.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::lookupKfa
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:244
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:252
  * @route '/rilt/farmasi/obat/lookup-kfa'
  */
 export const lookupKfa = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -652,7 +652,7 @@ lookupKfa.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::lookupKfa
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:244
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:252
  * @route '/rilt/farmasi/obat/lookup-kfa'
  */
 lookupKfa.url = (options?: RouteQueryOptions) => {
@@ -661,7 +661,7 @@ lookupKfa.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::lookupKfa
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:244
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:252
  * @route '/rilt/farmasi/obat/lookup-kfa'
  */
 lookupKfa.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -670,7 +670,7 @@ lookupKfa.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::lookupKfa
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:244
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:252
  * @route '/rilt/farmasi/obat/lookup-kfa'
  */
 lookupKfa.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -680,7 +680,7 @@ lookupKfa.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::stokObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:260
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:278
  * @route '/rilt/farmasi/stok-obat'
  */
 export const stokObat = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -695,7 +695,7 @@ stokObat.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::stokObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:260
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:278
  * @route '/rilt/farmasi/stok-obat'
  */
 stokObat.url = (options?: RouteQueryOptions) => {
@@ -704,7 +704,7 @@ stokObat.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::stokObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:260
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:278
  * @route '/rilt/farmasi/stok-obat'
  */
 stokObat.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -713,7 +713,7 @@ stokObat.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::stokObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:260
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:278
  * @route '/rilt/farmasi/stok-obat'
  */
 stokObat.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -723,7 +723,7 @@ stokObat.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveStokObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:291
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:309
  * @route '/rilt/farmasi/stok-obat'
  */
 export const saveStokObat = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -738,7 +738,7 @@ saveStokObat.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveStokObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:291
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:309
  * @route '/rilt/farmasi/stok-obat'
  */
 saveStokObat.url = (options?: RouteQueryOptions) => {
@@ -747,7 +747,7 @@ saveStokObat.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveStokObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:291
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:309
  * @route '/rilt/farmasi/stok-obat'
  */
 saveStokObat.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -757,7 +757,7 @@ saveStokObat.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::pemesananObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:352
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
  * @route '/rilt/farmasi/pemesanan-obat'
  */
 export const pemesananObat = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -772,7 +772,7 @@ pemesananObat.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::pemesananObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:352
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
  * @route '/rilt/farmasi/pemesanan-obat'
  */
 pemesananObat.url = (options?: RouteQueryOptions) => {
@@ -781,7 +781,7 @@ pemesananObat.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::pemesananObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:352
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
  * @route '/rilt/farmasi/pemesanan-obat'
  */
 pemesananObat.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -790,7 +790,7 @@ pemesananObat.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::pemesananObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:352
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
  * @route '/rilt/farmasi/pemesanan-obat'
  */
 pemesananObat.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -800,7 +800,7 @@ pemesananObat.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::terimaPemesanan
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:388
  * @route '/rilt/farmasi/pemesanan-obat/{pemesanan}/terima'
  */
 export const terimaPemesanan = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -815,7 +815,7 @@ terimaPemesanan.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::terimaPemesanan
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:388
  * @route '/rilt/farmasi/pemesanan-obat/{pemesanan}/terima'
  */
 terimaPemesanan.url = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -848,7 +848,7 @@ terimaPemesanan.url = (args: { pemesanan: number | { id: number } } | [pemesanan
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::terimaPemesanan
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:388
  * @route '/rilt/farmasi/pemesanan-obat/{pemesanan}/terima'
  */
 terimaPemesanan.post = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -858,7 +858,7 @@ terimaPemesanan.post = (args: { pemesanan: number | { id: number } } | [pemesana
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::stokOpname
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:431
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:449
  * @route '/rilt/farmasi/stok-opname'
  */
 export const stokOpname = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -873,7 +873,7 @@ stokOpname.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::stokOpname
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:431
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:449
  * @route '/rilt/farmasi/stok-opname'
  */
 stokOpname.url = (options?: RouteQueryOptions) => {
@@ -882,7 +882,7 @@ stokOpname.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::stokOpname
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:431
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:449
  * @route '/rilt/farmasi/stok-opname'
  */
 stokOpname.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -891,7 +891,7 @@ stokOpname.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::stokOpname
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:431
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:449
  * @route '/rilt/farmasi/stok-opname'
  */
 stokOpname.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -901,7 +901,7 @@ stokOpname.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveStokOpname
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:459
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:477
  * @route '/rilt/farmasi/stok-opname'
  */
 export const saveStokOpname = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -916,7 +916,7 @@ saveStokOpname.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveStokOpname
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:459
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:477
  * @route '/rilt/farmasi/stok-opname'
  */
 saveStokOpname.url = (options?: RouteQueryOptions) => {
@@ -925,7 +925,7 @@ saveStokOpname.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::saveStokOpname
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:459
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:477
  * @route '/rilt/farmasi/stok-opname'
  */
 saveStokOpname.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -935,7 +935,7 @@ saveStokOpname.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::normalisasiStokMinus
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:509
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:527
  * @route '/rilt/farmasi/stok-opname/normalisasi'
  */
 export const normalisasiStokMinus = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -950,7 +950,7 @@ normalisasiStokMinus.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::normalisasiStokMinus
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:509
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:527
  * @route '/rilt/farmasi/stok-opname/normalisasi'
  */
 normalisasiStokMinus.url = (options?: RouteQueryOptions) => {
@@ -959,7 +959,7 @@ normalisasiStokMinus.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::normalisasiStokMinus
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:509
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:527
  * @route '/rilt/farmasi/stok-opname/normalisasi'
  */
 normalisasiStokMinus.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -969,7 +969,7 @@ normalisasiStokMinus.post = (options?: RouteQueryOptions): RouteDefinition<'post
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::mutasiDepo
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:549
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:567
  * @route '/rilt/farmasi/mutasi-depo'
  */
 export const mutasiDepo = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -984,7 +984,7 @@ mutasiDepo.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::mutasiDepo
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:549
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:567
  * @route '/rilt/farmasi/mutasi-depo'
  */
 mutasiDepo.url = (options?: RouteQueryOptions) => {
@@ -993,7 +993,7 @@ mutasiDepo.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::mutasiDepo
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:549
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:567
  * @route '/rilt/farmasi/mutasi-depo'
  */
 mutasiDepo.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1002,7 +1002,7 @@ mutasiDepo.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::mutasiDepo
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:549
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:567
  * @route '/rilt/farmasi/mutasi-depo'
  */
 mutasiDepo.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1012,7 +1012,7 @@ mutasiDepo.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::requestMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:576
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:594
  * @route '/rilt/farmasi/mutasi-depo'
  */
 export const requestMutasi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1027,7 +1027,7 @@ requestMutasi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::requestMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:576
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:594
  * @route '/rilt/farmasi/mutasi-depo'
  */
 requestMutasi.url = (options?: RouteQueryOptions) => {
@@ -1036,7 +1036,7 @@ requestMutasi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::requestMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:576
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:594
  * @route '/rilt/farmasi/mutasi-depo'
  */
 requestMutasi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1046,7 +1046,7 @@ requestMutasi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::approveMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:592
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:610
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/approve'
  */
 export const approveMutasi = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1061,7 +1061,7 @@ approveMutasi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::approveMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:592
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:610
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/approve'
  */
 approveMutasi.url = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -1094,7 +1094,7 @@ approveMutasi.url = (args: { mutasi: number | { id: number } } | [mutasi: number
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::approveMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:592
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:610
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/approve'
  */
 approveMutasi.post = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1104,7 +1104,7 @@ approveMutasi.post = (args: { mutasi: number | { id: number } } | [mutasi: numbe
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::tolakMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:604
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:622
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/tolak'
  */
 export const tolakMutasi = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1119,7 +1119,7 @@ tolakMutasi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::tolakMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:604
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:622
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/tolak'
  */
 tolakMutasi.url = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -1152,7 +1152,7 @@ tolakMutasi.url = (args: { mutasi: number | { id: number } } | [mutasi: number |
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::tolakMutasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:604
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:622
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/tolak'
  */
 tolakMutasi.post = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

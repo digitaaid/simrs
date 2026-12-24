@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:186
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:190
  * @route '/rilt/farmasi/obat'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:186
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:190
  * @route '/rilt/farmasi/obat'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:186
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:190
  * @route '/rilt/farmasi/obat'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::destroy
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:224
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:232
  * @route '/rilt/farmasi/obat/{obat}'
  */
 export const destroy = (args: { obat: number | { id: number } } | [obat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -50,7 +50,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::destroy
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:224
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:232
  * @route '/rilt/farmasi/obat/{obat}'
  */
 destroy.url = (args: { obat: number | { id: number } } | [obat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -83,7 +83,7 @@ destroy.url = (args: { obat: number | { id: number } } | [obat: number | { id: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::destroy
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:224
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:232
  * @route '/rilt/farmasi/obat/{obat}'
  */
 destroy.delete = (args: { obat: number | { id: number } } | [obat: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -93,7 +93,7 @@ destroy.delete = (args: { obat: number | { id: number } } | [obat: number | { id
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::importMethod
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:231
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
  * @route '/rilt/farmasi/obat/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -108,7 +108,7 @@ importMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::importMethod
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:231
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
  * @route '/rilt/farmasi/obat/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
@@ -117,7 +117,7 @@ importMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::importMethod
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:231
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
  * @route '/rilt/farmasi/obat/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::exportMethod
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:247
  * @route '/rilt/farmasi/obat/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -142,7 +142,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::exportMethod
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:247
  * @route '/rilt/farmasi/obat/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -151,7 +151,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::exportMethod
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:247
  * @route '/rilt/farmasi/obat/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -160,7 +160,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::exportMethod
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:239
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:247
  * @route '/rilt/farmasi/obat/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -170,7 +170,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::lookupKfa
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:244
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:252
  * @route '/rilt/farmasi/obat/lookup-kfa'
  */
 export const lookupKfa = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -185,7 +185,7 @@ lookupKfa.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::lookupKfa
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:244
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:252
  * @route '/rilt/farmasi/obat/lookup-kfa'
  */
 lookupKfa.url = (options?: RouteQueryOptions) => {
@@ -194,7 +194,7 @@ lookupKfa.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::lookupKfa
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:244
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:252
  * @route '/rilt/farmasi/obat/lookup-kfa'
  */
 lookupKfa.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -203,7 +203,7 @@ lookupKfa.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::lookupKfa
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:244
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:252
  * @route '/rilt/farmasi/obat/lookup-kfa'
  */
 lookupKfa.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

@@ -45,14 +45,14 @@ export default function TokenIndex({ pengaturan, tableReady }: Props) {
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
-        post('/rilt/inacbg/token', { preserveScroll: true });
+        post('/inacbg/token', { preserveScroll: true });
     };
 
     const handleTestKoneksi = async () => {
         setActiveTab('koneksi');
         setTesting(true);
         try {
-            const res = await fetch('/rilt/inacbg/token/test-koneksi', {
+            const res = await fetch('/inacbg/token/test-koneksi', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({}),

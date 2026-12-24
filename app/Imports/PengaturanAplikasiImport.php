@@ -2,6 +2,7 @@
 
 namespace App\Imports;
 
+use App\Exports\PengaturanAplikasiExport;
 use App\Models\Pengaturan;
 use App\Models\PengaturanAntrian;
 use App\Models\PengaturanSatuSehat;
@@ -13,9 +14,38 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
 class PengaturanAplikasiImport implements ToCollection, WithHeadingRow
 {
+    /**
+     * Susun payload kredensial integrasi tanpa menimpa secret lama bila nilai di file masih kosong/dimasking.
+     *
+     * @param  array<string, mixed>  $row
+     * @return array<string, mixed>
+     */
+    private function buildIntegrationPayload(array $row, string $prefix): array
+    {
+        $payload = [
+            'kode' => $row["{$prefix}_kode"] ?? null,
+            'baseUrl' => $row["{$prefix}_baseurl"] ?? null,
+            'authUrl' => $row["{$prefix}_authurl"] ?? null,
+        ];
+
+        $userKey = $row["{$prefix}_userkey"] ?? null;
+        if ($userKey !== null && $userKey !== '' && $userKey !== PengaturanAplikasiExport::MASKED_VALUE) {
+            $payload['userKey'] = $userKey;
+        }
+
+        $secretKey = $row["{$prefix}_secretkey"] ?? null;
+        if ($secretKey !== null && $secretKey !== '' && $secretKey !== PengaturanAplikasiExport::MASKED_VALUE) {
+            $payload['secretKey'] = $secretKey;
+        }
+
+        return $payload;
+    }
+
     public function collection(Collection $collection)
     {
         foreach ($collection as $row) {
+            $rowArray = $row->toArray();
+
             if (! empty($row['pengaturan_nama'])) {
                 $existing = Pengaturan::first();
                 $payload = [
@@ -33,7 +63,7 @@ class PengaturanAplikasiImport implements ToCollection, WithHeadingRow
                     'email' => $row['pengaturan_email'] ?? null,
                     'website' => $row['pengaturan_website'] ?? null,
                     'kop_baris_kontak' => $row['pengaturan_kop_baris_kontak'] ?? null,
-                    'landing_page_aktif' => array_key_exists('pengaturan_landing_page_aktif', $row->toArray())
+                    'landing_page_aktif' => array_key_exists('pengaturan_landing_page_aktif', $rowArray)
                         ? (bool) $row['pengaturan_landing_page_aktif']
                         : true,
                     'logo_icon' => $row['pengaturan_logo_icon'] ?? null,
@@ -55,49 +85,25 @@ class PengaturanAplikasiImport implements ToCollection, WithHeadingRow
             if (! empty($row['antrian_nama'])) {
                 PengaturanAntrian::updateOrCreate([
                     'nama' => $row['antrian_nama'],
-                ], [
-                    'kode' => $row['antrian_kode'] ?? null,
-                    'baseUrl' => $row['antrian_baseurl'] ?? null,
-                    'authUrl' => $row['antrian_authurl'] ?? null,
-                    'userKey' => $row['antrian_userkey'] ?? null,
-                    'secretKey' => $row['antrian_secretkey'] ?? null,
-                ]);
+                ], $this->buildIntegrationPayload($rowArray, 'antrian'));
             }
 
             if (! empty($row['vclaim_nama'])) {
                 PengaturanVclaim::updateOrCreate([
                     'nama' => $row['vclaim_nama'],
-                ], [
-                    'kode' => $row['vclaim_kode'] ?? null,
-                    'baseUrl' => $row['vclaim_baseurl'] ?? null,
-                    'authUrl' => $row['vclaim_authurl'] ?? null,
-                    'userKey' => $row['vclaim_userkey'] ?? null,
-                    'secretKey' => $row['vclaim_secretkey'] ?? null,
-                ]);
+                ], $this->buildIntegrationPayload($rowArray, 'vclaim'));
             }
 
             if (! empty($row['satusehat_nama'])) {
                 PengaturanSatuSehat::updateOrCreate([
                     'nama' => $row['satusehat_nama'],
-                ], [
-                    'kode' => $row['satusehat_kode'] ?? null,
-                    'baseUrl' => $row['satusehat_baseurl'] ?? null,
-                    'authUrl' => $row['satusehat_authurl'] ?? null,
-                    'userKey' => $row['satusehat_userkey'] ?? null,
-                    'secretKey' => $row['satusehat_secretkey'] ?? null,
-                ]);
+                ], $this->buildIntegrationPayload($rowArray, 'satusehat'));
             }
 
             if (! empty($row['whatsapp_nama'])) {
                 PengaturanWhatsapp::updateOrCreate([
                     'nama' => $row['whatsapp_nama'],
-                ], [
-                    'kode' => $row['whatsapp_kode'] ?? null,
-                    'baseUrl' => $row['whatsapp_baseurl'] ?? null,
-                    'authUrl' => $row['whatsapp_authurl'] ?? null,
-                    'userKey' => $row['whatsapp_userkey'] ?? null,
-                    'secretKey' => $row['whatsapp_secretkey'] ?? null,
-                ]);
+                ], $this->buildIntegrationPayload($rowArray, 'whatsapp'));
             }
         }
     }

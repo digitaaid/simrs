@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Casts\SafeEncryptedString;
+use App\Models\Concerns\LogsSimrsActivity;
 use App\Models\ShiftPegawai as ModelsShiftPegawai;
 use App\Notifications\QueuedVerifyEmailNotification;
 use App\Notifications\ResetPasswordNotification;
@@ -38,6 +39,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
+    use LogsSimrsActivity;
 
     protected $guarded = ['id'];
 

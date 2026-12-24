@@ -397,18 +397,30 @@ class Pengaturan extends Model
             return sprintf('#%02x%02x%02x', max(0, min(255, $nr)), max(0, min(255, $ng)), max(0, min(255, $nb)));
         };
 
+        $primary = (string) ($theme['primary'] ?? sprintf('#%02x%02x%02x', $r, $g, $b));
+        $primaryDark = (string) ($theme['primary_dark'] ?? $mix($r, $g, $b, 0, 0, 0, 0.22));
+        $ring = $mix($r, $g, $b, 255, 255, 255, 0.12);
+        $soft = (string) ($theme['soft'] ?? $mix($r, $g, $b, 255, 255, 255, 0.93));
+        $softBorder = (string) ($theme['border'] ?? $mix($r, $g, $b, 255, 255, 255, 0.72));
+
         return [
-            '--color-teal-50' => (string) ($theme['soft'] ?? $mix($r, $g, $b, 255, 255, 255, 0.93)),
+            '--color-teal-50' => $soft,
             '--color-teal-100' => $mix($r, $g, $b, 255, 255, 255, 0.85),
-            '--color-teal-200' => (string) ($theme['border'] ?? $mix($r, $g, $b, 255, 255, 255, 0.72)),
+            '--color-teal-200' => $softBorder,
             '--color-teal-300' => $mix($r, $g, $b, 255, 255, 255, 0.52),
             '--color-teal-400' => $mix($r, $g, $b, 255, 255, 255, 0.28),
-            '--color-teal-500' => $mix($r, $g, $b, 255, 255, 255, 0.12),
-            '--color-teal-600' => (string) ($theme['primary'] ?? sprintf('#%02x%02x%02x', $r, $g, $b)),
-            '--color-teal-700' => (string) ($theme['primary_dark'] ?? $mix($r, $g, $b, 0, 0, 0, 0.22)),
+            '--color-teal-500' => $ring,
+            '--color-teal-600' => $primary,
+            '--color-teal-700' => $primaryDark,
             '--color-teal-800' => $mix($r, $g, $b, 0, 0, 0, 0.42),
             '--color-teal-900' => $mix($r, $g, $b, 0, 0, 0, 0.58),
             '--color-teal-950' => $mix($r, $g, $b, 0, 0, 0, 0.74),
+            '--rilt-brand' => $primary,
+            '--rilt-brand-hover' => $primaryDark,
+            '--rilt-brand-ring' => $ring,
+            '--rilt-brand-soft' => $soft,
+            '--rilt-brand-soft-border' => $softBorder,
+            '--rilt-brand-soft-text' => $primaryDark,
         ];
     }
 

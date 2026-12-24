@@ -3,8 +3,8 @@ import absensi933943 from './absensi'
 import pegawai998d8c from './pegawai'
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
+ * @route '/shift-absensi'
  */
 export const absensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: absensi.url(options),
@@ -13,13 +13,13 @@ export const absensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 absensi.definition = {
     methods: ["get","head"],
-    url: '/rilt/shift-absensi',
+    url: '/shift-absensi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
+ * @route '/shift-absensi'
  */
 absensi.url = (options?: RouteQueryOptions) => {
     return absensi.definition.url + queryParams(options)
@@ -27,8 +27,8 @@ absensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
+ * @route '/shift-absensi'
  */
 absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: absensi.url(options),
@@ -36,8 +36,8 @@ absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
+ * @route '/shift-absensi'
  */
 absensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: absensi.url(options),
@@ -46,8 +46,8 @@ absensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
+ * @route '/shift-pegawai'
  */
 export const pegawai = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: pegawai.url(options),
@@ -56,13 +56,13 @@ export const pegawai = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 pegawai.definition = {
     methods: ["get","head"],
-    url: '/rilt/shift-pegawai',
+    url: '/shift-pegawai',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
+ * @route '/shift-pegawai'
  */
 pegawai.url = (options?: RouteQueryOptions) => {
     return pegawai.definition.url + queryParams(options)
@@ -70,8 +70,8 @@ pegawai.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
+ * @route '/shift-pegawai'
  */
 pegawai.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: pegawai.url(options),
@@ -79,8 +79,8 @@ pegawai.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
+ * @route '/shift-pegawai'
  */
 pegawai.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: pegawai.url(options),

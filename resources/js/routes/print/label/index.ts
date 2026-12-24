@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
-* @see \App\Livewire\Pasien\PasienLabel::pasien
- * @see app/Livewire/Pasien/PasienLabel.php:16
+* @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::pasien
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:528
  * @route '/pasien/print_label_pasien'
  */
 export const pasien = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,8 +15,8 @@ pasien.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Pasien\PasienLabel::pasien
- * @see app/Livewire/Pasien/PasienLabel.php:16
+* @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::pasien
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:528
  * @route '/pasien/print_label_pasien'
  */
 pasien.url = (options?: RouteQueryOptions) => {
@@ -24,8 +24,8 @@ pasien.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Pasien\PasienLabel::pasien
- * @see app/Livewire/Pasien/PasienLabel.php:16
+* @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::pasien
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:528
  * @route '/pasien/print_label_pasien'
  */
 pasien.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -33,8 +33,8 @@ pasien.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Pasien\PasienLabel::pasien
- * @see app/Livewire/Pasien/PasienLabel.php:16
+* @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::pasien
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:528
  * @route '/pasien/print_label_pasien'
  */
 pasien.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

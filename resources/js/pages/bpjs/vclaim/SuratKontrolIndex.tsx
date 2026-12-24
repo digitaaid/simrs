@@ -35,7 +35,7 @@ export default function SuratKontrolIndex({ filters, suratkontrols, errorMsg }: 
     const submit = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/bpjs/vclaim/surat-kontrol',
+            '/bpjs/vclaim/surat-kontrol',
             { formatfilter, tanggalAwal, tanggalAkhir },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -43,7 +43,7 @@ export default function SuratKontrolIndex({ filters, suratkontrols, errorMsg }: 
 
     const hapus = (noSuratKontrol: string) => {
         if (!window.confirm(`Hapus Surat Kontrol ${noSuratKontrol}?`)) return;
-        router.delete('/rilt/bpjs/vclaim/surat-kontrol', {
+        router.delete('/bpjs/vclaim/surat-kontrol', {
             data: { noSuratKontrol },
             preserveScroll: true,
         });

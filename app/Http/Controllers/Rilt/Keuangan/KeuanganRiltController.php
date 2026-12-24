@@ -6,25 +6,31 @@ namespace App\Http\Controllers\Rilt\Keuangan;
 
 use App\Http\Controllers\Controller;
 use App\Models\Dokter;
+use App\Models\KasirShift;
 use App\Models\KeuanganAkun;
 use App\Models\KeuanganPayroll;
 use App\Models\KeuanganPembayaran;
+use App\Models\KeuanganPembayaranDetail;
 use App\Models\KeuanganTransaksi;
 use App\Models\Kunjungan;
 use App\Models\Layanan;
 use App\Models\Pegawai;
 use App\Models\Perawat;
+use App\Models\ResepFarmasiDetail;
 use App\Models\ShiftPegawai;
 use App\Models\User;
+use App\Services\JurnalAkuntansiService;
 use App\Services\KasirShiftService;
 use App\Services\KeuanganService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use RuntimeException;
 
 class KeuanganRiltController extends Controller
 {
@@ -69,41 +75,62 @@ class KeuanganRiltController extends Controller
         $start = Carbon::parse($tglAwal)->startOfDay();
         $end = Carbon::parse($tglAkhir)->endOfDay();
 
-        $paidIds = KeuanganPembayaran::whereNotNull('kunjungan_id')
-            ->where('status', '!=', 'BATAL')
-            ->pluck('kunjungan_id')
-            ->all();
-
         $antrean = Kunjungan::with(['units', 'jaminans'])
             ->withSum('layanans', 'subtotal')
             ->withSum('resepfarmasidetails', 'subtotal')
             ->whereBetween('tgl_masuk', [$start, $end])
             ->where('status', '!=', 99)
-            ->when($paidIds !== [], fn ($q) => $q->whereNotIn('id', $paidIds))
+            ->whereNotExists(function ($sub): void {
+                $sub->select(DB::raw(1))
+                    ->from('keuangan_pembayarans')
+                    ->whereColumn('keuangan_pembayarans.kunjungan_id', 'kunjungans.id')
+                    ->where('keuangan_pembayarans.status', '!=', 'BATAL')
+                    ->whereNull('keuangan_pembayarans.deleted_at');
+            })
             ->when($sumber === 'rajal', fn ($q) => $q->whereNotIn('jeniskunjungan', [5, 6]))
             ->when($sumber === 'igd', fn ($q) => $q->where('jeniskunjungan', 5))
             ->when($sumber === 'ranap', fn ($q) => $q->where('jeniskunjungan', 6))
-            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama', 'like', "%{$search}%")->orWhere('norm', 'like', "%{$search}%")->orWhere('kode', 'like', "%{$search}%")))
+            ->when($sumber === 'apotek', fn ($q) => $q->whereHas('resepfarmasidetails'))
+            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama', 'like', "%{$search}%")->orWhere('norm', 'like', "%{$search}%")->orWhere('kode', 'like', "%{$search}%")->orWhere('sep', 'like', "%{$search}%")))
             ->orderByDesc('tgl_masuk')
             ->paginate(15, ['*'], 'antrean_page')
             ->withQueryString()
-            ->through(fn (Kunjungan $k) => [
-                'id' => $k->id,
-                'kode' => $k->kode,
-                'norm' => $k->norm,
-                'nama' => $k->nama,
-                'tgl_masuk' => $k->tgl_masuk?->format('Y-m-d H:i'),
-                'sumber' => match ((string) $k->jeniskunjungan) {
-                    '5' => 'igd',
-                    '6' => 'ranap',
-                    default => 'rajal',
-                },
-                'unit_nama' => $k->units?->nama ?? '-',
-                'jaminan_kode' => $k->jaminan,
-                'jaminan_nama' => $k->jaminans?->nama ?? $k->jaminan ?? 'Umum',
-                'total_layanan' => (float) ($k->layanans_sum_subtotal ?? 0),
-                'total_farmasi' => (float) ($k->resepfarmasidetails_sum_subtotal ?? 0),
-            ]);
+            ->through(function (Kunjungan $k): array {
+                $isEpisode = (string) $k->jeniskunjungan === '6' || ! empty($k->kode_transfer);
+                if ($isEpisode) {
+                    $stringIds = $k->resolveEpisodeKunjunganIds()->map(fn ($id) => (string) $id)->all();
+                    $totalLayanan = $stringIds !== []
+                        ? (float) Layanan::whereIn('kunjungan_id', $stringIds)->sum('subtotal')
+                        : 0.0;
+                    $totalFarmasi = $stringIds !== []
+                        ? (float) ResepFarmasiDetail::whereIn('kunjungan_id', $stringIds)->sum('subtotal')
+                        : 0.0;
+                } else {
+                    $totalLayanan = (float) ($k->layanans_sum_subtotal ?? 0);
+                    $totalFarmasi = (float) ($k->resepfarmasidetails_sum_subtotal ?? 0);
+                }
+
+                return [
+                    'id' => $k->id,
+                    'kode' => $k->kode,
+                    'norm' => $k->norm,
+                    'nama' => $k->nama,
+                    'tgl_masuk' => $k->tgl_masuk instanceof \DateTimeInterface
+                        ? $k->tgl_masuk->format('Y-m-d H:i')
+                        : ($k->tgl_masuk ? substr(str_replace('T', ' ', (string) $k->tgl_masuk), 0, 16) : null),
+                    'sumber' => match ((string) $k->jeniskunjungan) {
+                        '5' => 'igd',
+                        '6' => 'ranap',
+                        default => 'rajal',
+                    },
+                    'unit_nama' => $k->units?->nama ?? '-',
+                    'jaminan_kode' => $k->jaminan,
+                    'jaminan_nama' => $k->jaminans?->nama ?? $k->jaminan ?? 'Umum',
+                    'sep' => $k->sep,
+                    'total_layanan' => $totalLayanan,
+                    'total_farmasi' => $totalFarmasi,
+                ];
+            });
 
         $riwayatQuery = KeuanganPembayaran::whereBetween('tanggal_bayar', [$start, $end])
             ->when($sumber !== '', fn ($q) => $q->where('sumber', $sumber))
@@ -118,6 +145,11 @@ class KeuanganRiltController extends Controller
             'jumlah_lunas' => (int) (clone $riwayatQuery)->where('status', 'LUNAS')->count(),
         ];
 
+        $hasSplitTable = Schema::hasTable('keuangan_pembayaran_details');
+        if ($hasSplitTable) {
+            $riwayatQuery->with('details');
+        }
+
         $riwayats = $riwayatQuery->orderByDesc('tanggal_bayar')
             ->paginate(15, ['*'], 'riwayat_page')
             ->withQueryString()
@@ -130,11 +162,21 @@ class KeuanganRiltController extends Controller
                 'norm' => $p->norm,
                 'nama_pasien' => $p->nama_pasien,
                 'nama_jaminan' => $p->nama_jaminan,
+                'unit_nama' => $p->unit_nama,
                 'total_tagihan' => (float) $p->total_tagihan,
                 'jumlah_bayar' => (float) $p->jumlah_bayar,
                 'sisa_piutang' => (float) $p->sisa_piutang,
                 'metode_bayar' => $p->metode_bayar,
+                'no_referensi' => $p->no_referensi,
+                'catatan' => $p->catatan,
                 'status' => $p->status,
+                'details' => $hasSplitTable
+                    ? $p->details->map(fn (KeuanganPembayaranDetail $d): array => [
+                        'metode_bayar' => $d->metode_bayar,
+                        'nominal' => (float) $d->nominal,
+                        'no_referensi' => $d->no_referensi,
+                    ])->values()->all()
+                    : [],
             ]);
 
         return Inertia::render('keuangan/TransaksiKasirIndex', [
@@ -174,63 +216,161 @@ class KeuanganRiltController extends Controller
             'metode_bayar' => ['required', 'string', 'max:50'],
             'no_referensi' => ['nullable', 'string', 'max:100'],
             'catatan' => ['nullable', 'string', 'max:500'],
+            'split_payments' => ['nullable', 'array'],
+            'split_payments.*.metode_bayar' => ['required_with:split_payments', 'string', 'max:50'],
+            'split_payments.*.nominal' => ['required_with:split_payments', 'numeric', 'min:0'],
+            'split_payments.*.no_referensi' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $bruto = (float) $data['total_layanan'] + (float) $data['total_farmasi'];
-        $diskon = min((float) $data['diskon'], $bruto);
-        $tagihan = max(0, $bruto - $diskon);
-        $bayar = (float) $data['jumlah_bayar'];
-        $kembalian = max(0, $bayar - $tagihan);
-        $sisaPiutang = max(0, $tagihan - $bayar);
-
-        $status = $sisaPiutang <= 0 ? 'LUNAS' : ($bayar > 0 ? 'SEBAGIAN' : 'PIUTANG');
         $activeShiftId = app(KasirShiftService::class)->getActiveShift()?->id;
 
-        DB::transaction(function () use ($data, $diskon, $tagihan, $bayar, $kembalian, $sisaPiutang, $status, $activeShiftId, $request, $service): void {
-            $record = KeuanganPembayaran::create([
-                'no_kwitansi' => KeuanganPembayaran::generateNoKwitansi($data['sumber']),
-                'tanggal_bayar' => now(),
-                'sumber' => $data['sumber'],
-                'kunjungan_id' => $data['kunjungan_id'] ?? null,
-                'kode_kunjungan' => $data['kode_kunjungan'] ?? null,
-                'norm' => $data['norm'] ?? null,
-                'nama_pasien' => $data['nama_pasien'],
-                'jaminan_kode' => $data['jaminan_kode'] ?? null,
-                'nama_jaminan' => $data['nama_jaminan'] ?? 'Umum',
-                'unit_nama' => $data['unit_nama'] ?? strtoupper($data['sumber']),
-                'total_layanan' => $data['total_layanan'],
-                'total_farmasi' => $data['total_farmasi'],
-                'diskon' => $diskon,
-                'total_tagihan' => $tagihan,
-                'jumlah_bayar' => $bayar,
-                'kembalian' => $kembalian,
-                'sisa_piutang' => $sisaPiutang,
-                'metode_bayar' => $data['metode_bayar'],
-                'status' => $status,
-                'no_referensi' => $data['no_referensi'] ?? null,
-                'catatan' => $data['catatan'] ?? null,
-                'user_id' => $request->user()->id,
-                'kasir_shift_id' => $activeShiftId,
-                'pic' => $request->user()->name,
-            ]);
+        try {
+            DB::transaction(function () use ($data, $activeShiftId, $request, $service): void {
+                $totalLayanan = (float) $data['total_layanan'];
+                $totalFarmasi = (float) $data['total_farmasi'];
+                $sumber = $data['sumber'];
+                $kodeKunjungan = $data['kode_kunjungan'] ?? null;
+                $norm = $data['norm'] ?? null;
+                $namaPasien = $data['nama_pasien'];
+                $jaminanKode = $data['jaminan_kode'] ?? null;
+                $namaJaminan = $data['nama_jaminan'] ?? 'Umum';
+                $unitNama = $data['unit_nama'] ?? strtoupper($data['sumber']);
+                $kunjungan = null;
+                $episodeIds = collect();
 
-            if (! empty($data['kunjungan_id'])) {
-                $kunjungan = Kunjungan::find($data['kunjungan_id']);
-                if ($kunjungan) {
+                if (! empty($data['kunjungan_id'])) {
+                    $kunjungan = Kunjungan::with(['jaminans', 'units'])
+                        ->whereKey($data['kunjungan_id'])
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
                     $episodeIds = $kunjungan->resolveEpisodeKunjunganIds();
+                    $alreadyPaid = KeuanganPembayaran::whereIn('kunjungan_id', $episodeIds)
+                        ->where('status', '!=', 'BATAL')
+                        ->lockForUpdate()
+                        ->exists();
+
+                    if ($alreadyPaid) {
+                        throw new RuntimeException('Kunjungan ini sudah memiliki pembayaran aktif. Batalkan kwitansi lama terlebih dahulu jika ingin mencatat ulang.');
+                    }
+
+                    $stringIds = $episodeIds->map(fn ($id) => (string) $id)->all();
+                    $totalLayanan = $stringIds !== []
+                        ? (float) Layanan::whereIn('kunjungan_id', $stringIds)->sum('subtotal')
+                        : 0.0;
+                    $totalFarmasi = $stringIds !== []
+                        ? (float) ResepFarmasiDetail::whereIn('kunjungan_id', $stringIds)->sum('subtotal')
+                        : 0.0;
+
+                    $sumber = match ((string) $kunjungan->jeniskunjungan) {
+                        '5' => 'igd',
+                        '6' => 'ranap',
+                        default => 'rajal',
+                    };
+                    $kodeKunjungan = $kunjungan->kode;
+                    $norm = $kunjungan->norm;
+                    $namaPasien = $kunjungan->nama ?? $namaPasien;
+                    $jaminanKode = $kunjungan->jaminan;
+                    $namaJaminan = $kunjungan->jaminans?->nama ?? $kunjungan->jaminan ?? 'Umum';
+                    $unitNama = $kunjungan->units?->nama ?? strtoupper($sumber);
+                }
+
+                $bruto = $totalLayanan + $totalFarmasi;
+                $diskon = min((float) $data['diskon'], $bruto);
+                $tagihan = max(0, $bruto - $diskon);
+
+                $splitRows = collect($data['split_payments'] ?? [])
+                    ->filter(fn (array $row): bool => (float) ($row['nominal'] ?? 0) > 0)
+                    ->map(fn (array $row): array => [
+                        'metode_bayar' => strtoupper(trim((string) $row['metode_bayar'])),
+                        'nominal' => round((float) $row['nominal'], 2),
+                        'no_referensi' => trim((string) ($row['no_referensi'] ?? '')) ?: null,
+                    ])
+                    ->values()
+                    ->all();
+
+                if ($splitRows !== []) {
+                    $bayar = (float) array_sum(array_column($splitRows, 'nominal'));
+                    $distinctMetode = array_values(array_unique(array_column($splitRows, 'metode_bayar')));
+                    $metodeHeader = count($distinctMetode) > 1 ? 'SPLIT' : $distinctMetode[0];
+                    $noReferensiHeader = $data['no_referensi']
+                        ?: implode(', ', array_filter(array_column($splitRows, 'no_referensi'))) ?: null;
+                } else {
+                    $bayar = (float) $data['jumlah_bayar'];
+                    $metodeHeader = $data['metode_bayar'];
+                    $noReferensiHeader = $data['no_referensi'] ?? null;
+                }
+
+                $kembalian = max(0, $bayar - $tagihan);
+                $sisaPiutang = max(0, $tagihan - $bayar);
+                $status = $sisaPiutang <= 0 ? 'LUNAS' : ($bayar > 0 ? 'SEBAGIAN' : 'PIUTANG');
+
+                $record = KeuanganPembayaran::create([
+                    'no_kwitansi' => KeuanganPembayaran::generateNoKwitansi($sumber),
+                    'tanggal_bayar' => now(),
+                    'sumber' => $sumber,
+                    'kunjungan_id' => $kunjungan?->id,
+                    'kode_kunjungan' => $kodeKunjungan,
+                    'norm' => $norm,
+                    'nama_pasien' => $namaPasien,
+                    'jaminan_kode' => $jaminanKode,
+                    'nama_jaminan' => $namaJaminan,
+                    'unit_nama' => $unitNama,
+                    'total_layanan' => $totalLayanan,
+                    'total_farmasi' => $totalFarmasi,
+                    'diskon' => $diskon,
+                    'total_tagihan' => $tagihan,
+                    'jumlah_bayar' => $bayar,
+                    'kembalian' => $kembalian,
+                    'sisa_piutang' => $sisaPiutang,
+                    'metode_bayar' => $metodeHeader,
+                    'status' => $status,
+                    'no_referensi' => $noReferensiHeader,
+                    'catatan' => $data['catatan'] ?? null,
+                    'user_id' => $request->user()->id,
+                    'kasir_shift_id' => $activeShiftId,
+                    'pic' => $request->user()->name,
+                ]);
+
+                if ($splitRows !== [] && Schema::hasTable('keuangan_pembayaran_details')) {
+                    foreach ($splitRows as $row) {
+                        KeuanganPembayaranDetail::create([
+                            'pembayaran_id' => $record->id,
+                            'metode_bayar' => $row['metode_bayar'],
+                            'nominal' => $row['nominal'],
+                            'no_referensi' => $row['no_referensi'],
+                        ]);
+                    }
+                }
+
+                if ($kunjungan && $episodeIds->isNotEmpty()) {
                     $update = ['user4' => $request->user()->id];
                     if ($activeShiftId) {
                         $update['kasir_shift_id'] = $activeShiftId;
                     }
-                    Kunjungan::whereIn('id', $episodeIds)->update($update);
-                    Layanan::whereIn('kunjungan_id', $episodeIds)
+                    $updatedKunjungan = Kunjungan::whereIn('id', $episodeIds)->update($update);
+                    $updatedLayanan = Layanan::whereIn('kunjungan_id', $episodeIds)
                         ->whereNull('tgl_verifikasi')
                         ->update(['tgl_verifikasi' => now(), 'tgl_transaksi' => now()]);
-                }
-            }
 
-            $service->postingPembayaranKeJurnal($record);
-        });
+                    activity('DB - Kunjungan')
+                        ->causedBy($request->user())
+                        ->performedOn($kunjungan)
+                        ->withProperties([
+                            'action' => 'verifikasi_kasir_bulk',
+                            'episode_count' => $updatedKunjungan,
+                            'layanan_verified_count' => $updatedLayanan,
+                            'kasir_shift_id' => $activeShiftId,
+                            'no_kwitansi' => $record->no_kwitansi,
+                        ])
+                        ->log("Berhasil verifikasi kasir episode kunjungan (id: {$kunjungan->id}, kwitansi: {$record->no_kwitansi})");
+                }
+
+                $service->postingPembayaranKeJurnal($record, $splitRows);
+            });
+        } catch (RuntimeException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', 'Pembayaran berhasil dicatat ke kasir & jurnal.');
     }
@@ -247,13 +387,17 @@ class KeuanganRiltController extends Controller
             'catatan' => ['nullable', 'string', 'max:500'],
         ]);
 
-        $updated = $service->catatPelunasanPiutang(
-            $pembayaran,
-            (float) $data['nominal'],
-            $data['metode'],
-            $data['referensi'] ?? null,
-            $data['catatan'] ?? null
-        );
+        try {
+            $updated = $service->catatPelunasanPiutang(
+                $pembayaran,
+                (float) $data['nominal'],
+                $data['metode'],
+                $data['referensi'] ?? null,
+                $data['catatan'] ?? null
+            );
+        } catch (RuntimeException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', "Pelunasan {$updated->no_kwitansi} dicatat ({$updated->status}).");
     }
@@ -261,12 +405,66 @@ class KeuanganRiltController extends Controller
     /**
      * Batalkan kwitansi pembayaran & jurnal terkait.
      */
-    public function batalPembayaran(KeuanganPembayaran $pembayaran): RedirectResponse
+    public function batalPembayaran(Request $request, KeuanganPembayaran $pembayaran): RedirectResponse
     {
-        $pembayaran->update(['status' => 'BATAL']);
-        KeuanganTransaksi::where('referensi_type', 'pembayaran')
-            ->where('referensi_id', $pembayaran->id)
-            ->update(['status' => 'BATAL']);
+        $data = $request->validate([
+            'alasan_batal' => ['nullable', 'string', 'max:255'],
+        ]);
+        $alasan = trim((string) ($data['alasan_batal'] ?? ''));
+
+        try {
+            DB::transaction(function () use ($pembayaran, $request, $alasan): void {
+                $locked = KeuanganPembayaran::whereKey($pembayaran->id)->lockForUpdate()->firstOrFail();
+
+                if ($locked->status === 'BATAL') {
+                    throw new RuntimeException("Kwitansi {$locked->no_kwitansi} sudah dibatalkan.");
+                }
+
+                $jurnalService = app(JurnalAkuntansiService::class);
+                $jurnalService->assertPeriodeOpen($locked->tanggal_bayar?->toDateString() ?? now()->toDateString());
+
+                if ($locked->kasir_shift_id !== null) {
+                    $shift = KasirShift::whereKey($locked->kasir_shift_id)->lockForUpdate()->first();
+                    if ($shift && $shift->status === 'CLOSED') {
+                        throw new RuntimeException("Kwitansi {$locked->no_kwitansi} berada pada shift {$shift->kode_shift} yang sudah CLOSED. Tidak dapat dibatalkan agar laporan kasir tetap sinkron.");
+                    }
+                }
+
+                $infoBatal = 'BATAL oleh '.$request->user()->name.' ('.now()->format('Y-m-d H:i').')'
+                    .($alasan !== '' ? ': '.$alasan : '');
+                $catatanBaru = trim(implode(' | ', array_filter([$locked->catatan, $infoBatal])));
+
+                $locked->update([
+                    'status' => 'BATAL',
+                    'catatan' => $catatanBaru,
+                ]);
+
+                $cancelledTxCount = KeuanganTransaksi::whereIn('referensi_type', ['pembayaran', 'pelunasan_piutang'])
+                    ->where('referensi_id', $locked->id)
+                    ->where('status', '!=', 'BATAL')
+                    ->update(['status' => 'BATAL']);
+
+                $reversedJurnalCount = $jurnalService->reverseByReference(
+                    ['pembayaran', 'pelunasan_piutang'],
+                    (int) $locked->id,
+                    $alasan !== '' ? $alasan : 'Pembatalan kwitansi '.$locked->no_kwitansi
+                );
+
+                activity('DB - Transaksi Keuangan')
+                    ->causedBy($request->user())
+                    ->performedOn($locked)
+                    ->withProperties([
+                        'action' => 'batal_pembayaran_bulk_jurnal',
+                        'no_kwitansi' => $locked->no_kwitansi,
+                        'cancelled_tx_count' => $cancelledTxCount,
+                        'reversed_jurnal_count' => $reversedJurnalCount,
+                        'alasan_batal' => $alasan !== '' ? $alasan : null,
+                    ])
+                    ->log("Berhasil membatalkan kwitansi {$locked->no_kwitansi} beserta {$cancelledTxCount} jurnal terkait");
+            });
+        } catch (RuntimeException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', "Kwitansi {$pembayaran->no_kwitansi} dibatalkan.");
     }
@@ -276,6 +474,8 @@ class KeuanganRiltController extends Controller
      */
     public function manajemen(Request $request): Response
     {
+        $tab = (string) $request->query('tab', 'jurnal');
+        $tab = in_array($tab, ['jurnal', 'piutang', 'coa'], true) ? $tab : 'jurnal';
         $tglAwal = (string) $request->query('tgl_awal', now()->startOfMonth()->toDateString());
         $tglAkhir = (string) $request->query('tgl_akhir', now()->toDateString());
         $jenis = (string) $request->query('jenis', '');
@@ -298,17 +498,20 @@ class KeuanganRiltController extends Controller
                 'tanggal' => $t->tanggal instanceof Carbon ? $t->tanggal->format('Y-m-d') : (string) $t->tanggal,
                 'jenis' => $t->jenis,
                 'akun_id' => $t->akun_id,
+                'akun_lawan_id' => $t->akun_lawan_id,
                 'akun_nama' => $t->akun ? "{$t->akun->kode} - {$t->akun->nama}" : '-',
+                'akun_lawan_nama' => $t->akunLawan ? "{$t->akunLawan->kode} - {$t->akunLawan->nama}" : null,
                 'kategori' => $t->kategori,
                 'deskripsi' => $t->deskripsi,
                 'pihak_terkait' => $t->pihak_terkait,
                 'metode_bayar' => $t->metode_bayar,
+                'referensi_type' => $t->referensi_type,
                 'nominal' => (float) $t->nominal,
                 'status' => $t->status,
             ]);
 
         $piutangs = KeuanganPembayaran::whereIn('status', ['PIUTANG', 'SEBAGIAN'])
-            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama_pasien', 'like', "%{$search}%")->orWhere('no_kwitansi', 'like', "%{$search}%")->orWhere('nama_jaminan', 'like', "%{$search}%")))
+            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama_pasien', 'like', "%{$search}%")->orWhere('no_kwitansi', 'like', "%{$search}%")->orWhere('nama_jaminan', 'like', "%{$search}%")->orWhere('norm', 'like', "%{$search}%")->orWhere('kode_kunjungan', 'like', "%{$search}%")))
             ->orderBy('tanggal_bayar')
             ->paginate(15, ['*'], 'piutang_page')
             ->withQueryString()
@@ -316,8 +519,13 @@ class KeuanganRiltController extends Controller
                 'id' => $p->id,
                 'no_kwitansi' => $p->no_kwitansi,
                 'tanggal_bayar' => $p->tanggal_bayar?->format('Y-m-d'),
+                'umur_hari' => $p->tanggal_bayar ? (int) $p->tanggal_bayar->diffInDays(now()) : 0,
+                'kode_kunjungan' => $p->kode_kunjungan,
+                'norm' => $p->norm,
                 'nama_pasien' => $p->nama_pasien,
                 'nama_jaminan' => $p->nama_jaminan,
+                'no_referensi' => $p->no_referensi,
+                'metode_bayar' => $p->metode_bayar,
                 'total_tagihan' => (float) $p->total_tagihan,
                 'sisa_piutang' => (float) $p->sisa_piutang,
                 'status' => $p->status,
@@ -334,9 +542,11 @@ class KeuanganRiltController extends Controller
         ]);
 
         return Inertia::render('keuangan/ManajemenKeuanganIndex', [
+            'tab' => $tab,
             'transaksis' => $transaksis,
             'piutangs' => $piutangs,
             'akuns' => $akuns,
+            'metodeOptions' => KeuanganPembayaran::metodeOptions(),
             'summary' => [
                 'total_masuk' => $totalMasuk,
                 'total_keluar' => $totalKeluar,
@@ -386,12 +596,26 @@ class KeuanganRiltController extends Controller
             'pic' => $request->user()->name,
         ];
 
-        if (! empty($data['id'])) {
-            $tx = KeuanganTransaksi::findOrFail($data['id']);
-            $tx->update($payload);
-        } else {
-            $payload['no_bukti'] = KeuanganTransaksi::generateNoBukti($data['jenis']);
-            $tx = KeuanganTransaksi::create($payload);
+        try {
+            $jurnalService = app(JurnalAkuntansiService::class);
+            $jurnalService->assertPeriodeOpen($data['tanggal']);
+
+            if (! empty($data['id'])) {
+                $tx = KeuanganTransaksi::findOrFail($data['id']);
+                $jurnalService->assertPeriodeOpen($tx->tanggal instanceof Carbon ? $tx->tanggal->toDateString() : (string) $tx->tanggal);
+                if (! empty($tx->referensi_type)) {
+                    return back()->with('error', "Transaksi {$tx->no_bukti} berasal dari posting otomatis ({$tx->referensi_type}) dan tidak dapat diubah langsung di jurnal.");
+                }
+                if ($tx->status === 'BATAL') {
+                    return back()->with('error', "Transaksi {$tx->no_bukti} sudah berstatus BATAL dan tidak dapat diubah.");
+                }
+                $tx->update($payload);
+            } else {
+                $payload['no_bukti'] = KeuanganTransaksi::generateNoBukti($data['jenis']);
+                $tx = KeuanganTransaksi::create($payload);
+            }
+        } catch (RuntimeException $e) {
+            return back()->with('error', $e->getMessage());
         }
 
         return back()->with('success', "Transaksi {$tx->no_bukti} berhasil disimpan.");
@@ -402,7 +626,27 @@ class KeuanganRiltController extends Controller
      */
     public function batalTx(KeuanganTransaksi $tx): RedirectResponse
     {
-        $tx->update(['status' => 'BATAL']);
+        try {
+            DB::transaction(function () use ($tx): void {
+                $locked = KeuanganTransaksi::whereKey($tx->id)->lockForUpdate()->firstOrFail();
+
+                if (! empty($locked->referensi_type)) {
+                    throw new RuntimeException("Transaksi {$locked->no_bukti} berasal dari posting otomatis ({$locked->referensi_type}) dan tidak dapat dibatalkan langsung di jurnal.");
+                }
+
+                if ($locked->status === 'BATAL') {
+                    throw new RuntimeException("Transaksi {$locked->no_bukti} sudah dibatalkan.");
+                }
+
+                app(JurnalAkuntansiService::class)->assertPeriodeOpen(
+                    $locked->tanggal instanceof Carbon ? $locked->tanggal->toDateString() : (string) $locked->tanggal
+                );
+
+                $locked->update(['status' => 'BATAL']);
+            });
+        } catch (RuntimeException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', "Transaksi {$tx->no_bukti} dibatalkan.");
     }
@@ -458,6 +702,7 @@ class KeuanganRiltController extends Controller
 
         $summary = [
             'total_slip' => (int) (clone $baseQuery)->count(),
+            'total_jasa_medis' => (float) (clone $baseQuery)->sum('jasa_medis'),
             'total_terima' => (float) (clone $baseQuery)->sum('total_terima'),
             'total_dibayar' => (float) (clone $baseQuery)->where('status', 'DIBAYAR')->sum('total_terima'),
         ];
@@ -648,42 +893,76 @@ class KeuanganRiltController extends Controller
      */
     public function bayarSlip(Request $request, KeuanganPayroll $payroll): RedirectResponse
     {
-        DB::transaction(function () use ($payroll, $request): void {
-            if ($payroll->status === 'DIBAYAR') {
-                return;
-            }
+        try {
+            DB::transaction(function () use ($payroll, $request): void {
+                $locked = KeuanganPayroll::whereKey($payroll->id)->lockForUpdate()->firstOrFail();
 
-            $payroll->update([
-                'status' => 'DIBAYAR',
-                'tanggal_bayar' => now()->toDateString(),
-            ]);
-
-            if ((float) $payroll->total_terima > 0) {
-                $akunGaji = KeuanganAkun::where('kode', '5-101')->first()
-                    ?? KeuanganAkun::where('tipe', 'beban')->first();
-                $akunKas = KeuanganAkun::where('kode', '1-101')->first();
-
-                if ($akunGaji) {
-                    KeuanganTransaksi::create([
-                        'no_bukti' => KeuanganTransaksi::generateNoBukti('PENGELUARAN'),
-                        'tanggal' => now()->toDateString(),
-                        'jenis' => 'PENGELUARAN',
-                        'akun_id' => $akunGaji->id,
-                        'akun_lawan_id' => $akunKas?->id,
-                        'kategori' => 'Payroll & Gaji',
-                        'deskripsi' => "Pembayaran Gaji {$payroll->nama_pegawai} ({$payroll->periode})",
-                        'pihak_terkait' => $payroll->nama_pegawai,
-                        'metode_bayar' => 'TRANSFER',
-                        'nominal' => $payroll->total_terima,
-                        'referensi_type' => 'payroll',
-                        'referensi_id' => $payroll->id,
-                        'status' => 'POSTED',
-                        'user_id' => $request->user()->id,
-                        'pic' => $request->user()->name,
-                    ]);
+                if ($locked->status === 'DIBAYAR') {
+                    throw new RuntimeException("Slip {$locked->no_slip} sudah pernah dibayarkan.");
                 }
-            }
-        });
+
+                $tanggalBayar = now()->toDateString();
+                $jurnalService = app(JurnalAkuntansiService::class);
+                $jurnalService->assertPeriodeOpen($tanggalBayar);
+
+                $locked->update([
+                    'status' => 'DIBAYAR',
+                    'tanggal_bayar' => $tanggalBayar,
+                ]);
+
+                if ((float) $locked->total_terima > 0) {
+                    $akunGaji = KeuanganAkun::where('kode', '5-101')->first()
+                        ?? KeuanganAkun::where('tipe', 'beban')->first();
+                    $akunBank = KeuanganAkun::where('kode', '1-102')->first()
+                        ?? KeuanganAkun::where('kode', '1-101')->first();
+
+                    if ($akunGaji) {
+                        KeuanganTransaksi::create([
+                            'no_bukti' => KeuanganTransaksi::generateNoBukti('PENGELUARAN'),
+                            'tanggal' => $tanggalBayar,
+                            'jenis' => 'PENGELUARAN',
+                            'akun_id' => $akunGaji->id,
+                            'akun_lawan_id' => $akunBank?->id,
+                            'kategori' => 'Payroll & Gaji',
+                            'deskripsi' => "Pembayaran Gaji {$locked->nama_pegawai} ({$locked->periode})",
+                            'pihak_terkait' => $locked->nama_pegawai,
+                            'metode_bayar' => 'TRANSFER',
+                            'nominal' => $locked->total_terima,
+                            'referensi_type' => 'payroll',
+                            'referensi_id' => $locked->id,
+                            'status' => 'POSTED',
+                            'user_id' => $request->user()->id,
+                            'pic' => $request->user()->name,
+                        ]);
+
+                        if ($akunBank) {
+                            $jurnalService->postJurnal(
+                                $tanggalBayar,
+                                "Pembayaran Gaji {$locked->nama_pegawai} ({$locked->periode})",
+                                [
+                                    [
+                                        'akun_id' => $akunGaji->id,
+                                        'debit' => (float) $locked->total_terima,
+                                        'kredit' => 0,
+                                        'keterangan' => "Beban gaji {$locked->no_slip}",
+                                    ],
+                                    [
+                                        'akun_id' => $akunBank->id,
+                                        'debit' => 0,
+                                        'kredit' => (float) $locked->total_terima,
+                                        'keterangan' => "Transfer gaji {$locked->no_slip}",
+                                    ],
+                                ],
+                                'payroll',
+                                (int) $locked->id
+                            );
+                        }
+                    }
+                }
+            });
+        } catch (RuntimeException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', "Slip {$payroll->no_slip} dibayarkan.");
     }
@@ -762,8 +1041,10 @@ class KeuanganRiltController extends Controller
                 'id' => $p->id,
                 'no_kwitansi' => $p->no_kwitansi,
                 'tanggal_bayar' => $p->tanggal_bayar?->format('Y-m-d'),
+                'umur_hari' => $p->tanggal_bayar ? (int) $p->tanggal_bayar->diffInDays(now()) : 0,
                 'nama_pasien' => $p->nama_pasien,
                 'nama_jaminan' => $p->nama_jaminan,
+                'metode_bayar' => $p->metode_bayar,
                 'sisa_piutang' => (float) $p->sisa_piutang,
                 'status' => $p->status,
             ]),

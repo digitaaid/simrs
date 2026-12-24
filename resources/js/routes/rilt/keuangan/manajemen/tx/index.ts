@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:403
- * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
+ * @route '/keuangan/manajemen/tx/{tx}/batal'
  */
 export const batal = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batal.url(args, options),
@@ -11,13 +11,13 @@ export const batal = (args: { tx: number | { id: number } } | [tx: number | { id
 
 batal.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/manajemen/tx/{tx}/batal',
+    url: '/keuangan/manajemen/tx/{tx}/batal',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:403
- * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
+ * @route '/keuangan/manajemen/tx/{tx}/batal'
  */
 batal.url = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -49,8 +49,8 @@ batal.url = (args: { tx: number | { id: number } } | [tx: number | { id: number 
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:403
- * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
+ * @route '/keuangan/manajemen/tx/{tx}/batal'
  */
 batal.post = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batal.url(args, options),

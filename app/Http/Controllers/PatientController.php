@@ -20,11 +20,11 @@ class PatientController extends SatuSehatController
     protected function formatSatuSehatResponse($httpResponse)
     {
         $data = $httpResponse->json();
-        if (!is_array($data) || !isset($data['resourceType'])) {
+        if (! is_array($data) || ! isset($data['resourceType'])) {
             return json_decode(json_encode([
                 'response' => $data ?? $httpResponse->body(),
                 'metadata' => [
-                    'message' => 'Gagal menghubungi server Satu Sehat (HTTP ' . $httpResponse->status() . ')',
+                    'message' => 'Gagal menghubungi server Satu Sehat (HTTP '.$httpResponse->status().')',
                     'code' => $httpResponse->status() ?: 500,
                 ],
             ]));
@@ -55,8 +55,9 @@ class PatientController extends SatuSehatController
     public function patient_by_nik(Request $request)
     {
         $api = PengaturanSatuSehat::firstOrFail();
-        $url = rtrim($api->baseUrl, '/') . '/Patient?identifier=https://fhir.kemkes.go.id/id/nik|' . trim($request->nik);
+        $url = rtrim($api->baseUrl, '/').'/Patient?identifier=https://fhir.kemkes.go.id/id/nik|'.trim($request->nik);
         $response = $this->sendSatuSehatRequest('GET', $url);
+
         return $this->formatSatuSehatResponse($response);
     }
 
@@ -66,7 +67,7 @@ class PatientController extends SatuSehatController
     public function patient_by_id(Request $request)
     {
         $api = PengaturanSatuSehat::firstOrFail();
-        $url = rtrim($api->baseUrl, '/') . '/Patient/' . trim($request->idpatient);
+        $url = rtrim($api->baseUrl, '/').'/Patient/'.trim($request->idpatient);
         $response = $this->sendSatuSehatRequest('GET', $url);
 
         return $this->formatSatuSehatResponse($response);
@@ -77,10 +78,16 @@ class PatientController extends SatuSehatController
      */
     public function get_patient_id(Request $request)
     {
-        $pasien = Pasien::where('nik', $request->nik)->first();
-        $nik = $request->nik ?: $pasien?->nik;
+        $norm = trim((string) ($request->norm ?? ''));
+        $nikInput = trim((string) ($request->nik ?? ''));
 
-        if (!$nik) {
+        $pasien = $norm !== ''
+            ? Pasien::where('norm', $norm)->first()
+            : ($nikInput !== '' ? Pasien::where('nik', $nikInput)->first() : null);
+
+        $nik = $nikInput !== '' ? $nikInput : trim((string) ($pasien?->nik ?? ''));
+
+        if ($nik === '') {
             return json_decode(json_encode([
                 'metadata' => [
                     'message' => 'Pasien belum memiliki NIK',
@@ -91,9 +98,9 @@ class PatientController extends SatuSehatController
 
         $res = $this->patient_by_nik(new Request(['nik' => $nik]));
         if ($res->metadata->code == 200) {
-            if (!empty($res->response->entry)) {
-                $id = $res->response->entry[0]->resource->id;
-                if ($pasien) {
+            if (! empty($res->response->entry)) {
+                $id = $res->response->entry[0]->resource->id ?? null;
+                if ($id && $pasien) {
                     $pasien->update([
                         'idpatient' => $id,
                     ]);
@@ -179,7 +186,7 @@ class PatientController extends SatuSehatController
                     'postalCode' => (string) ($request->postal_code ?? ''),
                     'country' => 'ID',
                     'extension' => $adminExt,
-                ], fn($v) => $v !== null && $v !== ''),
+                ], fn ($v) => $v !== null && $v !== ''),
             ],
             'maritalStatus' => $marital,
             'multipleBirthInteger' => (int) ($request->multiple_birth ?? 0),
@@ -200,7 +207,7 @@ class PatientController extends SatuSehatController
             ],
         ];
 
-        if (!empty($request->contact_name) || !empty($request->contact_phone)) {
+        if (! empty($request->contact_name) || ! empty($request->contact_phone)) {
             $contact = [
                 'relationship' => [
                     [
@@ -213,13 +220,13 @@ class PatientController extends SatuSehatController
                     ],
                 ],
             ];
-            if (!empty($request->contact_name)) {
+            if (! empty($request->contact_name)) {
                 $contact['name'] = [
                     'use' => 'official',
                     'text' => (string) $request->contact_name,
                 ];
             }
-            if (!empty($request->contact_phone)) {
+            if (! empty($request->contact_phone)) {
                 $contact['telecom'] = [
                     [
                         'system' => 'phone',
@@ -232,7 +239,7 @@ class PatientController extends SatuSehatController
         }
 
         $api = PengaturanSatuSehat::firstOrFail();
-        $url = rtrim($api->baseUrl, '/') . '/Patient';
+        $url = rtrim($api->baseUrl, '/').'/Patient';
         $response = $this->sendSatuSehatRequest('POST', $url, $payload);
 
         $res = $this->formatSatuSehatResponse($response);
@@ -363,13 +370,13 @@ class PatientController extends SatuSehatController
                         'postalCode' => (string) ($request->postal_code ?? ''),
                         'country' => 'ID',
                         'extension' => $adminExt,
-                    ], fn($v) => $v !== null && $v !== ''),
+                    ], fn ($v) => $v !== null && $v !== ''),
                 ],
             ],
         ];
 
         $api = PengaturanSatuSehat::firstOrFail();
-        $url = rtrim($api->baseUrl, '/') . '/Patient/' . trim($request->idpatient);
+        $url = rtrim($api->baseUrl, '/').'/Patient/'.trim($request->idpatient);
         $response = $this->sendSatuSehatRequest(
             'PATCH',
             $url,
@@ -410,16 +417,16 @@ class PatientController extends SatuSehatController
                 ->orWhere('name', $kabupaten)
                 ->first();
 
-            if (!$kab) {
+            if (! $kab) {
                 $normalizedKab = preg_replace('/^KAB\.?\s+/i', 'KABUPATEN ', $kabupaten);
                 $kabQuery = Kabupaten::query();
                 if ($provCode !== '') {
                     $kabQuery->where('province_code', $provCode);
                 }
                 $kab = (clone $kabQuery)->where('name', $normalizedKab)->first()
-                    ?? (clone $kabQuery)->where('name', 'KABUPATEN ' . $kabupaten)->first()
-                    ?? (clone $kabQuery)->where('name', 'KOTA ' . $kabupaten)->first()
-                    ?? $kabQuery->where('name', 'like', '%' . $kabupaten . '%')->first();
+                    ?? (clone $kabQuery)->where('name', 'KABUPATEN '.$kabupaten)->first()
+                    ?? (clone $kabQuery)->where('name', 'KOTA '.$kabupaten)->first()
+                    ?? $kabQuery->where('name', 'like', '%'.$kabupaten.'%')->first();
             }
 
             if ($kab) {
@@ -435,13 +442,13 @@ class PatientController extends SatuSehatController
             $kecQuery = Kecamatan::query();
             if ($cityCode !== '') {
                 $kec = (clone $kecQuery)->where('city_code', $cityCode)
-                    ->where(fn($q) => $q->where('code', $kecamatan)->orWhere('name', $kecamatan))
+                    ->where(fn ($q) => $q->where('code', $kecamatan)->orWhere('name', $kecamatan))
                     ->first();
             } else {
                 $kec = null;
             }
 
-            if (!$kec) {
+            if (! $kec) {
                 $kec = Kecamatan::where('code', $kecamatan)->orWhere('name', $kecamatan)->first();
             }
 
@@ -457,13 +464,13 @@ class PatientController extends SatuSehatController
             $desQuery = Kelurahan::query();
             if ($distCode !== '') {
                 $des = (clone $desQuery)->where('district_code', $distCode)
-                    ->where(fn($q) => $q->where('code', $desa)->orWhere('name', $desa))
+                    ->where(fn ($q) => $q->where('code', $desa)->orWhere('name', $desa))
                     ->first();
             } else {
                 $des = null;
             }
 
-            if (!$des) {
+            if (! $des) {
                 $des = Kelurahan::where('code', $desa)->orWhere('name', $desa)->first();
             }
 
@@ -507,22 +514,22 @@ class PatientController extends SatuSehatController
     protected function buildAdministrativeExtension(Request $request): ?array
     {
         $extItems = [];
-        if (!empty($request->province_code)) {
+        if (! empty($request->province_code)) {
             $extItems[] = ['url' => 'province', 'valueCode' => (string) $request->province_code];
         }
-        if (!empty($request->city_code)) {
+        if (! empty($request->city_code)) {
             $extItems[] = ['url' => 'city', 'valueCode' => (string) $request->city_code];
         }
-        if (!empty($request->district_code)) {
+        if (! empty($request->district_code)) {
             $extItems[] = ['url' => 'district', 'valueCode' => (string) $request->district_code];
         }
-        if (!empty($request->village_code)) {
+        if (! empty($request->village_code)) {
             $extItems[] = ['url' => 'village', 'valueCode' => (string) $request->village_code];
         }
-        if (!empty($request->rw)) {
+        if (! empty($request->rw)) {
             $extItems[] = ['url' => 'rw', 'valueCode' => (string) $request->rw];
         }
-        if (!empty($request->rt)) {
+        if (! empty($request->rt)) {
             $extItems[] = ['url' => 'rt', 'valueCode' => (string) $request->rt];
         }
 
@@ -541,6 +548,7 @@ class PatientController extends SatuSehatController
     protected function mapGender(?string $gender): string
     {
         $g = strtolower((string) $gender);
+
         return match ($g) {
             'l', 'laki-laki', 'male', 'm' => 'male',
             'p', 'perempuan', 'female', 'f' => 'female',

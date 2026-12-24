@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 import pengeluaran from './pengeluaran'
 /**
-* @see \App\Livewire\Absensi\LaporanAbsensi::absensi
- * @see app/Livewire/Absensi/LaporanAbsensi.php:20
+* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:498
  * @route '/print-laporan-absensi'
  */
 export const absensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,8 +16,8 @@ absensi.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Absensi\LaporanAbsensi::absensi
- * @see app/Livewire/Absensi/LaporanAbsensi.php:20
+* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:498
  * @route '/print-laporan-absensi'
  */
 absensi.url = (options?: RouteQueryOptions) => {
@@ -25,8 +25,8 @@ absensi.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Absensi\LaporanAbsensi::absensi
- * @see app/Livewire/Absensi/LaporanAbsensi.php:20
+* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:498
  * @route '/print-laporan-absensi'
  */
 absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,8 +34,8 @@ absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Absensi\LaporanAbsensi::absensi
- * @see app/Livewire/Absensi/LaporanAbsensi.php:20
+* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:498
  * @route '/print-laporan-absensi'
  */
 absensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

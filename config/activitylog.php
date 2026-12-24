@@ -59,8 +59,10 @@ return [
         'private_key',
         'secret_key',
         'user_key',
+        'userKey',
         'cons_id',
         'client_secret',
+        'secretKey',
         // Data Identitas Sensitif Pasien (PII)
         'nik',
         'no_ktp',
@@ -83,6 +85,9 @@ return [
         'no_paspor',
         'nik_ibu',
         'tgl_lahir',
+        // Data Klinis Sensitif (Penunjang)
+        'pemeriksaan',
+        'hasil',
         // Timestamp standar
         'updated_at',
         'deleted_at',

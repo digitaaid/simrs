@@ -31,7 +31,7 @@ export default function ReferensiKelasIndex({ kelas, totalItems, errorMsg }: Pro
 
     const refresh = () => {
         router.get(
-            '/rilt/bpjs/aplicare/refkelas',
+            '/bpjs/aplicare/refkelas',
             { refresh: 1 },
             {
                 preserveScroll: true,

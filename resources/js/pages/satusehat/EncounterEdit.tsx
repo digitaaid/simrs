@@ -8,7 +8,8 @@ type LogRow = {
     resource_type?: string;
     status?: string;
     created_at?: string;
-    message?: string;
+    message?: string | null;
+    error_message?: string | null;
 };
 
 type KunjunganDetail = {
@@ -37,7 +38,7 @@ export default function EncounterEdit({ idencounter, kunjungan }: Props) {
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
                 { label: 'Satu Sehat' },
-                { label: 'Encounter', href: '/rilt/satusehat/encounter' },
+                { label: 'Encounter', href: '/satusehat/encounter' },
                 { label: idencounter },
             ]}
         >
@@ -48,13 +49,13 @@ export default function EncounterEdit({ idencounter, kunjungan }: Props) {
                 subtitle={kunjungan ? `Kunjungan ${kunjungan.kode} · ${kunjungan.nama}` : 'Data kunjungan tidak ditemukan'}
                 actions={
                     <div className="flex gap-2">
-                        <Link href="/rilt/satusehat/encounter" className={riltButtonSecondaryClass}>
+                        <Link href="/satusehat/encounter" className={riltButtonSecondaryClass}>
                             Kembali
                         </Link>
                         {kunjungan && (
                             <button
                                 type="button"
-                                onClick={() => router.post('/rilt/satusehat/condition/create', { kode: kunjungan.kode }, { preserveScroll: true })}
+                                onClick={() => router.post('/satusehat/condition/create', { kode: kunjungan.kode }, { preserveScroll: true })}
                                 className={riltButtonPrimaryClass}
                             >
                                 Kirim Condition
@@ -108,7 +109,7 @@ export default function EncounterEdit({ idencounter, kunjungan }: Props) {
                                                 {log.resource_type ?? '-'}
                                             </td>
                                             <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{log.status ?? '-'}</td>
-                                            <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{log.message ?? '-'}</td>
+                                            <td className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">{log.error_message || log.message || '-'}</td>
                                         </tr>
                                     ))}
                                     {(kunjungan.satusehat_logs ?? []).length === 0 && (

@@ -58,7 +58,7 @@ export default function KetersediaanKamarIndex({ kelas, ruangan, filters, errorM
     const reload = (e?: FormEvent) => {
         e?.preventDefault();
         router.get(
-            '/rilt/bpjs/aplicare/ketersediaankamar',
+            '/bpjs/aplicare/ketersediaankamar',
             { kodeppk, start: filters.start, limit: filters.limit },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -98,7 +98,7 @@ export default function KetersediaanKamarIndex({ kelas, ruangan, filters, errorM
 
     const submitForm = (e: FormEvent) => {
         e.preventDefault();
-        form.post('/rilt/bpjs/aplicare/ketersediaankamar/save', {
+        form.post('/bpjs/aplicare/ketersediaankamar/save', {
             preserveScroll: true,
             onSuccess: () => setShowModal(false),
         });
@@ -108,7 +108,7 @@ export default function KetersediaanKamarIndex({ kelas, ruangan, filters, errorM
         if (!window.confirm(`Hapus ruangan ${item.koderuang} (${item.kodekelas}) dari Aplicares?`)) {
             return;
         }
-        router.delete('/rilt/bpjs/aplicare/ketersediaankamar', {
+        router.delete('/bpjs/aplicare/ketersediaankamar', {
             data: {
                 kodeppk,
                 kodekelas: item.kodekelas ?? '',
@@ -119,7 +119,7 @@ export default function KetersediaanKamarIndex({ kelas, ruangan, filters, errorM
     };
 
     const syncBed = () => {
-        router.post('/rilt/bpjs/aplicare/ketersediaankamar/sync-bed', { kodeppk }, { preserveScroll: true });
+        router.post('/bpjs/aplicare/ketersediaankamar/sync-bed', { kodeppk }, { preserveScroll: true });
     };
 
     return (

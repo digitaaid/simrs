@@ -7,7 +7,7 @@ export default function ApotekerIndex(props: TenagaMedisProps) {
             config={{
                 title: 'Data Apoteker',
                 singular: 'Apoteker',
-                baseUrl: '/rilt/apoteker',
+                baseUrl: '/apoteker',
                 licenseField: 'sipa',
                 licenseLabel: 'SIPA',
             }}

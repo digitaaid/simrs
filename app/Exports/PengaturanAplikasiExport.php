@@ -12,6 +12,8 @@ use Maatwebsite\Excel\Concerns\WithHeadings;
 
 class PengaturanAplikasiExport implements FromCollection, WithHeadings
 {
+    public const MASKED_VALUE = '[REDACTED]';
+
     public function collection()
     {
         $pengaturan = Pengaturan::first();
@@ -49,29 +51,29 @@ class PengaturanAplikasiExport implements FromCollection, WithHeadings
                 $antrian->kode ?? null,
                 $antrian->baseUrl ?? null,
                 $antrian->authUrl ?? null,
-                $antrian->userKey ?? null,
-                $antrian->secretKey ?? null,
+                $antrian?->userKey ? self::MASKED_VALUE : null,
+                $antrian?->secretKey ? self::MASKED_VALUE : null,
 
                 $vclaim->nama ?? null,
                 $vclaim->kode ?? null,
                 $vclaim->baseUrl ?? null,
                 $vclaim->authUrl ?? null,
-                $vclaim->userKey ?? null,
-                $vclaim->secretKey ?? null,
+                $vclaim?->userKey ? self::MASKED_VALUE : null,
+                $vclaim?->secretKey ? self::MASKED_VALUE : null,
 
                 $satusehat->nama ?? null,
                 $satusehat->kode ?? null,
                 $satusehat->baseUrl ?? null,
                 $satusehat->authUrl ?? null,
-                $satusehat->userKey ?? null,
-                $satusehat->secretKey ?? null,
+                $satusehat?->userKey ? self::MASKED_VALUE : null,
+                $satusehat?->secretKey ? self::MASKED_VALUE : null,
 
                 $whatsapp->nama ?? null,
                 $whatsapp->kode ?? null,
                 $whatsapp->baseUrl ?? null,
                 $whatsapp->authUrl ?? null,
-                $whatsapp->userKey ?? null,
-                $whatsapp->secretKey ?? null,
+                $whatsapp?->userKey ? self::MASKED_VALUE : null,
+                $whatsapp?->secretKey ? self::MASKED_VALUE : null,
             ],
         ]);
     }

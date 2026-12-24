@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Livewire\User\UserIndex;
 use App\Models\User;
 use App\Notifications\AccountStatusNotification;
 use App\Notifications\QueuedVerifyEmailNotification;
@@ -14,7 +13,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
-use Livewire\Livewire;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class AccountStatusEmailTest extends TestCase
@@ -69,12 +68,13 @@ class AccountStatusEmailTest extends TestCase
         Notification::fake();
 
         $admin = $this->createUser(['email_verified_at' => now()]);
+        Permission::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        $admin->givePermissionTo('admin');
         $target = $this->createUser(['email_verified_at' => null]);
 
-        $this->actingAs($admin);
-
-        Livewire::test(UserIndex::class)
-            ->call('toggleVerify', $target->id);
+        $this->actingAs($admin)
+            ->post(route('rilt.user.verify', $target))
+            ->assertRedirect();
 
         $target->refresh();
         $this->assertNotNull($target->email_verified_at);
@@ -98,12 +98,13 @@ class AccountStatusEmailTest extends TestCase
         Notification::fake();
 
         $admin = $this->createUser(['email_verified_at' => now()]);
+        Permission::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        $admin->givePermissionTo('admin');
         $target = $this->createUser(['email_verified_at' => now(), 'user_verify' => $admin->name]);
 
-        $this->actingAs($admin);
-
-        Livewire::test(UserIndex::class)
-            ->call('toggleVerify', $target->id);
+        $this->actingAs($admin)
+            ->post(route('rilt.user.verify', $target))
+            ->assertRedirect();
 
         $target->refresh();
         $this->assertNull($target->email_verified_at);

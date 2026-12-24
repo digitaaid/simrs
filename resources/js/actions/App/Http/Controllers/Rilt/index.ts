@@ -1,3 +1,5 @@
+import Absensi from './Absensi'
+import Pasien from './Pasien'
 import PortalRiltController from './PortalRiltController'
 import PendaftaranRajalController from './PendaftaranRajalController'
 import PendaftaranRajalProsesController from './PendaftaranRajalProsesController'
@@ -12,15 +14,15 @@ import InacbgRiltController from './InacbgRiltController'
 import Bpjs from './Bpjs'
 import SatusehatRiltController from './SatusehatRiltController'
 import Kepegawaian from './Kepegawaian'
-import Absensi from './Absensi'
-import Pasien from './Pasien'
 import RekamMedis from './RekamMedis'
 import Keuangan from './Keuangan'
 import Penunjang from './Penunjang'
 import Farmasi from './Farmasi'
 import Igd from './Igd'
 const Rilt = {
-    PortalRiltController: Object.assign(PortalRiltController, PortalRiltController),
+    Absensi: Object.assign(Absensi, Absensi),
+Pasien: Object.assign(Pasien, Pasien),
+PortalRiltController: Object.assign(PortalRiltController, PortalRiltController),
 PendaftaranRajalController: Object.assign(PendaftaranRajalController, PendaftaranRajalController),
 PendaftaranRajalProsesController: Object.assign(PendaftaranRajalProsesController, PendaftaranRajalProsesController),
 KeperawatanRajalController: Object.assign(KeperawatanRajalController, KeperawatanRajalController),
@@ -34,8 +36,6 @@ InacbgRiltController: Object.assign(InacbgRiltController, InacbgRiltController),
 Bpjs: Object.assign(Bpjs, Bpjs),
 SatusehatRiltController: Object.assign(SatusehatRiltController, SatusehatRiltController),
 Kepegawaian: Object.assign(Kepegawaian, Kepegawaian),
-Absensi: Object.assign(Absensi, Absensi),
-Pasien: Object.assign(Pasien, Pasien),
 RekamMedis: Object.assign(RekamMedis, RekamMedis),
 Keuangan: Object.assign(Keuangan, Keuangan),
 Penunjang: Object.assign(Penunjang, Penunjang),

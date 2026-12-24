@@ -112,7 +112,7 @@ export default function PasienForm({ pasien, provinsis }: Props) {
     const loadWilayah = async (level: string, parent: string): Promise<WilayahItem[]> => {
         if (!parent) return [];
         const res = await fetch(
-            `/rilt/pasien/wilayah?level=${encodeURIComponent(level)}&parent=${encodeURIComponent(parent)}`,
+            `/pasien/wilayah?level=${encodeURIComponent(level)}&parent=${encodeURIComponent(parent)}`,
         );
         return res.ok ? await res.json() : [];
     };
@@ -152,7 +152,7 @@ export default function PasienForm({ pasien, provinsis }: Props) {
         }
         setLookupBusy(true);
         try {
-            const res = await fetch('/rilt/pasien/lookup-bpjs', {
+            const res = await fetch('/pasien/lookup-bpjs', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -193,7 +193,7 @@ export default function PasienForm({ pasien, provinsis }: Props) {
         }
         setLookupBusy(true);
         try {
-            const res = await fetch('/rilt/pasien/lookup-satusehat', {
+            const res = await fetch('/pasien/lookup-satusehat', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -218,7 +218,7 @@ export default function PasienForm({ pasien, provinsis }: Props) {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        post('/rilt/pasien', {
+        post('/pasien', {
             onSuccess: () => showRiltToast('Data pasien berhasil disimpan.', 'success'),
         });
     };
@@ -230,7 +230,7 @@ export default function PasienForm({ pasien, provinsis }: Props) {
             title={title}
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
-                { label: 'Pasien', href: '/rilt/pasien' },
+                { label: 'Pasien', href: '/pasien' },
                 { label: isEdit ? 'Edit' : 'Tambah' },
             ]}
         >
@@ -238,7 +238,7 @@ export default function PasienForm({ pasien, provinsis }: Props) {
             <PageCard
                 title={title}
                 actions={
-                    <Link href="/rilt/pasien" className={riltButtonSecondaryClass}>
+                    <Link href="/pasien" className={riltButtonSecondaryClass}>
                         Kembali
                     </Link>
                 }
@@ -546,7 +546,7 @@ export default function PasienForm({ pasien, provinsis }: Props) {
                     </div>
 
                     <div className="flex justify-end gap-2 border-t pt-4">
-                        <Link href="/rilt/pasien" className={riltButtonSecondaryClass}>
+                        <Link href="/pasien" className={riltButtonSecondaryClass}>
                             Batal
                         </Link>
                         <button type="submit" disabled={processing} className={riltButtonPrimaryClass}>

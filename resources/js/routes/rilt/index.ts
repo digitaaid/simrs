@@ -14,6 +14,8 @@ import user from './user'
 import role from './role'
 import permission from './permission'
 import pengaturanAplikasi from './pengaturan-aplikasi'
+import ipAllowlist from './ip-allowlist'
+import sbom from './sbom'
 import logAktifitas from './log-aktifitas'
 import logViewer from './log-viewer'
 import monitoringPerforma from './monitoring-performa'
@@ -21,13 +23,6 @@ import healthCheck from './health-check'
 import backupSistem from './backup-sistem'
 import pengetesanAplikasi from './pengetesan-aplikasi'
 import pengetesanDatabase from './pengetesan-database'
-import profilE0c6b8 from './profil'
-import inacbg from './inacbg'
-import aplicare from './aplicare'
-import antrian from './antrian'
-import pengaturan from './pengaturan'
-import vclaim from './vclaim'
-import satusehat from './satusehat'
 import pegawai from './pegawai'
 import dokter from './dokter'
 import perawat from './perawat'
@@ -36,8 +31,8 @@ import absensi from './absensi'
 import lokasi from './lokasi'
 import shift from './shift'
 import laporan from './laporan'
-import print from './print'
 import lembur from './lembur'
+import cuti from './cuti'
 import pasien from './pasien'
 import kunjunganPasien from './kunjungan-pasien'
 import rekammedis from './rekammedis'
@@ -99,7 +94,7 @@ monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 })
 
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:322
  * @route '/rilt'
  */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -113,7 +108,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:322
  * @route '/rilt'
  */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -121,7 +116,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:322
  * @route '/rilt'
  */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -129,7 +124,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:454
+ * @see routes/web.php:322
  * @route '/rilt'
  */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -181,7 +176,7 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:330
  * @route '/rilt/adminlte-components'
  */
 export const adminlteComponents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -195,7 +190,7 @@ adminlteComponents.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:330
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.url = (options?: RouteQueryOptions) => {
@@ -203,7 +198,7 @@ adminlteComponents.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:330
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -211,7 +206,7 @@ adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/web.php:462
+ * @see routes/web.php:330
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -263,52 +258,9 @@ displayranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
- * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
- * @route '/rilt/profil'
- */
-export const profil = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: profil.url(options),
-    method: 'get',
-})
-
-profil.definition = {
-    methods: ["get","head"],
-    url: '/rilt/profil',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
- * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
- * @route '/rilt/profil'
- */
-profil.url = (options?: RouteQueryOptions) => {
-    return profil.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
- * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
- * @route '/rilt/profil'
- */
-profil.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: profil.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Rilt\Admin\ProfilController::profil
- * @see app/Http/Controllers/Rilt/Admin/ProfilController.php:21
- * @route '/rilt/profil'
- */
-profil.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: profil.url(options),
-    method: 'head',
-})
-
-/**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:561
- * @route '/rilt/casemix'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2869
+ * @route '/casemix'
  */
 export const casemix = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: casemix.url(options),
@@ -317,13 +269,13 @@ export const casemix = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 casemix.definition = {
     methods: ["get","head"],
-    url: '/rilt/casemix',
+    url: '/casemix',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:561
- * @route '/rilt/casemix'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2869
+ * @route '/casemix'
  */
 casemix.url = (options?: RouteQueryOptions) => {
     return casemix.definition.url + queryParams(options)
@@ -331,8 +283,8 @@ casemix.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:561
- * @route '/rilt/casemix'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2869
+ * @route '/casemix'
  */
 casemix.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: casemix.url(options),
@@ -340,8 +292,8 @@ casemix.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:561
- * @route '/rilt/casemix'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2869
+ * @route '/casemix'
  */
 casemix.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: casemix.url(options),
@@ -607,7 +559,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:597
+ * @see routes/web.php:465
  * @route '/rilt/{module}'
  */
 export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -621,7 +573,7 @@ fallback.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:597
+ * @see routes/web.php:465
  * @route '/rilt/{module}'
  */
 fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -648,7 +600,7 @@ fallback.url = (args: { module: string | number } | [module: string | number ] |
 }
 
 /**
- * @see routes/web.php:597
+ * @see routes/web.php:465
  * @route '/rilt/{module}'
  */
 fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -656,7 +608,7 @@ fallback.get = (args: { module: string | number } | [module: string | number ] |
     method: 'get',
 })
 /**
- * @see routes/web.php:597
+ * @see routes/web.php:465
  * @route '/rilt/{module}'
  */
 fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -683,6 +635,8 @@ user: Object.assign(user, user),
 role: Object.assign(role, role),
 permission: Object.assign(permission, permission),
 pengaturanAplikasi: Object.assign(pengaturanAplikasi, pengaturanAplikasi),
+ipAllowlist: Object.assign(ipAllowlist, ipAllowlist),
+sbom: Object.assign(sbom, sbom),
 logAktifitas: Object.assign(logAktifitas, logAktifitas),
 logViewer: Object.assign(logViewer, logViewer),
 monitoringPerforma: Object.assign(monitoringPerforma, monitoringPerforma),
@@ -690,13 +644,6 @@ healthCheck: Object.assign(healthCheck, healthCheck),
 backupSistem: Object.assign(backupSistem, backupSistem),
 pengetesanAplikasi: Object.assign(pengetesanAplikasi, pengetesanAplikasi),
 pengetesanDatabase: Object.assign(pengetesanDatabase, pengetesanDatabase),
-profil: Object.assign(profil, profilE0c6b8),
-inacbg: Object.assign(inacbg, inacbg),
-aplicare: Object.assign(aplicare, aplicare),
-antrian: Object.assign(antrian, antrian),
-pengaturan: Object.assign(pengaturan, pengaturan),
-vclaim: Object.assign(vclaim, vclaim),
-satusehat: Object.assign(satusehat, satusehat),
 pegawai: Object.assign(pegawai, pegawai),
 dokter: Object.assign(dokter, dokter),
 perawat: Object.assign(perawat, perawat),
@@ -705,8 +652,8 @@ absensi: Object.assign(absensi, absensi),
 lokasi: Object.assign(lokasi, lokasi),
 shift: Object.assign(shift, shift),
 laporan: Object.assign(laporan, laporan),
-print: Object.assign(print, print),
 lembur: Object.assign(lembur, lembur),
+cuti: Object.assign(cuti, cuti),
 pasien: Object.assign(pasien, pasien),
 kunjunganPasien: Object.assign(kunjunganPasien, kunjunganPasien),
 rekammedis: Object.assign(rekammedis, rekammedis),

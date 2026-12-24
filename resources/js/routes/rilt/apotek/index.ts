@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 import penjualanObatBebc16 from './penjualan-obat'
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiPelayananRiltController::penjualanObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:26
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:38
  * @route '/rilt/apotek/penjualan_obat'
  */
 export const penjualanObat = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -17,7 +17,7 @@ penjualanObat.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiPelayananRiltController::penjualanObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:26
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:38
  * @route '/rilt/apotek/penjualan_obat'
  */
 penjualanObat.url = (options?: RouteQueryOptions) => {
@@ -26,7 +26,7 @@ penjualanObat.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiPelayananRiltController::penjualanObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:26
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:38
  * @route '/rilt/apotek/penjualan_obat'
  */
 penjualanObat.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ penjualanObat.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiPelayananRiltController::penjualanObat
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:26
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:38
  * @route '/rilt/apotek/penjualan_obat'
  */
 penjualanObat.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

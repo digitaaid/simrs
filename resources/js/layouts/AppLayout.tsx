@@ -27,6 +27,8 @@ import {
 import { useTheme } from '@/lib/theme';
 import {
     RILT_TOAST_EVENT,
+    markRiltToastShown,
+    setCurrentRiltPageTitle,
     type RiltToastPayload,
     type RiltToastType,
 } from '@/lib/toast';
@@ -82,6 +84,7 @@ export default function AppLayout({
     const triggerToast = useCallback((type: RiltToastType, message: string) => {
         if (!message.trim()) return;
 
+        markRiltToastShown();
         const id = Date.now() + Math.random();
         setToast({ id, type, message });
 
@@ -110,6 +113,10 @@ export default function AppLayout({
     const isMiniCollapsed = Boolean(sidebarMini) && sidebarCollapsed;
     const isVisuallyCollapsed = isMiniCollapsed && !sidebarHovered;
     const isSearching = !isVisuallyCollapsed && menuSearch.trim().length > 0;
+
+    useEffect(() => {
+        setCurrentRiltPageTitle(title);
+    }, [title]);
 
     useEffect(() => {
         if (!riltTheme?.vars || typeof document === 'undefined') return;
@@ -317,39 +324,51 @@ export default function AppLayout({
 
     useEffect(() => {
         shouldScrollToActiveRef.current = true;
-    }, [url, sidebarOpen, sidebarCollapsed]);
+    }, [url, sidebarOpen, sidebarCollapsed, sidebarHovered]);
 
     useEffect(() => {
         if (!shouldScrollToActiveRef.current || isVisuallyCollapsed) return;
         const nav = navRef.current;
         if (!nav) return;
 
-        const activeEl = nav.querySelector<HTMLElement>('[data-active="true"]');
-        if (!activeEl) {
-            const hasPendingActiveDropdown = sidebarMenu.some(
-                (entry) =>
-                    entry.type === 'dropdown' &&
-                    isDropdownActive(entry) &&
-                    !openSections[entry.key],
-            );
-            if (!hasPendingActiveDropdown) shouldScrollToActiveRef.current = false;
-            return;
-        }
+        const frameId = window.requestAnimationFrame(() => {
+            const activeEl = nav.querySelector<HTMLElement>('[data-active="true"]');
+            if (!activeEl) {
+                const hasPendingActiveDropdown = sidebarMenu.some(
+                    (entry) =>
+                        entry.type === 'dropdown' &&
+                        isDropdownActive(entry) &&
+                        !openSections[entry.key],
+                );
+                if (!hasPendingActiveDropdown) shouldScrollToActiveRef.current = false;
+                return;
+            }
 
-        const navRect = nav.getBoundingClientRect();
-        const elRect = activeEl.getBoundingClientRect();
-        if (navRect.height === 0 || elRect.height === 0) return;
+            const navRect = nav.getBoundingClientRect();
+            const elRect = activeEl.getBoundingClientRect();
+            if (navRect.height === 0 || elRect.height === 0) return;
 
-        shouldScrollToActiveRef.current = false;
-        const isVisible = elRect.top >= navRect.top && elRect.bottom <= navRect.bottom;
-        if (!isVisible) {
-            const targetScrollTop =
-                nav.scrollTop +
-                (elRect.top - navRect.top) -
-                (navRect.height / 2 - elRect.height / 2);
-            nav.scrollTo({ top: Math.max(0, targetScrollTop), behavior: 'auto' });
-        }
-    }, [url, sidebarOpen, sidebarCollapsed, isVisuallyCollapsed, openSections, isDropdownActive]);
+            shouldScrollToActiveRef.current = false;
+            const isVisible = elRect.top >= navRect.top && elRect.bottom <= navRect.bottom;
+            if (!isVisible) {
+                const targetScrollTop =
+                    nav.scrollTop +
+                    (elRect.top - navRect.top) -
+                    (navRect.height / 2 - elRect.height / 2);
+                nav.scrollTo({ top: Math.max(0, targetScrollTop), behavior: 'auto' });
+            }
+        });
+
+        return () => window.cancelAnimationFrame(frameId);
+    }, [
+        url,
+        sidebarOpen,
+        sidebarCollapsed,
+        sidebarHovered,
+        isVisuallyCollapsed,
+        openSections,
+        isDropdownActive,
+    ]);
 
     const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Escape') {

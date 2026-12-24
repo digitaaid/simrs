@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { CalendarIcon, ChevronDownIcon, XIcon } from '@/components/layout/Icons';
 
 const BULAN_INDONESIA = [
@@ -94,6 +95,7 @@ export function DateInput({
     className = '',
 }: DateInputProps) {
     const containerRef = useRef<HTMLDivElement>(null);
+    const popoverRef = useRef<HTMLDivElement>(null);
     const parsed = useMemo(() => parseIsoDateParts(value), [value]);
 
     const today = useMemo(() => {
@@ -106,9 +108,42 @@ export function DateInput({
     }, []);
 
     const [open, setOpen] = useState(false);
+    const [popoverPos, setPopoverPos] = useState<{ top: number; left: number } | null>(null);
     const [viewYear, setViewYear] = useState<number>(parsed?.year ?? today.year);
     const [viewMonth, setViewMonth] = useState<number>(parsed?.month ?? today.month);
     const [timeValue, setTimeValue] = useState<string>(parsed?.time ?? '00:00');
+
+    const updatePosition = useCallback(() => {
+        const el = containerRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const popoverWidth = 288; // w-72
+        const estimatedHeight = popoverRef.current?.offsetHeight || (withTime ? 380 : 330);
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const openAbove = spaceBelow < estimatedHeight + 8 && rect.top > estimatedHeight + 8;
+
+        const top = openAbove
+            ? Math.max(8, rect.top - estimatedHeight - 6)
+            : rect.bottom + 6;
+        const left = Math.max(8, Math.min(rect.left, window.innerWidth - popoverWidth - 8));
+        setPopoverPos({ top, left });
+    }, [withTime]);
+
+    useLayoutEffect(() => {
+        if (!open) {
+            setPopoverPos(null);
+            return;
+        }
+        updatePosition();
+        const raf = window.requestAnimationFrame(updatePosition);
+        window.addEventListener('scroll', updatePosition, true);
+        window.addEventListener('resize', updatePosition);
+        return () => {
+            window.cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', updatePosition, true);
+            window.removeEventListener('resize', updatePosition);
+        };
+    }, [open, updatePosition]);
 
     useEffect(() => {
         if (parsed) {
@@ -121,7 +156,12 @@ export function DateInput({
     useEffect(() => {
         if (!open) return;
         const handleOutside = (e: MouseEvent) => {
-            if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+            const target = e.target as Node;
+            if (
+                containerRef.current &&
+                !containerRef.current.contains(target) &&
+                (!popoverRef.current || !popoverRef.current.contains(target))
+            ) {
                 setOpen(false);
             }
         };
@@ -218,8 +258,20 @@ export function DateInput({
                 )}
             </div>
 
-            {open && !disabled && (
-                <div className="absolute left-0 z-50 mt-1.5 w-72 rounded-xl border border-line bg-surface p-3 shadow-xl">
+            {open &&
+                !disabled &&
+                popoverPos &&
+                createPortal(
+                    <div
+                        ref={popoverRef}
+                        style={{
+                            position: 'fixed',
+                            top: popoverPos.top,
+                            left: popoverPos.left,
+                            zIndex: 9999,
+                        }}
+                        className="w-72 rounded-xl border border-line bg-surface p-3 shadow-xl"
+                    >
                     {/* Month & Year Navigation */}
                     <div className="mb-2.5 flex items-center justify-between gap-1.5">
                         <button
@@ -363,8 +415,9 @@ export function DateInput({
                             Tutup
                         </button>
                     </div>
-                </div>
-            )}
+                </div>,
+                    document.body,
+                )}
         </div>
     );
 }

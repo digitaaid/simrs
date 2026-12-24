@@ -75,6 +75,39 @@ class DataMasker
         return self::maskIdentifier($value, 3, 3, $user);
     }
 
+    /**
+     * Selalu samarkan NIK tanpa memandang permission (untuk tampilan default UI yang dapat diklik/reveal).
+     */
+    public static function nikMasked(?string $value, int $prefix = 3, int $suffix = 3): string
+    {
+        if ($value === null) {
+            return '';
+        }
+
+        $trimmed = trim($value);
+        if ($trimmed === '') {
+            return '';
+        }
+
+        $length = mb_strlen($trimmed);
+
+        if ($length <= 2) {
+            return str_repeat('*', $length);
+        }
+
+        if ($length <= $prefix + $suffix) {
+            return mb_substr($trimmed, 0, 1)
+                .str_repeat('*', $length - 2)
+                .mb_substr($trimmed, -1);
+        }
+
+        $maskedLength = $length - $prefix - $suffix;
+
+        return mb_substr($trimmed, 0, $prefix)
+            .str_repeat('*', $maskedLength)
+            .mb_substr($trimmed, -$suffix);
+    }
+
     public static function bpjs(?string $value, ?Authenticatable $user = null): string
     {
         return self::maskIdentifier($value, 3, 3, $user);

@@ -35,7 +35,7 @@ export default function RekamMedisIgd({ rows, filters }: Props) {
     const visit = (next: Partial<Props['filters']>) => {
         const merged = { ...filters, ...next };
         router.get(
-            '/rilt/rekam-medis/igd',
+            '/rekam-medis/igd',
             {
                 tanggal: merged.tanggal || undefined,
                 search: merged.search || undefined,
@@ -145,7 +145,7 @@ export default function RekamMedisIgd({ rows, filters }: Props) {
                                         </td>
                                         <td className="p-2 text-right">
                                             <Link
-                                                href={`/rilt/rekam-medis/igd/${encodeURIComponent(row.kode)}`}
+                                                href={`/rekam-medis/igd/${encodeURIComponent(row.kode)}`}
                                                 className="rounded border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-600 hover:bg-blue-50"
                                             >
                                                 Detail RM

@@ -4,8 +4,8 @@ import rajalAbfa6e from './rajal'
 import ranap7ac389 from './ranap'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::igd
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:30
- * @route '/rilt/rekam-medis/igd'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:53
+ * @route '/rekam-medis/igd'
  */
 export const igd = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: igd.url(options),
@@ -14,13 +14,13 @@ export const igd = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 igd.definition = {
     methods: ["get","head"],
-    url: '/rilt/rekam-medis/igd',
+    url: '/rekam-medis/igd',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::igd
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:30
- * @route '/rilt/rekam-medis/igd'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:53
+ * @route '/rekam-medis/igd'
  */
 igd.url = (options?: RouteQueryOptions) => {
     return igd.definition.url + queryParams(options)
@@ -28,8 +28,8 @@ igd.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::igd
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:30
- * @route '/rilt/rekam-medis/igd'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:53
+ * @route '/rekam-medis/igd'
  */
 igd.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: igd.url(options),
@@ -37,8 +37,8 @@ igd.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::igd
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:30
- * @route '/rilt/rekam-medis/igd'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:53
+ * @route '/rekam-medis/igd'
  */
 igd.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: igd.url(options),
@@ -47,8 +47,8 @@ igd.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::rajal
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:258
- * @route '/rilt/rekam-medis/rajal'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:300
+ * @route '/rekam-medis/rajal'
  */
 export const rajal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: rajal.url(options),
@@ -57,13 +57,13 @@ export const rajal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 rajal.definition = {
     methods: ["get","head"],
-    url: '/rilt/rekam-medis/rajal',
+    url: '/rekam-medis/rajal',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::rajal
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:258
- * @route '/rilt/rekam-medis/rajal'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:300
+ * @route '/rekam-medis/rajal'
  */
 rajal.url = (options?: RouteQueryOptions) => {
     return rajal.definition.url + queryParams(options)
@@ -71,8 +71,8 @@ rajal.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::rajal
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:258
- * @route '/rilt/rekam-medis/rajal'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:300
+ * @route '/rekam-medis/rajal'
  */
 rajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: rajal.url(options),
@@ -80,8 +80,8 @@ rajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::rajal
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:258
- * @route '/rilt/rekam-medis/rajal'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:300
+ * @route '/rekam-medis/rajal'
  */
 rajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: rajal.url(options),
@@ -90,8 +90,8 @@ rajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::ranap
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:433
- * @route '/rilt/rekam-medis/ranap'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2741
+ * @route '/rekam-medis/ranap'
  */
 export const ranap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: ranap.url(options),
@@ -100,13 +100,13 @@ export const ranap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 ranap.definition = {
     methods: ["get","head"],
-    url: '/rilt/rekam-medis/ranap',
+    url: '/rekam-medis/ranap',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::ranap
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:433
- * @route '/rilt/rekam-medis/ranap'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2741
+ * @route '/rekam-medis/ranap'
  */
 ranap.url = (options?: RouteQueryOptions) => {
     return ranap.definition.url + queryParams(options)
@@ -114,8 +114,8 @@ ranap.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::ranap
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:433
- * @route '/rilt/rekam-medis/ranap'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2741
+ * @route '/rekam-medis/ranap'
  */
 ranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: ranap.url(options),
@@ -123,8 +123,8 @@ ranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::ranap
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:433
- * @route '/rilt/rekam-medis/ranap'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2741
+ * @route '/rekam-medis/ranap'
  */
 ranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: ranap.url(options),

@@ -3,6 +3,7 @@ import { FormEvent, useState } from 'react';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
+import { showRiltToast } from '@/lib/toast';
 
 type TaskRow = {
     taskid?: number | string;
@@ -33,13 +34,35 @@ type Props = {
 
 export default function ListTaskidIndex({ kodebooking, taskid, antrianInfo, taskLabels, errorMsg }: Props) {
     const [kode, setKode] = useState(kodebooking);
+    const [loading, setLoading] = useState(false);
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/bpjs/antrian/listtaskid',
+            '/bpjs/antrian/listtaskid',
             { kodebooking: kode.trim() },
-            { preserveState: true, preserveScroll: true, replace: true },
+            {
+                preserveState: true,
+                preserveScroll: true,
+                replace: true,
+                onStart: () => setLoading(true),
+                onSuccess: (page) => {
+                    const nextError = (page.props.errorMsg as string | null | undefined) ?? null;
+                    if (nextError) {
+                        showRiltToast('error', nextError);
+                        return;
+                    }
+                    const rows = (page.props.taskid as TaskRow[] | undefined) ?? [];
+                    showRiltToast(
+                        rows.length > 0 ? 'success' : 'info',
+                        rows.length > 0
+                            ? `Data Task ID berhasil dimuat (${rows.length} task).`
+                            : 'Proses selesai, tidak ada data Task ID ditemukan.',
+                    );
+                },
+                onError: () => showRiltToast('error', 'Gagal memuat data Task ID dari BPJS.'),
+                onFinish: () => setLoading(false),
+            },
         );
     };
 
@@ -67,8 +90,8 @@ export default function ListTaskidIndex({ kodebooking, taskid, antrianInfo, task
                             required
                         />
                     </label>
-                    <button type="submit" className={riltButtonPrimaryClass}>
-                        Cari Task ID
+                    <button type="submit" disabled={loading} className={riltButtonPrimaryClass}>
+                        {loading ? 'Mencari…' : 'Cari Task ID'}
                     </button>
                 </form>
 

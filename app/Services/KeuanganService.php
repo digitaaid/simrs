@@ -8,9 +8,9 @@ use App\Models\KeuanganPembayaran;
 use App\Models\KeuanganTransaksi;
 use App\Models\Kunjungan;
 use App\Models\Layanan;
-use App\Models\ResepFarmasiDetail;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 class KeuanganService
 {
@@ -21,8 +21,10 @@ class KeuanganService
 
     /**
      * Posting otomatis penerimaan kasir ke buku besar / transaksi keuangan.
+     *
+     * @param  array<int, array{metode_bayar: string, nominal: float, no_referensi?: string|null}>  $splitDetails
      */
-    public function postingPembayaranKeJurnal(KeuanganPembayaran $pembayaran): void
+    public function postingPembayaranKeJurnal(KeuanganPembayaran $pembayaran, array $splitDetails = []): void
     {
         if ($pembayaran->status === 'BATAL') {
             return;
@@ -45,13 +47,16 @@ class KeuanganService
         $akunPendapatan = $this->akunByKode($akunPendapatanKode) ?? KeuanganAkun::where('tipe', 'pendapatan')->first();
         $akunLawan = $this->akunByKode($akunKasKode) ?? KeuanganAkun::where('tipe', 'aset')->first();
 
-        if (!$akunPendapatan) {
+        if (! $akunPendapatan) {
             return;
         }
 
         $nominalMasuk = (float) $pembayaran->jumlah_bayar > 0
             ? min((float) $pembayaran->jumlah_bayar, (float) $pembayaran->total_tagihan)
             : 0;
+        $totalTagihan = (float) $pembayaran->total_tagihan;
+        $sisaPiutang = max(0.0, round($totalTagihan - $nominalMasuk, 2));
+        $tanggalBayar = Carbon::parse($pembayaran->tanggal_bayar)->toDateString();
 
         if ($nominalMasuk > 0) {
             KeuanganTransaksi::updateOrCreate([
@@ -59,12 +64,12 @@ class KeuanganService
                 'referensi_id' => $pembayaran->id,
             ], [
                 'no_bukti' => KeuanganTransaksi::generateNoBukti('PEMASUKAN'),
-                'tanggal' => Carbon::parse($pembayaran->tanggal_bayar)->toDateString(),
+                'tanggal' => $tanggalBayar,
                 'jenis' => 'PEMASUKAN',
                 'akun_id' => $akunPendapatan->id,
                 'akun_lawan_id' => $akunLawan?->id,
-                'kategori' => 'Pendapatan ' . strtoupper($pembayaran->sumber),
-                'deskripsi' => 'Pembayaran Kasir ' . $pembayaran->no_kwitansi . ' (' . strtoupper($pembayaran->sumber) . ')',
+                'kategori' => 'Pendapatan '.strtoupper($pembayaran->sumber),
+                'deskripsi' => 'Pembayaran Kasir '.$pembayaran->no_kwitansi.' ('.strtoupper($pembayaran->sumber).')',
                 'pihak_terkait' => $pembayaran->nama_jaminan ?: 'Pasien Umum',
                 'metode_bayar' => $pembayaran->metode_bayar,
                 'nominal' => $nominalMasuk,
@@ -72,6 +77,76 @@ class KeuanganService
                 'user_id' => $pembayaran->user_id ?? auth()->id(),
                 'pic' => $pembayaran->pic ?? auth()->user()?->name,
             ]);
+        }
+
+        // Double-entry journal: akui kas masuk (termasuk split payment) dan/atau piutang BPJS/Asuransi/Umum secara seimbang
+        if ($totalTagihan > 0) {
+            $lines = [];
+            if ($splitDetails !== [] && $nominalMasuk > 0) {
+                $remainingToAllocate = $nominalMasuk;
+                foreach ($splitDetails as $detail) {
+                    if ($remainingToAllocate <= 0) {
+                        break;
+                    }
+                    $part = min(round((float) ($detail['nominal'] ?? 0), 2), $remainingToAllocate);
+                    if ($part <= 0) {
+                        continue;
+                    }
+                    $m = (string) $detail['metode_bayar'];
+                    $akunKode = match ($m) {
+                        'TUNAI' => '1-101',
+                        'QRIS', 'TRANSFER', 'DEBIT' => '1-102',
+                        'BPJS' => '1-201',
+                        default => '1-202',
+                    };
+                    $akunPart = $this->akunByKode($akunKode) ?? $akunLawan;
+                    if ($akunPart) {
+                        $lines[] = [
+                            'akun_id' => $akunPart->id,
+                            'debit' => $part,
+                            'kredit' => 0,
+                            'keterangan' => "Penerimaan {$m} ".$pembayaran->no_kwitansi,
+                        ];
+                        $remainingToAllocate = round($remainingToAllocate - $part, 2);
+                    }
+                }
+            } elseif ($nominalMasuk > 0 && $akunLawan) {
+                $akunKasMasuk = in_array($pembayaran->metode_bayar, ['BPJS', 'ASURANSI', 'PIUTANG'], true)
+                    ? ($this->akunByKode('1-101') ?? $akunLawan)
+                    : $akunLawan;
+                $lines[] = [
+                    'akun_id' => $akunKasMasuk->id,
+                    'debit' => $nominalMasuk,
+                    'kredit' => 0,
+                    'keterangan' => 'Penerimaan kas '.$pembayaran->no_kwitansi,
+                ];
+            }
+            if ($sisaPiutang > 0) {
+                $akunPiutang = $this->akunByKode($pembayaran->metode_bayar === 'BPJS' ? '1-201' : '1-202')
+                    ?? $akunLawan;
+                if ($akunPiutang) {
+                    $lines[] = [
+                        'akun_id' => $akunPiutang->id,
+                        'debit' => $sisaPiutang,
+                        'kredit' => 0,
+                        'keterangan' => 'Piutang '.$pembayaran->metode_bayar.' '.$pembayaran->no_kwitansi,
+                    ];
+                }
+            }
+            $lines[] = [
+                'akun_id' => $akunPendapatan->id,
+                'debit' => 0,
+                'kredit' => $totalTagihan,
+                'keterangan' => 'Pendapatan '.strtoupper($pembayaran->sumber).' '.$pembayaran->no_kwitansi,
+            ];
+
+            app(JurnalAkuntansiService::class)->postJurnal(
+                $tanggalBayar,
+                'Kasir '.$pembayaran->no_kwitansi.' ('.strtoupper($pembayaran->sumber).')',
+                $lines,
+                'pembayaran',
+                (int) $pembayaran->id
+            );
         }
     }
 
@@ -81,43 +156,82 @@ class KeuanganService
     public function catatPelunasanPiutang(KeuanganPembayaran $pembayaran, float $nominalPelunasan, string $metodeBayar, ?string $noReferensi = null, ?string $catatan = null): KeuanganPembayaran
     {
         return DB::transaction(function () use ($pembayaran, $nominalPelunasan, $metodeBayar, $noReferensi, $catatan) {
-            $sisaLama = (float) $pembayaran->sisa_piutang;
+            $locked = KeuanganPembayaran::whereKey($pembayaran->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->status === 'BATAL') {
+                throw new RuntimeException("Kwitansi {$locked->no_kwitansi} sudah dibatalkan dan tidak dapat dilunasi.");
+            }
+
+            $sisaLama = (float) $locked->sisa_piutang;
+            if ($locked->status === 'LUNAS' || $sisaLama <= 0) {
+                throw new RuntimeException("Kwitansi {$locked->no_kwitansi} sudah lunas dan tidak memiliki sisa piutang.");
+            }
+
+            if ($nominalPelunasan <= 0) {
+                throw new RuntimeException('Nominal pelunasan harus lebih dari 0.');
+            }
+
             $bayarBaru = min($nominalPelunasan, $sisaLama);
             $sisaBaru = max(0, $sisaLama - $bayarBaru);
 
-            $pembayaran->update([
-                'jumlah_bayar' => (float) $pembayaran->jumlah_bayar + $bayarBaru,
+            $locked->update([
+                'jumlah_bayar' => (float) $locked->jumlah_bayar + $bayarBaru,
                 'sisa_piutang' => $sisaBaru,
                 'status' => $sisaBaru <= 0 ? 'LUNAS' : 'SEBAGIAN',
-                'no_referensi' => $noReferensi ?: $pembayaran->no_referensi,
-                'catatan' => trim(implode(' | ', array_filter([$pembayaran->catatan, $catatan]))),
+                'no_referensi' => $noReferensi ?: $locked->no_referensi,
+                'catatan' => trim(implode(' | ', array_filter([$locked->catatan, $catatan]))),
             ]);
 
-            $akunPiutang = $this->akunByKode($pembayaran->metode_bayar === 'BPJS' ? '1-201' : '1-202')
+            $akunPiutang = $this->akunByKode($locked->metode_bayar === 'BPJS' ? '1-201' : '1-202')
                 ?? KeuanganAkun::where('tipe', 'aset')->first();
             $akunKas = $this->akunByKode($metodeBayar === 'TUNAI' ? '1-101' : '1-102');
 
             if ($akunPiutang && $bayarBaru > 0) {
+                $tanggalPelunasan = now()->toDateString();
+
                 KeuanganTransaksi::create([
                     'no_bukti' => KeuanganTransaksi::generateNoBukti('PEMASUKAN'),
-                    'tanggal' => now()->toDateString(),
+                    'tanggal' => $tanggalPelunasan,
                     'jenis' => 'PEMASUKAN',
                     'akun_id' => $akunPiutang->id,
                     'akun_lawan_id' => $akunKas?->id,
                     'kategori' => 'Pelunasan Piutang / Klaim',
-                    'deskripsi' => 'Pelunasan ' . $pembayaran->no_kwitansi . ($noReferensi ? ' (Ref: ' . $noReferensi . ')' : ''),
-                    'pihak_terkait' => $pembayaran->nama_jaminan ?: 'Pasien Umum',
+                    'deskripsi' => 'Pelunasan '.$locked->no_kwitansi.($noReferensi ? ' (Ref: '.$noReferensi.')' : ''),
+                    'pihak_terkait' => $locked->nama_jaminan ?: 'Pasien Umum',
                     'referensi_type' => 'pelunasan_piutang',
-                    'referensi_id' => $pembayaran->id,
+                    'referensi_id' => $locked->id,
                     'metode_bayar' => $metodeBayar,
                     'nominal' => $bayarBaru,
                     'status' => 'POSTED',
                     'user_id' => auth()->id(),
                     'pic' => auth()->user()?->name,
                 ]);
+
+                if ($akunKas) {
+                    app(JurnalAkuntansiService::class)->postJurnal(
+                        $tanggalPelunasan,
+                        'Pelunasan Piutang '.$locked->no_kwitansi,
+                        [
+                            [
+                                'akun_id' => $akunKas->id,
+                                'debit' => $bayarBaru,
+                                'kredit' => 0,
+                                'keterangan' => 'Penerimaan pelunasan '.$locked->no_kwitansi,
+                            ],
+                            [
+                                'akun_id' => $akunPiutang->id,
+                                'debit' => 0,
+                                'kredit' => $bayarBaru,
+                                'keterangan' => 'Pengurangan piutang '.$locked->no_kwitansi,
+                            ],
+                        ],
+                        'pelunasan_piutang',
+                        (int) $locked->id
+                    );
+                }
             }
 
-            return $pembayaran->fresh();
+            return $locked->fresh();
         });
     }
 
@@ -129,18 +243,22 @@ class KeuanganService
         $start = Carbon::parse($tglAwal)->startOfDay();
         $end = Carbon::parse($tglAkhir)->endOfDay();
 
-        // 1. Pendapatan dari Billing Aktual (Layanan + Farmasi) pada periode
-        $kunjunganIds = Kunjungan::whereBetween('tgl_masuk', [$start, $end])
+        // 1. Pendapatan dari Billing Aktual (Layanan + Farmasi) pada periode (JOIN, tanpa load ID ke PHP)
+        $jumlahKunjungan = (int) Kunjungan::whereBetween('tgl_masuk', [$start, $end])
             ->where('status', '!=', 99)
-            ->pluck('id');
+            ->count();
 
-        $totalBillingLayanan = $kunjunganIds->isNotEmpty()
-            ? (float) Layanan::whereIn('kunjungan_id', $kunjunganIds)->sum('subtotal')
-            : 0.0;
+        $totalBillingLayanan = (float) DB::table('layanans')
+            ->join('kunjungans', 'kunjungans.id', '=', 'layanans.kunjungan_id')
+            ->whereBetween('kunjungans.tgl_masuk', [$start, $end])
+            ->where('kunjungans.status', '!=', 99)
+            ->sum('layanans.subtotal');
 
-        $totalBillingFarmasi = $kunjunganIds->isNotEmpty()
-            ? (float) ResepFarmasiDetail::whereIn('kunjungan_id', $kunjunganIds)->sum('subtotal')
-            : 0.0;
+        $totalBillingFarmasi = (float) DB::table('resep_farmasi_details')
+            ->join('kunjungans', 'kunjungans.id', '=', 'resep_farmasi_details.kunjungan_id')
+            ->whereBetween('kunjungans.tgl_masuk', [$start, $end])
+            ->where('kunjungans.status', '!=', 99)
+            ->sum('resep_farmasi_details.subtotal');
 
         // 2. Realisasi Pembayaran Kasir (keuangan_pembayarans)
         $pembayaranQuery = KeuanganPembayaran::whereBetween('tanggal_bayar', [$start, $end])
@@ -201,7 +319,7 @@ class KeuanganService
         }
 
         // Jika belum ada data kasir, fallback dari billing layanan per jenis kunjungan agar grafik tetap informatif
-        if (array_sum($pendapatanPerSumber) <= 0 && $kunjunganIds->isNotEmpty()) {
+        if (array_sum($pendapatanPerSumber) <= 0 && $jumlahKunjungan > 0) {
             $byJenis = DB::table('layanans')
                 ->join('kunjungans', 'kunjungans.id', '=', 'layanans.kunjungan_id')
                 ->whereBetween('kunjungans.tgl_masuk', [$start, $end])
@@ -265,7 +383,7 @@ class KeuanganService
             ->get();
 
         return [
-            'jumlah_kunjungan' => $kunjunganIds->count(),
+            'jumlah_kunjungan' => $jumlahKunjungan,
             'total_billing_layanan' => $totalBillingLayanan,
             'total_billing_farmasi' => $totalBillingFarmasi,
             'total_tagihan_kasir' => $totalTagihanKasir,
@@ -281,7 +399,7 @@ class KeuanganService
             'pendapatan_bruto' => $pendapatanBruto,
             'total_beban' => $totalBeban,
             'surplus_defisit' => $surplusDefisit,
-            'rata_rata_revenue' => $kunjunganIds->count() > 0 ? ($pendapatanBruto / $kunjunganIds->count()) : 0,
+            'rata_rata_revenue' => $jumlahKunjungan > 0 ? ($pendapatanBruto / $jumlahKunjungan) : 0,
             'pendapatan_per_sumber' => $pendapatanPerSumber,
             'per_metode' => $perMetode,
             'top_units' => $topUnits,

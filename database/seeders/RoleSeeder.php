@@ -2,12 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
-use Illuminate\Support\Str;
 
 class RoleSeeder extends Seeder
 {
@@ -60,6 +59,14 @@ class RoleSeeder extends Seeder
 
             'kasir',
             'keuangan',
+            'keuangan-dashboard',
+            'keuangan-transaksi',
+            'keuangan-jurnal',
+            'keuangan-coa',
+            'keuangan-void',
+            'keuangan-payroll',
+            'keuangan-payroll-approve',
+            'keuangan-laporan',
             'perawat',
             'dokter',
             'rekam-medis',
@@ -168,6 +175,14 @@ class RoleSeeder extends Seeder
             ],
             'Keuangan' => [
                 'keuangan',
+                'keuangan-dashboard',
+                'keuangan-transaksi',
+                'keuangan-jurnal',
+                'keuangan-coa',
+                'keuangan-void',
+                'keuangan-payroll',
+                'keuangan-payroll-approve',
+                'keuangan-laporan',
                 'kasir',
                 'rajal-kasir',
                 'igd-kasir',

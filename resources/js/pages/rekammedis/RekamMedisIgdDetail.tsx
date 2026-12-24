@@ -53,6 +53,25 @@ interface Props {
     penunjangs: { id: number; jenis: string; nama_pemeriksaan: string; nilai_hasil: string | null; interpretasi: string | null }[];
     obats: { id: number; nama: string; jumlah: number | string; frekuensi: string | null; waktu: string | null }[];
     readiness: Record<string, unknown>;
+    berkasStatus?: {
+        has_triase: boolean;
+        level_triase: string;
+        has_asesmen: boolean;
+        has_askep: boolean;
+        has_discharge: boolean;
+        has_resume: boolean;
+    };
+    urls?: {
+        back: string;
+        livewire: string;
+        print_triase: string;
+        print_asesmen: string;
+        print_askep: string;
+        print_observasi: string;
+        print_discharge: string;
+        print_resume: string;
+        print_berkas: string;
+    };
     units: { kode: string; nama: string }[];
     dokters: { kode: string; nama: string }[];
     jaminans: { kode: string; nama: string }[];
@@ -65,6 +84,9 @@ export default function RekamMedisIgdDetail({
     layanans,
     penunjangs,
     obats,
+    readiness,
+    berkasStatus,
+    urls,
     units,
     dokters,
     jaminans,
@@ -94,7 +116,7 @@ export default function RekamMedisIgdDetail({
         e.preventDefault();
         setBusy(true);
         router.post(
-            `/rilt/rekam-medis/igd/${encodeURIComponent(kunjungan.kode)}`,
+            `/rekam-medis/igd/${encodeURIComponent(kunjungan.kode)}`,
             { ...form, diagnosas: diagnosas as unknown as never },
             {
                 preserveScroll: true,
@@ -109,17 +131,96 @@ export default function RekamMedisIgdDetail({
             title={`RM IGD: ${kunjungan.nama}`}
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
-                { label: 'Rekam Medis IGD', href: '/rilt/rekam-medis/igd' },
+                { label: 'Rekam Medis IGD', href: '/rekam-medis/igd' },
                 { label: kunjungan.kode },
             ]}
         >
             <Head title={`RM IGD: ${kunjungan.nama}`} />
             <form onSubmit={handleSave} className="space-y-4">
+                {urls && (
+                    <PageCard
+                        title="Berkas & Cetak Rekam Medis IGD"
+                        actions={
+                            <div className="flex flex-wrap gap-1.5">
+                                <a
+                                    href={urls.print_berkas}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="rounded-lg bg-brand px-2.5 py-1 text-xs font-medium text-white hover:bg-brand-hover"
+                                >
+                                    Print Berkas Lengkap IGD
+                                </a>
+                                <a
+                                    href={urls.livewire}
+                                    className={riltButtonSecondaryClass}
+                                >
+                                    Versi Livewire
+                                </a>
+                            </div>
+                        }
+                    >
+                        <div className="space-y-3">
+                            <div className="grid grid-cols-2 gap-2 text-xs md:grid-cols-5">
+                                {[
+                                    { label: 'Triase ATS', ok: berkasStatus?.has_triase, href: urls.print_triase },
+                                    { label: 'Asesmen Dokter', ok: berkasStatus?.has_asesmen, href: urls.print_asesmen },
+                                    { label: 'Askep IGD', ok: berkasStatus?.has_askep, href: urls.print_askep },
+                                    { label: 'Discharge Plan', ok: berkasStatus?.has_discharge, href: urls.print_discharge },
+                                    { label: 'Resume Medis', ok: berkasStatus?.has_resume, href: urls.print_resume },
+                                ].map((item) => (
+                                    <a
+                                        key={item.label}
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className={`flex items-center justify-between rounded border px-2.5 py-2 transition hover:opacity-90 ${
+                                            item.ok
+                                                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                                                : 'border-slate-200 bg-slate-50 text-slate-600'
+                                        }`}
+                                    >
+                                        <span className="font-medium">{item.label}</span>
+                                        <span
+                                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold text-white ${
+                                                item.ok ? 'bg-emerald-600' : 'bg-slate-400'
+                                            }`}
+                                        >
+                                            {item.ok ? 'Ada' : 'Belum'}
+                                        </span>
+                                    </a>
+                                ))}
+                            </div>
+                            <div className="flex flex-wrap gap-1.5 text-xs">
+                                <a href={urls.print_triase} target="_blank" rel="noreferrer" className={riltButtonSecondaryClass}>Print Triase</a>
+                                <a href={urls.print_asesmen} target="_blank" rel="noreferrer" className={riltButtonSecondaryClass}>Print Asesmen</a>
+                                <a href={urls.print_askep} target="_blank" rel="noreferrer" className={riltButtonSecondaryClass}>Print Askep</a>
+                                <a href={urls.print_observasi} target="_blank" rel="noreferrer" className={riltButtonSecondaryClass}>Print Observasi</a>
+                                <a href={urls.print_discharge} target="_blank" rel="noreferrer" className={riltButtonSecondaryClass}>Print Discharge</a>
+                                <a href={urls.print_resume} target="_blank" rel="noreferrer" className={riltButtonSecondaryClass}>Print Resume</a>
+                            </div>
+                        </div>
+                    </PageCard>
+                )}
+
+                {readiness && Object.keys(readiness).length > 0 && (
+                    <div className="rounded-lg border border-brand-soft-border bg-brand-soft px-3 py-2 text-xs text-brand-soft-text">
+                        <span className="font-semibold">Status Kesiapan SatuSehat IGD:</span>{' '}
+                        {Boolean((readiness as { ready?: boolean }).ready)
+                            ? 'Siap dikirim ke SatuSehat'
+                            : 'Belum lengkap'}
+                        {Array.isArray((readiness as { missing?: string[] }).missing) &&
+                            ((readiness as { missing?: string[] }).missing?.length ?? 0) > 0 && (
+                                <span className="ml-2 text-slate-600">
+                                    (Kurang: {(readiness as { missing?: string[] }).missing?.join(', ')})
+                                </span>
+                            )}
+                    </div>
+                )}
                 <PageCard
                     title={`Pasien: ${kunjungan.nama} (RM: ${kunjungan.norm})`}
                     actions={
                         <div className="flex gap-2">
-                            <Link href="/rilt/rekam-medis/igd" className={riltButtonSecondaryClass}>
+                            <Link href="/rekam-medis/igd" className={riltButtonSecondaryClass}>
                                 Kembali
                             </Link>
                             <button type="submit" disabled={busy} className={riltButtonPrimaryClass}>
@@ -274,6 +375,38 @@ export default function RekamMedisIgdDetail({
                                 className={riltInputClass}
                                 value={form.suhu}
                                 onChange={(e) => setForm({ ...form, suhu: e.target.value })}
+                            />
+                        </FormField>
+                        <FormField label="Pernafasan (RR)">
+                            <input
+                                type="text"
+                                className={riltInputClass}
+                                value={form.pernafasan}
+                                onChange={(e) => setForm({ ...form, pernafasan: e.target.value })}
+                            />
+                        </FormField>
+                        <FormField label="GCS E">
+                            <input
+                                type="text"
+                                className={riltInputClass}
+                                value={form.gcs_e}
+                                onChange={(e) => setForm({ ...form, gcs_e: e.target.value })}
+                            />
+                        </FormField>
+                        <FormField label="GCS V">
+                            <input
+                                type="text"
+                                className={riltInputClass}
+                                value={form.gcs_v}
+                                onChange={(e) => setForm({ ...form, gcs_v: e.target.value })}
+                            />
+                        </FormField>
+                        <FormField label="GCS M">
+                            <input
+                                type="text"
+                                className={riltInputClass}
+                                value={form.gcs_m}
+                                onChange={(e) => setForm({ ...form, gcs_m: e.target.value })}
                             />
                         </FormField>
                         <div className="md:col-span-2">

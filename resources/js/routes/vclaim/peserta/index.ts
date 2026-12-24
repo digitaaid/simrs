@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
-* @see \App\Livewire\Bpjs\Vclaim\Peserta::__invoke
- * @see app/Livewire/Bpjs/Vclaim/Peserta.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::bpjs
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:183
  * @route '/bpjs/vclaim/peserta-bpjs'
  */
 export const bpjs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,8 +15,8 @@ bpjs.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\Peserta::__invoke
- * @see app/Livewire/Bpjs/Vclaim/Peserta.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::bpjs
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:183
  * @route '/bpjs/vclaim/peserta-bpjs'
  */
 bpjs.url = (options?: RouteQueryOptions) => {
@@ -24,8 +24,8 @@ bpjs.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Livewire\Bpjs\Vclaim\Peserta::__invoke
- * @see app/Livewire/Bpjs/Vclaim/Peserta.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::bpjs
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:183
  * @route '/bpjs/vclaim/peserta-bpjs'
  */
 bpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -33,8 +33,8 @@ bpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Livewire\Bpjs\Vclaim\Peserta::__invoke
- * @see app/Livewire/Bpjs/Vclaim/Peserta.php:7
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::bpjs
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:183
  * @route '/bpjs/vclaim/peserta-bpjs'
  */
 bpjs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

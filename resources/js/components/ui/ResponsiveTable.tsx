@@ -12,23 +12,29 @@ export interface ResponsiveTableColumn<T> {
     render: (row: T) => React.ReactNode;
 }
 
-interface ResponsiveTableProps<T> {
-    columns: ResponsiveTableColumn<T>[];
-    data: T[];
-    keyExtractor: (row: T, index: number) => string | number;
+interface ResponsiveTableProps<T = any> {
+    columns?: ResponsiveTableColumn<T>[];
+    data?: T[];
+    keyExtractor?: (row: T, index: number) => string | number;
     renderMobileActions?: (row: T) => React.ReactNode;
     emptyMessage?: string;
     loading?: boolean;
+    children?: React.ReactNode;
 }
 
-export function ResponsiveTable<T>({
-    columns,
-    data,
+export function ResponsiveTable<T = any>({
+    columns = [],
+    data = [],
     keyExtractor,
     renderMobileActions,
     emptyMessage = 'Belum ada data untuk ditampilkan.',
     loading = false,
+    children,
 }: ResponsiveTableProps<T>) {
+    if (children !== undefined) {
+        return <div className="touch-scroll-x overflow-x-auto">{children}</div>;
+    }
+
     if (loading) {
         return (
             <div className="space-y-2 p-4">
@@ -49,6 +55,9 @@ export function ResponsiveTable<T>({
             </div>
         );
     }
+
+    const resolveKey = (row: T, idx: number): string | number =>
+        keyExtractor ? keyExtractor(row, idx) : idx;
 
     const primaryColumn = columns.find((col) => col.isPrimaryMobile) ?? columns[0];
     const detailColumns = columns.filter(
@@ -75,7 +84,7 @@ export function ResponsiveTable<T>({
                     <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                         {data.map((row, idx) => (
                             <tr
-                                key={keyExtractor(row, idx)}
+                                key={resolveKey(row, idx)}
                                 className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
                             >
                                 {columns.map((col) => (
@@ -95,7 +104,7 @@ export function ResponsiveTable<T>({
             {/* Smartphone Card List */}
             <div className="divide-y divide-slate-200 dark:divide-slate-800 md:hidden">
                 {data.map((row, idx) => (
-                    <div key={keyExtractor(row, idx)} className="space-y-2.5 p-3.5">
+                    <div key={resolveKey(row, idx)} className="space-y-2.5 p-3.5">
                         {primaryColumn && (
                             <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                                 {primaryColumn.render(row)}

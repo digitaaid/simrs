@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::masuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
- * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
+ * @route '/absensi-proses/{shiftPegawai}/masuk'
  */
 export const masuk = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: masuk.url(args, options),
@@ -11,13 +11,13 @@ export const masuk = (args: { shiftPegawai: number | { id: number } } | [shiftPe
 
 masuk.definition = {
     methods: ["post"],
-    url: '/rilt/absensi-proses/{shiftPegawai}/masuk',
+    url: '/absensi-proses/{shiftPegawai}/masuk',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::masuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
- * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
+ * @route '/absensi-proses/{shiftPegawai}/masuk'
  */
 masuk.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -49,8 +49,8 @@ masuk.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: nu
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::masuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
- * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
+ * @route '/absensi-proses/{shiftPegawai}/masuk'
  */
 masuk.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: masuk.url(args, options),
@@ -59,8 +59,8 @@ masuk.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
- * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
+ * @route '/absensi-proses/{shiftPegawai}/pulang'
  */
 export const pulang = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: pulang.url(args, options),
@@ -69,13 +69,13 @@ export const pulang = (args: { shiftPegawai: number | { id: number } } | [shiftP
 
 pulang.definition = {
     methods: ["post"],
-    url: '/rilt/absensi-proses/{shiftPegawai}/pulang',
+    url: '/absensi-proses/{shiftPegawai}/pulang',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
- * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
+ * @route '/absensi-proses/{shiftPegawai}/pulang'
  */
 pulang.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -107,8 +107,8 @@ pulang.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
- * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
+ * @route '/absensi-proses/{shiftPegawai}/pulang'
  */
 pulang.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: pulang.url(args, options),

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:291
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:309
  * @route '/rilt/farmasi/stok-obat'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:291
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:309
  * @route '/rilt/farmasi/stok-obat'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:291
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:309
  * @route '/rilt/farmasi/stok-obat'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

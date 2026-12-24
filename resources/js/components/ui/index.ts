@@ -26,6 +26,10 @@ export {
     type SelectProps,
     type TextareaProps,
 } from './Input';
+export {
+    MaskedSensitiveValue,
+    type MaskedSensitiveValueProps,
+} from './MaskedSensitiveValue';
 export { Modal } from './Modal';
 export { PageCard } from './PageCard';
 export { Pagination, type PaginationLinkItem } from './Pagination';

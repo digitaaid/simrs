@@ -54,7 +54,7 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
 
     const confirm2fa = (e: FormEvent) => {
         e.preventDefault();
-        router.post('/rilt/profil/2fa/confirm', { code }, { ...opts, onSuccess: () => setCode('') });
+        router.post('/profil/2fa/confirm', { code }, { ...opts, onSuccess: () => setCode('') });
     };
 
     const disable2fa = (e: FormEvent) => {
@@ -64,7 +64,7 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
 
     const executeConfirm = () => {
         if (confirmAction === 'save') {
-            router.put('/rilt/profil', form, {
+            router.put('/profil', form, {
                 ...opts,
                 onSuccess: () => setForm((f) => ({ ...f, password: '' })),
                 onFinish: () => {
@@ -74,7 +74,7 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
             });
         } else if (confirmAction === 'disable2fa') {
             router.post(
-                '/rilt/profil/2fa/disable',
+                '/profil/2fa/disable',
                 { password: disablePassword },
                 {
                     ...opts,
@@ -278,7 +278,7 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
                                             type="button"
                                             disabled={busy}
                                             className={riltButtonSecondaryClass}
-                                            onClick={() => router.post('/rilt/profil/2fa/cancel', {}, opts)}
+                                            onClick={() => router.post('/profil/2fa/cancel', {}, opts)}
                                         >
                                             Batal
                                         </button>
@@ -291,7 +291,7 @@ export default function ProfilIndex({ profile, twoFactor }: Props) {
                                     type="button"
                                     disabled={busy}
                                     className={riltButtonPrimaryClass}
-                                    onClick={() => router.post('/rilt/profil/2fa/start', {}, opts)}
+                                    onClick={() => router.post('/profil/2fa/start', {}, opts)}
                                 >
                                     Mulai Aktivasi 2FA
                                 </button>

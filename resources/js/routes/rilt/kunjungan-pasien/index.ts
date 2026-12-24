@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::index
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:29
- * @route '/rilt/kunjungan-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:31
+ * @route '/kunjungan-pasien'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/kunjungan-pasien',
+    url: '/kunjungan-pasien',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::index
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:29
- * @route '/rilt/kunjungan-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:31
+ * @route '/kunjungan-pasien'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -25,8 +25,8 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::index
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:29
- * @route '/rilt/kunjungan-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:31
+ * @route '/kunjungan-pasien'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -34,8 +34,8 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::index
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:29
- * @route '/rilt/kunjungan-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:31
+ * @route '/kunjungan-pasien'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -44,8 +44,8 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::create
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:91
- * @route '/rilt/kunjungan-pasien/create'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:111
+ * @route '/kunjungan-pasien/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
@@ -54,13 +54,13 @@ export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 
 create.definition = {
     methods: ["get","head"],
-    url: '/rilt/kunjungan-pasien/create',
+    url: '/kunjungan-pasien/create',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::create
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:91
- * @route '/rilt/kunjungan-pasien/create'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:111
+ * @route '/kunjungan-pasien/create'
  */
 create.url = (options?: RouteQueryOptions) => {
     return create.definition.url + queryParams(options)
@@ -68,8 +68,8 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::create
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:91
- * @route '/rilt/kunjungan-pasien/create'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:111
+ * @route '/kunjungan-pasien/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
@@ -77,8 +77,8 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::create
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:91
- * @route '/rilt/kunjungan-pasien/create'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:111
+ * @route '/kunjungan-pasien/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: create.url(options),
@@ -87,8 +87,8 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::edit
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:107
- * @route '/rilt/kunjungan-pasien/edit/{kunjungan}'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:127
+ * @route '/kunjungan-pasien/edit/{kunjungan}'
  */
 export const edit = (args: { kunjungan: number | { id: number } } | [kunjungan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
@@ -97,13 +97,13 @@ export const edit = (args: { kunjungan: number | { id: number } } | [kunjungan: 
 
 edit.definition = {
     methods: ["get","head"],
-    url: '/rilt/kunjungan-pasien/edit/{kunjungan}',
+    url: '/kunjungan-pasien/edit/{kunjungan}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::edit
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:107
- * @route '/rilt/kunjungan-pasien/edit/{kunjungan}'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:127
+ * @route '/kunjungan-pasien/edit/{kunjungan}'
  */
 edit.url = (args: { kunjungan: number | { id: number } } | [kunjungan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -135,8 +135,8 @@ edit.url = (args: { kunjungan: number | { id: number } } | [kunjungan: number | 
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::edit
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:107
- * @route '/rilt/kunjungan-pasien/edit/{kunjungan}'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:127
+ * @route '/kunjungan-pasien/edit/{kunjungan}'
  */
 edit.get = (args: { kunjungan: number | { id: number } } | [kunjungan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
@@ -144,8 +144,8 @@ edit.get = (args: { kunjungan: number | { id: number } } | [kunjungan: number | 
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::edit
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:107
- * @route '/rilt/kunjungan-pasien/edit/{kunjungan}'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:127
+ * @route '/kunjungan-pasien/edit/{kunjungan}'
  */
 edit.head = (args: { kunjungan: number | { id: number } } | [kunjungan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
@@ -154,8 +154,8 @@ edit.head = (args: { kunjungan: number | { id: number } } | [kunjungan: number |
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::save
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:149
- * @route '/rilt/kunjungan-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:169
+ * @route '/kunjungan-pasien'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -164,13 +164,13 @@ export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 save.definition = {
     methods: ["post"],
-    url: '/rilt/kunjungan-pasien',
+    url: '/kunjungan-pasien',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::save
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:149
- * @route '/rilt/kunjungan-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:169
+ * @route '/kunjungan-pasien'
  */
 save.url = (options?: RouteQueryOptions) => {
     return save.definition.url + queryParams(options)
@@ -178,8 +178,8 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::save
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:149
- * @route '/rilt/kunjungan-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:169
+ * @route '/kunjungan-pasien'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -188,8 +188,8 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::destroy
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:232
- * @route '/rilt/kunjungan-pasien/{kunjungan}'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:252
+ * @route '/kunjungan-pasien/{kunjungan}'
  */
 export const destroy = (args: { kunjungan: number | { id: number } } | [kunjungan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
@@ -198,13 +198,13 @@ export const destroy = (args: { kunjungan: number | { id: number } } | [kunjunga
 
 destroy.definition = {
     methods: ["delete"],
-    url: '/rilt/kunjungan-pasien/{kunjungan}',
+    url: '/kunjungan-pasien/{kunjungan}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::destroy
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:232
- * @route '/rilt/kunjungan-pasien/{kunjungan}'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:252
+ * @route '/kunjungan-pasien/{kunjungan}'
  */
 destroy.url = (args: { kunjungan: number | { id: number } } | [kunjungan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -236,8 +236,8 @@ destroy.url = (args: { kunjungan: number | { id: number } } | [kunjungan: number
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::destroy
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:232
- * @route '/rilt/kunjungan-pasien/{kunjungan}'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:252
+ * @route '/kunjungan-pasien/{kunjungan}'
  */
 destroy.delete = (args: { kunjungan: number | { id: number } } | [kunjungan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
@@ -246,8 +246,8 @@ destroy.delete = (args: { kunjungan: number | { id: number } } | [kunjungan: num
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::cariPasien
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:243
- * @route '/rilt/kunjungan-pasien/cari-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:263
+ * @route '/kunjungan-pasien/cari-pasien'
  */
 export const cariPasien = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: cariPasien.url(options),
@@ -256,13 +256,13 @@ export const cariPasien = (options?: RouteQueryOptions): RouteDefinition<'get'> 
 
 cariPasien.definition = {
     methods: ["get","head"],
-    url: '/rilt/kunjungan-pasien/cari-pasien',
+    url: '/kunjungan-pasien/cari-pasien',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::cariPasien
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:243
- * @route '/rilt/kunjungan-pasien/cari-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:263
+ * @route '/kunjungan-pasien/cari-pasien'
  */
 cariPasien.url = (options?: RouteQueryOptions) => {
     return cariPasien.definition.url + queryParams(options)
@@ -270,8 +270,8 @@ cariPasien.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::cariPasien
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:243
- * @route '/rilt/kunjungan-pasien/cari-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:263
+ * @route '/kunjungan-pasien/cari-pasien'
  */
 cariPasien.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: cariPasien.url(options),
@@ -279,8 +279,8 @@ cariPasien.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\KunjunganRiltController::cariPasien
- * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:243
- * @route '/rilt/kunjungan-pasien/cari-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/KunjunganRiltController.php:263
+ * @route '/kunjungan-pasien/cari-pasien'
  */
 cariPasien.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: cariPasien.url(options),

@@ -3,8 +3,8 @@ includes:
 
 parameters:
     paths:
-        - app/Livewire/Admin/BackupManagerIndex.php
-        - app/Livewire/Admin/HealthCheckIndex.php
+        - app/Http/Controllers/Rilt/Admin/BackupManagerController.php
+        - app/Http/Controllers/Rilt/Admin/HealthCheckController.php
         - app/Livewire/Admin/LaravelSettingsIndex.php
         - app/Settings
         - app/Support/Health

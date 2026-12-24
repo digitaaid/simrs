@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sync
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:606
- * @route '/rilt/casemix/{kodebooking}/sync'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2953
+ * @route '/casemix/{kodebooking}/sync'
  */
 export const sync = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: sync.url(args, options),
@@ -11,13 +11,13 @@ export const sync = (args: { kodebooking: string | number } | [kodebooking: stri
 
 sync.definition = {
     methods: ["post"],
-    url: '/rilt/casemix/{kodebooking}/sync',
+    url: '/casemix/{kodebooking}/sync',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sync
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:606
- * @route '/rilt/casemix/{kodebooking}/sync'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2953
+ * @route '/casemix/{kodebooking}/sync'
  */
 sync.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -44,8 +44,8 @@ sync.url = (args: { kodebooking: string | number } | [kodebooking: string | numb
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::sync
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:606
- * @route '/rilt/casemix/{kodebooking}/sync'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2953
+ * @route '/casemix/{kodebooking}/sync'
  */
 sync.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: sync.url(args, options),

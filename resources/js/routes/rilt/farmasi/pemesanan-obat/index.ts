@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::terima
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:388
  * @route '/rilt/farmasi/pemesanan-obat/{pemesanan}/terima'
  */
 export const terima = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ terima.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::terima
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:388
  * @route '/rilt/farmasi/pemesanan-obat/{pemesanan}/terima'
  */
 terima.url = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ terima.url = (args: { pemesanan: number | { id: number } } | [pemesanan: number 
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::terima
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:370
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:388
  * @route '/rilt/farmasi/pemesanan-obat/{pemesanan}/terima'
  */
 terima.post = (args: { pemesanan: number | { id: number } } | [pemesanan: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

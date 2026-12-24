@@ -7,7 +7,7 @@ use App\Http\Controllers\Rilt\Pasien\PasienRiltController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['can:data-pasien'])->group(function () {
-    Route::prefix('rilt/pasien')->name('rilt.pasien.')->group(function () {
+    Route::prefix('pasien')->name('rilt.pasien.')->group(function () {
         Route::get('/', [PasienRiltController::class, 'index'])->name('index');
         Route::get('/create', [PasienRiltController::class, 'create'])->name('create');
         Route::get('/edit/{norm}', [PasienRiltController::class, 'edit'])->name('edit');
@@ -21,9 +21,9 @@ Route::middleware(['can:data-pasien'])->group(function () {
         Route::get('/print-label', [PasienRiltController::class, 'printLabel'])->name('print-label');
     });
 
-    Route::get('rilt/label-pasien', [PasienRiltController::class, 'label'])->name('rilt.pasien.label');
+    Route::get('label-pasien', [PasienRiltController::class, 'label'])->name('rilt.pasien.label');
 
-    Route::prefix('rilt/kunjungan-pasien')->name('rilt.kunjungan-pasien.')->group(function () {
+    Route::prefix('kunjungan-pasien')->name('rilt.kunjungan-pasien.')->group(function () {
         Route::get('/', [KunjunganRiltController::class, 'index'])->name('index');
         Route::get('/create', [KunjunganRiltController::class, 'create'])->name('create');
         Route::get('/edit/{kunjungan}', [KunjunganRiltController::class, 'edit'])->whereNumber('kunjungan')->name('edit');

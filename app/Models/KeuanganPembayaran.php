@@ -41,6 +41,11 @@ class KeuanganPembayaran extends Model
         return $this->belongsTo(ResepFarmasi::class, 'resep_farmasi_id');
     }
 
+    public function details()
+    {
+        return $this->hasMany(KeuanganPembayaranDetail::class, 'pembayaran_id');
+    }
+
     public static function metodeOptions(): array
     {
         return [

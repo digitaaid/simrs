@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use App\Casts\SafeEncryptedString;
+use App\Models\Concerns\LogsSimrsActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -14,8 +16,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $authUrl
  * @property string|null $userKey
  * @property string|null $secretKey
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property string|null $phone
  * @property string|null $email
  * @property string|null $url
@@ -29,6 +31,7 @@ use Illuminate\Database\Eloquent\Model;
 class PengaturanSatuSehat extends Model
 {
     use HasFactory;
+    use LogsSimrsActivity;
 
     protected $guarded = ['id'];
 

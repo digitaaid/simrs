@@ -1,8 +1,51 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../../wayfinder'
 /**
+* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::printLaporan
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:498
+ * @route '/print-laporan-absensi'
+ */
+export const printLaporan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: printLaporan.url(options),
+    method: 'get',
+})
+
+printLaporan.definition = {
+    methods: ["get","head"],
+    url: '/print-laporan-absensi',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::printLaporan
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:498
+ * @route '/print-laporan-absensi'
+ */
+printLaporan.url = (options?: RouteQueryOptions) => {
+    return printLaporan.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::printLaporan
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:498
+ * @route '/print-laporan-absensi'
+ */
+printLaporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: printLaporan.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::printLaporan
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:498
+ * @route '/print-laporan-absensi'
+ */
+printLaporan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: printLaporan.url(options),
+    method: 'head',
+})
+
+/**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::proses
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:30
- * @route '/rilt/absensi-proses'
+ * @route '/absensi-proses'
  */
 export const proses = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: proses.url(options),
@@ -11,13 +54,13 @@ export const proses = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 
 proses.definition = {
     methods: ["get","head"],
-    url: '/rilt/absensi-proses',
+    url: '/absensi-proses',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::proses
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:30
- * @route '/rilt/absensi-proses'
+ * @route '/absensi-proses'
  */
 proses.url = (options?: RouteQueryOptions) => {
     return proses.definition.url + queryParams(options)
@@ -26,7 +69,7 @@ proses.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::proses
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:30
- * @route '/rilt/absensi-proses'
+ * @route '/absensi-proses'
  */
 proses.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: proses.url(options),
@@ -35,7 +78,7 @@ proses.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::proses
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:30
- * @route '/rilt/absensi-proses'
+ * @route '/absensi-proses'
  */
 proses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: proses.url(options),
@@ -44,8 +87,8 @@ proses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absenMasuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
- * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
+ * @route '/absensi-proses/{shiftPegawai}/masuk'
  */
 export const absenMasuk = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: absenMasuk.url(args, options),
@@ -54,13 +97,13 @@ export const absenMasuk = (args: { shiftPegawai: number | { id: number } } | [sh
 
 absenMasuk.definition = {
     methods: ["post"],
-    url: '/rilt/absensi-proses/{shiftPegawai}/masuk',
+    url: '/absensi-proses/{shiftPegawai}/masuk',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absenMasuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
- * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
+ * @route '/absensi-proses/{shiftPegawai}/masuk'
  */
 absenMasuk.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -92,8 +135,8 @@ absenMasuk.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawa
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absenMasuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
- * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
+ * @route '/absensi-proses/{shiftPegawai}/masuk'
  */
 absenMasuk.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: absenMasuk.url(args, options),
@@ -102,8 +145,8 @@ absenMasuk.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegaw
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absenPulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
- * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
+ * @route '/absensi-proses/{shiftPegawai}/pulang'
  */
 export const absenPulang = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: absenPulang.url(args, options),
@@ -112,13 +155,13 @@ export const absenPulang = (args: { shiftPegawai: number | { id: number } } | [s
 
 absenPulang.definition = {
     methods: ["post"],
-    url: '/rilt/absensi-proses/{shiftPegawai}/pulang',
+    url: '/absensi-proses/{shiftPegawai}/pulang',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absenPulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
- * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
+ * @route '/absensi-proses/{shiftPegawai}/pulang'
  */
 absenPulang.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -150,8 +193,8 @@ absenPulang.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegaw
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absenPulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
- * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
+ * @route '/absensi-proses/{shiftPegawai}/pulang'
  */
 absenPulang.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: absenPulang.url(args, options),
@@ -160,8 +203,8 @@ absenPulang.post = (args: { shiftPegawai: number | { id: number } } | [shiftPega
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::lokasiSaya
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:96
- * @route '/rilt/lokasi-saya'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:102
+ * @route '/lokasi-saya'
  */
 export const lokasiSaya = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: lokasiSaya.url(options),
@@ -170,13 +213,13 @@ export const lokasiSaya = (options?: RouteQueryOptions): RouteDefinition<'get'> 
 
 lokasiSaya.definition = {
     methods: ["get","head"],
-    url: '/rilt/lokasi-saya',
+    url: '/lokasi-saya',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::lokasiSaya
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:96
- * @route '/rilt/lokasi-saya'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:102
+ * @route '/lokasi-saya'
  */
 lokasiSaya.url = (options?: RouteQueryOptions) => {
     return lokasiSaya.definition.url + queryParams(options)
@@ -184,8 +227,8 @@ lokasiSaya.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::lokasiSaya
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:96
- * @route '/rilt/lokasi-saya'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:102
+ * @route '/lokasi-saya'
  */
 lokasiSaya.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: lokasiSaya.url(options),
@@ -193,8 +236,8 @@ lokasiSaya.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::lokasiSaya
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:96
- * @route '/rilt/lokasi-saya'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:102
+ * @route '/lokasi-saya'
  */
 lokasiSaya.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: lokasiSaya.url(options),
@@ -203,8 +246,8 @@ lokasiSaya.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::lokasiAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:112
- * @route '/rilt/lokasi-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:118
+ * @route '/lokasi-absensi'
  */
 export const lokasiAbsensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: lokasiAbsensi.url(options),
@@ -213,13 +256,13 @@ export const lokasiAbsensi = (options?: RouteQueryOptions): RouteDefinition<'get
 
 lokasiAbsensi.definition = {
     methods: ["get","head"],
-    url: '/rilt/lokasi-absensi',
+    url: '/lokasi-absensi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::lokasiAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:112
- * @route '/rilt/lokasi-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:118
+ * @route '/lokasi-absensi'
  */
 lokasiAbsensi.url = (options?: RouteQueryOptions) => {
     return lokasiAbsensi.definition.url + queryParams(options)
@@ -227,8 +270,8 @@ lokasiAbsensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::lokasiAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:112
- * @route '/rilt/lokasi-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:118
+ * @route '/lokasi-absensi'
  */
 lokasiAbsensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: lokasiAbsensi.url(options),
@@ -236,8 +279,8 @@ lokasiAbsensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::lokasiAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:112
- * @route '/rilt/lokasi-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:118
+ * @route '/lokasi-absensi'
  */
 lokasiAbsensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: lokasiAbsensi.url(options),
@@ -246,8 +289,8 @@ lokasiAbsensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveLokasiAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:128
- * @route '/rilt/lokasi-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:134
+ * @route '/lokasi-absensi'
  */
 export const saveLokasiAbsensi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveLokasiAbsensi.url(options),
@@ -256,13 +299,13 @@ export const saveLokasiAbsensi = (options?: RouteQueryOptions): RouteDefinition<
 
 saveLokasiAbsensi.definition = {
     methods: ["post"],
-    url: '/rilt/lokasi-absensi',
+    url: '/lokasi-absensi',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveLokasiAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:128
- * @route '/rilt/lokasi-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:134
+ * @route '/lokasi-absensi'
  */
 saveLokasiAbsensi.url = (options?: RouteQueryOptions) => {
     return saveLokasiAbsensi.definition.url + queryParams(options)
@@ -270,8 +313,8 @@ saveLokasiAbsensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveLokasiAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:128
- * @route '/rilt/lokasi-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:134
+ * @route '/lokasi-absensi'
  */
 saveLokasiAbsensi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveLokasiAbsensi.url(options),
@@ -280,8 +323,8 @@ saveLokasiAbsensi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> 
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
+ * @route '/shift-absensi'
  */
 export const shiftAbsensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: shiftAbsensi.url(options),
@@ -290,13 +333,13 @@ export const shiftAbsensi = (options?: RouteQueryOptions): RouteDefinition<'get'
 
 shiftAbsensi.definition = {
     methods: ["get","head"],
-    url: '/rilt/shift-absensi',
+    url: '/shift-absensi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
+ * @route '/shift-absensi'
  */
 shiftAbsensi.url = (options?: RouteQueryOptions) => {
     return shiftAbsensi.definition.url + queryParams(options)
@@ -304,8 +347,8 @@ shiftAbsensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
+ * @route '/shift-absensi'
  */
 shiftAbsensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: shiftAbsensi.url(options),
@@ -313,8 +356,8 @@ shiftAbsensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
+ * @route '/shift-absensi'
  */
 shiftAbsensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: shiftAbsensi.url(options),
@@ -323,8 +366,8 @@ shiftAbsensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:167
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:173
+ * @route '/shift-absensi'
  */
 export const saveShiftAbsensi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveShiftAbsensi.url(options),
@@ -333,13 +376,13 @@ export const saveShiftAbsensi = (options?: RouteQueryOptions): RouteDefinition<'
 
 saveShiftAbsensi.definition = {
     methods: ["post"],
-    url: '/rilt/shift-absensi',
+    url: '/shift-absensi',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:167
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:173
+ * @route '/shift-absensi'
  */
 saveShiftAbsensi.url = (options?: RouteQueryOptions) => {
     return saveShiftAbsensi.definition.url + queryParams(options)
@@ -347,8 +390,8 @@ saveShiftAbsensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:167
- * @route '/rilt/shift-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:173
+ * @route '/shift-absensi'
  */
 saveShiftAbsensi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveShiftAbsensi.url(options),
@@ -357,8 +400,8 @@ saveShiftAbsensi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroyShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:193
- * @route '/rilt/shift-absensi/{shift}'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:199
+ * @route '/shift-absensi/{shift}'
  */
 export const destroyShiftAbsensi = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyShiftAbsensi.url(args, options),
@@ -367,13 +410,13 @@ export const destroyShiftAbsensi = (args: { shift: number | { id: number } } | [
 
 destroyShiftAbsensi.definition = {
     methods: ["delete"],
-    url: '/rilt/shift-absensi/{shift}',
+    url: '/shift-absensi/{shift}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroyShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:193
- * @route '/rilt/shift-absensi/{shift}'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:199
+ * @route '/shift-absensi/{shift}'
  */
 destroyShiftAbsensi.url = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -405,8 +448,8 @@ destroyShiftAbsensi.url = (args: { shift: number | { id: number } } | [shift: nu
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroyShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:193
- * @route '/rilt/shift-absensi/{shift}'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:199
+ * @route '/shift-absensi/{shift}'
  */
 destroyShiftAbsensi.delete = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyShiftAbsensi.url(args, options),
@@ -415,8 +458,8 @@ destroyShiftAbsensi.delete = (args: { shift: number | { id: number } } | [shift:
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::importShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:204
- * @route '/rilt/shift-absensi/import'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:210
+ * @route '/shift-absensi/import'
  */
 export const importShiftAbsensi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importShiftAbsensi.url(options),
@@ -425,13 +468,13 @@ export const importShiftAbsensi = (options?: RouteQueryOptions): RouteDefinition
 
 importShiftAbsensi.definition = {
     methods: ["post"],
-    url: '/rilt/shift-absensi/import',
+    url: '/shift-absensi/import',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::importShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:204
- * @route '/rilt/shift-absensi/import'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:210
+ * @route '/shift-absensi/import'
  */
 importShiftAbsensi.url = (options?: RouteQueryOptions) => {
     return importShiftAbsensi.definition.url + queryParams(options)
@@ -439,8 +482,8 @@ importShiftAbsensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::importShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:204
- * @route '/rilt/shift-absensi/import'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:210
+ * @route '/shift-absensi/import'
  */
 importShiftAbsensi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importShiftAbsensi.url(options),
@@ -449,8 +492,8 @@ importShiftAbsensi.post = (options?: RouteQueryOptions): RouteDefinition<'post'>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::exportShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:218
- * @route '/rilt/shift-absensi/export'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:224
+ * @route '/shift-absensi/export'
  */
 export const exportShiftAbsensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportShiftAbsensi.url(options),
@@ -459,13 +502,13 @@ export const exportShiftAbsensi = (options?: RouteQueryOptions): RouteDefinition
 
 exportShiftAbsensi.definition = {
     methods: ["get","head"],
-    url: '/rilt/shift-absensi/export',
+    url: '/shift-absensi/export',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::exportShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:218
- * @route '/rilt/shift-absensi/export'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:224
+ * @route '/shift-absensi/export'
  */
 exportShiftAbsensi.url = (options?: RouteQueryOptions) => {
     return exportShiftAbsensi.definition.url + queryParams(options)
@@ -473,8 +516,8 @@ exportShiftAbsensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::exportShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:218
- * @route '/rilt/shift-absensi/export'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:224
+ * @route '/shift-absensi/export'
  */
 exportShiftAbsensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportShiftAbsensi.url(options),
@@ -482,8 +525,8 @@ exportShiftAbsensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::exportShiftAbsensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:218
- * @route '/rilt/shift-absensi/export'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:224
+ * @route '/shift-absensi/export'
  */
 exportShiftAbsensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: exportShiftAbsensi.url(options),
@@ -492,8 +535,8 @@ exportShiftAbsensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
+ * @route '/shift-pegawai'
  */
 export const shiftPegawai = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: shiftPegawai.url(options),
@@ -502,13 +545,13 @@ export const shiftPegawai = (options?: RouteQueryOptions): RouteDefinition<'get'
 
 shiftPegawai.definition = {
     methods: ["get","head"],
-    url: '/rilt/shift-pegawai',
+    url: '/shift-pegawai',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
+ * @route '/shift-pegawai'
  */
 shiftPegawai.url = (options?: RouteQueryOptions) => {
     return shiftPegawai.definition.url + queryParams(options)
@@ -516,8 +559,8 @@ shiftPegawai.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
+ * @route '/shift-pegawai'
  */
 shiftPegawai.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: shiftPegawai.url(options),
@@ -525,8 +568,8 @@ shiftPegawai.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
+ * @route '/shift-pegawai'
  */
 shiftPegawai.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: shiftPegawai.url(options),
@@ -535,8 +578,8 @@ shiftPegawai.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:277
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:283
+ * @route '/shift-pegawai'
  */
 export const saveShiftPegawai = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveShiftPegawai.url(options),
@@ -545,13 +588,13 @@ export const saveShiftPegawai = (options?: RouteQueryOptions): RouteDefinition<'
 
 saveShiftPegawai.definition = {
     methods: ["post"],
-    url: '/rilt/shift-pegawai',
+    url: '/shift-pegawai',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:277
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:283
+ * @route '/shift-pegawai'
  */
 saveShiftPegawai.url = (options?: RouteQueryOptions) => {
     return saveShiftPegawai.definition.url + queryParams(options)
@@ -559,8 +602,8 @@ saveShiftPegawai.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:277
- * @route '/rilt/shift-pegawai'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:283
+ * @route '/shift-pegawai'
  */
 saveShiftPegawai.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveShiftPegawai.url(options),
@@ -569,8 +612,8 @@ saveShiftPegawai.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftPegawaiEdit
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:318
- * @route '/rilt/shift-pegawai-edit'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:324
+ * @route '/shift-pegawai-edit'
  */
 export const shiftPegawaiEdit = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: shiftPegawaiEdit.url(options),
@@ -579,13 +622,13 @@ export const shiftPegawaiEdit = (options?: RouteQueryOptions): RouteDefinition<'
 
 shiftPegawaiEdit.definition = {
     methods: ["get","head"],
-    url: '/rilt/shift-pegawai-edit',
+    url: '/shift-pegawai-edit',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftPegawaiEdit
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:318
- * @route '/rilt/shift-pegawai-edit'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:324
+ * @route '/shift-pegawai-edit'
  */
 shiftPegawaiEdit.url = (options?: RouteQueryOptions) => {
     return shiftPegawaiEdit.definition.url + queryParams(options)
@@ -593,8 +636,8 @@ shiftPegawaiEdit.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftPegawaiEdit
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:318
- * @route '/rilt/shift-pegawai-edit'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:324
+ * @route '/shift-pegawai-edit'
  */
 shiftPegawaiEdit.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: shiftPegawaiEdit.url(options),
@@ -602,8 +645,8 @@ shiftPegawaiEdit.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::shiftPegawaiEdit
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:318
- * @route '/rilt/shift-pegawai-edit'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:324
+ * @route '/shift-pegawai-edit'
  */
 shiftPegawaiEdit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: shiftPegawaiEdit.url(options),
@@ -612,8 +655,8 @@ shiftPegawaiEdit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftPegawaiBulk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:360
- * @route '/rilt/shift-pegawai-edit/bulk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:370
+ * @route '/shift-pegawai-edit/bulk'
  */
 export const saveShiftPegawaiBulk = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveShiftPegawaiBulk.url(options),
@@ -622,13 +665,13 @@ export const saveShiftPegawaiBulk = (options?: RouteQueryOptions): RouteDefiniti
 
 saveShiftPegawaiBulk.definition = {
     methods: ["post"],
-    url: '/rilt/shift-pegawai-edit/bulk',
+    url: '/shift-pegawai-edit/bulk',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftPegawaiBulk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:360
- * @route '/rilt/shift-pegawai-edit/bulk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:370
+ * @route '/shift-pegawai-edit/bulk'
  */
 saveShiftPegawaiBulk.url = (options?: RouteQueryOptions) => {
     return saveShiftPegawaiBulk.definition.url + queryParams(options)
@@ -636,8 +679,8 @@ saveShiftPegawaiBulk.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saveShiftPegawaiBulk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:360
- * @route '/rilt/shift-pegawai-edit/bulk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:370
+ * @route '/shift-pegawai-edit/bulk'
  */
 saveShiftPegawaiBulk.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: saveShiftPegawaiBulk.url(options),
@@ -646,8 +689,8 @@ saveShiftPegawaiBulk.post = (options?: RouteQueryOptions): RouteDefinition<'post
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::resetMasuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:395
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}/reset-masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:405
+ * @route '/shift-pegawai-edit/{shiftPegawai}/reset-masuk'
  */
 export const resetMasuk = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resetMasuk.url(args, options),
@@ -656,13 +699,13 @@ export const resetMasuk = (args: { shiftPegawai: number | { id: number } } | [sh
 
 resetMasuk.definition = {
     methods: ["post"],
-    url: '/rilt/shift-pegawai-edit/{shiftPegawai}/reset-masuk',
+    url: '/shift-pegawai-edit/{shiftPegawai}/reset-masuk',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::resetMasuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:395
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}/reset-masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:405
+ * @route '/shift-pegawai-edit/{shiftPegawai}/reset-masuk'
  */
 resetMasuk.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -694,8 +737,8 @@ resetMasuk.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawa
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::resetMasuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:395
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}/reset-masuk'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:405
+ * @route '/shift-pegawai-edit/{shiftPegawai}/reset-masuk'
  */
 resetMasuk.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resetMasuk.url(args, options),
@@ -704,8 +747,8 @@ resetMasuk.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegaw
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::resetPulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:413
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}/reset-pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:423
+ * @route '/shift-pegawai-edit/{shiftPegawai}/reset-pulang'
  */
 export const resetPulang = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resetPulang.url(args, options),
@@ -714,13 +757,13 @@ export const resetPulang = (args: { shiftPegawai: number | { id: number } } | [s
 
 resetPulang.definition = {
     methods: ["post"],
-    url: '/rilt/shift-pegawai-edit/{shiftPegawai}/reset-pulang',
+    url: '/shift-pegawai-edit/{shiftPegawai}/reset-pulang',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::resetPulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:413
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}/reset-pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:423
+ * @route '/shift-pegawai-edit/{shiftPegawai}/reset-pulang'
  */
 resetPulang.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -752,8 +795,8 @@ resetPulang.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegaw
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::resetPulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:413
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}/reset-pulang'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:423
+ * @route '/shift-pegawai-edit/{shiftPegawai}/reset-pulang'
  */
 resetPulang.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resetPulang.url(args, options),
@@ -762,8 +805,8 @@ resetPulang.post = (args: { shiftPegawai: number | { id: number } } | [shiftPega
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroyShiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:431
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:441
+ * @route '/shift-pegawai-edit/{shiftPegawai}'
  */
 export const destroyShiftPegawai = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyShiftPegawai.url(args, options),
@@ -772,13 +815,13 @@ export const destroyShiftPegawai = (args: { shiftPegawai: number | { id: number 
 
 destroyShiftPegawai.definition = {
     methods: ["delete"],
-    url: '/rilt/shift-pegawai-edit/{shiftPegawai}',
+    url: '/shift-pegawai-edit/{shiftPegawai}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroyShiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:431
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:441
+ * @route '/shift-pegawai-edit/{shiftPegawai}'
  */
 destroyShiftPegawai.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -810,8 +853,8 @@ destroyShiftPegawai.url = (args: { shiftPegawai: number | { id: number } } | [sh
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroyShiftPegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:431
- * @route '/rilt/shift-pegawai-edit/{shiftPegawai}'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:441
+ * @route '/shift-pegawai-edit/{shiftPegawai}'
  */
 destroyShiftPegawai.delete = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyShiftPegawai.url(args, options),
@@ -820,8 +863,8 @@ destroyShiftPegawai.delete = (args: { shiftPegawai: number | { id: number } } | 
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::laporan
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:445
- * @route '/rilt/laporan-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:455
+ * @route '/laporan-absensi'
  */
 export const laporan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: laporan.url(options),
@@ -830,13 +873,13 @@ export const laporan = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 laporan.definition = {
     methods: ["get","head"],
-    url: '/rilt/laporan-absensi',
+    url: '/laporan-absensi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::laporan
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:445
- * @route '/rilt/laporan-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:455
+ * @route '/laporan-absensi'
  */
 laporan.url = (options?: RouteQueryOptions) => {
     return laporan.definition.url + queryParams(options)
@@ -844,8 +887,8 @@ laporan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::laporan
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:445
- * @route '/rilt/laporan-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:455
+ * @route '/laporan-absensi'
  */
 laporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: laporan.url(options),
@@ -853,56 +896,13 @@ laporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::laporan
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:445
- * @route '/rilt/laporan-absensi'
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:455
+ * @route '/laporan-absensi'
  */
 laporan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: laporan.url(options),
     method: 'head',
 })
-
-/**
-* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::printLaporan
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:484
- * @route '/rilt/print-laporan-absensi'
- */
-export const printLaporan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: printLaporan.url(options),
-    method: 'get',
-})
-
-printLaporan.definition = {
-    methods: ["get","head"],
-    url: '/rilt/print-laporan-absensi',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::printLaporan
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:484
- * @route '/rilt/print-laporan-absensi'
- */
-printLaporan.url = (options?: RouteQueryOptions) => {
-    return printLaporan.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::printLaporan
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:484
- * @route '/rilt/print-laporan-absensi'
- */
-printLaporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: printLaporan.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::printLaporan
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:484
- * @route '/rilt/print-laporan-absensi'
- */
-printLaporan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: printLaporan.url(options),
-    method: 'head',
-})
-const AbsensiController = { proses, absenMasuk, absenPulang, lokasiSaya, lokasiAbsensi, saveLokasiAbsensi, shiftAbsensi, saveShiftAbsensi, destroyShiftAbsensi, importShiftAbsensi, exportShiftAbsensi, shiftPegawai, saveShiftPegawai, shiftPegawaiEdit, saveShiftPegawaiBulk, resetMasuk, resetPulang, destroyShiftPegawai, laporan, printLaporan }
+const AbsensiController = { printLaporan, proses, absenMasuk, absenPulang, lokasiSaya, lokasiAbsensi, saveLokasiAbsensi, shiftAbsensi, saveShiftAbsensi, destroyShiftAbsensi, importShiftAbsensi, exportShiftAbsensi, shiftPegawai, saveShiftPegawai, shiftPegawaiEdit, saveShiftPegawaiBulk, resetMasuk, resetPulang, destroyShiftPegawai, laporan }
 
 export default AbsensiController

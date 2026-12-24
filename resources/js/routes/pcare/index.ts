@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\PcareController::refspesialis
- * @see app/Http/Controllers/PcareController.php:74
+ * @see app/Http/Controllers/PcareController.php:90
  * @route '/bpjs/vclaim/refspesialis'
  */
 export const refspesialis = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ refspesialis.definition = {
 
 /**
 * @see \App\Http\Controllers\PcareController::refspesialis
- * @see app/Http/Controllers/PcareController.php:74
+ * @see app/Http/Controllers/PcareController.php:90
  * @route '/bpjs/vclaim/refspesialis'
  */
 refspesialis.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ refspesialis.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\PcareController::refspesialis
- * @see app/Http/Controllers/PcareController.php:74
+ * @see app/Http/Controllers/PcareController.php:90
  * @route '/bpjs/vclaim/refspesialis'
  */
 refspesialis.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ refspesialis.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\PcareController::refspesialis
- * @see app/Http/Controllers/PcareController.php:74
+ * @see app/Http/Controllers/PcareController.php:90
  * @route '/bpjs/vclaim/refspesialis'
  */
 refspesialis.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

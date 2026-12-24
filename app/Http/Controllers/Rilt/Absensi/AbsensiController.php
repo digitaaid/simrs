@@ -53,17 +53,23 @@ class AbsensiController extends Controller
         return Inertia::render('absensi/AbsensiProses', [
             'shift' => $activeShift ? [
                 'id' => $activeShift->id,
-                'tanggal' => $activeShift->tanggal instanceof Carbon
-                    ? $activeShift->tanggal->format('Y-m-d')
-                    : (string) $activeShift->tanggal,
+                'tanggal' => $this->formatDateOnly($activeShift->tanggal),
                 'nama_shift' => $activeShift->nama_shift,
                 'jam_masuk' => $activeShift->jam_masuk,
                 'jam_pulang' => $activeShift->jam_pulang,
-                'absensi_masuk' => $activeShift->absensi_masuk?->format('Y-m-d H:i:s'),
-                'absensi_pulang' => $activeShift->absensi_pulang?->format('Y-m-d H:i:s'),
+                'absensi_masuk' => $this->formatDateTime($activeShift->absensi_masuk),
+                'absensi_pulang' => $this->formatDateTime($activeShift->absensi_pulang),
                 'status_absen' => $activeShift->status_absen,
                 'telat' => $activeShift->telat !== null ? (int) $activeShift->telat : null,
                 'pulang_cepat' => $activeShift->pulang_cepat !== null ? (int) $activeShift->pulang_cepat : null,
+                'lat_masuk' => $activeShift->lat_masuk,
+                'long_masuk' => $activeShift->long_masuk,
+                'jarak_masuk' => $activeShift->jarak_masuk !== null ? (float) $activeShift->jarak_masuk : null,
+                'foto_absensi_masuk' => $this->fotoUrl($activeShift->foto_absensi_masuk),
+                'lat_pulang' => $activeShift->lat_pulang,
+                'long_pulang' => $activeShift->long_pulang,
+                'jarak_pulang' => $activeShift->jarak_pulang !== null ? (float) $activeShift->jarak_pulang : null,
+                'foto_absensi_pulang' => $this->fotoUrl($activeShift->foto_absensi_pulang),
             ] : null,
             'kantor' => [
                 'latitude' => (float) ($lokasi->latitude ?? 0),
@@ -334,12 +340,16 @@ class AbsensiController extends Controller
             ->map(fn (ShiftPegawai $item) => [
                 'id' => $item->id,
                 'shift_id' => (int) $item->shift_id,
-                'tanggal' => $item->tanggal instanceof Carbon ? $item->tanggal->format('Y-m-d') : (string) $item->tanggal,
+                'tanggal' => $this->formatDateOnly($item->tanggal),
                 'nama_shift' => $item->nama_shift,
                 'jam_masuk' => $item->jam_masuk,
                 'jam_pulang' => $item->jam_pulang,
-                'absensi_masuk' => $item->absensi_masuk?->format('Y-m-d H:i:s'),
-                'absensi_pulang' => $item->absensi_pulang?->format('Y-m-d H:i:s'),
+                'absensi_masuk' => $this->formatDateTime($item->absensi_masuk),
+                'absensi_pulang' => $this->formatDateTime($item->absensi_pulang),
+                'jarak_masuk' => $item->jarak_masuk !== null ? (float) $item->jarak_masuk : null,
+                'jarak_pulang' => $item->jarak_pulang !== null ? (float) $item->jarak_pulang : null,
+                'foto_absensi_masuk' => $this->fotoUrl($item->foto_absensi_masuk),
+                'foto_absensi_pulang' => $this->fotoUrl($item->foto_absensi_pulang),
                 'telat' => $item->telat !== null ? (int) $item->telat : null,
                 'pulang_cepat' => $item->pulang_cepat !== null ? (int) $item->pulang_cepat : null,
                 'status_absen' => $item->status_absen,
@@ -457,12 +467,16 @@ class AbsensiController extends Controller
             ->withQueryString()
             ->through(fn (ShiftPegawai $item) => [
                 'id' => $item->id,
-                'tanggal' => $item->tanggal instanceof Carbon ? $item->tanggal->format('Y-m-d') : (string) $item->tanggal,
+                'tanggal' => $this->formatDateOnly($item->tanggal),
                 'nama_shift' => $item->nama_shift,
                 'jam_masuk' => $item->jam_masuk,
                 'jam_pulang' => $item->jam_pulang,
-                'absensi_masuk' => $item->absensi_masuk?->format('Y-m-d H:i:s'),
-                'absensi_pulang' => $item->absensi_pulang?->format('Y-m-d H:i:s'),
+                'absensi_masuk' => $this->formatDateTime($item->absensi_masuk),
+                'absensi_pulang' => $this->formatDateTime($item->absensi_pulang),
+                'jarak_masuk' => $item->jarak_masuk !== null ? (float) $item->jarak_masuk : null,
+                'jarak_pulang' => $item->jarak_pulang !== null ? (float) $item->jarak_pulang : null,
+                'foto_absensi_masuk' => $this->fotoUrl($item->foto_absensi_masuk),
+                'foto_absensi_pulang' => $this->fotoUrl($item->foto_absensi_pulang),
                 'telat' => $item->telat !== null ? (int) $item->telat : null,
                 'pulang_cepat' => $item->pulang_cepat !== null ? (int) $item->pulang_cepat : null,
                 'status_absen' => $item->status_absen,
@@ -484,12 +498,49 @@ class AbsensiController extends Controller
     public function printLaporan(Request $request): HttpResponse
     {
         $userId = (int) $request->query('user', $request->user()->id);
+        $bulan = (string) $request->query('bulan', '');
         $user = User::findOrFail($userId);
-        $absensis = ShiftPegawai::where('user_id', $user->id)->orderBy('tanggal')->get();
+        $absensis = ShiftPegawai::where('user_id', $user->id)
+            ->when(preg_match('/^\d{4}-\d{2}$/', $bulan) === 1, function ($q) use ($bulan) {
+                $parsed = Carbon::createFromFormat('Y-m', $bulan);
+                $q->whereYear('tanggal', $parsed->year)->whereMonth('tanggal', $parsed->month);
+            })
+            ->orderBy('tanggal')
+            ->get();
 
         $pdf = Pdf::loadView('print.pdf_laporan_absensi', compact('absensis', 'user'));
 
         return $pdf->stream('laporan_absensi.pdf');
+    }
+
+    private function formatDateOnly(mixed $value): string
+    {
+        if ($value instanceof \DateTimeInterface) {
+            return $value->format('Y-m-d');
+        }
+
+        return $value ? substr((string) $value, 0, 10) : '';
+    }
+
+    private function formatDateTime(mixed $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+        if ($value instanceof \DateTimeInterface) {
+            return $value->format('Y-m-d H:i:s');
+        }
+
+        return (string) $value;
+    }
+
+    private function fotoUrl(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+
+        return Storage::url($path);
     }
 
     /**
@@ -523,13 +574,29 @@ class AbsensiController extends Controller
             return back()->with('error', 'Lokasi Anda berada di luar radius kantor ('.round($jarakMeter).' m > '.$lokasi->radius.' m).');
         }
 
+        if ($type === 'masuk' && $shiftPegawai->absensi_masuk !== null) {
+            return back()->with('error', 'Absensi masuk untuk shift ini sudah tercatat.');
+        }
+
+        if ($type === 'pulang' && $shiftPegawai->absensi_masuk === null) {
+            return back()->with('error', 'Silakan lakukan absensi masuk terlebih dahulu sebelum absensi pulang.');
+        }
+
+        if ($type === 'pulang' && $shiftPegawai->absensi_pulang !== null) {
+            return back()->with('error', 'Absensi pulang untuk shift ini sudah tercatat.');
+        }
+
         $parts = explode(';base64,', $data['foto_absensi'], 2);
         if (count($parts) !== 2) {
             return back()->with('error', 'Format foto absensi tidak valid.');
         }
+        $allowedPrefixes = ['data:image/png', 'data:image/jpeg', 'data:image/jpg', 'data:image/webp'];
+        if (! in_array(strtolower(trim($parts[0])), $allowedPrefixes, true)) {
+            return back()->with('error', 'Tipe file foto absensi harus PNG, JPEG, atau WEBP.');
+        }
         $decoded = base64_decode($parts[1], true);
-        if ($decoded === false) {
-            return back()->with('error', 'Data foto absensi tidak dapat didekode.');
+        if ($decoded === false || strlen($decoded) > 5 * 1024 * 1024) {
+            return back()->with('error', 'Data foto absensi tidak valid atau melebihi 5 MB.');
         }
 
         $folder = $type === 'masuk' ? 'foto_absensi_masuk' : 'foto_absensi_pulang';
@@ -541,8 +608,14 @@ class AbsensiController extends Controller
             ? $shiftPegawai->tanggal->format('Y-m-d')
             : (string) $shiftPegawai->tanggal;
 
+        $jadwalMasuk = strtotime($tanggalShift.' '.$shiftPegawai->jam_masuk);
+        $jadwalPulang = strtotime($tanggalShift.' '.$shiftPegawai->jam_pulang);
+        // Mendukung shift lintas tengah malam (misal 22:00 - 06:00)
+        if ($jadwalPulang <= $jadwalMasuk) {
+            $jadwalPulang = strtotime('+1 day', $jadwalPulang);
+        }
+
         if ($type === 'masuk') {
-            $jadwalMasuk = strtotime($tanggalShift.' '.$shiftPegawai->jam_masuk);
             $diff = $now->timestamp - $jadwalMasuk;
             $shiftPegawai->update([
                 'lat_masuk' => (string) $data['latitude'],
@@ -557,7 +630,6 @@ class AbsensiController extends Controller
             return back()->with('success', 'Berhasil melakukan absensi masuk.');
         }
 
-        $jadwalPulang = strtotime($tanggalShift.' '.$shiftPegawai->jam_pulang);
         $diff = $now->timestamp - $jadwalPulang;
         $shiftPegawai->update([
             'lat_pulang' => (string) $data['latitude'],

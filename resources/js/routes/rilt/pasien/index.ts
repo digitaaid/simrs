@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::index
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:35
- * @route '/rilt/pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:37
+ * @route '/pasien'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/rilt/pasien',
+    url: '/pasien',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::index
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:35
- * @route '/rilt/pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:37
+ * @route '/pasien'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -25,8 +25,8 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::index
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:35
- * @route '/rilt/pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:37
+ * @route '/pasien'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -34,8 +34,8 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::index
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:35
- * @route '/rilt/pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:37
+ * @route '/pasien'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -44,8 +44,8 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::create
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:82
- * @route '/rilt/pasien/create'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:139
+ * @route '/pasien/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
@@ -54,13 +54,13 @@ export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 
 create.definition = {
     methods: ["get","head"],
-    url: '/rilt/pasien/create',
+    url: '/pasien/create',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::create
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:82
- * @route '/rilt/pasien/create'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:139
+ * @route '/pasien/create'
  */
 create.url = (options?: RouteQueryOptions) => {
     return create.definition.url + queryParams(options)
@@ -68,8 +68,8 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::create
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:82
- * @route '/rilt/pasien/create'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:139
+ * @route '/pasien/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
@@ -77,8 +77,8 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::create
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:82
- * @route '/rilt/pasien/create'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:139
+ * @route '/pasien/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: create.url(options),
@@ -87,8 +87,8 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::edit
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:93
- * @route '/rilt/pasien/edit/{norm}'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:150
+ * @route '/pasien/edit/{norm}'
  */
 export const edit = (args: { norm: string | number } | [norm: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
@@ -97,13 +97,13 @@ export const edit = (args: { norm: string | number } | [norm: string | number ] 
 
 edit.definition = {
     methods: ["get","head"],
-    url: '/rilt/pasien/edit/{norm}',
+    url: '/pasien/edit/{norm}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::edit
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:93
- * @route '/rilt/pasien/edit/{norm}'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:150
+ * @route '/pasien/edit/{norm}'
  */
 edit.url = (args: { norm: string | number } | [norm: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -130,8 +130,8 @@ edit.url = (args: { norm: string | number } | [norm: string | number ] | string 
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::edit
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:93
- * @route '/rilt/pasien/edit/{norm}'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:150
+ * @route '/pasien/edit/{norm}'
  */
 edit.get = (args: { norm: string | number } | [norm: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
@@ -139,8 +139,8 @@ edit.get = (args: { norm: string | number } | [norm: string | number ] | string 
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::edit
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:93
- * @route '/rilt/pasien/edit/{norm}'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:150
+ * @route '/pasien/edit/{norm}'
  */
 edit.head = (args: { norm: string | number } | [norm: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
@@ -149,8 +149,8 @@ edit.head = (args: { norm: string | number } | [norm: string | number ] | string
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::save
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:145
- * @route '/rilt/pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:202
+ * @route '/pasien'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -159,13 +159,13 @@ export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 save.definition = {
     methods: ["post"],
-    url: '/rilt/pasien',
+    url: '/pasien',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::save
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:145
- * @route '/rilt/pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:202
+ * @route '/pasien'
  */
 save.url = (options?: RouteQueryOptions) => {
     return save.definition.url + queryParams(options)
@@ -173,8 +173,8 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::save
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:145
- * @route '/rilt/pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:202
+ * @route '/pasien'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(options),
@@ -183,8 +183,8 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::destroy
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:257
- * @route '/rilt/pasien/{pasien}'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:314
+ * @route '/pasien/{pasien}'
  */
 export const destroy = (args: { pasien: number | { id: number } } | [pasien: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
@@ -193,13 +193,13 @@ export const destroy = (args: { pasien: number | { id: number } } | [pasien: num
 
 destroy.definition = {
     methods: ["delete"],
-    url: '/rilt/pasien/{pasien}',
+    url: '/pasien/{pasien}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::destroy
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:257
- * @route '/rilt/pasien/{pasien}'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:314
+ * @route '/pasien/{pasien}'
  */
 destroy.url = (args: { pasien: number | { id: number } } | [pasien: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -231,8 +231,8 @@ destroy.url = (args: { pasien: number | { id: number } } | [pasien: number | { i
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::destroy
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:257
- * @route '/rilt/pasien/{pasien}'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:314
+ * @route '/pasien/{pasien}'
  */
 destroy.delete = (args: { pasien: number | { id: number } } | [pasien: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
@@ -241,8 +241,8 @@ destroy.delete = (args: { pasien: number | { id: number } } | [pasien: number | 
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::lookupBpjs
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:268
- * @route '/rilt/pasien/lookup-bpjs'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:325
+ * @route '/pasien/lookup-bpjs'
  */
 export const lookupBpjs = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookupBpjs.url(options),
@@ -251,13 +251,13 @@ export const lookupBpjs = (options?: RouteQueryOptions): RouteDefinition<'post'>
 
 lookupBpjs.definition = {
     methods: ["post"],
-    url: '/rilt/pasien/lookup-bpjs',
+    url: '/pasien/lookup-bpjs',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::lookupBpjs
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:268
- * @route '/rilt/pasien/lookup-bpjs'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:325
+ * @route '/pasien/lookup-bpjs'
  */
 lookupBpjs.url = (options?: RouteQueryOptions) => {
     return lookupBpjs.definition.url + queryParams(options)
@@ -265,8 +265,8 @@ lookupBpjs.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::lookupBpjs
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:268
- * @route '/rilt/pasien/lookup-bpjs'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:325
+ * @route '/pasien/lookup-bpjs'
  */
 lookupBpjs.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookupBpjs.url(options),
@@ -275,8 +275,8 @@ lookupBpjs.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::lookupSatusehat
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:315
- * @route '/rilt/pasien/lookup-satusehat'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:372
+ * @route '/pasien/lookup-satusehat'
  */
 export const lookupSatusehat = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookupSatusehat.url(options),
@@ -285,13 +285,13 @@ export const lookupSatusehat = (options?: RouteQueryOptions): RouteDefinition<'p
 
 lookupSatusehat.definition = {
     methods: ["post"],
-    url: '/rilt/pasien/lookup-satusehat',
+    url: '/pasien/lookup-satusehat',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::lookupSatusehat
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:315
- * @route '/rilt/pasien/lookup-satusehat'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:372
+ * @route '/pasien/lookup-satusehat'
  */
 lookupSatusehat.url = (options?: RouteQueryOptions) => {
     return lookupSatusehat.definition.url + queryParams(options)
@@ -299,8 +299,8 @@ lookupSatusehat.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::lookupSatusehat
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:315
- * @route '/rilt/pasien/lookup-satusehat'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:372
+ * @route '/pasien/lookup-satusehat'
  */
 lookupSatusehat.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: lookupSatusehat.url(options),
@@ -309,8 +309,8 @@ lookupSatusehat.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::wilayah
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:350
- * @route '/rilt/pasien/wilayah'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:407
+ * @route '/pasien/wilayah'
  */
 export const wilayah = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: wilayah.url(options),
@@ -319,13 +319,13 @@ export const wilayah = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 wilayah.definition = {
     methods: ["get","head"],
-    url: '/rilt/pasien/wilayah',
+    url: '/pasien/wilayah',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::wilayah
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:350
- * @route '/rilt/pasien/wilayah'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:407
+ * @route '/pasien/wilayah'
  */
 wilayah.url = (options?: RouteQueryOptions) => {
     return wilayah.definition.url + queryParams(options)
@@ -333,8 +333,8 @@ wilayah.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::wilayah
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:350
- * @route '/rilt/pasien/wilayah'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:407
+ * @route '/pasien/wilayah'
  */
 wilayah.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: wilayah.url(options),
@@ -342,8 +342,8 @@ wilayah.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::wilayah
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:350
- * @route '/rilt/pasien/wilayah'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:407
+ * @route '/pasien/wilayah'
  */
 wilayah.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: wilayah.url(options),
@@ -352,8 +352,8 @@ wilayah.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::importMethod
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:381
- * @route '/rilt/pasien/import'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:470
+ * @route '/pasien/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importMethod.url(options),
@@ -362,13 +362,13 @@ export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post
 
 importMethod.definition = {
     methods: ["post"],
-    url: '/rilt/pasien/import',
+    url: '/pasien/import',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::importMethod
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:381
- * @route '/rilt/pasien/import'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:470
+ * @route '/pasien/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
     return importMethod.definition.url + queryParams(options)
@@ -376,8 +376,8 @@ importMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::importMethod
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:381
- * @route '/rilt/pasien/import'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:470
+ * @route '/pasien/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: importMethod.url(options),
@@ -386,8 +386,8 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::exportMethod
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:392
- * @route '/rilt/pasien/export'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:481
+ * @route '/pasien/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportMethod.url(options),
@@ -396,13 +396,13 @@ export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'
 
 exportMethod.definition = {
     methods: ["get","head"],
-    url: '/rilt/pasien/export',
+    url: '/pasien/export',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::exportMethod
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:392
- * @route '/rilt/pasien/export'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:481
+ * @route '/pasien/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
     return exportMethod.definition.url + queryParams(options)
@@ -410,8 +410,8 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::exportMethod
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:392
- * @route '/rilt/pasien/export'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:481
+ * @route '/pasien/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: exportMethod.url(options),
@@ -419,8 +419,8 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::exportMethod
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:392
- * @route '/rilt/pasien/export'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:481
+ * @route '/pasien/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: exportMethod.url(options),
@@ -429,8 +429,8 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::printLabel
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:439
- * @route '/rilt/pasien/print-label'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:528
+ * @route '/pasien/print-label'
  */
 export const printLabel = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: printLabel.url(options),
@@ -439,13 +439,13 @@ export const printLabel = (options?: RouteQueryOptions): RouteDefinition<'get'> 
 
 printLabel.definition = {
     methods: ["get","head"],
-    url: '/rilt/pasien/print-label',
+    url: '/pasien/print-label',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::printLabel
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:439
- * @route '/rilt/pasien/print-label'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:528
+ * @route '/pasien/print-label'
  */
 printLabel.url = (options?: RouteQueryOptions) => {
     return printLabel.definition.url + queryParams(options)
@@ -453,8 +453,8 @@ printLabel.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::printLabel
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:439
- * @route '/rilt/pasien/print-label'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:528
+ * @route '/pasien/print-label'
  */
 printLabel.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: printLabel.url(options),
@@ -462,8 +462,8 @@ printLabel.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::printLabel
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:439
- * @route '/rilt/pasien/print-label'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:528
+ * @route '/pasien/print-label'
  */
 printLabel.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: printLabel.url(options),
@@ -472,8 +472,8 @@ printLabel.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::label
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:400
- * @route '/rilt/label-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:489
+ * @route '/label-pasien'
  */
 export const label = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: label.url(options),
@@ -482,13 +482,13 @@ export const label = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 label.definition = {
     methods: ["get","head"],
-    url: '/rilt/label-pasien',
+    url: '/label-pasien',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::label
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:400
- * @route '/rilt/label-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:489
+ * @route '/label-pasien'
  */
 label.url = (options?: RouteQueryOptions) => {
     return label.definition.url + queryParams(options)
@@ -496,8 +496,8 @@ label.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::label
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:400
- * @route '/rilt/label-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:489
+ * @route '/label-pasien'
  */
 label.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: label.url(options),
@@ -505,8 +505,8 @@ label.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Pasien\PasienRiltController::label
- * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:400
- * @route '/rilt/label-pasien'
+ * @see app/Http/Controllers/Rilt/Pasien/PasienRiltController.php:489
+ * @route '/label-pasien'
  */
 label.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: label.url(options),

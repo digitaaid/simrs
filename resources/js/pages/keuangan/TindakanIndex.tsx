@@ -1,14 +1,17 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import React, { useEffect, useRef, useState } from 'react';
 import {
+    Badge,
+    Button,
+    ConfirmDialog,
+    EmptyState,
     FormField,
-    riltButtonPrimaryClass,
-    riltButtonSecondaryClass,
+    Modal,
+    PageCard,
+    Pagination,
     riltInputClass,
-} from '@/components/ui/FormField';
-import { Modal } from '@/components/ui/Modal';
-import { PageCard } from '@/components/ui/PageCard';
-import { ResponsiveTable } from '@/components/ui/ResponsiveTable';
+    type PaginationLinkItem,
+} from '@/components/ui';
 import AppLayout from '@/layouts/AppLayout';
 import { showRiltToast } from '@/lib/toast';
 
@@ -16,111 +19,220 @@ interface TindakanRow {
     id: number;
     nama: string;
     klasifikasi: string;
-    jenispasien: string;
+    jenispasien: 'SEMUA' | 'JKN' | 'NON-JKN';
     jasa_rs: number;
     jasa_pelayanan: number;
     jasa_dokter: number;
     harga: number;
     kode_icd9: string | null;
     nama_icd9: string | null;
+    kode_snomed: string | null;
     status: number;
+    pic: string | null;
+    updated_at: string | null;
 }
 
 interface Props {
-    tindakans: { data: TindakanRow[]; total: number };
+    tindakans: {
+        data: TindakanRow[];
+        total: number;
+        from: number | null;
+        to: number | null;
+        links: PaginationLinkItem[];
+    };
     search: string;
 }
 
-const rp = (n: number) => `Rp ${Math.round(n).toLocaleString('id-ID')}`;
+const KLASIFIKASI_OPTIONS = [
+    'Akomodasi',
+    'Keperawatan',
+    'Kunjungan / Konsultasi',
+    'Laboratorium',
+    'Obat / Farmasi',
+    'Penunjang Medis',
+    'Prosedur Bedah',
+    'Prosedur Non Bedah',
+    'Radiologi',
+    'Rehabilitasi Medik',
+    'Sewa Alat',
+    'Tenaga Ahli',
+    'Tindakan Medis',
+    'Transfusi Darah',
+    'Administrasi',
+    'Ambulan',
+    'Lain-lain',
+];
+
+const rp = (n: number) => `Rp ${Math.round(Number(n ?? 0)).toLocaleString('id-ID')}`;
 
 export default function TindakanIndex({ tindakans, search: initialSearch }: Props) {
     const [search, setSearch] = useState(initialSearch);
-    const [showForm, setShowForm] = useState(false);
+    const [showModal, setShowModal] = useState(false);
     const [showImport, setShowImport] = useState(false);
     const [importFile, setImportFile] = useState<File | null>(null);
-    const [busy, setBusy] = useState(false);
-    const [form, setForm] = useState({
+    const [importError, setImportError] = useState<string | null>(null);
+    const [importing, setImporting] = useState(false);
+    const [deleteTarget, setDeleteTarget] = useState<TindakanRow | null>(null);
+    const [deleteBusy, setDeleteBusy] = useState(false);
+    const firstRender = useRef(true);
+
+    const form = useForm({
         id: null as number | null,
         nama: '',
-        klasifikasi: 'Akomodasi',
-        jenispasien: 'SEMUA',
+        klasifikasi: 'Tindakan Medis',
+        jenispasien: 'SEMUA' as 'SEMUA' | 'JKN' | 'NON-JKN',
         jasa_rs: 0,
         jasa_pelayanan: 0,
         jasa_dokter: 0,
+        harga: 0,
         kode_icd9: '',
         nama_icd9: '',
+        kode_snomed: '',
         status: 1,
     });
-    const firstRender = useRef(true);
+
+    const visitSearch = (q: string) => {
+        router.get(
+            '/tindakan',
+            { search: q || undefined },
+            { preserveState: true, preserveScroll: true, replace: true },
+        );
+    };
 
     useEffect(() => {
         if (firstRender.current) {
             firstRender.current = false;
             return;
         }
-        const t = setTimeout(() => {
-            router.get('/rilt/tindakan', { search: search || undefined }, { preserveState: true, preserveScroll: true, replace: true });
-        }, 300);
+        if (search === initialSearch) return;
+        const t = setTimeout(() => visitSearch(search), 320);
         return () => clearTimeout(t);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [search]);
 
-    const openEdit = (row?: TindakanRow) => {
-        if (row) {
-            setForm({
-                id: row.id,
-                nama: row.nama,
-                klasifikasi: row.klasifikasi,
-                jenispasien: row.jenispasien,
-                jasa_rs: row.jasa_rs,
-                jasa_pelayanan: row.jasa_pelayanan,
-                jasa_dokter: row.jasa_dokter,
-                kode_icd9: row.kode_icd9 ?? '',
-                nama_icd9: row.nama_icd9 ?? '',
-                status: row.status,
-            });
-        } else {
-            setForm({
-                id: null,
-                nama: '',
-                klasifikasi: 'Akomodasi',
-                jenispasien: 'SEMUA',
-                jasa_rs: 0,
-                jasa_pelayanan: 0,
-                jasa_dokter: 0,
-                kode_icd9: '',
-                nama_icd9: '',
-                status: 1,
-            });
+    const openNew = () => {
+        form.clearErrors();
+        form.setData({
+            id: null,
+            nama: '',
+            klasifikasi: 'Tindakan Medis',
+            jenispasien: 'SEMUA',
+            jasa_rs: 0,
+            jasa_pelayanan: 0,
+            jasa_dokter: 0,
+            harga: 0,
+            kode_icd9: '',
+            nama_icd9: '',
+            kode_snomed: '',
+            status: 1,
+        });
+        setShowModal(true);
+    };
+
+    const openEdit = (t: TindakanRow) => {
+        form.clearErrors();
+        form.setData({
+            id: t.id,
+            nama: t.nama,
+            klasifikasi: t.klasifikasi,
+            jenispasien: t.jenispasien,
+            jasa_rs: t.jasa_rs,
+            jasa_pelayanan: t.jasa_pelayanan,
+            jasa_dokter: t.jasa_dokter,
+            harga: t.harga,
+            kode_icd9: t.kode_icd9 ?? '',
+            nama_icd9: t.nama_icd9 ?? '',
+            kode_snomed: t.kode_snomed ?? '',
+            status: t.status,
+        });
+        setShowModal(true);
+    };
+
+    const submit = (e: React.FormEvent) => {
+        e.preventDefault();
+        form.post('/tindakan', {
+            preserveScroll: true,
+            onSuccess: () => {
+                setShowModal(false);
+                showRiltToast('success', 'Tarif tindakan tersimpan.');
+            },
+            onError: () => showRiltToast('error', 'Periksa kembali data tarif tindakan.'),
+        });
+    };
+
+    const toggleStatus = (t: TindakanRow) => {
+        router.post(
+            '/tindakan',
+            {
+                id: t.id,
+                nama: t.nama,
+                klasifikasi: t.klasifikasi,
+                jenispasien: t.jenispasien,
+                jasa_rs: t.jasa_rs,
+                jasa_pelayanan: t.jasa_pelayanan,
+                jasa_dokter: t.jasa_dokter,
+                harga: t.harga,
+                kode_icd9: t.kode_icd9 ?? '',
+                nama_icd9: t.nama_icd9 ?? '',
+                kode_snomed: t.kode_snomed ?? '',
+                status: t.status === 1 ? 0 : 1,
+            },
+            {
+                preserveScroll: true,
+                onSuccess: () =>
+                    showRiltToast(
+                        'success',
+                        `Status ${t.nama} diubah menjadi ${t.status === 1 ? 'Nonaktif' : 'Aktif'}.`,
+                    ),
+            },
+        );
+    };
+
+    const confirmDelete = () => {
+        if (!deleteTarget) return;
+        setDeleteBusy(true);
+        router.delete(`/tindakan/${deleteTarget.id}`, {
+            preserveScroll: true,
+            onSuccess: () => {
+                showRiltToast('success', 'Tarif tindakan berhasil dihapus.');
+                setDeleteTarget(null);
+            },
+            onError: () => showRiltToast('error', 'Gagal menghapus tarif tindakan.'),
+            onFinish: () => setDeleteBusy(false),
+        });
+    };
+
+    const handleImport = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!importFile) {
+            setImportError('Silakan pilih file Excel (.xlsx).');
+            return;
         }
-        setShowForm(true);
+        setImporting(true);
+        setImportError(null);
+        router.post(
+            '/tindakan/import',
+            { file: importFile },
+            {
+                forceFormData: true,
+                onSuccess: () => {
+                    setShowImport(false);
+                    setImportFile(null);
+                    showRiltToast('success', 'Import tarif tindakan berhasil.');
+                },
+                onError: (errors) => {
+                    setImportError(errors.file || 'Gagal mengimport file.');
+                    showRiltToast('error', 'Import tarif tindakan gagal.');
+                },
+                onFinish: () => setImporting(false),
+            },
+        );
     };
 
-    const submitForm = (e: React.FormEvent) => {
-        e.preventDefault();
-        setBusy(true);
-        router.post('/rilt/tindakan', form, {
-            onSuccess: () => {
-                setShowForm(false);
-                showRiltToast('Tarif tindakan tersimpan.', 'success');
-            },
-            onFinish: () => setBusy(false),
-        });
-    };
-
-    const submitImport = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!importFile) return;
-        setBusy(true);
-        router.post('/rilt/tindakan/import', { file: importFile }, {
-            forceFormData: true,
-            onSuccess: () => {
-                setShowImport(false);
-                setImportFile(null);
-                showRiltToast('Import tarif tindakan berhasil.', 'success');
-            },
-            onFinish: () => setBusy(false),
-        });
-    };
+    const totalKomponen =
+        Number(form.data.jasa_rs) +
+        Number(form.data.jasa_pelayanan) +
+        Number(form.data.jasa_dokter);
 
     return (
         <AppLayout
@@ -132,105 +244,326 @@ export default function TindakanIndex({ tindakans, search: initialSearch }: Prop
             ]}
         >
             <Head title="Data Tarif Tindakan" />
+
             <PageCard
-                title={`Data Tarif Tindakan (${tindakans.total})`}
+                title="Data Tarif Tindakan"
+                badge={<Badge variant="brand">{tindakans.total.toLocaleString('id-ID')} item</Badge>}
+                noPadding
                 actions={
-                    <div className="flex flex-wrap gap-2">
-                        <button type="button" onClick={() => setShowImport(true)} className={riltButtonSecondaryClass}>Import Excel</button>
-                        <a href="/rilt/tindakan/export" className={riltButtonSecondaryClass}>Export Excel</a>
-                        <button type="button" onClick={() => openEdit()} className={riltButtonPrimaryClass}>+ Tambah Tindakan</button>
+                    <div className="flex flex-wrap gap-1.5">
+                        <Button size="sm" variant="secondary" onClick={() => setShowImport(true)}>
+                            Import Excel
+                        </Button>
+                        <a
+                            href="/tindakan/export"
+                            onClick={(e) => {
+                                if (!confirm('Export seluruh data tarif tindakan ke Excel?')) {
+                                    e.preventDefault();
+                                }
+                            }}
+                            className="inline-flex min-h-7 items-center rounded-lg border border-slate-300 bg-surface px-2.5 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                        >
+                            Export Excel
+                        </a>
+                        <Button size="sm" variant="primary" onClick={openNew}>
+                            + Tambah Tarif
+                        </Button>
                     </div>
                 }
             >
-                <div className="mb-4">
+                <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 p-4 dark:border-slate-800">
                     <input
                         type="search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Cari nama tindakan, klasifikasi, kode ICD-9..."
-                        className={`${riltInputClass} max-w-md`}
+                        placeholder="Cari nama, klasifikasi, jenis pasien, ICD-9, SNOMED, PIC..."
+                        className={`${riltInputClass} max-w-md flex-1`}
                     />
+                    {search && (
+                        <Button size="sm" variant="secondary" onClick={() => setSearch('')}>
+                            Reset
+                        </Button>
+                    )}
                 </div>
-                <ResponsiveTable>
-                    <table className="w-full text-left text-sm">
-                        <thead>
-                            <tr className="border-b bg-slate-50 text-xs uppercase text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                                <th className="p-2">Nama Tindakan</th>
-                                <th className="p-2">Klasifikasi / Pasien</th>
-                                <th className="p-2 text-right">Total Tarif</th>
-                                <th className="p-2 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {tindakans.data.map((row) => (
-                                <tr key={row.id} className="border-b">
-                                    <td className="p-2">
-                                        <div className="font-medium">{row.nama}</div>
-                                        <div className="font-mono text-xs text-slate-500">ICD-9: {row.kode_icd9 || '—'}</div>
-                                    </td>
-                                    <td className="p-2 text-xs">{row.klasifikasi} • {row.jenispasien}</td>
-                                    <td className="p-2 text-right font-mono text-xs font-semibold">{rp(row.harga)}</td>
-                                    <td className="p-2 text-right">
-                                        <div className="inline-flex gap-1.5">
-                                            <button type="button" onClick={() => openEdit(row)} className="rounded border border-blue-200 px-2 py-1 text-xs text-blue-600">Edit</button>
-                                            <button type="button" onClick={() => confirm(`Hapus ${row.nama}?`) && router.delete(`/rilt/tindakan/${row.id}`, { preserveScroll: true })} className="rounded border border-red-200 px-2 py-1 text-xs text-red-600">Hapus</button>
-                                        </div>
-                                    </td>
+
+                {tindakans.data.length === 0 ? (
+                    <EmptyState
+                        title="Tidak ada tarif tindakan"
+                        description="Coba ubah kata kunci pencarian atau tambahkan tarif tindakan baru."
+                    />
+                ) : (
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
+                                <tr>
+                                    <th className="px-3 py-2.5">#</th>
+                                    <th className="px-3 py-2.5">Nama Tindakan / Kode</th>
+                                    <th className="px-3 py-2.5">Klasifikasi</th>
+                                    <th className="px-3 py-2.5">Pasien</th>
+                                    <th className="px-3 py-2.5 text-right">Jasa RS</th>
+                                    <th className="px-3 py-2.5 text-right">Jasa Pel.</th>
+                                    <th className="px-3 py-2.5 text-right">Jasa Dokter</th>
+                                    <th className="px-3 py-2.5 text-right">Total Tarif</th>
+                                    <th className="px-3 py-2.5 text-center">Status</th>
+                                    <th className="px-3 py-2.5">PIC / Updated</th>
+                                    <th className="px-3 py-2.5 text-right">Aksi</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </ResponsiveTable>
+                            </thead>
+                            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                                {tindakans.data.map((t, idx) => (
+                                    <tr key={t.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                        <td className="px-3 py-2.5 font-mono text-slate-400">
+                                            {(tindakans.from ?? 1) + idx}
+                                        </td>
+                                        <td className="px-3 py-2.5">
+                                            <div className="font-medium text-slate-900 dark:text-slate-100">
+                                                {t.nama}
+                                            </div>
+                                            <div className="font-mono text-[10px] text-slate-500">
+                                                {t.kode_icd9 ? `ICD-9: ${t.kode_icd9}` : ''}
+                                                {t.kode_icd9 && t.kode_snomed ? ' • ' : ''}
+                                                {t.kode_snomed ? `SNOMED: ${t.kode_snomed}` : ''}
+                                            </div>
+                                        </td>
+                                        <td className="px-3 py-2.5">{t.klasifikasi}</td>
+                                        <td className="px-3 py-2.5">
+                                            <Badge variant={t.jenispasien === 'JKN' ? 'info' : 'neutral'}>
+                                                {t.jenispasien}
+                                            </Badge>
+                                        </td>
+                                        <td className="px-3 py-2.5 text-right font-mono">{rp(t.jasa_rs)}</td>
+                                        <td className="px-3 py-2.5 text-right font-mono">{rp(t.jasa_pelayanan)}</td>
+                                        <td className="px-3 py-2.5 text-right font-mono">{rp(t.jasa_dokter)}</td>
+                                        <td className="px-3 py-2.5 text-right font-mono font-semibold">
+                                            {rp(t.harga)}
+                                        </td>
+                                        <td className="px-3 py-2.5 text-center">
+                                            <button
+                                                type="button"
+                                                onClick={() => toggleStatus(t)}
+                                                className="cursor-pointer"
+                                                title="Klik untuk mengubah status"
+                                            >
+                                                <Badge variant={t.status === 1 ? 'success' : 'danger'}>
+                                                    {t.status === 1 ? 'Aktif' : 'Nonaktif'}
+                                                </Badge>
+                                            </button>
+                                        </td>
+                                        <td className="px-3 py-2.5 text-[11px] text-slate-500">
+                                            <div>{t.pic || '—'}</div>
+                                            <div>{t.updated_at || '—'}</div>
+                                        </td>
+                                        <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                                            <div className="inline-flex gap-1">
+                                                <Button size="sm" variant="secondary" onClick={() => openEdit(t)}>
+                                                    Edit
+                                                </Button>
+                                                <Button
+                                                    size="sm"
+                                                    variant="ghost"
+                                                    onClick={() => setDeleteTarget(t)}
+                                                    className="text-rose-600 hover:bg-rose-50"
+                                                >
+                                                    Hapus
+                                                </Button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                <Pagination
+                    links={tindakans.links}
+                    from={tindakans.from}
+                    to={tindakans.to}
+                    total={tindakans.total}
+                    onNavigate={(url) => router.get(url, {}, { preserveState: true, preserveScroll: true })}
+                />
             </PageCard>
 
-            <Modal open={showForm} onClose={() => setShowForm(false)} title={form.id ? 'Edit Tindakan' : 'Tambah Tindakan'}>
-                <form onSubmit={submitForm} className="space-y-3">
-                    <FormField label="Nama Tindakan *">
-                        <input type="text" className={riltInputClass} value={form.nama} onChange={(e) => setForm({ ...form, nama: e.target.value })} required />
+            {/* Form Modal */}
+            <Modal
+                open={showModal}
+                onClose={() => !form.processing && setShowModal(false)}
+                title={form.data.id ? 'Edit Tarif Tindakan' : 'Tambah Tarif Tindakan'}
+                size="lg"
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => setShowModal(false)} disabled={form.processing}>
+                            Batal
+                        </Button>
+                        <Button type="submit" form="form-tindakan" variant="primary" loading={form.processing}>
+                            Simpan Tarif
+                        </Button>
+                    </>
+                }
+            >
+                <form id="form-tindakan" onSubmit={submit} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="sm:col-span-2">
+                        <FormField label="Nama Tindakan *" error={form.errors.nama}>
+                            <input
+                                type="text"
+                                className={riltInputClass}
+                                value={form.data.nama}
+                                onChange={(e) => form.setData('nama', e.target.value)}
+                                required
+                            />
+                        </FormField>
+                    </div>
+                    <FormField label="Klasifikasi *" error={form.errors.klasifikasi}>
+                        <select
+                            className={riltInputClass}
+                            value={form.data.klasifikasi}
+                            onChange={(e) => form.setData('klasifikasi', e.target.value)}
+                        >
+                            {KLASIFIKASI_OPTIONS.map((k) => (
+                                <option key={k} value={k}>
+                                    {k}
+                                </option>
+                            ))}
+                        </select>
                     </FormField>
-                    <div className="grid grid-cols-2 gap-3">
-                        <FormField label="Klasifikasi">
-                            <input type="text" className={riltInputClass} value={form.klasifikasi} onChange={(e) => setForm({ ...form, klasifikasi: e.target.value })} required />
-                        </FormField>
-                        <FormField label="Jenis Pasien">
-                            <select className={riltInputClass} value={form.jenispasien} onChange={(e) => setForm({ ...form, jenispasien: e.target.value })}>
-                                <option value="SEMUA">SEMUA</option>
-                                <option value="JKN">JKN</option>
-                                <option value="NON-JKN">NON-JKN</option>
-                            </select>
-                        </FormField>
-                        <FormField label="Jasa RS">
-                            <input type="number" min={0} className={riltInputClass} value={form.jasa_rs} onChange={(e) => setForm({ ...form, jasa_rs: Number(e.target.value) })} />
-                        </FormField>
-                        <FormField label="Jasa Pelayanan">
-                            <input type="number" min={0} className={riltInputClass} value={form.jasa_pelayanan} onChange={(e) => setForm({ ...form, jasa_pelayanan: Number(e.target.value) })} />
-                        </FormField>
-                        <FormField label="Jasa Dokter">
-                            <input type="number" min={0} className={riltInputClass} value={form.jasa_dokter} onChange={(e) => setForm({ ...form, jasa_dokter: Number(e.target.value) })} />
-                        </FormField>
-                        <FormField label="Kode ICD-9">
-                            <input type="text" className={riltInputClass} value={form.kode_icd9} onChange={(e) => setForm({ ...form, kode_icd9: e.target.value })} />
-                        </FormField>
-                    </div>
-                    <div className="text-right text-sm font-semibold">
-                        Total Tarif: {rp(form.jasa_rs + form.jasa_pelayanan + form.jasa_dokter)}
-                    </div>
-                    <div className="flex justify-end gap-2 border-t pt-3">
-                        <button type="button" onClick={() => setShowForm(false)} className={riltButtonSecondaryClass}>Batal</button>
-                        <button type="submit" disabled={busy} className={riltButtonPrimaryClass}>{busy ? 'Menyimpan...' : 'Simpan'}</button>
-                    </div>
+                    <FormField label="Jenis Pasien *" error={form.errors.jenispasien}>
+                        <select
+                            className={riltInputClass}
+                            value={form.data.jenispasien}
+                            onChange={(e) =>
+                                form.setData('jenispasien', e.target.value as TindakanRow['jenispasien'])
+                            }
+                        >
+                            <option value="SEMUA">SEMUA</option>
+                            <option value="JKN">JKN</option>
+                            <option value="NON-JKN">NON-JKN</option>
+                        </select>
+                    </FormField>
+                    <FormField label="Jasa RS / Faskes (Rp)" error={form.errors.jasa_rs}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.jasa_rs}
+                            onChange={(e) => form.setData('jasa_rs', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField label="Jasa Pelayanan (Rp)" error={form.errors.jasa_pelayanan}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.jasa_pelayanan}
+                            onChange={(e) => form.setData('jasa_pelayanan', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField label="Jasa Dokter (Rp)" error={form.errors.jasa_dokter}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.jasa_dokter}
+                            onChange={(e) => form.setData('jasa_dokter', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField
+                        label={totalKomponen > 0 ? 'Total Tarif (Otomatis)' : 'Total Tarif Manual (Rp)'}
+                        error={form.errors.harga}
+                    >
+                        <input
+                            type="number"
+                            min={0}
+                            readOnly={totalKomponen > 0}
+                            className={`${riltInputClass} font-mono ${totalKomponen > 0 ? 'bg-slate-100 dark:bg-slate-800' : ''}`}
+                            value={totalKomponen > 0 ? totalKomponen : form.data.harga}
+                            onChange={(e) => form.setData('harga', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField label="Kode ICD-9" error={form.errors.kode_icd9}>
+                        <input
+                            type="text"
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.kode_icd9}
+                            onChange={(e) => form.setData('kode_icd9', e.target.value)}
+                        />
+                    </FormField>
+                    <FormField label="Nama ICD-9" error={form.errors.nama_icd9}>
+                        <input
+                            type="text"
+                            className={riltInputClass}
+                            value={form.data.nama_icd9}
+                            onChange={(e) => form.setData('nama_icd9', e.target.value)}
+                        />
+                    </FormField>
+                    <FormField label="Kode SNOMED" error={form.errors.kode_snomed}>
+                        <input
+                            type="text"
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.kode_snomed}
+                            onChange={(e) => form.setData('kode_snomed', e.target.value)}
+                        />
+                    </FormField>
+                    <FormField label="Status" error={form.errors.status}>
+                        <select
+                            className={riltInputClass}
+                            value={form.data.status}
+                            onChange={(e) => form.setData('status', Number(e.target.value))}
+                        >
+                            <option value={1}>Aktif</option>
+                            <option value={0}>Nonaktif</option>
+                        </select>
+                    </FormField>
                 </form>
             </Modal>
 
-            <Modal open={showImport} onClose={() => setShowImport(false)} title="Import Tarif Tindakan (.xlsx)">
-                <form onSubmit={submitImport} className="space-y-4">
-                    <input type="file" accept=".xlsx" onChange={(e) => setImportFile(e.target.files?.[0] ?? null)} className="block w-full text-sm" required />
-                    <div className="flex justify-end gap-2">
-                        <button type="button" onClick={() => setShowImport(false)} className={riltButtonSecondaryClass}>Batal</button>
-                        <button type="submit" disabled={busy} className={riltButtonPrimaryClass}>{busy ? 'Mengimport...' : 'Import'}</button>
-                    </div>
+            {/* Import Modal */}
+            <Modal
+                open={showImport}
+                onClose={() => !importing && setShowImport(false)}
+                title="Import Tarif Tindakan (.xlsx)"
+                size="sm"
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => setShowImport(false)} disabled={importing}>
+                            Batal
+                        </Button>
+                        <Button type="submit" form="form-import-tindakan" variant="primary" loading={importing}>
+                            Import
+                        </Button>
+                    </>
+                }
+            >
+                <form id="form-import-tindakan" onSubmit={handleImport} className="space-y-3">
+                    <input
+                        type="file"
+                        accept=".xlsx"
+                        onChange={(e) => {
+                            setImportFile(e.target.files?.[0] ?? null);
+                            setImportError(null);
+                        }}
+                        className="block w-full text-xs"
+                        required
+                    />
+                    {importError && <p className="text-xs text-rose-600">{importError}</p>}
                 </form>
             </Modal>
+
+            <ConfirmDialog
+                open={Boolean(deleteTarget)}
+                onClose={() => !deleteBusy && setDeleteTarget(null)}
+                onConfirm={confirmDelete}
+                loading={deleteBusy}
+                variant="danger"
+                title="Hapus Tarif Tindakan?"
+                confirmLabel="Ya, Hapus"
+                message={
+                    deleteTarget ? (
+                        <p>
+                            Tarif tindakan <strong>{deleteTarget.nama}</strong> akan dihapus.
+                        </p>
+                    ) : null
+                }
+            />
         </AppLayout>
     );
 }

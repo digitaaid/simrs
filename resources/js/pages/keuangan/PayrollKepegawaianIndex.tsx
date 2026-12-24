@@ -1,14 +1,17 @@
-import { Head, router } from '@inertiajs/react';
-import React, { useState } from 'react';
+import { Head, router, useForm } from '@inertiajs/react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+    Badge,
+    Button,
+    ConfirmDialog,
+    EmptyState,
     FormField,
-    riltButtonPrimaryClass,
-    riltButtonSecondaryClass,
+    Modal,
+    PageCard,
+    Pagination,
     riltInputClass,
-} from '@/components/ui/FormField';
-import { Modal } from '@/components/ui/Modal';
-import { PageCard } from '@/components/ui/PageCard';
-import { ResponsiveTable } from '@/components/ui/ResponsiveTable';
+    type PaginationLinkItem,
+} from '@/components/ui';
 import AppLayout from '@/layouts/AppLayout';
 import { showRiltToast } from '@/lib/toast';
 
@@ -17,8 +20,8 @@ interface SlipRow {
     no_slip: string;
     periode: string;
     nama_pegawai: string;
-    jabatan: string | null;
-    departemen: string | null;
+    jabatan: string;
+    departemen: string;
     hari_hadir: number;
     gaji_pokok: number;
     tunjangan: number;
@@ -28,24 +31,45 @@ interface SlipRow {
     potongan_pajak: number;
     potongan_lain: number;
     total_terima: number;
-    status: string;
+    status: 'DRAFT' | 'DISETUJUI' | 'DIBAYAR';
     catatan: string | null;
 }
 
 interface Props {
-    slips: { data: SlipRow[]; total: number };
-    summary: { total_slip: number; total_terima: number; total_dibayar: number };
-    filters: { periode: string; search: string };
+    slips: {
+        data: SlipRow[];
+        total: number;
+        from: number | null;
+        to: number | null;
+        links: PaginationLinkItem[];
+    };
+    summary: {
+        total_slip: number;
+        total_jasa_medis: number;
+        total_terima: number;
+        total_dibayar: number;
+    };
+    filters: {
+        periode: string;
+        search: string;
+    };
 }
 
-const rp = (n: number) => `Rp ${Math.round(n).toLocaleString('id-ID')}`;
+const rp = (n: number) => `Rp ${Math.round(Number(n ?? 0)).toLocaleString('id-ID')}`;
 
 export default function PayrollKepegawaianIndex({ slips, summary, filters }: Props) {
-    const [persenJasa, setPersenJasa] = useState('30');
-    const [modalOpen, setModalOpen] = useState(false);
-    const [busy, setBusy] = useState(false);
-    const [form, setForm] = useState({
+    const [periode, setPeriode] = useState(filters.periode);
+    const [search, setSearch] = useState(filters.search);
+    const [persenJasa, setPersenJasa] = useState(10);
+    const [showModal, setShowModal] = useState(false);
+    const [generating, setGenerating] = useState(false);
+    const [deleteTarget, setDeleteTarget] = useState<SlipRow | null>(null);
+    const [deleteBusy, setDeleteBusy] = useState(false);
+    const firstRender = useRef(true);
+
+    const form = useForm({
         id: null as number | null,
+        periode: filters.periode,
         nama_pegawai: '',
         jabatan: 'Pegawai',
         departemen: '-',
@@ -61,99 +85,185 @@ export default function PayrollKepegawaianIndex({ slips, summary, filters }: Pro
     });
 
     const visit = (next: Partial<Props['filters']>) => {
-        router.get('/rilt/keuangan/kepegawaian', { ...filters, ...next }, { preserveState: true, preserveScroll: true, replace: true });
-    };
-
-    const handleGenerate = () => {
-        if (!confirm(`Generate draft payroll periode ${filters.periode}?`)) return;
-        router.post(
-            '/rilt/keuangan/kepegawaian/generate',
-            { periode: filters.periode, persen_jasa_medis: Number(persenJasa) },
-            { preserveScroll: true, onSuccess: () => showRiltToast('Payroll digenerate.', 'success') },
+        const merged = { ...filters, ...next };
+        router.get(
+            '/keuangan/kepegawaian',
+            {
+                periode: merged.periode,
+                search: merged.search || undefined,
+            },
+            { preserveState: true, preserveScroll: true, replace: true },
         );
     };
 
-    const openEdit = (row?: SlipRow) => {
-        if (row) {
-            setForm({
-                id: row.id,
-                nama_pegawai: row.nama_pegawai,
-                jabatan: row.jabatan ?? 'Pegawai',
-                departemen: row.departemen ?? '-',
-                hari_hadir: row.hari_hadir,
-                gaji_pokok: row.gaji_pokok,
-                tunjangan: row.tunjangan,
-                jasa_medis: row.jasa_medis,
-                lembur_insentif: row.lembur_insentif,
-                potongan_bpjs: row.potongan_bpjs,
-                potongan_pajak: row.potongan_pajak,
-                potongan_lain: row.potongan_lain,
-                catatan: row.catatan ?? '',
-            });
-        } else {
-            setForm({
-                id: null,
-                nama_pegawai: '',
-                jabatan: 'Pegawai',
-                departemen: '-',
-                hari_hadir: 0,
-                gaji_pokok: 0,
-                tunjangan: 0,
-                jasa_medis: 0,
-                lembur_insentif: 0,
-                potongan_bpjs: 0,
-                potongan_pajak: 0,
-                potongan_lain: 0,
-                catatan: '',
-            });
+    useEffect(() => {
+        if (firstRender.current) {
+            firstRender.current = false;
+            return;
         }
-        setModalOpen(true);
-    };
+        if (search === filters.search) return;
+        const t = setTimeout(() => visit({ search }), 320);
+        return () => clearTimeout(t);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [search]);
 
-    const submitSlip = (e: React.FormEvent) => {
-        e.preventDefault();
-        setBusy(true);
+    const handleGenerate = () => {
+        setGenerating(true);
         router.post(
-            '/rilt/keuangan/kepegawaian/slip',
-            { ...form, periode: filters.periode },
+            '/keuangan/kepegawaian/generate',
+            { periode, persen_jasa_medis: persenJasa },
             {
-                onSuccess: () => {
-                    setModalOpen(false);
-                    showRiltToast('Slip gaji disimpan.', 'success');
-                },
-                onFinish: () => setBusy(false),
+                preserveScroll: true,
+                onSuccess: () => showRiltToast('success', `Payroll periode ${periode} berhasil digenerate.`),
+                onError: () => showRiltToast('error', 'Gagal meng-generate payroll.'),
+                onFinish: () => setGenerating(false),
             },
         );
     };
 
+    const openNew = () => {
+        form.clearErrors();
+        form.setData({
+            id: null,
+            periode,
+            nama_pegawai: '',
+            jabatan: 'Pegawai',
+            departemen: '-',
+            hari_hadir: 0,
+            gaji_pokok: 0,
+            tunjangan: 0,
+            jasa_medis: 0,
+            lembur_insentif: 0,
+            potongan_bpjs: 0,
+            potongan_pajak: 0,
+            potongan_lain: 0,
+            catatan: '',
+        });
+        setShowModal(true);
+    };
+
+    const openEdit = (s: SlipRow) => {
+        form.clearErrors();
+        form.setData({
+            id: s.id,
+            periode: s.periode,
+            nama_pegawai: s.nama_pegawai,
+            jabatan: s.jabatan,
+            departemen: s.departemen,
+            hari_hadir: s.hari_hadir,
+            gaji_pokok: s.gaji_pokok,
+            tunjangan: s.tunjangan,
+            jasa_medis: s.jasa_medis,
+            lembur_insentif: s.lembur_insentif,
+            potongan_bpjs: s.potongan_bpjs,
+            potongan_pajak: s.potongan_pajak,
+            potongan_lain: s.potongan_lain,
+            catatan: s.catatan ?? '',
+        });
+        setShowModal(true);
+    };
+
+    const submitSlip = (e: React.FormEvent) => {
+        e.preventDefault();
+        form.post('/keuangan/kepegawaian/slip', {
+            preserveScroll: true,
+            onSuccess: () => {
+                setShowModal(false);
+                showRiltToast('success', 'Slip gaji disimpan.');
+            },
+            onError: () => showRiltToast('error', 'Periksa kembali data slip gaji.'),
+        });
+    };
+
+    const handleSetujui = (s: SlipRow) => {
+        router.post(
+            `/keuangan/kepegawaian/${s.id}/setujui`,
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => showRiltToast('success', `Slip ${s.no_slip} disetujui.`),
+            },
+        );
+    };
+
+    const handleBayar = (s: SlipRow) => {
+        router.post(
+            `/keuangan/kepegawaian/${s.id}/bayar`,
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => showRiltToast('success', `Slip ${s.no_slip} dibayarkan.`),
+            },
+        );
+    };
+
+    const confirmDelete = () => {
+        if (!deleteTarget) return;
+        setDeleteBusy(true);
+        router.delete(`/keuangan/kepegawaian/${deleteTarget.id}`, {
+            preserveScroll: true,
+            onSuccess: () => {
+                showRiltToast('success', `Slip ${deleteTarget.no_slip} berhasil dihapus.`);
+                setDeleteTarget(null);
+            },
+            onError: () => showRiltToast('error', 'Gagal menghapus slip gaji.'),
+            onFinish: () => setDeleteBusy(false),
+        });
+    };
+
+    const estimasiTerima = Math.max(
+        0,
+        Number(form.data.gaji_pokok) +
+            Number(form.data.tunjangan) +
+            Number(form.data.jasa_medis) +
+            Number(form.data.lembur_insentif) -
+            (Number(form.data.potongan_bpjs) +
+                Number(form.data.potongan_pajak) +
+                Number(form.data.potongan_lain)),
+    );
+
     return (
         <AppLayout
-            title="Payroll Kepegawaian"
+            title="Pengelolaan Kepegawaian (Payroll)"
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
                 { label: 'Keuangan' },
                 { label: 'Payroll Kepegawaian' },
             ]}
         >
-            <Head title="Payroll Kepegawaian" />
+            <Head title="Pengelolaan Kepegawaian (Payroll)" />
+
             <div className="space-y-4">
-                <div className="grid grid-cols-3 gap-3 text-sm">
-                    <div className="rounded border bg-white p-3 dark:bg-slate-900">
-                        <div className="text-xs text-slate-500">Jumlah Slip</div>
-                        <div className="font-bold">{summary.total_slip}</div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="rounded-xl border border-slate-200 bg-surface p-4 dark:border-slate-800">
+                        <div className="text-xs text-slate-500">Total Slip</div>
+                        <div className="mt-1 text-lg font-bold text-slate-900 dark:text-slate-100">
+                            {summary.total_slip}
+                        </div>
                     </div>
-                    <div className="rounded border bg-white p-3 dark:bg-slate-900">
-                        <div className="text-xs text-slate-500">Total Take Home Pay</div>
-                        <div className="font-bold text-blue-600">{rp(summary.total_terima)}</div>
+                    <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4 dark:border-sky-900/60 dark:bg-sky-950/30">
+                        <div className="text-xs text-sky-700 dark:text-sky-300">Total Jasa Medis</div>
+                        <div className="mt-1 text-lg font-bold text-sky-900 dark:text-sky-100">
+                            {rp(summary.total_jasa_medis)}
+                        </div>
                     </div>
-                    <div className="rounded border bg-white p-3 dark:bg-slate-900">
-                        <div className="text-xs text-slate-500">Sudah Dibayar</div>
-                        <div className="font-bold text-emerald-600">{rp(summary.total_dibayar)}</div>
+                    <div className="rounded-xl border border-violet-200 bg-violet-50/70 p-4 dark:border-violet-900/60 dark:bg-violet-950/30">
+                        <div className="text-xs text-violet-700 dark:text-violet-300">Total Terima</div>
+                        <div className="mt-1 text-lg font-bold text-violet-900 dark:text-violet-100">
+                            {rp(summary.total_terima)}
+                        </div>
+                    </div>
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+                        <div className="text-xs text-emerald-700 dark:text-emerald-300">Sudah Dibayar</div>
+                        <div className="mt-1 text-lg font-bold text-emerald-900 dark:text-emerald-100">
+                            {rp(summary.total_dibayar)}
+                        </div>
                     </div>
                 </div>
 
                 <PageCard
-                    title={`Daftar Slip Gaji (${filters.periode})`}
+                    title={`Payroll Periode ${filters.periode}`}
+                    noPadding
                     actions={
                         <div className="flex flex-wrap items-center gap-2">
                             <input
@@ -161,129 +271,295 @@ export default function PayrollKepegawaianIndex({ slips, summary, filters }: Pro
                                 min={0}
                                 max={100}
                                 value={persenJasa}
-                                onChange={(e) => setPersenJasa(e.target.value)}
+                                onChange={(e) => setPersenJasa(Number(e.target.value))}
                                 className={`${riltInputClass} w-20`}
-                                title="Persen Jasa Medis"
+                                title="Persentase jasa medis (%)"
                             />
-                            <button type="button" onClick={handleGenerate} className={riltButtonSecondaryClass}>
-                                Generate Periode
-                            </button>
-                            <button type="button" onClick={() => openEdit()} className={riltButtonPrimaryClass}>
+                            <Button size="sm" variant="secondary" loading={generating} onClick={handleGenerate}>
+                                Generate Draft
+                            </Button>
+                            <Button size="sm" variant="primary" onClick={openNew}>
                                 + Tambah Slip
-                            </button>
+                            </Button>
                         </div>
                     }
                 >
-                    <div className="mb-4 flex flex-wrap gap-2">
+                    <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 p-4 dark:border-slate-800">
                         <input
                             type="month"
-                            value={filters.periode}
-                            onChange={(e) => visit({ periode: e.target.value })}
-                            className={`${riltInputClass} max-w-[180px]`}
+                            value={periode}
+                            onChange={(e) => {
+                                setPeriode(e.target.value);
+                                visit({ periode: e.target.value });
+                            }}
+                            className={`${riltInputClass} w-auto`}
                         />
                         <input
                             type="search"
-                            defaultValue={filters.search}
-                            onKeyDown={(e) => e.key === 'Enter' && visit({ search: e.currentTarget.value })}
-                            placeholder="Cari nama pegawai / no slip (Enter)..."
-                            className={`${riltInputClass} max-w-sm`}
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Cari nama pegawai, no slip, jabatan..."
+                            className={`${riltInputClass} max-w-sm flex-1`}
                         />
                     </div>
 
-                    <ResponsiveTable>
-                        <table className="w-full text-left text-sm">
-                            <thead>
-                                <tr className="border-b bg-slate-50 text-xs uppercase text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                                    <th className="p-2">No Slip</th>
-                                    <th className="p-2">Pegawai / Jabatan</th>
-                                    <th className="p-2 text-right">Hadir</th>
-                                    <th className="p-2 text-right">Jasa Medis</th>
-                                    <th className="p-2 text-right">Total Terima</th>
-                                    <th className="p-2">Status</th>
-                                    <th className="p-2 text-right">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {slips.data.map((row) => (
-                                    <tr key={row.id} className="border-b">
-                                        <td className="p-2 font-mono text-xs">{row.no_slip}</td>
-                                        <td className="p-2 text-xs">
-                                            <div className="font-medium">{row.nama_pegawai}</div>
-                                            <div className="text-slate-500">{row.jabatan} • {row.departemen}</div>
-                                        </td>
-                                        <td className="p-2 text-right text-xs">{row.hari_hadir}</td>
-                                        <td className="p-2 text-right font-mono text-xs">{rp(row.jasa_medis)}</td>
-                                        <td className="p-2 text-right font-mono text-xs font-semibold">{rp(row.total_terima)}</td>
-                                        <td className="p-2 text-xs">{row.status}</td>
-                                        <td className="p-2 text-right">
-                                            <div className="inline-flex flex-wrap gap-1">
-                                                <a
-                                                    href={`/keuangan/print/slip-gaji/${row.id}`}
-                                                    target="_blank"
-                                                    rel="noreferrer"
-                                                    className="rounded border border-slate-200 px-2 py-1 text-xs"
-                                                >
-                                                    Cetak
-                                                </a>
-                                                {row.status !== 'DIBAYAR' && (
-                                                    <>
-                                                        <button type="button" onClick={() => openEdit(row)} className="rounded border border-blue-200 px-2 py-1 text-xs text-blue-600">
-                                                            Edit
-                                                        </button>
-                                                        {row.status === 'DRAFT' && (
-                                                            <button type="button" onClick={() => router.post(`/rilt/keuangan/kepegawaian/${row.id}/setujui`, {}, { preserveScroll: true })} className="rounded border border-amber-200 px-2 py-1 text-xs text-amber-700">
-                                                                Setujui
-                                                            </button>
-                                                        )}
-                                                        <button type="button" onClick={() => confirm(`Bayarkan slip ${row.no_slip}?`) && router.post(`/rilt/keuangan/kepegawaian/${row.id}/bayar`, {}, { preserveScroll: true })} className="rounded border border-emerald-200 px-2 py-1 text-xs text-emerald-700">
-                                                            Bayar
-                                                        </button>
-                                                    </>
-                                                )}
-                                            </div>
-                                        </td>
+                    {slips.data.length === 0 ? (
+                        <EmptyState
+                            title="Belum ada slip gaji"
+                            description="Klik 'Generate Draft' untuk menghitung otomatis dari absensi & jasa medis, atau tambah slip manual."
+                        />
+                    ) : (
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs">
+                                <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
+                                    <tr>
+                                        <th className="px-3.5 py-2.5">Slip / Pegawai</th>
+                                        <th className="px-3.5 py-2.5">Jabatan / Dept</th>
+                                        <th className="px-3.5 py-2.5 text-right">Gaji + Tunj.</th>
+                                        <th className="px-3.5 py-2.5 text-right">Jasa Medis</th>
+                                        <th className="px-3.5 py-2.5 text-right">Potongan</th>
+                                        <th className="px-3.5 py-2.5 text-right">Total Terima</th>
+                                        <th className="px-3.5 py-2.5">Status</th>
+                                        <th className="px-3.5 py-2.5 text-right">Aksi</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </ResponsiveTable>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                                    {slips.data.map((s) => {
+                                        const gajiTunj = s.gaji_pokok + s.tunjangan + s.lembur_insentif;
+                                        const potongan = s.potongan_bpjs + s.potongan_pajak + s.potongan_lain;
+                                        return (
+                                            <tr key={s.id}>
+                                                <td className="px-3.5 py-2.5">
+                                                    <div className="font-medium">{s.nama_pegawai}</div>
+                                                    <div className="font-mono text-[11px] text-slate-500">
+                                                        {s.no_slip} &bull; {s.hari_hadir} hr hadir
+                                                    </div>
+                                                </td>
+                                                <td className="px-3.5 py-2.5">
+                                                    <div>{s.jabatan}</div>
+                                                    <div className="text-[11px] text-slate-500">{s.departemen}</div>
+                                                </td>
+                                                <td className="px-3.5 py-2.5 text-right font-mono">{rp(gajiTunj)}</td>
+                                                <td className="px-3.5 py-2.5 text-right font-mono">{rp(s.jasa_medis)}</td>
+                                                <td className="px-3.5 py-2.5 text-right font-mono text-rose-600">
+                                                    {rp(potongan)}
+                                                </td>
+                                                <td className="px-3.5 py-2.5 text-right font-mono font-semibold">
+                                                    {rp(s.total_terima)}
+                                                </td>
+                                                <td className="px-3.5 py-2.5">
+                                                    <Badge
+                                                        variant={
+                                                            s.status === 'DIBAYAR'
+                                                                ? 'success'
+                                                                : s.status === 'DISETUJUI'
+                                                                  ? 'info'
+                                                                  : 'warning'
+                                                        }
+                                                    >
+                                                        {s.status}
+                                                    </Badge>
+                                                </td>
+                                                <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                                                    <div className="inline-flex gap-1">
+                                                        {s.status !== 'DIBAYAR' && (
+                                                            <Button size="sm" variant="secondary" onClick={() => openEdit(s)}>
+                                                                Edit
+                                                            </Button>
+                                                        )}
+                                                        {s.status === 'DRAFT' && (
+                                                            <Button size="sm" variant="outline" onClick={() => handleSetujui(s)}>
+                                                                Setujui
+                                                            </Button>
+                                                        )}
+                                                        {s.status !== 'DIBAYAR' && (
+                                                            <Button size="sm" variant="primary" onClick={() => handleBayar(s)}>
+                                                                Bayar
+                                                            </Button>
+                                                        )}
+                                                        {s.status !== 'DIBAYAR' && (
+                                                            <Button
+                                                                size="sm"
+                                                                variant="ghost"
+                                                                onClick={() => setDeleteTarget(s)}
+                                                                className="text-rose-600 hover:bg-rose-50"
+                                                            >
+                                                                Hapus
+                                                            </Button>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+
+                    <Pagination
+                        links={slips.links}
+                        from={slips.from}
+                        to={slips.to}
+                        total={slips.total}
+                        onNavigate={(url) => router.get(url, {}, { preserveState: true, preserveScroll: true })}
+                    />
                 </PageCard>
             </div>
 
-            <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit Slip Gaji' : 'Tambah Slip Gaji'}>
-                <form onSubmit={submitSlip} className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
-                        <FormField label="Nama Pegawai">
-                            <input type="text" className={riltInputClass} value={form.nama_pegawai} onChange={(e) => setForm({ ...form, nama_pegawai: e.target.value })} required />
+            <Modal
+                open={showModal}
+                onClose={() => !form.processing && setShowModal(false)}
+                title={form.data.id ? 'Edit Slip Gaji' : 'Tambah Slip Gaji'}
+                size="lg"
+                footer={
+                    <>
+                        <div className="mr-auto text-xs">
+                            Estimasi Total Terima:{' '}
+                            <strong className="font-mono text-emerald-700 dark:text-emerald-300">
+                                {rp(estimasiTerima)}
+                            </strong>
+                        </div>
+                        <Button variant="secondary" onClick={() => setShowModal(false)} disabled={form.processing}>
+                            Batal
+                        </Button>
+                        <Button type="submit" form="form-slip-gaji" variant="primary" loading={form.processing}>
+                            Simpan Slip
+                        </Button>
+                    </>
+                }
+            >
+                <form id="form-slip-gaji" onSubmit={submitSlip} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <FormField label="Nama Pegawai *" error={form.errors.nama_pegawai}>
+                        <input
+                            type="text"
+                            className={riltInputClass}
+                            value={form.data.nama_pegawai}
+                            onChange={(e) => form.setData('nama_pegawai', e.target.value)}
+                            required
+                        />
+                    </FormField>
+                    <FormField label="Jabatan" error={form.errors.jabatan}>
+                        <input
+                            type="text"
+                            className={riltInputClass}
+                            value={form.data.jabatan}
+                            onChange={(e) => form.setData('jabatan', e.target.value)}
+                        />
+                    </FormField>
+                    <FormField label="Departemen" error={form.errors.departemen}>
+                        <input
+                            type="text"
+                            className={riltInputClass}
+                            value={form.data.departemen}
+                            onChange={(e) => form.setData('departemen', e.target.value)}
+                        />
+                    </FormField>
+
+                    <FormField label="Hari Hadir" error={form.errors.hari_hadir}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={riltInputClass}
+                            value={form.data.hari_hadir}
+                            onChange={(e) => form.setData('hari_hadir', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField label="Gaji Pokok (Rp)" error={form.errors.gaji_pokok}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.gaji_pokok}
+                            onChange={(e) => form.setData('gaji_pokok', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField label="Tunjangan (Rp)" error={form.errors.tunjangan}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.tunjangan}
+                            onChange={(e) => form.setData('tunjangan', Number(e.target.value))}
+                        />
+                    </FormField>
+
+                    <FormField label="Jasa Medis (Rp)" error={form.errors.jasa_medis}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.jasa_medis}
+                            onChange={(e) => form.setData('jasa_medis', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField label="Lembur / Insentif (Rp)" error={form.errors.lembur_insentif}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.lembur_insentif}
+                            onChange={(e) => form.setData('lembur_insentif', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField label="Potongan BPJS (Rp)" error={form.errors.potongan_bpjs}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.potongan_bpjs}
+                            onChange={(e) => form.setData('potongan_bpjs', Number(e.target.value))}
+                        />
+                    </FormField>
+
+                    <FormField label="Potongan Pajak (Rp)" error={form.errors.potongan_pajak}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.potongan_pajak}
+                            onChange={(e) => form.setData('potongan_pajak', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <FormField label="Potongan Lain (Rp)" error={form.errors.potongan_lain}>
+                        <input
+                            type="number"
+                            min={0}
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.potongan_lain}
+                            onChange={(e) => form.setData('potongan_lain', Number(e.target.value))}
+                        />
+                    </FormField>
+                    <div className="sm:col-span-3">
+                        <FormField label="Catatan" error={form.errors.catatan}>
+                            <textarea
+                                rows={2}
+                                className={riltInputClass}
+                                value={form.data.catatan}
+                                onChange={(e) => form.setData('catatan', e.target.value)}
+                            />
                         </FormField>
-                        <FormField label="Jabatan">
-                            <input type="text" className={riltInputClass} value={form.jabatan} onChange={(e) => setForm({ ...form, jabatan: e.target.value })} />
-                        </FormField>
-                        <FormField label="Gaji Pokok">
-                            <input type="number" min={0} className={riltInputClass} value={form.gaji_pokok} onChange={(e) => setForm({ ...form, gaji_pokok: Number(e.target.value) })} />
-                        </FormField>
-                        <FormField label="Tunjangan">
-                            <input type="number" min={0} className={riltInputClass} value={form.tunjangan} onChange={(e) => setForm({ ...form, tunjangan: Number(e.target.value) })} />
-                        </FormField>
-                        <FormField label="Jasa Medis">
-                            <input type="number" min={0} className={riltInputClass} value={form.jasa_medis} onChange={(e) => setForm({ ...form, jasa_medis: Number(e.target.value) })} />
-                        </FormField>
-                        <FormField label="Lembur / Insentif">
-                            <input type="number" min={0} className={riltInputClass} value={form.lembur_insentif} onChange={(e) => setForm({ ...form, lembur_insentif: Number(e.target.value) })} />
-                        </FormField>
-                        <FormField label="Potongan BPJS">
-                            <input type="number" min={0} className={riltInputClass} value={form.potongan_bpjs} onChange={(e) => setForm({ ...form, potongan_bpjs: Number(e.target.value) })} />
-                        </FormField>
-                        <FormField label="Potongan Pajak">
-                            <input type="number" min={0} className={riltInputClass} value={form.potongan_pajak} onChange={(e) => setForm({ ...form, potongan_pajak: Number(e.target.value) })} />
-                        </FormField>
-                    </div>
-                    <div className="flex justify-end gap-2 border-t pt-3">
-                        <button type="button" onClick={() => setModalOpen(false)} className={riltButtonSecondaryClass}>Batal</button>
-                        <button type="submit" disabled={busy} className={riltButtonPrimaryClass}>{busy ? 'Menyimpan...' : 'Simpan'}</button>
                     </div>
                 </form>
             </Modal>
+
+            <ConfirmDialog
+                open={Boolean(deleteTarget)}
+                onClose={() => !deleteBusy && setDeleteTarget(null)}
+                onConfirm={confirmDelete}
+                loading={deleteBusy}
+                variant="danger"
+                title="Hapus Slip Gaji?"
+                confirmLabel="Ya, Hapus"
+                message={
+                    deleteTarget ? (
+                        <p>
+                            Slip gaji <strong className="font-mono">{deleteTarget.no_slip}</strong> atas nama{' '}
+                            <strong>{deleteTarget.nama_pegawai}</strong> akan dihapus.
+                        </p>
+                    ) : null
+                }
+            />
         </AppLayout>
     );
 }

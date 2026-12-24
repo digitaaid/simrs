@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::dashboard
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:34
- * @route '/rilt/keuangan/dashboard'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:40
+ * @route '/keuangan/dashboard'
  */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: dashboard.url(options),
@@ -11,13 +11,13 @@ export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> =
 
 dashboard.definition = {
     methods: ["get","head"],
-    url: '/rilt/keuangan/dashboard',
+    url: '/keuangan/dashboard',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::dashboard
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:34
- * @route '/rilt/keuangan/dashboard'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:40
+ * @route '/keuangan/dashboard'
  */
 dashboard.url = (options?: RouteQueryOptions) => {
     return dashboard.definition.url + queryParams(options)
@@ -25,8 +25,8 @@ dashboard.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::dashboard
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:34
- * @route '/rilt/keuangan/dashboard'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:40
+ * @route '/keuangan/dashboard'
  */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: dashboard.url(options),
@@ -34,8 +34,8 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::dashboard
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:34
- * @route '/rilt/keuangan/dashboard'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:40
+ * @route '/keuangan/dashboard'
  */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: dashboard.url(options),
@@ -44,8 +44,8 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::transaksiKasir
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:60
- * @route '/rilt/keuangan/transaksi-kasir'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:66
+ * @route '/keuangan/transaksi-kasir'
  */
 export const transaksiKasir = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: transaksiKasir.url(options),
@@ -54,13 +54,13 @@ export const transaksiKasir = (options?: RouteQueryOptions): RouteDefinition<'ge
 
 transaksiKasir.definition = {
     methods: ["get","head"],
-    url: '/rilt/keuangan/transaksi-kasir',
+    url: '/keuangan/transaksi-kasir',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::transaksiKasir
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:60
- * @route '/rilt/keuangan/transaksi-kasir'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:66
+ * @route '/keuangan/transaksi-kasir'
  */
 transaksiKasir.url = (options?: RouteQueryOptions) => {
     return transaksiKasir.definition.url + queryParams(options)
@@ -68,8 +68,8 @@ transaksiKasir.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::transaksiKasir
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:60
- * @route '/rilt/keuangan/transaksi-kasir'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:66
+ * @route '/keuangan/transaksi-kasir'
  */
 transaksiKasir.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: transaksiKasir.url(options),
@@ -77,8 +77,8 @@ transaksiKasir.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::transaksiKasir
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:60
- * @route '/rilt/keuangan/transaksi-kasir'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:66
+ * @route '/keuangan/transaksi-kasir'
  */
 transaksiKasir.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: transaksiKasir.url(options),
@@ -87,8 +87,8 @@ transaksiKasir.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanPembayaran
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:159
- * @route '/rilt/keuangan/transaksi-kasir/bayar'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:201
+ * @route '/keuangan/transaksi-kasir/bayar'
  */
 export const simpanPembayaran = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanPembayaran.url(options),
@@ -97,13 +97,13 @@ export const simpanPembayaran = (options?: RouteQueryOptions): RouteDefinition<'
 
 simpanPembayaran.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/transaksi-kasir/bayar',
+    url: '/keuangan/transaksi-kasir/bayar',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanPembayaran
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:159
- * @route '/rilt/keuangan/transaksi-kasir/bayar'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:201
+ * @route '/keuangan/transaksi-kasir/bayar'
  */
 simpanPembayaran.url = (options?: RouteQueryOptions) => {
     return simpanPembayaran.definition.url + queryParams(options)
@@ -111,8 +111,8 @@ simpanPembayaran.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanPembayaran
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:159
- * @route '/rilt/keuangan/transaksi-kasir/bayar'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:201
+ * @route '/keuangan/transaksi-kasir/bayar'
  */
 simpanPembayaran.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanPembayaran.url(options),
@@ -121,8 +121,8 @@ simpanPembayaran.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanPelunasan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:241
- * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:381
+ * @route '/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
  */
 export const simpanPelunasan = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanPelunasan.url(args, options),
@@ -131,13 +131,13 @@ export const simpanPelunasan = (args: { pembayaran: number | { id: number } } | 
 
 simpanPelunasan.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/transaksi-kasir/{pembayaran}/pelunasan',
+    url: '/keuangan/transaksi-kasir/{pembayaran}/pelunasan',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanPelunasan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:241
- * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:381
+ * @route '/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
  */
 simpanPelunasan.url = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -169,8 +169,8 @@ simpanPelunasan.url = (args: { pembayaran: number | { id: number } } | [pembayar
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanPelunasan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:241
- * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:381
+ * @route '/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
  */
 simpanPelunasan.post = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanPelunasan.url(args, options),
@@ -179,8 +179,8 @@ simpanPelunasan.post = (args: { pembayaran: number | { id: number } } | [pembaya
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batalPembayaran
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:264
- * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:408
+ * @route '/keuangan/transaksi-kasir/{pembayaran}/batal'
  */
 export const batalPembayaran = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batalPembayaran.url(args, options),
@@ -189,13 +189,13 @@ export const batalPembayaran = (args: { pembayaran: number | { id: number } } | 
 
 batalPembayaran.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/transaksi-kasir/{pembayaran}/batal',
+    url: '/keuangan/transaksi-kasir/{pembayaran}/batal',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batalPembayaran
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:264
- * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:408
+ * @route '/keuangan/transaksi-kasir/{pembayaran}/batal'
  */
 batalPembayaran.url = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -227,8 +227,8 @@ batalPembayaran.url = (args: { pembayaran: number | { id: number } } | [pembayar
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batalPembayaran
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:264
- * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:408
+ * @route '/keuangan/transaksi-kasir/{pembayaran}/batal'
  */
 batalPembayaran.post = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batalPembayaran.url(args, options),
@@ -237,8 +237,8 @@ batalPembayaran.post = (args: { pembayaran: number | { id: number } } | [pembaya
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::manajemen
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:277
- * @route '/rilt/keuangan/manajemen'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:475
+ * @route '/keuangan/manajemen'
  */
 export const manajemen = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: manajemen.url(options),
@@ -247,13 +247,13 @@ export const manajemen = (options?: RouteQueryOptions): RouteDefinition<'get'> =
 
 manajemen.definition = {
     methods: ["get","head"],
-    url: '/rilt/keuangan/manajemen',
+    url: '/keuangan/manajemen',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::manajemen
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:277
- * @route '/rilt/keuangan/manajemen'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:475
+ * @route '/keuangan/manajemen'
  */
 manajemen.url = (options?: RouteQueryOptions) => {
     return manajemen.definition.url + queryParams(options)
@@ -261,8 +261,8 @@ manajemen.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::manajemen
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:277
- * @route '/rilt/keuangan/manajemen'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:475
+ * @route '/keuangan/manajemen'
  */
 manajemen.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: manajemen.url(options),
@@ -270,8 +270,8 @@ manajemen.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::manajemen
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:277
- * @route '/rilt/keuangan/manajemen'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:475
+ * @route '/keuangan/manajemen'
  */
 manajemen.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: manajemen.url(options),
@@ -280,8 +280,8 @@ manajemen.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanTx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:358
- * @route '/rilt/keuangan/manajemen/tx'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:568
+ * @route '/keuangan/manajemen/tx'
  */
 export const simpanTx = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanTx.url(options),
@@ -290,13 +290,13 @@ export const simpanTx = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
 simpanTx.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/manajemen/tx',
+    url: '/keuangan/manajemen/tx',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanTx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:358
- * @route '/rilt/keuangan/manajemen/tx'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:568
+ * @route '/keuangan/manajemen/tx'
  */
 simpanTx.url = (options?: RouteQueryOptions) => {
     return simpanTx.definition.url + queryParams(options)
@@ -304,8 +304,8 @@ simpanTx.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanTx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:358
- * @route '/rilt/keuangan/manajemen/tx'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:568
+ * @route '/keuangan/manajemen/tx'
  */
 simpanTx.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanTx.url(options),
@@ -314,8 +314,8 @@ simpanTx.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batalTx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:403
- * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
+ * @route '/keuangan/manajemen/tx/{tx}/batal'
  */
 export const batalTx = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batalTx.url(args, options),
@@ -324,13 +324,13 @@ export const batalTx = (args: { tx: number | { id: number } } | [tx: number | { 
 
 batalTx.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/manajemen/tx/{tx}/batal',
+    url: '/keuangan/manajemen/tx/{tx}/batal',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batalTx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:403
- * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
+ * @route '/keuangan/manajemen/tx/{tx}/batal'
  */
 batalTx.url = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -362,8 +362,8 @@ batalTx.url = (args: { tx: number | { id: number } } | [tx: number | { id: numbe
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batalTx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:403
- * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
+ * @route '/keuangan/manajemen/tx/{tx}/batal'
  */
 batalTx.post = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batalTx.url(args, options),
@@ -372,8 +372,8 @@ batalTx.post = (args: { tx: number | { id: number } } | [tx: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanCoa
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:413
- * @route '/rilt/keuangan/manajemen/coa'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:657
+ * @route '/keuangan/manajemen/coa'
  */
 export const simpanCoa = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanCoa.url(options),
@@ -382,13 +382,13 @@ export const simpanCoa = (options?: RouteQueryOptions): RouteDefinition<'post'> 
 
 simpanCoa.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/manajemen/coa',
+    url: '/keuangan/manajemen/coa',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanCoa
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:413
- * @route '/rilt/keuangan/manajemen/coa'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:657
+ * @route '/keuangan/manajemen/coa'
  */
 simpanCoa.url = (options?: RouteQueryOptions) => {
     return simpanCoa.definition.url + queryParams(options)
@@ -396,8 +396,8 @@ simpanCoa.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanCoa
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:413
- * @route '/rilt/keuangan/manajemen/coa'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:657
+ * @route '/keuangan/manajemen/coa'
  */
 simpanCoa.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanCoa.url(options),
@@ -406,8 +406,8 @@ simpanCoa.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::payroll
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:448
- * @route '/rilt/keuangan/kepegawaian'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:692
+ * @route '/keuangan/kepegawaian'
  */
 export const payroll = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: payroll.url(options),
@@ -416,13 +416,13 @@ export const payroll = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 payroll.definition = {
     methods: ["get","head"],
-    url: '/rilt/keuangan/kepegawaian',
+    url: '/keuangan/kepegawaian',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::payroll
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:448
- * @route '/rilt/keuangan/kepegawaian'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:692
+ * @route '/keuangan/kepegawaian'
  */
 payroll.url = (options?: RouteQueryOptions) => {
     return payroll.definition.url + queryParams(options)
@@ -430,8 +430,8 @@ payroll.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::payroll
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:448
- * @route '/rilt/keuangan/kepegawaian'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:692
+ * @route '/keuangan/kepegawaian'
  */
 payroll.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: payroll.url(options),
@@ -439,8 +439,8 @@ payroll.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::payroll
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:448
- * @route '/rilt/keuangan/kepegawaian'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:692
+ * @route '/keuangan/kepegawaian'
  */
 payroll.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: payroll.url(options),
@@ -449,8 +449,8 @@ payroll.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::generatePayroll
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:498
- * @route '/rilt/keuangan/kepegawaian/generate'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:743
+ * @route '/keuangan/kepegawaian/generate'
  */
 export const generatePayroll = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: generatePayroll.url(options),
@@ -459,13 +459,13 @@ export const generatePayroll = (options?: RouteQueryOptions): RouteDefinition<'p
 
 generatePayroll.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/kepegawaian/generate',
+    url: '/keuangan/kepegawaian/generate',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::generatePayroll
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:498
- * @route '/rilt/keuangan/kepegawaian/generate'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:743
+ * @route '/keuangan/kepegawaian/generate'
  */
 generatePayroll.url = (options?: RouteQueryOptions) => {
     return generatePayroll.definition.url + queryParams(options)
@@ -473,8 +473,8 @@ generatePayroll.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::generatePayroll
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:498
- * @route '/rilt/keuangan/kepegawaian/generate'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:743
+ * @route '/keuangan/kepegawaian/generate'
  */
 generatePayroll.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: generatePayroll.url(options),
@@ -483,8 +483,8 @@ generatePayroll.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:575
- * @route '/rilt/keuangan/kepegawaian/slip'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:820
+ * @route '/keuangan/kepegawaian/slip'
  */
 export const simpanSlip = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanSlip.url(options),
@@ -493,13 +493,13 @@ export const simpanSlip = (options?: RouteQueryOptions): RouteDefinition<'post'>
 
 simpanSlip.definition = {
     methods: ["post"],
-    url: '/rilt/keuangan/kepegawaian/slip',
+    url: '/keuangan/kepegawaian/slip',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:575
- * @route '/rilt/keuangan/kepegawaian/slip'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:820
+ * @route '/keuangan/kepegawaian/slip'
  */
 simpanSlip.url = (options?: RouteQueryOptions) => {
     return simpanSlip.definition.url + queryParams(options)
@@ -507,8 +507,8 @@ simpanSlip.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::simpanSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:575
- * @route '/rilt/keuangan/kepegawaian/slip'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:820
+ * @route '/keuangan/kepegawaian/slip'
  */
 simpanSlip.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: simpanSlip.url(options),
@@ -516,125 +516,9 @@ simpanSlip.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 })
 
 /**
-* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::setujuiSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:637
- * @route '/rilt/keuangan/kepegawaian/{payroll}/setujui'
- */
-export const setujuiSlip = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: setujuiSlip.url(args, options),
-    method: 'post',
-})
-
-setujuiSlip.definition = {
-    methods: ["post"],
-    url: '/rilt/keuangan/kepegawaian/{payroll}/setujui',
-} satisfies RouteDefinition<["post"]>
-
-/**
-* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::setujuiSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:637
- * @route '/rilt/keuangan/kepegawaian/{payroll}/setujui'
- */
-setujuiSlip.url = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { payroll: args }
-    }
-
-            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
-            args = { payroll: args.id }
-        }
-    
-    if (Array.isArray(args)) {
-        args = {
-                    payroll: args[0],
-                }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-                        payroll: typeof args.payroll === 'object'
-                ? args.payroll.id
-                : args.payroll,
-                }
-
-    return setujuiSlip.definition.url
-            .replace('{payroll}', parsedArgs.payroll.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::setujuiSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:637
- * @route '/rilt/keuangan/kepegawaian/{payroll}/setujui'
- */
-setujuiSlip.post = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: setujuiSlip.url(args, options),
-    method: 'post',
-})
-
-/**
-* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayarSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:649
- * @route '/rilt/keuangan/kepegawaian/{payroll}/bayar'
- */
-export const bayarSlip = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: bayarSlip.url(args, options),
-    method: 'post',
-})
-
-bayarSlip.definition = {
-    methods: ["post"],
-    url: '/rilt/keuangan/kepegawaian/{payroll}/bayar',
-} satisfies RouteDefinition<["post"]>
-
-/**
-* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayarSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:649
- * @route '/rilt/keuangan/kepegawaian/{payroll}/bayar'
- */
-bayarSlip.url = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { payroll: args }
-    }
-
-            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
-            args = { payroll: args.id }
-        }
-    
-    if (Array.isArray(args)) {
-        args = {
-                    payroll: args[0],
-                }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-                        payroll: typeof args.payroll === 'object'
-                ? args.payroll.id
-                : args.payroll,
-                }
-
-    return bayarSlip.definition.url
-            .replace('{payroll}', parsedArgs.payroll.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayarSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:649
- * @route '/rilt/keuangan/kepegawaian/{payroll}/bayar'
- */
-bayarSlip.post = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: bayarSlip.url(args, options),
-    method: 'post',
-})
-
-/**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::hapusSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:694
- * @route '/rilt/keuangan/kepegawaian/{payroll}'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:973
+ * @route '/keuangan/kepegawaian/{payroll}'
  */
 export const hapusSlip = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: hapusSlip.url(args, options),
@@ -643,13 +527,13 @@ export const hapusSlip = (args: { payroll: number | { id: number } } | [payroll:
 
 hapusSlip.definition = {
     methods: ["delete"],
-    url: '/rilt/keuangan/kepegawaian/{payroll}',
+    url: '/keuangan/kepegawaian/{payroll}',
 } satisfies RouteDefinition<["delete"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::hapusSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:694
- * @route '/rilt/keuangan/kepegawaian/{payroll}'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:973
+ * @route '/keuangan/kepegawaian/{payroll}'
  */
 hapusSlip.url = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -681,8 +565,8 @@ hapusSlip.url = (args: { payroll: number | { id: number } } | [payroll: number |
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::hapusSlip
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:694
- * @route '/rilt/keuangan/kepegawaian/{payroll}'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:973
+ * @route '/keuangan/kepegawaian/{payroll}'
  */
 hapusSlip.delete = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: hapusSlip.url(args, options),
@@ -690,9 +574,125 @@ hapusSlip.delete = (args: { payroll: number | { id: number } } | [payroll: numbe
 })
 
 /**
+* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::setujuiSlip
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:882
+ * @route '/keuangan/kepegawaian/{payroll}/setujui'
+ */
+export const setujuiSlip = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: setujuiSlip.url(args, options),
+    method: 'post',
+})
+
+setujuiSlip.definition = {
+    methods: ["post"],
+    url: '/keuangan/kepegawaian/{payroll}/setujui',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::setujuiSlip
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:882
+ * @route '/keuangan/kepegawaian/{payroll}/setujui'
+ */
+setujuiSlip.url = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { payroll: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { payroll: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    payroll: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        payroll: typeof args.payroll === 'object'
+                ? args.payroll.id
+                : args.payroll,
+                }
+
+    return setujuiSlip.definition.url
+            .replace('{payroll}', parsedArgs.payroll.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::setujuiSlip
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:882
+ * @route '/keuangan/kepegawaian/{payroll}/setujui'
+ */
+setujuiSlip.post = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: setujuiSlip.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayarSlip
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:894
+ * @route '/keuangan/kepegawaian/{payroll}/bayar'
+ */
+export const bayarSlip = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: bayarSlip.url(args, options),
+    method: 'post',
+})
+
+bayarSlip.definition = {
+    methods: ["post"],
+    url: '/keuangan/kepegawaian/{payroll}/bayar',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayarSlip
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:894
+ * @route '/keuangan/kepegawaian/{payroll}/bayar'
+ */
+bayarSlip.url = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { payroll: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { payroll: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    payroll: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        payroll: typeof args.payroll === 'object'
+                ? args.payroll.id
+                : args.payroll,
+                }
+
+    return bayarSlip.definition.url
+            .replace('{payroll}', parsedArgs.payroll.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayarSlip
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:894
+ * @route '/keuangan/kepegawaian/{payroll}/bayar'
+ */
+bayarSlip.post = (args: { payroll: number | { id: number } } | [payroll: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: bayarSlip.url(args, options),
+    method: 'post',
+})
+
+/**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::laporan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:707
- * @route '/rilt/keuangan/laporan'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:986
+ * @route '/keuangan/laporan'
  */
 export const laporan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: laporan.url(options),
@@ -701,13 +701,13 @@ export const laporan = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 laporan.definition = {
     methods: ["get","head"],
-    url: '/rilt/keuangan/laporan',
+    url: '/keuangan/laporan',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::laporan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:707
- * @route '/rilt/keuangan/laporan'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:986
+ * @route '/keuangan/laporan'
  */
 laporan.url = (options?: RouteQueryOptions) => {
     return laporan.definition.url + queryParams(options)
@@ -715,8 +715,8 @@ laporan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::laporan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:707
- * @route '/rilt/keuangan/laporan'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:986
+ * @route '/keuangan/laporan'
  */
 laporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: laporan.url(options),
@@ -724,13 +724,13 @@ laporan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::laporan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:707
- * @route '/rilt/keuangan/laporan'
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:986
+ * @route '/keuangan/laporan'
  */
 laporan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: laporan.url(options),
     method: 'head',
 })
-const KeuanganRiltController = { dashboard, transaksiKasir, simpanPembayaran, simpanPelunasan, batalPembayaran, manajemen, simpanTx, batalTx, simpanCoa, payroll, generatePayroll, simpanSlip, setujuiSlip, bayarSlip, hapusSlip, laporan }
+const KeuanganRiltController = { dashboard, transaksiKasir, simpanPembayaran, simpanPelunasan, batalPembayaran, manajemen, simpanTx, batalTx, simpanCoa, payroll, generatePayroll, simpanSlip, hapusSlip, setujuiSlip, bayarSlip, laporan }
 
 export default KeuanganRiltController

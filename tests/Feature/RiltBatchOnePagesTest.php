@@ -83,7 +83,7 @@ class RiltBatchOnePagesTest extends TestCase
         }
 
         $this->actingAs($user)
-            ->get('/rilt/inacbg/token')
+            ->get('/inacbg/token')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('inacbg/TokenIndex'));
     }
@@ -95,7 +95,7 @@ class RiltBatchOnePagesTest extends TestCase
         $this->actingAs($user)->get('/terminologi/snomed')->assertForbidden();
         $this->actingAs($user)->get('/terminologi/icd-10')->assertForbidden();
         $this->actingAs($user)->get('/terminologi/icd-9')->assertForbidden();
-        $this->actingAs($user)->get('/rilt/inacbg/token')->assertForbidden();
+        $this->actingAs($user)->get('/inacbg/token')->assertForbidden();
     }
 
     public function test_can_save_inacbg_settings(): void
@@ -103,7 +103,7 @@ class RiltBatchOnePagesTest extends TestCase
         $user = $this->makeUserWithPermissions(['inacbg']);
 
         $this->actingAs($user)
-            ->post('/rilt/inacbg/token', [
+            ->post('/inacbg/token', [
                 'nama' => 'RSU Uji',
                 'kode' => '3209014',
                 'baseUrl' => 'http://192.168.2.210/E-Klaim/ws.php',

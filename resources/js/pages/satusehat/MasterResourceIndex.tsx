@@ -62,7 +62,7 @@ export default function MasterResourceIndex({ resources, categories }: Props) {
     const execute = async () => {
         setSending(true);
         try {
-            const res = await fetch('/rilt/satusehat/master-resource/execute', {
+            const res = await fetch('/satusehat/master-resource/execute', {
                 method: 'POST',
                 headers: csrfHeaders(),
                 body: JSON.stringify({ method: reqMethod, url: reqUrl, body: reqBody }),

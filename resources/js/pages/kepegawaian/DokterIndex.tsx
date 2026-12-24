@@ -7,7 +7,7 @@ export default function DokterIndex(props: TenagaMedisProps) {
             config={{
                 title: 'Data Dokter',
                 singular: 'Dokter',
-                baseUrl: '/rilt/dokter',
+                baseUrl: '/dokter',
                 hasKodeJkn: true,
                 licenseField: 'sip',
                 licenseLabel: 'SIP',

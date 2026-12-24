@@ -61,7 +61,7 @@ export default function SepIndex({ filters, kunjungans, errorMsg }: Props) {
     const submit = (e: FormEvent) => {
         e.preventDefault();
         router.get(
-            '/rilt/bpjs/vclaim/sep',
+            '/bpjs/vclaim/sep',
             { tanggal, jenispelayanan },
             { preserveState: true, preserveScroll: true, replace: true },
         );
@@ -70,7 +70,7 @@ export default function SepIndex({ filters, kunjungans, errorMsg }: Props) {
     const viewDetail = async (noSep: string) => {
         const trimmed = noSep.trim();
         if (!trimmed) return;
-        const res = await fetch('/rilt/bpjs/vclaim/sep/detail', {
+        const res = await fetch('/bpjs/vclaim/sep/detail', {
             method: 'POST',
             headers: csrfHeaders(),
             body: JSON.stringify({ noSep: trimmed }),
@@ -97,7 +97,7 @@ export default function SepIndex({ filters, kunjungans, errorMsg }: Props) {
 
     const submitPulang = (e: FormEvent) => {
         e.preventDefault();
-        pulangForm.post('/rilt/bpjs/vclaim/sep/update-pulang', {
+        pulangForm.post('/bpjs/vclaim/sep/update-pulang', {
             preserveScroll: true,
             onSuccess: () => setPulangModal(false),
         });
@@ -105,7 +105,7 @@ export default function SepIndex({ filters, kunjungans, errorMsg }: Props) {
 
     const hapusSep = (noSep: string) => {
         if (!window.confirm(`Hapus SEP ${noSep} dari VClaim BPJS?`)) return;
-        router.delete('/rilt/bpjs/vclaim/sep', {
+        router.delete('/bpjs/vclaim/sep', {
             data: { noSep },
             preserveScroll: true,
         });

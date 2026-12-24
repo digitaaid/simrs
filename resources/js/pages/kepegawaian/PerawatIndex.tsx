@@ -7,7 +7,7 @@ export default function PerawatIndex(props: TenagaMedisProps) {
             config={{
                 title: 'Data Perawat',
                 singular: 'Perawat',
-                baseUrl: '/rilt/perawat',
+                baseUrl: '/perawat',
             }}
         />
     );

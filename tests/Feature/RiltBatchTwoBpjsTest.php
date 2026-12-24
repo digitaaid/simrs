@@ -45,21 +45,22 @@ class RiltBatchTwoBpjsTest extends TestCase
         Cache::put('bpjs_antrian_ref_poli_fp', [], 60);
 
         $pages = [
-            '/rilt/bpjs/aplicare/refkelas' => 'bpjs/aplicares/ReferensiKelasIndex',
-            '/rilt/bpjs/aplicare/ketersediaankamar' => 'bpjs/aplicares/KetersediaanKamarIndex',
-            '/rilt/bpjs/antrian/refpoliklinik' => 'bpjs/antrian/RefPoliklinikIndex',
-            '/rilt/bpjs/antrian/refdokter' => 'bpjs/antrian/RefDokterIndex',
-            '/rilt/bpjs/antrian/refjadwaldokter' => 'bpjs/antrian/RefJadwalDokterIndex',
-            '/rilt/bpjs/antrian/refpoliklinik-fingerprint' => 'bpjs/antrian/RefPoliklinikFingerprintIndex',
-            '/rilt/bpjs/antrian/refpeserta-fingerprint' => 'bpjs/antrian/RefPesertaFingerprintIndex',
-            '/rilt/bpjs/antrian/listtaskid' => 'bpjs/antrian/ListTaskidIndex',
-            '/rilt/bpjs/antrian/dashboardtanggal' => 'bpjs/antrian/DashboardTanggalIndex',
-            '/rilt/bpjs/antrian/dashboardbulan' => 'bpjs/antrian/DashboardBulanIndex',
-            '/rilt/bpjs/antrian/antreantanggal' => 'bpjs/antrian/AntreanTanggalIndex',
-            '/rilt/bpjs/antrian/antreankodebooking/*' => 'bpjs/antrian/AntreanKodebookingIndex',
-            '/rilt/bpjs/antrian/antreanbelumlayani' => 'bpjs/antrian/AntreanBelumLayaniIndex',
-            '/rilt/bpjs/antrian/antreandokter' => 'bpjs/antrian/AntreanDokterIndex',
-            '/rilt/bpjs/antrian/pengaturan' => 'bpjs/antrian/PengaturanAntrianIndex',
+            '/bpjs/aplicare/refkelas' => 'bpjs/aplicares/ReferensiKelasIndex',
+            '/bpjs/aplicare/ketersediaankamar' => 'bpjs/aplicares/KetersediaanKamarIndex',
+            '/bpjs/antrian/refpoliklinik' => 'bpjs/antrian/RefPoliklinikIndex',
+            '/bpjs/antrian/refdokter' => 'bpjs/antrian/RefDokterIndex',
+            '/bpjs/antrian/refjadwaldokter' => 'bpjs/antrian/RefJadwalDokterIndex',
+            '/bpjs/antrian/refpoliklinik-fingerprint' => 'bpjs/antrian/RefPoliklinikFingerprintIndex',
+            '/bpjs/antrian/refpeserta-fingerprint' => 'bpjs/antrian/RefPesertaFingerprintIndex',
+            '/bpjs/antrian/listtaskid' => 'bpjs/antrian/ListTaskidIndex',
+            '/bpjs/antrian/dashboardtanggal' => 'bpjs/antrian/DashboardTanggalIndex',
+            '/bpjs/antrian/dashboardbulan' => 'bpjs/antrian/DashboardBulanIndex',
+            '/bpjs/antrian/antreantanggal' => 'bpjs/antrian/AntreanTanggalIndex',
+            '/bpjs/antrian/antreankodebooking' => 'bpjs/antrian/AntreanKodebookingIndex',
+            '/bpjs/antrian/antreankodebooking/BOOK01' => 'bpjs/antrian/AntreanKodebookingIndex',
+            '/bpjs/antrian/antreanbelumlayani' => 'bpjs/antrian/AntreanBelumLayaniIndex',
+            '/bpjs/antrian/antreandokter' => 'bpjs/antrian/AntreanDokterIndex',
+            '/bpjs/antrian/pengaturan' => 'bpjs/antrian/PengaturanAntrianIndex',
         ];
 
         foreach ($pages as $url => $component) {
@@ -74,8 +75,8 @@ class RiltBatchTwoBpjsTest extends TestCase
     {
         $user = $this->makeBpjsUser([]);
 
-        $this->actingAs($user)->get('/rilt/bpjs/aplicare/refkelas')->assertForbidden();
-        $this->actingAs($user)->get('/rilt/bpjs/antrian/pengaturan')->assertForbidden();
+        $this->actingAs($user)->get('/bpjs/aplicare/refkelas')->assertForbidden();
+        $this->actingAs($user)->get('/bpjs/antrian/pengaturan')->assertForbidden();
     }
 
     public function test_can_save_pengaturan_antrian_bpjs(): void
@@ -83,7 +84,7 @@ class RiltBatchTwoBpjsTest extends TestCase
         $user = $this->makeBpjsUser();
 
         $this->actingAs($user)
-            ->post('/rilt/bpjs/antrian/pengaturan', [
+            ->post('/bpjs/antrian/pengaturan', [
                 'nama' => 'RSU Uji',
                 'kode' => '12345',
                 'baseUrl' => 'https://apijkn.bpjs-kesehatan.go.id/antreanrs',
@@ -98,5 +99,57 @@ class RiltBatchTwoBpjsTest extends TestCase
             'kode' => '12345',
             'nama' => 'RSU Uji',
         ]);
+
+        // Saat kredensial sudah ada, submit kosong tidak boleh menimpa nilai lama.
+        $this->actingAs($user)
+            ->post('/bpjs/antrian/pengaturan', [
+                'nama' => 'RSU Uji Update',
+                'kode' => '12345',
+                'baseUrl' => 'https://apijkn.bpjs-kesehatan.go.id/antreanrs',
+                'authUrl' => '',
+                'userKey' => '',
+                'secretKey' => '',
+                'syncron_antrian' => true,
+            ])
+            ->assertRedirect();
+
+        $saved = PengaturanAntrian::query()->where('kode', '12345')->firstOrFail();
+        $this->assertSame('RSU Uji Update', $saved->nama);
+        $this->assertSame('ukey', $saved->userKey);
+        $this->assertSame('skey', $saved->secretKey);
+    }
+
+    public function test_pengaturan_antrian_masks_credentials_on_initial_render(): void
+    {
+        $user = $this->makeBpjsUser();
+        PengaturanAntrian::query()->delete();
+        PengaturanAntrian::query()->create([
+            'nama' => 'RSU Rahasia',
+            'kode' => '99999',
+            'baseUrl' => 'https://apijkn.bpjs-kesehatan.go.id/antreanrs',
+            'authUrl' => '',
+            'userKey' => 'SUPER-SECRET-USER-KEY',
+            'secretKey' => 'SUPER-SECRET-KEY-VALUE',
+            'syncron_antrian' => true,
+        ]);
+
+        $this->actingAs($user)
+            ->get('/bpjs/antrian/pengaturan')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('bpjs/antrian/PengaturanAntrianIndex')
+                ->where('pengaturan.userKey', '')
+                ->where('pengaturan.secretKey', '')
+                ->where('credentials.hasUserKey', true)
+                ->where('credentials.hasSecretKey', true)
+                ->where('credentials.canReveal', false)
+            );
+
+        $this->actingAs($user)
+            ->postJson('/bpjs/antrian/pengaturan/reveal-kredensial', [
+                'field' => 'userKey',
+                'action' => 'lihat',
+            ])
+            ->assertForbidden();
     }
 }
