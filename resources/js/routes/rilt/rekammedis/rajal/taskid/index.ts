@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::cekBpjs
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:765
- * @route '/rilt/rekam-medis/rajal/{kodebooking}/taskid/cek-bpjs'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:784
+ * @route '/rekam-medis/rajal/{kodebooking}/taskid/cek-bpjs'
  */
 export const cekBpjs = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cekBpjs.url(args, options),
@@ -11,13 +11,13 @@ export const cekBpjs = (args: { kodebooking: string | number } | [kodebooking: s
 
 cekBpjs.definition = {
     methods: ["post"],
-    url: '/rilt/rekam-medis/rajal/{kodebooking}/taskid/cek-bpjs',
+    url: '/rekam-medis/rajal/{kodebooking}/taskid/cek-bpjs',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::cekBpjs
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:765
- * @route '/rilt/rekam-medis/rajal/{kodebooking}/taskid/cek-bpjs'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:784
+ * @route '/rekam-medis/rajal/{kodebooking}/taskid/cek-bpjs'
  */
 cekBpjs.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -44,8 +44,8 @@ cekBpjs.url = (args: { kodebooking: string | number } | [kodebooking: string | n
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::cekBpjs
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:765
- * @route '/rilt/rekam-medis/rajal/{kodebooking}/taskid/cek-bpjs'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:784
+ * @route '/rekam-medis/rajal/{kodebooking}/taskid/cek-bpjs'
  */
 cekBpjs.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cekBpjs.url(args, options),

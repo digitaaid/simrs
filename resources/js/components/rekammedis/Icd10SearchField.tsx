@@ -39,7 +39,7 @@ export function Icd10SearchField({
         setError(null);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/cari-icd10?q=${encodeURIComponent(keyword)}`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/cari-icd10?q=${encodeURIComponent(keyword)}`,
                 { headers: { Accept: 'application/json' } },
             );
             const json = await res.json();

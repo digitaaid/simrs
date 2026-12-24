@@ -5,7 +5,7 @@ import ranap7ac389 from './ranap'
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgd::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgd.php:7
- * @route '/rekam-medis/igd'
+ * @route '/livewire/rekam-medis/igd'
  */
 export const igd = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: igd.url(options),
@@ -14,13 +14,13 @@ export const igd = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 igd.definition = {
     methods: ["get","head"],
-    url: '/rekam-medis/igd',
+    url: '/livewire/rekam-medis/igd',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgd::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgd.php:7
- * @route '/rekam-medis/igd'
+ * @route '/livewire/rekam-medis/igd'
  */
 igd.url = (options?: RouteQueryOptions) => {
     return igd.definition.url + queryParams(options)
@@ -29,7 +29,7 @@ igd.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgd::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgd.php:7
- * @route '/rekam-medis/igd'
+ * @route '/livewire/rekam-medis/igd'
  */
 igd.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: igd.url(options),
@@ -38,7 +38,7 @@ igd.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgd::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgd.php:7
- * @route '/rekam-medis/igd'
+ * @route '/livewire/rekam-medis/igd'
  */
 igd.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: igd.url(options),
@@ -48,7 +48,7 @@ igd.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRajal::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRajal.php:7
- * @route '/rekam-medis/rajal'
+ * @route '/livewire/rekam-medis/rajal'
  */
 export const rajal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: rajal.url(options),
@@ -57,13 +57,13 @@ export const rajal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 rajal.definition = {
     methods: ["get","head"],
-    url: '/rekam-medis/rajal',
+    url: '/livewire/rekam-medis/rajal',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRajal::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRajal.php:7
- * @route '/rekam-medis/rajal'
+ * @route '/livewire/rekam-medis/rajal'
  */
 rajal.url = (options?: RouteQueryOptions) => {
     return rajal.definition.url + queryParams(options)
@@ -72,7 +72,7 @@ rajal.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRajal::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRajal.php:7
- * @route '/rekam-medis/rajal'
+ * @route '/livewire/rekam-medis/rajal'
  */
 rajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: rajal.url(options),
@@ -81,7 +81,7 @@ rajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRajal::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRajal.php:7
- * @route '/rekam-medis/rajal'
+ * @route '/livewire/rekam-medis/rajal'
  */
 rajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: rajal.url(options),
@@ -91,7 +91,7 @@ rajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRanap::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRanap.php:7
- * @route '/rekam-medis/ranap'
+ * @route '/livewire/rekam-medis/ranap'
  */
 export const ranap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: ranap.url(options),
@@ -100,13 +100,13 @@ export const ranap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 ranap.definition = {
     methods: ["get","head"],
-    url: '/rekam-medis/ranap',
+    url: '/livewire/rekam-medis/ranap',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRanap::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRanap.php:7
- * @route '/rekam-medis/ranap'
+ * @route '/livewire/rekam-medis/ranap'
  */
 ranap.url = (options?: RouteQueryOptions) => {
     return ranap.definition.url + queryParams(options)
@@ -115,7 +115,7 @@ ranap.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRanap::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRanap.php:7
- * @route '/rekam-medis/ranap'
+ * @route '/livewire/rekam-medis/ranap'
  */
 ranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: ranap.url(options),
@@ -124,7 +124,7 @@ ranap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRanap::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRanap.php:7
- * @route '/rekam-medis/ranap'
+ * @route '/livewire/rekam-medis/ranap'
  */
 ranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: ranap.url(options),

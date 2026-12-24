@@ -1,12 +1,12 @@
 <?php
 
-// Rute RILT: rekam-medis & casemix
+// Rute RILT: rekam-medis & casemix (URL utama tanpa prefix /rilt/)
 
 use App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 
-Route::middleware(['can:rekam-medis'])->prefix('rilt/rekam-medis')->name('rilt.rekammedis.')->group(function () {
+Route::middleware(['can:rekam-medis'])->prefix('rekam-medis')->name('rilt.rekammedis.')->group(function () {
     // IGD
     Route::get('/igd', [RekamMedisRiltController::class, 'igd'])->name('igd');
     Route::get('/igd/{kodebooking}', [RekamMedisRiltController::class, 'igdDetail'])->name('igd.detail');
@@ -55,6 +55,15 @@ Route::middleware(['can:rekam-medis'])->prefix('rilt/rekam-medis')->name('rilt.r
 });
 
 Route::middleware([PermissionMiddleware::class.':casemix|rajal-casemix'])->group(function () {
-    Route::get('rilt/casemix', [RekamMedisRiltController::class, 'casemix'])->name('rilt.casemix');
-    Route::post('rilt/casemix/{kodebooking}/sync', [RekamMedisRiltController::class, 'syncAntrian'])->name('rilt.casemix.sync');
+    Route::get('casemix', [RekamMedisRiltController::class, 'casemix'])->name('rilt.casemix');
+    Route::post('casemix/{kodebooking}/sync', [RekamMedisRiltController::class, 'syncAntrian'])->name('rilt.casemix.sync');
 });
+
+// Redirect URL lama ber-prefix /rilt/ ke URL utama
+Route::redirect('rilt/rekam-medis/igd', '/rekam-medis/igd');
+Route::redirect('rilt/rekam-medis/igd/{kodebooking}', '/rekam-medis/igd/{kodebooking}');
+Route::redirect('rilt/rekam-medis/rajal', '/rekam-medis/rajal');
+Route::redirect('rilt/rekam-medis/rajal/edit/{kodebooking}', '/rekam-medis/rajal/edit/{kodebooking}');
+Route::redirect('rilt/rekam-medis/ranap', '/rekam-medis/ranap');
+Route::redirect('rilt/rekam-medis/ranap/edit/{kodebooking}', '/rekam-medis/ranap/edit/{kodebooking}');
+Route::redirect('rilt/casemix', '/casemix');

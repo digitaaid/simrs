@@ -33,7 +33,7 @@ export function IcareJknCard({
             const csrf =
                 document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/icare`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/icare`,
                 {
                     method: 'POST',
                     headers: {

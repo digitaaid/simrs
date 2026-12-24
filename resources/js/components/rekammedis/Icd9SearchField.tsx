@@ -25,7 +25,7 @@ export function Icd9SearchField({ kodebooking, values, onChange }: Icd9SearchFie
         setError(null);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/cari-icd9?q=${encodeURIComponent(keyword)}`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/cari-icd9?q=${encodeURIComponent(keyword)}`,
                 { headers: { Accept: 'application/json' } },
             );
             const json = await res.json();

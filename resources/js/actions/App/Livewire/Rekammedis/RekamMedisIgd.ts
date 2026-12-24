@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgd::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgd.php:7
- * @route '/rekam-medis/igd'
+ * @route '/livewire/rekam-medis/igd'
  */
 const RekamMedisIgd = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: RekamMedisIgd.url(options),
@@ -11,13 +11,13 @@ const RekamMedisIgd = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 
 RekamMedisIgd.definition = {
     methods: ["get","head"],
-    url: '/rekam-medis/igd',
+    url: '/livewire/rekam-medis/igd',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgd::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgd.php:7
- * @route '/rekam-medis/igd'
+ * @route '/livewire/rekam-medis/igd'
  */
 RekamMedisIgd.url = (options?: RouteQueryOptions) => {
     return RekamMedisIgd.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ RekamMedisIgd.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgd::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgd.php:7
- * @route '/rekam-medis/igd'
+ * @route '/livewire/rekam-medis/igd'
  */
 RekamMedisIgd.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: RekamMedisIgd.url(options),
@@ -35,7 +35,7 @@ RekamMedisIgd.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgd::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgd.php:7
- * @route '/rekam-medis/igd'
+ * @route '/livewire/rekam-medis/igd'
  */
 RekamMedisIgd.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: RekamMedisIgd.url(options),

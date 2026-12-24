@@ -62,7 +62,7 @@ export function BerkasBpjsCard({ kodebooking, berkasBpjs }: BerkasBpjsCardProps)
         setSurkonDetailError(null);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs`,
                 { headers: { Accept: 'application/json' } },
             );
             const json = await res.json();
@@ -91,7 +91,7 @@ export function BerkasBpjsCard({ kodebooking, berkasBpjs }: BerkasBpjsCardProps)
         setLoadingPeserta(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs/peserta`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs/peserta`,
                 {
                     method: 'POST',
                     headers: {
@@ -119,7 +119,7 @@ export function BerkasBpjsCard({ kodebooking, berkasBpjs }: BerkasBpjsCardProps)
         setLoadingRujukan(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs/rujukan`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs/rujukan`,
                 {
                     method: 'POST',
                     headers: {
@@ -148,7 +148,7 @@ export function BerkasBpjsCard({ kodebooking, berkasBpjs }: BerkasBpjsCardProps)
         setLoadingSep(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs/sep-histori`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs/sep-histori`,
                 {
                     method: 'POST',
                     headers: {
@@ -178,7 +178,7 @@ export function BerkasBpjsCard({ kodebooking, berkasBpjs }: BerkasBpjsCardProps)
         setDeletingSep(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs/sep`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/berkas-bpjs/sep`,
                 {
                     method: 'DELETE',
                     headers: {

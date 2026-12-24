@@ -131,7 +131,7 @@ export function LayananTindakanCard({
     const loadLayanans = async () => {
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan`,
                 { headers: { Accept: 'application/json' } },
             );
             const json = await res.json();
@@ -164,7 +164,7 @@ export function LayananTindakanCard({
         setSearchingTindakan(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan/cari-tindakan?q=${encodeURIComponent(q)}`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan/cari-tindakan?q=${encodeURIComponent(q)}`,
                 { headers: { Accept: 'application/json' } },
             );
             const json = await res.json();
@@ -179,7 +179,7 @@ export function LayananTindakanCard({
     const loadBmhpOptions = async (q = '') => {
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan/cari-bmhp?q=${encodeURIComponent(q)}`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan/cari-bmhp?q=${encodeURIComponent(q)}`,
                 { headers: { Accept: 'application/json' } },
             );
             const json = await res.json();
@@ -193,7 +193,7 @@ export function LayananTindakanCard({
         setSubmitting(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan`,
                 {
                     method: 'POST',
                     headers: {
@@ -232,7 +232,7 @@ export function LayananTindakanCard({
         setSubmitting(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan`,
                 {
                     method: 'POST',
                     headers: {
@@ -274,7 +274,7 @@ export function LayananTindakanCard({
         setSubmitting(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan`,
                 {
                     method: 'POST',
                     headers: {
@@ -334,7 +334,7 @@ export function LayananTindakanCard({
                 payload.harga = Math.max(0, Number(editForm.harga || 0));
             }
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan/${id}`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan/${id}`,
                 {
                     method: 'PATCH',
                     headers: {
@@ -367,7 +367,7 @@ export function LayananTindakanCard({
         setDeleting(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan/${deleteTarget.id}`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/layanan/${deleteTarget.id}`,
                 {
                     method: 'DELETE',
                     headers: {

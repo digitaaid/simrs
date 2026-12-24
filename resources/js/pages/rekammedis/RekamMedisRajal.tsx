@@ -387,7 +387,7 @@ export default function RekamMedisRajal({
         const merged = { ...safeFilters, ...next };
         setLoadingList(true);
         router.get(
-            '/rilt/rekam-medis/rajal',
+            '/rekam-medis/rajal',
             {
                 // Preserve empty string so backend knows user intentionally cleared the date
                 tanggalperiksa: merged.tanggalperiksa,
@@ -461,7 +461,7 @@ export default function RekamMedisRajal({
     const handleSync = (kodebooking: string) => {
         setSyncingKode(kodebooking);
         router.post(
-            `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/sync`,
+            `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/sync`,
             {},
             {
                 preserveScroll: true,
@@ -475,7 +475,7 @@ export default function RekamMedisRajal({
         setResepLoading(true);
         setResepData(null);
         try {
-            const res = await fetch(`/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/resep-preview`, {
+            const res = await fetch(`/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/resep-preview`, {
                 headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
             });
             const data = await res.json();
@@ -501,7 +501,7 @@ export default function RekamMedisRajal({
         setBpjsTaskMessage(null);
         setBpjsTaskCode(null);
         try {
-            const res = await fetch(`/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/task-monitor`, {
+            const res = await fetch(`/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/task-monitor`, {
                 headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
             });
             const data: TaskMonitorData & { message?: string } = await res.json();
@@ -610,7 +610,7 @@ export default function RekamMedisRajal({
         setCheckingBpjs(true);
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(taskData.info.kodebooking)}/taskid/cek-bpjs`,
+                `/rekam-medis/rajal/${encodeURIComponent(taskData.info.kodebooking)}/taskid/cek-bpjs`,
                 {
                     method: 'POST',
                     headers: csrfHeaders(),
@@ -641,7 +641,7 @@ export default function RekamMedisRajal({
         setSavingTask(true);
         const kodebooking = taskData.info.kodebooking;
         router.post(
-            `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/taskid`,
+            `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/taskid`,
             {
                 taskid: taskForm.taskid,
                 taskid1: taskForm.taskid1 || null,
@@ -933,7 +933,7 @@ export default function RekamMedisRajal({
                                             <td className="p-2">
                                                 <div className="inline-flex items-center gap-1">
                                                     <Link
-                                                        href={`/rilt/rekam-medis/rajal/edit/${encodeURIComponent(row.kodebooking)}`}
+                                                        href={`/rekam-medis/rajal/edit/${encodeURIComponent(row.kodebooking)}`}
                                                         title="Edit Rekam Medis Rawat Jalan"
                                                         className="rounded bg-amber-500 px-2 py-1 text-[11px] font-medium text-white hover:bg-amber-600"
                                                     >

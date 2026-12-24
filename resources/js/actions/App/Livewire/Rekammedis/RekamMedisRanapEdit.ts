@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRanapEdit::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRanapEdit.php:7
- * @route '/rekam-medis/ranap/edit/{kodebooking}'
+ * @route '/livewire/rekam-medis/ranap/edit/{kodebooking}'
  */
 const RekamMedisRanapEdit = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: RekamMedisRanapEdit.url(args, options),
@@ -11,13 +11,13 @@ const RekamMedisRanapEdit = (args: { kodebooking: string | number } | [kodebooki
 
 RekamMedisRanapEdit.definition = {
     methods: ["get","head"],
-    url: '/rekam-medis/ranap/edit/{kodebooking}',
+    url: '/livewire/rekam-medis/ranap/edit/{kodebooking}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRanapEdit::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRanapEdit.php:7
- * @route '/rekam-medis/ranap/edit/{kodebooking}'
+ * @route '/livewire/rekam-medis/ranap/edit/{kodebooking}'
  */
 RekamMedisRanapEdit.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -45,7 +45,7 @@ RekamMedisRanapEdit.url = (args: { kodebooking: string | number } | [kodebooking
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRanapEdit::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRanapEdit.php:7
- * @route '/rekam-medis/ranap/edit/{kodebooking}'
+ * @route '/livewire/rekam-medis/ranap/edit/{kodebooking}'
  */
 RekamMedisRanapEdit.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: RekamMedisRanapEdit.url(args, options),
@@ -54,7 +54,7 @@ RekamMedisRanapEdit.get = (args: { kodebooking: string | number } | [kodebooking
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisRanapEdit::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisRanapEdit.php:7
- * @route '/rekam-medis/ranap/edit/{kodebooking}'
+ * @route '/livewire/rekam-medis/ranap/edit/{kodebooking}'
  */
 RekamMedisRanapEdit.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: RekamMedisRanapEdit.url(args, options),

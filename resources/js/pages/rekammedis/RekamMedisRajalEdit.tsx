@@ -52,6 +52,7 @@ interface Props {
         print_nota: string;
         print_asesmen_medis: string;
         print_rm: string;
+        print_berkas_rajal?: string;
         livewire: string;
     };
 }
@@ -259,7 +260,7 @@ export default function RekamMedisRajalEdit({
     const runAction = (action: 'panggil' | 'selesai' | 'batal') => {
         setActionLoading(true);
         router.post(
-            `/rilt/rekam-medis/rajal/${encodeURIComponent(antrian.kodebooking)}/action`,
+            `/rekam-medis/rajal/${encodeURIComponent(antrian.kodebooking)}/action`,
             { action },
             {
                 preserveScroll: true,
@@ -278,7 +279,7 @@ export default function RekamMedisRajalEdit({
     const handleSaveAsesmen = (e: FormEvent) => {
         e.preventDefault();
         form.post(
-            `/rilt/rekam-medis/rajal/${encodeURIComponent(antrian.kodebooking)}/asesmen`,
+            `/rekam-medis/rajal/${encodeURIComponent(antrian.kodebooking)}/asesmen`,
             {
                 preserveScroll: true,
                 onSuccess: () => showRiltToast('success', 'Asesmen Rekam Medis Rajal berhasil disimpan.'),
@@ -291,7 +292,7 @@ export default function RekamMedisRajalEdit({
         setSendingBundle(true);
         setBundleFeedback(null);
         router.post(
-            `/rilt/rekam-medis/rajal/${encodeURIComponent(antrian.kodebooking)}/kirim-bundle-satusehat`,
+            `/rekam-medis/rajal/${encodeURIComponent(antrian.kodebooking)}/kirim-bundle-satusehat`,
             {},
             {
                 preserveScroll: true,
@@ -1046,6 +1047,16 @@ export default function RekamMedisRajalEdit({
                                     >
                                         Print Rekam Medis
                                     </a>
+                                    {urls.print_berkas_rajal && (
+                                        <a
+                                            href={urls.print_berkas_rajal}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="rounded-lg bg-brand px-2.5 py-1 text-xs font-medium text-white hover:bg-brand-hover"
+                                        >
+                                            Print Berkas Rajal
+                                        </a>
+                                    )}
                                 </div>
                             }
                         >

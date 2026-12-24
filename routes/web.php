@@ -260,8 +260,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('print/laporan', [KeuanganController::class, 'printLaporan'])->name('print.laporan');
         Route::get('export/csv', [KeuanganController::class, 'exportCsv'])->name('export.csv');
     });
-    // rekam medis
-    Route::middleware(['can:rekam-medis'])->group(function () {
+    // rekam medis (Livewire dipertahankan sementara di prefix /livewire untuk review; URL utama sudah mode RILT)
+    Route::middleware(['can:rekam-medis'])->prefix('livewire')->group(function () {
         Route::get('rekam-medis/igd', RekamMedisIgd::class)->name('rekammedis.igd');
         Route::get('rekam-medis/igd/{kodebooking}', RekamMedisIgdDetail::class)->name('rekammedis.igd.detail');
         Route::get('rekam-medis/rajal', RekamMedisRajal::class)->name('rekammedis.rajal');

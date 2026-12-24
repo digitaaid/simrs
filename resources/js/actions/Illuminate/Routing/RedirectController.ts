@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \Illuminate\Routing\RedirectController::__invoke
  * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
@@ -3879,6 +3879,742 @@ RedirectControllerd4dc310d7e5dd92db13056376b5748fe.query = (options?: RouteQuery
     method: 'query',
 })
 
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+const RedirectController2ea08f9b004ae309d86e671783929b07 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'get',
+})
+
+RedirectController2ea08f9b004ae309d86e671783929b07.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/rekam-medis/igd',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.url = (options?: RouteQueryOptions) => {
+    return RedirectController2ea08f9b004ae309d86e671783929b07.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd'
+ */
+RedirectController2ea08f9b004ae309d86e671783929b07.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectController2ea08f9b004ae309d86e671783929b07.url(options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+const RedirectController7e4649874d65992f5d68ffb75637ec75 = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'get',
+})
+
+RedirectController7e4649874d65992f5d68ffb75637ec75.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/rekam-medis/igd/{kodebooking}',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { kodebooking: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    kodebooking: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        kodebooking: args.kodebooking,
+                }
+
+    return RedirectController7e4649874d65992f5d68ffb75637ec75.definition.url
+            .replace('{kodebooking}', parsedArgs.kodebooking.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.put = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.patch = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.delete = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.options = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/igd/{kodebooking}'
+ */
+RedirectController7e4649874d65992f5d68ffb75637ec75.query = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectController7e4649874d65992f5d68ffb75637ec75.url(args, options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+const RedirectController0bd1817796081acf15abe1feda631e30 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'get',
+})
+
+RedirectController0bd1817796081acf15abe1feda631e30.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/rekam-medis/rajal',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.url = (options?: RouteQueryOptions) => {
+    return RedirectController0bd1817796081acf15abe1feda631e30.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal'
+ */
+RedirectController0bd1817796081acf15abe1feda631e30.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectController0bd1817796081acf15abe1feda631e30.url(options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+const RedirectControllera0617db93b6daa9f1f483565d9e21c65 = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'get',
+})
+
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/rekam-medis/rajal/edit/{kodebooking}',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { kodebooking: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    kodebooking: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        kodebooking: args.kodebooking,
+                }
+
+    return RedirectControllera0617db93b6daa9f1f483565d9e21c65.definition.url
+            .replace('{kodebooking}', parsedArgs.kodebooking.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.put = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.patch = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.delete = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.options = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/rajal/edit/{kodebooking}'
+ */
+RedirectControllera0617db93b6daa9f1f483565d9e21c65.query = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectControllera0617db93b6daa9f1f483565d9e21c65.url(args, options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+const RedirectController445041c450a580f3e4b514dcf982b6ef = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'get',
+})
+
+RedirectController445041c450a580f3e4b514dcf982b6ef.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/rekam-medis/ranap',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.url = (options?: RouteQueryOptions) => {
+    return RedirectController445041c450a580f3e4b514dcf982b6ef.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap'
+ */
+RedirectController445041c450a580f3e4b514dcf982b6ef.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectController445041c450a580f3e4b514dcf982b6ef.url(options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+const RedirectController64bfffa90293d7d2207de9c8939e630a = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'get',
+})
+
+RedirectController64bfffa90293d7d2207de9c8939e630a.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/rekam-medis/ranap/edit/{kodebooking}',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { kodebooking: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    kodebooking: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        kodebooking: args.kodebooking,
+                }
+
+    return RedirectController64bfffa90293d7d2207de9c8939e630a.definition.url
+            .replace('{kodebooking}', parsedArgs.kodebooking.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.put = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.patch = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.delete = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.options = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/rekam-medis/ranap/edit/{kodebooking}'
+ */
+RedirectController64bfffa90293d7d2207de9c8939e630a.query = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectController64bfffa90293d7d2207de9c8939e630a.url(args, options),
+    method: 'query',
+})
+
+    /**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+const RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'get',
+})
+
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.definition = {
+    methods: ["get","head","post","put","patch","delete","options","query"],
+    url: '/rilt/casemix',
+} satisfies RouteDefinition<["get","head","post","put","patch","delete","options","query"]>
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url = (options?: RouteQueryOptions) => {
+    return RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.definition.url + queryParams(options)
+}
+
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'get',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'head',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'post',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'put',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'patch',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'delete',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.options = (options?: RouteQueryOptions): RouteDefinition<'options'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'options',
+})
+/**
+* @see \Illuminate\Routing\RedirectController::__invoke
+ * @see vendor/laravel/framework/src/Illuminate/Routing/RedirectController.php:17
+ * @route '/rilt/casemix'
+ */
+RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
+    url: RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065.url(options),
+    method: 'query',
+})
+
 /**
 * Multiple routes resolve to \Illuminate\Routing\RedirectController::RedirectController, so this export is a
 * dictionary keyed by URI rather than a callable, with the verbs prefixed where two routes share a URI.
@@ -3926,6 +4662,13 @@ const RedirectController = {
     '/rilt/lokasi-pegawai': RedirectController9fa62869718ab4664efa19116d120e93,
     '/lokasi-index': RedirectController4a8104c4a1d43ce515e8b727bbc5aab2,
     '/rilt/lokasi-index': RedirectControllerd4dc310d7e5dd92db13056376b5748fe,
+    '/rilt/rekam-medis/igd': RedirectController2ea08f9b004ae309d86e671783929b07,
+    '/rilt/rekam-medis/igd/{kodebooking}': RedirectController7e4649874d65992f5d68ffb75637ec75,
+    '/rilt/rekam-medis/rajal': RedirectController0bd1817796081acf15abe1feda631e30,
+    '/rilt/rekam-medis/rajal/edit/{kodebooking}': RedirectControllera0617db93b6daa9f1f483565d9e21c65,
+    '/rilt/rekam-medis/ranap': RedirectController445041c450a580f3e4b514dcf982b6ef,
+    '/rilt/rekam-medis/ranap/edit/{kodebooking}': RedirectController64bfffa90293d7d2207de9c8939e630a,
+    '/rilt/casemix': RedirectControllerdbdea25d3eb66c9d0f61193aed9a1065,
 }
 
 export default RedirectController

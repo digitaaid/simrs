@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgdDetail::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgdDetail.php:7
- * @route '/rekam-medis/igd/{kodebooking}'
+ * @route '/livewire/rekam-medis/igd/{kodebooking}'
  */
 export const detail = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: detail.url(args, options),
@@ -11,13 +11,13 @@ export const detail = (args: { kodebooking: string | number } | [kodebooking: st
 
 detail.definition = {
     methods: ["get","head"],
-    url: '/rekam-medis/igd/{kodebooking}',
+    url: '/livewire/rekam-medis/igd/{kodebooking}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgdDetail::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgdDetail.php:7
- * @route '/rekam-medis/igd/{kodebooking}'
+ * @route '/livewire/rekam-medis/igd/{kodebooking}'
  */
 detail.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -45,7 +45,7 @@ detail.url = (args: { kodebooking: string | number } | [kodebooking: string | nu
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgdDetail::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgdDetail.php:7
- * @route '/rekam-medis/igd/{kodebooking}'
+ * @route '/livewire/rekam-medis/igd/{kodebooking}'
  */
 detail.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: detail.url(args, options),
@@ -54,7 +54,7 @@ detail.get = (args: { kodebooking: string | number } | [kodebooking: string | nu
 /**
 * @see \App\Livewire\Rekammedis\RekamMedisIgdDetail::__invoke
  * @see app/Livewire/Rekammedis/RekamMedisIgdDetail.php:7
- * @route '/rekam-medis/igd/{kodebooking}'
+ * @route '/livewire/rekam-medis/igd/{kodebooking}'
  */
 detail.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: detail.url(args, options),

@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::save
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1206
- * @route '/rilt/rekam-medis/rajal/{kodebooking}/asesmen'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1226
+ * @route '/rekam-medis/rajal/{kodebooking}/asesmen'
  */
 export const save = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(args, options),
@@ -11,13 +11,13 @@ export const save = (args: { kodebooking: string | number } | [kodebooking: stri
 
 save.definition = {
     methods: ["post"],
-    url: '/rilt/rekam-medis/rajal/{kodebooking}/asesmen',
+    url: '/rekam-medis/rajal/{kodebooking}/asesmen',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::save
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1206
- * @route '/rilt/rekam-medis/rajal/{kodebooking}/asesmen'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1226
+ * @route '/rekam-medis/rajal/{kodebooking}/asesmen'
  */
 save.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -44,8 +44,8 @@ save.url = (args: { kodebooking: string | number } | [kodebooking: string | numb
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::save
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1206
- * @route '/rilt/rekam-medis/rajal/{kodebooking}/asesmen'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:1226
+ * @route '/rekam-medis/rajal/{kodebooking}/asesmen'
  */
 save.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(args, options),

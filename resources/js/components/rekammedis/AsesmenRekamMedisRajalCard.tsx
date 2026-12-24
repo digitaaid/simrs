@@ -77,7 +77,7 @@ export function AsesmenRekamMedisRajalCard({
         try {
             const csrf = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/sync-patient-ihs`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/sync-patient-ihs`,
                 {
                     method: 'POST',
                     headers: {

@@ -182,6 +182,25 @@ class RekamMedisRiltController extends Controller
                 'waktu' => $r->waktu,
             ]),
             'readiness' => $service->checkReadiness($kunjungan),
+            'berkasStatus' => [
+                'has_triase' => $kunjungan->triaseigd !== null,
+                'level_triase' => (string) ($triase?->level_triase ?? $triase?->ats_level ?? ''),
+                'has_asesmen' => $kunjungan->asesmenigd !== null,
+                'has_askep' => $kunjungan->asesmenkeperawatanigd !== null,
+                'has_discharge' => $kunjungan->dischargeplanningigd !== null,
+                'has_resume' => $kunjungan->resumemedisigd !== null,
+            ],
+            'urls' => [
+                'back' => route('rilt.rekammedis.igd'),
+                'livewire' => route('rekammedis.igd.detail', $kunjungan->kode),
+                'print_triase' => route('print.triase.igd', $kunjungan->kode),
+                'print_asesmen' => route('print.asesmen.igd', $kunjungan->kode),
+                'print_askep' => route('print.asesmen.keperawatan.igd', $kunjungan->kode),
+                'print_observasi' => route('print.observasi.igd', $kunjungan->kode),
+                'print_discharge' => route('print.discharge.planning.igd', $kunjungan->kode),
+                'print_resume' => route('print.resume.medis.igd', $kunjungan->kode),
+                'print_berkas' => route('print.berkas.igd', $kunjungan->kode),
+            ],
             'units' => Unit::where('jenis', 'Pelayanan IGD')->orderBy('nama')->get(['kode', 'nama']),
             'dokters' => Dokter::where('status', 1)->orderBy('nama')->get(['kode', 'nama']),
             'jaminans' => Jaminan::orderBy('nama')->get(['kode', 'nama']),
@@ -1195,6 +1214,7 @@ class RekamMedisRiltController extends Controller
                 'print_nota' => route('print.notarajalf', $antrian->kodebooking),
                 'print_asesmen_medis' => route('print.asesmen.medis.rajal', $antrian->kodebooking),
                 'print_rm' => route('rekammedis.rajal.print', $antrian->kodebooking),
+                'print_berkas_rajal' => route('print.berkas.rajal', $antrian->kodebooking),
                 'livewire' => route('rekammedis.rajal.edit', $antrian->kodebooking),
             ],
         ]);
@@ -2850,6 +2870,7 @@ class RekamMedisRiltController extends Controller
     {
         $tanggal = (string) $request->query('tanggalperiksa', now()->format('Y-m-d'));
         $search = trim((string) $request->query('search', ''));
+        $filterStatus = (string) $request->query('status', 'semua');
 
         $query = Antrian::where('taskid', '>=', 3)
             ->where('taskid', '!=', 99)
@@ -2859,32 +2880,70 @@ class RekamMedisRiltController extends Controller
             ->select('antrians.*');
 
         if ($search !== '' && $tanggal === '') {
-            $query->where(fn ($q) => $q->where('antrians.nama', 'like', "%{$search}%")->orWhere('antrians.norm', 'like', "%{$search}%"))->limit(100);
+            $query->where(fn ($q) => $q->where('antrians.nama', 'like', "%{$search}%")->orWhere('antrians.norm', 'like', "%{$search}%")->orWhere('antrians.kodebooking', 'like', "%{$search}%"))->limit(100);
         } else {
             $query->where('tanggalperiksa', $tanggal)
-                ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('antrians.nama', 'like', "%{$search}%")->orWhere('antrians.norm', 'like', "%{$search}%")));
+                ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('antrians.nama', 'like', "%{$search}%")->orWhere('antrians.norm', 'like', "%{$search}%")->orWhere('antrians.kodebooking', 'like', "%{$search}%")));
         }
 
-        $rows = $query->get()->map(fn (Antrian $a) => [
-            'id' => $a->id,
-            'kodebooking' => $a->kodebooking,
-            'nomorantrean' => $a->nomorantrean,
-            'tanggalperiksa' => $a->tanggalperiksa,
-            'norm' => $a->norm,
-            'nama' => $a->nama,
-            'unit' => $a->kunjungan?->units?->nama ?? $a->kodepoli,
-            'dokter' => $a->kunjungan?->dokters?->nama ?? $a->namadokter,
-            'sep' => $a->kunjungan?->sep,
-            'taskid' => (int) $a->taskid,
-            'sync_antrian' => (bool) $a->sync_antrian,
-            'asesmen_perawat' => $a->asesmenrajal?->status_asesmen_perawat,
-            'asesmen_dokter' => $a->asesmenrajal?->status_asesmen_dokter,
-            'layanans_count' => $a->layanans->count(),
-        ]);
+        $allRows = $query->get()->map(function (Antrian $a) {
+            $sep = $a->kunjungan?->sep ?: $a->sep;
+            $hasSep = ! empty($sep);
+            $hasDokter = ! empty($a->asesmenrajal?->status_asesmen_dokter);
+            $isSynced = (bool) $a->sync_antrian;
+            $isLengkap = ($a->jenispasien !== 'JKN' || $hasSep) && $hasDokter && $isSynced;
+
+            return [
+                'id' => $a->id,
+                'kodebooking' => $a->kodebooking,
+                'nomorantrean' => $a->nomorantrean,
+                'tanggalperiksa' => $a->tanggalperiksa,
+                'jenispasien' => $a->jenispasien,
+                'norm' => $a->norm,
+                'nama' => $a->nama,
+                'unit' => $a->kunjungan?->units?->nama ?? $a->kodepoli,
+                'dokter' => $a->kunjungan?->dokters?->nama ?? $a->namadokter,
+                'sep' => $sep ?: null,
+                'icd1' => $a->asesmenrajal?->icd1 ?: null,
+                'diagnosa_dokter' => $a->asesmenrajal?->diagnosa_dokter ?: null,
+                'taskid' => (int) $a->taskid,
+                'sync_antrian' => $isSynced,
+                'asesmen_perawat' => $a->asesmenrajal?->status_asesmen_perawat,
+                'asesmen_dokter' => $a->asesmenrajal?->status_asesmen_dokter,
+                'layanans_count' => $a->layanans->count(),
+                'is_lengkap' => $isLengkap,
+                'print_berkas_url' => route('print.berkas.rajal', $a->kodebooking),
+                'print_nota_url' => route('print.notarajalf', $a->kodebooking),
+                'print_rm_url' => route('rekammedis.rajal.print', $a->kodebooking),
+            ];
+        });
+
+        $summary = [
+            'total' => $allRows->count(),
+            'jkn' => $allRows->where('jenispasien', 'JKN')->count(),
+            'has_sep' => $allRows->filter(fn ($r) => ! empty($r['sep']))->count(),
+            'synced' => $allRows->where('sync_antrian', true)->count(),
+            'asesmen_dokter' => $allRows->filter(fn ($r) => ! empty($r['asesmen_dokter']))->count(),
+            'lengkap' => $allRows->where('is_lengkap', true)->count(),
+        ];
+
+        $rows = match ($filterStatus) {
+            'belum_sep' => $allRows->filter(fn ($r) => $r['jenispasien'] === 'JKN' && empty($r['sep']))->values(),
+            'belum_sync' => $allRows->where('sync_antrian', false)->values(),
+            'belum_asesmen' => $allRows->filter(fn ($r) => empty($r['asesmen_dokter']))->values(),
+            'lengkap' => $allRows->where('is_lengkap', true)->values(),
+            default => $allRows->values(),
+        };
 
         return Inertia::render('rekammedis/CasemixIndex', [
             'rows' => $rows,
-            'filters' => ['tanggalperiksa' => $tanggal, 'search' => $search],
+            'summary' => $summary,
+            'filters' => [
+                'tanggalperiksa' => $tanggal,
+                'search' => $search,
+                'status' => $filterStatus,
+            ],
+            'livewireUrl' => route('casemix.rajal'),
         ]);
     }
 

@@ -30,7 +30,7 @@ export function RegisterPatientSatuSehatForm({
         }
         try {
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/wilayah?type=${encodeURIComponent(type)}&parent=${encodeURIComponent(parent)}`,
+                `/rekam-medis/rajal/wilayah?type=${encodeURIComponent(type)}&parent=${encodeURIComponent(parent)}`,
                 { headers: { Accept: 'application/json' } },
             );
             return (await res.json()) as WilayahOption[];
@@ -86,7 +86,7 @@ export function RegisterPatientSatuSehatForm({
         try {
             const csrf = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
             const res = await fetch(
-                `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/register-patient-satusehat`,
+                `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/register-patient-satusehat`,
                 {
                     method: 'POST',
                     headers: {

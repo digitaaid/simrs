@@ -259,8 +259,8 @@ displayranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2849
- * @route '/rilt/casemix'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2869
+ * @route '/casemix'
  */
 export const casemix = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: casemix.url(options),
@@ -269,13 +269,13 @@ export const casemix = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 casemix.definition = {
     methods: ["get","head"],
-    url: '/rilt/casemix',
+    url: '/casemix',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2849
- * @route '/rilt/casemix'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2869
+ * @route '/casemix'
  */
 casemix.url = (options?: RouteQueryOptions) => {
     return casemix.definition.url + queryParams(options)
@@ -283,8 +283,8 @@ casemix.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2849
- * @route '/rilt/casemix'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2869
+ * @route '/casemix'
  */
 casemix.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: casemix.url(options),
@@ -292,8 +292,8 @@ casemix.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::casemix
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2849
- * @route '/rilt/casemix'
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:2869
+ * @route '/casemix'
  */
 casemix.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: casemix.url(options),

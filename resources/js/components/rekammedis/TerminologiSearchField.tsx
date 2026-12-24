@@ -49,7 +49,7 @@ export function TerminologiSearchField({
         setSearching(true);
         setError(null);
         try {
-            const url = `/rilt/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/cari-terminologi?type=${encodeURIComponent(type)}&domain=${encodeURIComponent(domain)}&q=${encodeURIComponent(keyword)}`;
+            const url = `/rekam-medis/rajal/${encodeURIComponent(kodebooking)}/cari-terminologi?type=${encodeURIComponent(type)}&domain=${encodeURIComponent(domain)}&q=${encodeURIComponent(keyword)}`;
             const res = await fetch(url, { headers: { Accept: 'application/json' } });
             const json = await res.json();
             setResults(json.results || []);

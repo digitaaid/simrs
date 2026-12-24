@@ -37,7 +37,7 @@ export default function RekamMedisRanapEdit({
     const handleBatal = () => {
         if (!confirm(`Batalkan kunjungan rawat inap ${kunjungan.nama}?`)) return;
         router.post(
-            `/rilt/rekam-medis/ranap/${encodeURIComponent(kunjungan.kode)}/batal`,
+            `/rekam-medis/ranap/${encodeURIComponent(kunjungan.kode)}/batal`,
             {},
             { onSuccess: () => showRiltToast('Kunjungan dibatalkan.', 'success') },
         );
@@ -48,7 +48,7 @@ export default function RekamMedisRanapEdit({
             title={`RM Ranap: ${kunjungan.nama}`}
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
-                { label: 'Rekam Medis Ranap', href: '/rilt/rekam-medis/ranap' },
+                { label: 'Rekam Medis Ranap', href: '/rekam-medis/ranap' },
                 { label: kunjungan.kode },
             ]}
         >
@@ -58,7 +58,7 @@ export default function RekamMedisRanapEdit({
                     title={`Pasien: ${kunjungan.nama} (RM: ${kunjungan.norm})`}
                     actions={
                         <div className="flex gap-2">
-                            <Link href="/rilt/rekam-medis/ranap" className={riltButtonSecondaryClass}>
+                            <Link href="/rekam-medis/ranap" className={riltButtonSecondaryClass}>
                                 Kembali
                             </Link>
                             {kunjungan.status !== '99' && (
