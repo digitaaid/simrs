@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
     Badge,
     Button,
-    ConfirmDialog,
     EmptyState,
     FormField,
     Modal,
@@ -30,6 +29,12 @@ interface AntreanRow {
     total_farmasi: number;
 }
 
+interface SplitPaymentLine {
+    metode_bayar: string;
+    nominal: number;
+    no_referensi: string;
+}
+
 interface RiwayatRow {
     id: number;
     no_kwitansi: string;
@@ -47,6 +52,11 @@ interface RiwayatRow {
     no_referensi: string | null;
     catatan: string | null;
     status: string;
+    details?: Array<{
+        metode_bayar: string;
+        nominal: number;
+        no_referensi: string | null;
+    }>;
 }
 
 interface Paginated<T> {
@@ -94,6 +104,8 @@ export default function TransaksiKasirIndex({
     const [pelunasanTarget, setPelunasanTarget] = useState<RiwayatRow | null>(null);
     const [batalTarget, setBatalTarget] = useState<RiwayatRow | null>(null);
     const [batalBusy, setBatalBusy] = useState(false);
+    const [alasanBatal, setAlasanBatal] = useState('');
+    const [useSplit, setUseSplit] = useState(false);
     const firstRender = useRef(true);
 
     const bayarForm = useForm({
@@ -112,6 +124,7 @@ export default function TransaksiKasirIndex({
         metode_bayar: 'TUNAI',
         no_referensi: '',
         catatan: '',
+        split_payments: [] as SplitPaymentLine[],
     });
 
     const pelunasanForm = useForm({
@@ -151,6 +164,7 @@ export default function TransaksiKasirIndex({
     const openBayar = (row: AntreanRow) => {
         const bruto = row.total_layanan + row.total_farmasi;
         const isBpjs = /bpjs|jkn/i.test(row.jaminan_nama);
+        setUseSplit(false);
         setBayarTarget(row);
         bayarForm.setData({
             kunjungan_id: row.id,
@@ -168,6 +182,64 @@ export default function TransaksiKasirIndex({
             metode_bayar: isBpjs ? 'BPJS' : 'TUNAI',
             no_referensi: isBpjs ? (row.sep ?? '') : '',
             catatan: '',
+            split_payments: [],
+        });
+    };
+
+    const toggleSplitMode = (checked: boolean) => {
+        setUseSplit(checked);
+        const bruto = bayarForm.data.total_layanan + bayarForm.data.total_farmasi;
+        const tagihan = Math.max(0, bruto - bayarForm.data.diskon);
+        if (checked) {
+            const half = Math.floor(tagihan / 2);
+            const rest = tagihan - half;
+            bayarForm.setData((prev) => ({
+                ...prev,
+                split_payments: [
+                    { metode_bayar: 'TUNAI', nominal: half, no_referensi: '' },
+                    { metode_bayar: 'QRIS', nominal: rest, no_referensi: '' },
+                ],
+                jumlah_bayar: tagihan,
+            }));
+        } else {
+            bayarForm.setData((prev) => ({
+                ...prev,
+                split_payments: [],
+            }));
+        }
+    };
+
+    const updateSplitLine = (index: number, patch: Partial<SplitPaymentLine>) => {
+        bayarForm.setData((prev) => {
+            const next = prev.split_payments.map((line, i) => (i === index ? { ...line, ...patch } : line));
+            const totalSplit = next.reduce((acc, row) => acc + (Number(row.nominal) || 0), 0);
+            return {
+                ...prev,
+                split_payments: next,
+                jumlah_bayar: totalSplit,
+            };
+        });
+    };
+
+    const addSplitLine = () => {
+        bayarForm.setData((prev) => ({
+            ...prev,
+            split_payments: [
+                ...prev.split_payments,
+                { metode_bayar: 'TRANSFER', nominal: 0, no_referensi: '' },
+            ],
+        }));
+    };
+
+    const removeSplitLine = (index: number) => {
+        bayarForm.setData((prev) => {
+            const next = prev.split_payments.filter((_, i) => i !== index);
+            const totalSplit = next.reduce((acc, row) => acc + (Number(row.nominal) || 0), 0);
+            return {
+                ...prev,
+                split_payments: next,
+                jumlah_bayar: totalSplit,
+            };
         });
     };
 
@@ -230,17 +302,19 @@ export default function TransaksiKasirIndex({
         });
     };
 
-    const confirmBatal = () => {
+    const confirmBatal = (e?: React.FormEvent) => {
+        e?.preventDefault();
         if (!batalTarget) return;
         setBatalBusy(true);
         router.post(
             `/rilt/keuangan/transaksi-kasir/${batalTarget.id}/batal`,
-            {},
+            { alasan_batal: alasanBatal.trim() || undefined },
             {
                 preserveScroll: true,
                 onSuccess: () => {
                     showRiltToast('success', `Kwitansi ${batalTarget.no_kwitansi} dibatalkan.`);
                     setBatalTarget(null);
+                    setAlasanBatal('');
                 },
                 onError: () => showRiltToast('error', 'Gagal membatalkan kwitansi.'),
                 onFinish: () => setBatalBusy(false),
@@ -604,19 +678,17 @@ export default function TransaksiKasirIndex({
                         </div>
                     </div>
 
-                    <FormField label="Metode Pembayaran" error={bayarForm.errors.metode_bayar}>
-                        <select
-                            className={riltInputClass}
-                            value={bayarForm.data.metode_bayar}
-                            onChange={(e) => handleBayarMetodeChange(e.target.value)}
-                        >
-                            {Object.entries(metodeOptions).map(([k, v]) => (
-                                <option key={k} value={k}>
-                                    {v}
-                                </option>
-                            ))}
-                        </select>
-                    </FormField>
+                    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800/60">
+                        <label className="flex cursor-pointer items-center gap-2 font-medium text-slate-700 dark:text-slate-200">
+                            <input
+                                type="checkbox"
+                                checked={useSplit}
+                                onChange={(e) => toggleSplitMode(e.target.checked)}
+                                className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                            />
+                            Split Payment (bayar gabungan, mis. Tunai + QRIS)
+                        </label>
+                    </div>
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <FormField label="Diskon (Rp)" error={bayarForm.errors.diskon}>
@@ -638,15 +710,96 @@ export default function TransaksiKasirIndex({
                         </FormField>
                     </div>
 
-                    <FormField label="Jumlah Bayar (Rp)" error={bayarForm.errors.jumlah_bayar}>
-                        <input
-                            type="number"
-                            min={0}
-                            className={`${riltInputClass} font-mono`}
-                            value={bayarForm.data.jumlah_bayar}
-                            onChange={(e) => bayarForm.setData('jumlah_bayar', Number(e.target.value))}
-                        />
-                    </FormField>
+                    {!useSplit ? (
+                        <>
+                            <FormField label="Metode Pembayaran" error={bayarForm.errors.metode_bayar}>
+                                <select
+                                    className={riltInputClass}
+                                    value={bayarForm.data.metode_bayar}
+                                    onChange={(e) => handleBayarMetodeChange(e.target.value)}
+                                >
+                                    {Object.entries(metodeOptions).map(([k, v]) => (
+                                        <option key={k} value={k}>
+                                            {v}
+                                        </option>
+                                    ))}
+                                </select>
+                            </FormField>
+
+                            <FormField label="Jumlah Bayar (Rp)" error={bayarForm.errors.jumlah_bayar}>
+                                <input
+                                    type="number"
+                                    min={0}
+                                    className={`${riltInputClass} font-mono`}
+                                    value={bayarForm.data.jumlah_bayar}
+                                    onChange={(e) => bayarForm.setData('jumlah_bayar', Number(e.target.value))}
+                                />
+                            </FormField>
+                        </>
+                    ) : (
+                        <div className="space-y-2 rounded-lg border border-emerald-200 bg-emerald-50/40 p-3 dark:border-emerald-900/50 dark:bg-emerald-950/20">
+                            <div className="flex items-center justify-between text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+                                <span>Rincian Pembayaran Gabungan</span>
+                                <Button type="button" size="sm" variant="secondary" onClick={addSplitLine}>
+                                    + Metode
+                                </Button>
+                            </div>
+                            {bayarForm.data.split_payments.map((line, idx) => (
+                                <div key={idx} className="grid grid-cols-12 gap-2">
+                                    <select
+                                        className={`${riltInputClass} col-span-4 text-xs`}
+                                        value={line.metode_bayar}
+                                        onChange={(e) =>
+                                            updateSplitLine(idx, { metode_bayar: e.target.value })
+                                        }
+                                    >
+                                        {Object.entries(metodeOptions).map(([k, v]) => (
+                                            <option key={k} value={k}>
+                                                {v}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    <input
+                                        type="number"
+                                        min={0}
+                                        className={`${riltInputClass} col-span-4 font-mono text-xs`}
+                                        placeholder="Nominal"
+                                        value={line.nominal}
+                                        onChange={(e) =>
+                                            updateSplitLine(idx, { nominal: Number(e.target.value) })
+                                        }
+                                    />
+                                    <input
+                                        type="text"
+                                        className={`${riltInputClass} col-span-3 text-xs`}
+                                        placeholder="Ref"
+                                        value={line.no_referensi}
+                                        onChange={(e) =>
+                                            updateSplitLine(idx, { no_referensi: e.target.value })
+                                        }
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => removeSplitLine(idx)}
+                                        disabled={bayarForm.data.split_payments.length <= 1}
+                                        className="col-span-1 rounded border border-rose-200 text-xs font-bold text-rose-600 disabled:opacity-40"
+                                        title="Hapus baris"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                            ))}
+                            <div className="flex items-center justify-between border-t border-emerald-200 pt-2 text-xs font-mono dark:border-emerald-900/50">
+                                <span>Total Split: {rp(bayarForm.data.jumlah_bayar)}</span>
+                                <span>
+                                    Sisa / Piutang:{' '}
+                                    <strong>
+                                        {rp(Math.max(0, bayarTagihanAkhir - bayarForm.data.jumlah_bayar))}
+                                    </strong>
+                                </span>
+                            </div>
+                        </div>
+                    )}
 
                     <FormField label="No Referensi / SEP" error={bayarForm.errors.no_referensi}>
                         <input
@@ -736,23 +889,58 @@ export default function TransaksiKasirIndex({
                 </form>
             </Modal>
 
-            <ConfirmDialog
+            {/* Modal Batalkan Kwitansi dengan Alasan */}
+            <Modal
                 open={Boolean(batalTarget)}
-                onClose={() => !batalBusy && setBatalTarget(null)}
-                onConfirm={confirmBatal}
-                loading={batalBusy}
-                variant="danger"
-                title="Batalkan Kwitansi?"
-                confirmLabel="Ya, Batalkan"
-                message={
-                    batalTarget ? (
-                        <p>
-                            Kwitansi <strong className="font-mono">{batalTarget.no_kwitansi}</strong>{' '}
-                            beserta jurnal terkait akan dibatalkan.
-                        </p>
-                    ) : null
+                onClose={() => {
+                    if (!batalBusy) {
+                        setBatalTarget(null);
+                        setAlasanBatal('');
+                    }
+                }}
+                title={batalTarget ? `Batalkan Kwitansi: ${batalTarget.no_kwitansi}` : 'Batalkan Kwitansi'}
+                footer={
+                    <>
+                        <Button
+                            type="button"
+                            variant="secondary"
+                            disabled={batalBusy}
+                            onClick={() => {
+                                setBatalTarget(null);
+                                setAlasanBatal('');
+                            }}
+                        >
+                            Kembali
+                        </Button>
+                        <Button
+                            type="submit"
+                            form="form-batal-kwitansi"
+                            variant="danger"
+                            loading={batalBusy}
+                        >
+                            Ya, Batalkan
+                        </Button>
+                    </>
                 }
-            />
+            >
+                <form id="form-batal-kwitansi" onSubmit={confirmBatal} className="space-y-3">
+                    <p className="text-sm text-slate-600 dark:text-slate-300">
+                        Kwitansi <strong className="font-mono">{batalTarget?.no_kwitansi}</strong>{' '}
+                        beserta jurnal terkait akan dibatalkan (dan jurnal pembalik otomatis dibuat).
+                    </p>
+                    <FormField label="Alasan Pembatalan" required>
+                        <textarea
+                            rows={3}
+                            required
+                            maxLength={255}
+                            className={riltInputClass}
+                            placeholder="Contoh: Salah input metode pembayaran / koreksi tagihan..."
+                            value={alasanBatal}
+                            onChange={(e) => setAlasanBatal(e.target.value)}
+                        />
+                    </FormField>
+                </form>
+            </Modal>
         </AppLayout>
     );
 }

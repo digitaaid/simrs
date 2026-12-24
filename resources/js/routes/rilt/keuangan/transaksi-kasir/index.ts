@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayar
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:166
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:201
  * @route '/rilt/keuangan/transaksi-kasir/bayar'
  */
 export const bayar = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ bayar.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayar
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:166
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:201
  * @route '/rilt/keuangan/transaksi-kasir/bayar'
  */
 bayar.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ bayar.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::bayar
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:166
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:201
  * @route '/rilt/keuangan/transaksi-kasir/bayar'
  */
 bayar.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ bayar.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::pelunasan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:248
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:381
  * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
  */
 export const pelunasan = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ pelunasan.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::pelunasan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:248
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:381
  * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
  */
 pelunasan.url = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -83,7 +83,7 @@ pelunasan.url = (args: { pembayaran: number | { id: number } } | [pembayaran: nu
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::pelunasan
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:248
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:381
  * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/pelunasan'
  */
 pelunasan.post = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -93,7 +93,7 @@ pelunasan.post = (args: { pembayaran: number | { id: number } } | [pembayaran: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:271
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:408
  * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/batal'
  */
 export const batal = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -108,7 +108,7 @@ batal.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:271
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:408
  * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/batal'
  */
 batal.url = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -141,7 +141,7 @@ batal.url = (args: { pembayaran: number | { id: number } } | [pembayaran: number
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:271
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:408
  * @route '/rilt/keuangan/transaksi-kasir/{pembayaran}/batal'
  */
 batal.post = (args: { pembayaran: number | { id: number } } | [pembayaran: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

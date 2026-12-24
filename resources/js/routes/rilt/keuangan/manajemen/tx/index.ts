@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:422
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
  * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
  */
 export const batal = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ batal.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:422
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
  * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
  */
 batal.url = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ batal.url = (args: { tx: number | { id: number } } | [tx: number | { id: number 
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::batal
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:422
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:627
  * @route '/rilt/keuangan/manajemen/tx/{tx}/batal'
  */
 batal.post = (args: { tx: number | { id: number } } | [tx: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

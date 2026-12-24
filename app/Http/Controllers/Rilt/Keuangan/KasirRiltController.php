@@ -45,7 +45,9 @@ class KasirRiltController extends Controller
         $activeShift = $shiftService->getActiveShift();
         $activeShiftSummary = $activeShift ? $shiftService->hitungRingkasanShift($activeShift) : null;
 
-        $baseQuery = Kunjungan::with(['units', 'dokters', 'jaminans', 'pic4', 'layanans', 'resepfarmasidetails'])
+        $baseQuery = Kunjungan::with(['units', 'dokters', 'jaminans', 'pic4'])
+            ->withSum('layanans', 'subtotal')
+            ->withSum('resepfarmasidetails', 'subtotal')
             ->where('status', '!=', 99);
 
         if ($unit === 'rajal') {
@@ -81,11 +83,14 @@ class KasirRiltController extends Controller
             });
         }
 
-        $kpiRows = (clone $baseQuery)->get(['id', 'user4']);
+        $kpiRow = (clone $baseQuery)
+            ->toBase()
+            ->selectRaw('COUNT(*) as total, SUM(CASE WHEN user4 IS NULL THEN 1 ELSE 0 END) as belum, SUM(CASE WHEN user4 IS NOT NULL THEN 1 ELSE 0 END) as sudah')
+            ->first();
         $kpi = [
-            'total' => $kpiRows->count(),
-            'belum' => $kpiRows->whereNull('user4')->count(),
-            'sudah' => $kpiRows->whereNotNull('user4')->count(),
+            'total' => (int) ($kpiRow->total ?? 0),
+            'belum' => (int) ($kpiRow->belum ?? 0),
+            'sudah' => (int) ($kpiRow->sudah ?? 0),
         ];
 
         $kunjungans = $baseQuery
@@ -105,8 +110,8 @@ class KasirRiltController extends Controller
                 'unit' => $k->units?->nama ?? $k->unit,
                 'dokter' => $k->dokters?->nama ?? $k->dokter,
                 'jaminan' => $k->jaminans?->nama ?? $k->penjamin ?? $k->jaminan ?? '-',
-                'total_layanan' => (float) $k->layanans->sum('subtotal'),
-                'total_farmasi' => (float) $k->resepfarmasidetails->sum('subtotal'),
+                'total_layanan' => (float) ($k->layanans_sum_subtotal ?? 0),
+                'total_farmasi' => (float) ($k->resepfarmasidetails_sum_subtotal ?? 0),
                 'verifikasi' => $k->user4 !== null,
                 'kasir_pic' => $k->pic4?->name,
             ]);
@@ -309,7 +314,9 @@ class KasirRiltController extends Controller
         $episodeIds = $kunjungan->resolveEpisodeKunjunganIds();
 
         DB::transaction(function () use ($now, $userId, $episodeIds, $activeShift, $kunjungan, $keuanganService, $request): void {
-            Kunjungan::whereIn('id', $episodeIds)->update([
+            Kunjungan::whereKey($kunjungan->id)->lockForUpdate()->first();
+
+            $updatedKunjungan = Kunjungan::whereIn('id', $episodeIds)->update([
                 'user4' => $userId,
                 'kasir_shift_id' => $activeShift->id,
             ]);
@@ -318,15 +325,28 @@ class KasirRiltController extends Controller
                 $kunjungan->antrian->update(['user4' => $userId]);
             }
 
-            Layanan::whereIn('kunjungan_id', $episodeIds)
+            $updatedLayanan = Layanan::whereIn('kunjungan_id', $episodeIds)
                 ->whereNull('tgl_verifikasi')
                 ->update([
                     'tgl_verifikasi' => $now,
                     'tgl_transaksi' => $now,
                 ]);
 
-            $alreadyPaid = KeuanganPembayaran::where('kunjungan_id', $kunjungan->id)
+            activity('DB - Kunjungan')
+                ->causedBy($request->user())
+                ->performedOn($kunjungan)
+                ->withProperties([
+                    'action' => 'verifikasi_kasir_shift_bulk',
+                    'episode_count' => $updatedKunjungan,
+                    'layanan_verified_count' => $updatedLayanan,
+                    'kasir_shift_id' => $activeShift->id,
+                    'kode_shift' => $activeShift->kode_shift,
+                ])
+                ->log("Berhasil verifikasi billing kasir kunjungan (id: {$kunjungan->id}, shift: {$activeShift->kode_shift})");
+
+            $alreadyPaid = KeuanganPembayaran::whereIn('kunjungan_id', $episodeIds)
                 ->where('status', '!=', 'BATAL')
+                ->lockForUpdate()
                 ->exists();
 
             if (! $alreadyPaid) {

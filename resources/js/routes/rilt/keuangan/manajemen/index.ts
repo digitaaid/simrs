@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 import tx9df281 from './tx'
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::tx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:377
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:568
  * @route '/rilt/keuangan/manajemen/tx'
  */
 export const tx = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -17,7 +17,7 @@ tx.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::tx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:377
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:568
  * @route '/rilt/keuangan/manajemen/tx'
  */
 tx.url = (options?: RouteQueryOptions) => {
@@ -26,7 +26,7 @@ tx.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::tx
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:377
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:568
  * @route '/rilt/keuangan/manajemen/tx'
  */
 tx.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -36,7 +36,7 @@ tx.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::coa
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:436
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:657
  * @route '/rilt/keuangan/manajemen/coa'
  */
 export const coa = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -51,7 +51,7 @@ coa.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::coa
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:436
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:657
  * @route '/rilt/keuangan/manajemen/coa'
  */
 coa.url = (options?: RouteQueryOptions) => {
@@ -60,7 +60,7 @@ coa.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Keuangan\KeuanganRiltController::coa
- * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:436
+ * @see app/Http/Controllers/Rilt/Keuangan/KeuanganRiltController.php:657
  * @route '/rilt/keuangan/manajemen/coa'
  */
 coa.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
