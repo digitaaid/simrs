@@ -22,6 +22,10 @@ class MaskedCredentialsRevealTest extends TestCase
     {
         parent::setUp();
 
+        if (! class_exists(PengaturanVclaimIndex::class)) {
+            $this->markTestSkipped('Komponen Livewire PengaturanVclaimIndex sudah dihapus (dimigrasikan ke VclaimRiltController).');
+        }
+
         if (! Schema::hasTable('pengaturan_vclaims') || ! Schema::hasTable('activity_log')) {
             $this->markTestSkipped('Tabel pengaturan_vclaims / activity_log tidak tersedia di environment test ini.');
         }
