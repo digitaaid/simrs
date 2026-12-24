@@ -16,8 +16,9 @@ class PengaturanAntrianKredensialLogTest extends TestCase
     {
         parent::setUp();
 
-        $this->assertSame('sqlite', config('database.default'));
-        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
+        if (config('database.default') !== 'sqlite' || config('database.connections.sqlite.database') !== ':memory:') {
+            $this->markTestSkipped('Test ini membutuhkan SQLite :memory: karena membangun ulang skema tabel.');
+        }
 
         Schema::dropIfExists('activity_log');
         Schema::create('activity_log', function (Blueprint $table): void {

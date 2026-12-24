@@ -45,9 +45,7 @@ class KasirRiltController extends Controller
         $activeShift = $shiftService->getActiveShift();
         $activeShiftSummary = $activeShift ? $shiftService->hitungRingkasanShift($activeShift) : null;
 
-        $baseQuery = Kunjungan::with(['units', 'dokters', 'jaminans', 'pic4'])
-            ->withSum('layanans', 'subtotal')
-            ->withSum('resepfarmasidetails', 'subtotal')
+        $baseQuery = Kunjungan::query()
             ->where('status', '!=', 99);
 
         if ($unit === 'rajal') {
@@ -94,6 +92,9 @@ class KasirRiltController extends Controller
         ];
 
         $kunjungans = $baseQuery
+            ->with(['units', 'dokters', 'jaminans', 'pic4'])
+            ->withSum('layanans', 'subtotal')
+            ->withSum('resepfarmasidetails', 'subtotal')
             ->when($status === 'belum', fn ($q) => $q->whereNull('user4'))
             ->when($status === 'sudah', fn ($q) => $q->whereNotNull('user4'))
             ->orderByDesc('tgl_masuk')

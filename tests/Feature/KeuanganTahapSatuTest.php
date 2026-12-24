@@ -61,11 +61,18 @@ class KeuanganTahapSatuTest extends TestCase
             'kode' => 'KJTEST'.uniqid(),
             'counter' => 1,
             'norm' => '999901',
+            'nomorkartu' => '0000000000000',
             'nama' => 'Pasien Uji Keuangan',
+            'tgl_lahir' => '1990-01-01',
+            'gender' => 'L',
+            'kelas' => '3',
+            'penjamin' => 'UMUM',
             'tgl_masuk' => now(),
             'jeniskunjungan' => 1,
+            'cara_masuk' => 'gp',
             'status' => 1,
             'unit' => 'INT',
+            'dokter' => 'DR01',
             'jaminan' => 'UMUM',
         ]);
 
@@ -76,12 +83,19 @@ class KeuanganTahapSatuTest extends TestCase
             'harga' => 100000,
             'jumlah' => 1,
             'subtotal' => 100000,
+            'klasifikasi' => 'RAJAL',
+            'jaminan' => 'UMUM',
+            'pic' => $user->name,
+            'user' => (string) $user->id,
             'tgl_input' => now(),
         ]);
 
         ResepFarmasiDetail::create([
             'kunjungan_id' => (string) $kunjungan->id,
+            'antrian_id' => '0',
+            'resep_id' => '0',
             'koderesep' => 'RSP'.uniqid(),
+            'jaminan' => 'UMUM',
             'nama' => 'Obat Uji',
             'harga' => 25000,
             'jumlah' => 2,
