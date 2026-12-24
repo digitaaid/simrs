@@ -24,6 +24,12 @@ class TerminologiTest extends TestCase
     {
         parent::setUp();
         Cache::forget(TerminologiService::CACHE_TOKEN_KEY);
+
+        config([
+            'services.terminologi.base_url' => 'http://simrs.rsudwaled.com/api',
+            'services.terminologi.username' => 'antrianbpjs',
+            'services.terminologi.password' => 'antrianbpjs',
+        ]);
     }
 
     public function test_terminologi_service_fetches_token_and_searches_all_types(): void

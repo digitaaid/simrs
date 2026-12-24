@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Livewire\Dashboard\LogIndex;
-use App\Livewire\User\LogAktifitas;
 use App\Models\ActivityLog;
 use App\Models\HasilLaboratorium;
 use App\Models\Pasien;
@@ -134,8 +133,8 @@ class SpatieActivityLogTest extends TestCase
             ->causedBy($user)
             ->log('Berhasil login untuk uji UI');
 
-        Livewire::test(LogAktifitas::class)
-            ->assertStatus(200)
+        $this->get(route('rilt.log-aktifitas.index'))
+            ->assertOk()
             ->assertSee('Login Berhasil');
 
         Livewire::withoutLazyLoading()
