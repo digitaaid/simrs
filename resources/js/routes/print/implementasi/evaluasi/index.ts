@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\RekamMedisController::ranap
- * @see app/Http/Controllers/RekamMedisController.php:550
+ * @see app/Http/Controllers/RekamMedisController.php:555
  * @route '/ranap/implementasi-evaluasi/print/{kodebooking}'
  */
 export const ranap = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ ranap.definition = {
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::ranap
- * @see app/Http/Controllers/RekamMedisController.php:550
+ * @see app/Http/Controllers/RekamMedisController.php:555
  * @route '/ranap/implementasi-evaluasi/print/{kodebooking}'
  */
 ranap.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ ranap.url = (args: { kodebooking: string | number } | [kodebooking: string | num
 
 /**
 * @see \App\Http\Controllers\RekamMedisController::ranap
- * @see app/Http/Controllers/RekamMedisController.php:550
+ * @see app/Http/Controllers/RekamMedisController.php:555
  * @route '/ranap/implementasi-evaluasi/print/{kodebooking}'
  */
 ranap.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ ranap.get = (args: { kodebooking: string | number } | [kodebooking: string | num
 })
 /**
 * @see \App\Http\Controllers\RekamMedisController::ranap
- * @see app/Http/Controllers/RekamMedisController.php:550
+ * @see app/Http/Controllers/RekamMedisController.php:555
  * @route '/ranap/implementasi-evaluasi/print/{kodebooking}'
  */
 ranap.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
