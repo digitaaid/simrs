@@ -19,10 +19,12 @@ interface ObatRow {
     kemasan: string | null;
     konversi_satuan: number;
     jenisobat: string | null;
+    golongan_obat: string;
     harga_beli: number;
     harga_jual: number;
     stok_aktual: number;
     stok_minimum: number;
+    stok_buffer: number;
     kode_kfa: string | null;
     nama_kfa: string | null;
     status: number;
@@ -31,7 +33,7 @@ interface ObatRow {
 interface Props {
     rows: { data: ObatRow[]; total: number };
     satuans: string[];
-    filters: { search: string; status: string; kfa: string; stok: string };
+    filters: { search: string; status: string; kfa: string; stok: string; golongan: string };
 }
 
 const rp = (n: number) => `Rp ${Math.round(n).toLocaleString('id-ID')}`;
@@ -48,9 +50,11 @@ export default function ObatIndex({ rows, satuans, filters }: Props) {
         kemasan: satuans[0] ?? '',
         konversi_satuan: 1,
         jenisobat: 'Obat',
+        golongan_obat: 'Bebas',
         harga_beli: 0,
         harga_jual: 0,
         stok_minimum: 0,
+        stok_buffer: 0,
         kode_kfa: '',
         nama_kfa: '',
         status: 1,
@@ -69,9 +73,11 @@ export default function ObatIndex({ rows, satuans, filters }: Props) {
                 kemasan: r.kemasan ?? '',
                 konversi_satuan: r.konversi_satuan,
                 jenisobat: r.jenisobat ?? 'Obat',
+                golongan_obat: r.golongan_obat || 'Bebas',
                 harga_beli: r.harga_beli,
                 harga_jual: r.harga_jual,
                 stok_minimum: r.stok_minimum,
+                stok_buffer: r.stok_buffer ?? 0,
                 kode_kfa: r.kode_kfa ?? '',
                 nama_kfa: r.nama_kfa ?? '',
                 status: r.status,
@@ -84,9 +90,11 @@ export default function ObatIndex({ rows, satuans, filters }: Props) {
                 kemasan: satuans[0] ?? '',
                 konversi_satuan: 1,
                 jenisobat: 'Obat',
+                golongan_obat: 'Bebas',
                 harga_beli: 0,
                 harga_jual: 0,
                 stok_minimum: 0,
+                stok_buffer: 0,
                 kode_kfa: '',
                 nama_kfa: '',
                 status: 1,
@@ -138,7 +146,7 @@ export default function ObatIndex({ rows, satuans, filters }: Props) {
                     </div>
                 }
             >
-                <div className="mb-4 grid grid-cols-1 gap-2 md:grid-cols-4">
+                <div className="mb-4 grid grid-cols-1 gap-2 md:grid-cols-5">
                     <input
                         type="search"
                         defaultValue={filters.search}
@@ -150,6 +158,16 @@ export default function ObatIndex({ rows, satuans, filters }: Props) {
                         <option value="1">Aktif</option>
                         <option value="0">Nonaktif</option>
                         <option value="">Semua Status</option>
+                    </select>
+                    <select value={filters.golongan} onChange={(e) => visit({ golongan: e.target.value })} className={riltInputClass}>
+                        <option value="">Semua Golongan</option>
+                        <option value="Bebas">Bebas</option>
+                        <option value="Bebas Terbatas">Bebas Terbatas</option>
+                        <option value="Keras">Keras</option>
+                        <option value="OOT">OOT</option>
+                        <option value="Prekursor">Prekursor</option>
+                        <option value="Psikotropika">Psikotropika</option>
+                        <option value="Narkotika">Narkotika</option>
                     </select>
                     <select value={filters.kfa} onChange={(e) => visit({ kfa: e.target.value })} className={riltInputClass}>
                         <option value="">Semua KFA</option>
@@ -168,6 +186,7 @@ export default function ObatIndex({ rows, satuans, filters }: Props) {
                         <thead>
                             <tr className="border-b bg-slate-50 text-xs uppercase text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                                 <th className="p-2">Nama Obat</th>
+                                <th className="p-2">Golongan</th>
                                 <th className="p-2">Satuan / Kemasan</th>
                                 <th className="p-2 text-right">Harga Jual</th>
                                 <th className="p-2 text-right">Stok</th>
@@ -179,6 +198,11 @@ export default function ObatIndex({ rows, satuans, filters }: Props) {
                             {rows.data.map((r) => (
                                 <tr key={r.id} className="border-b">
                                     <td className="p-2 font-medium">{r.nama}</td>
+                                    <td className="p-2 text-xs">
+                                        <span className={`rounded px-2 py-0.5 text-[11px] font-medium ${['Narkotika', 'Psikotropika', 'Prekursor', 'OOT'].includes(r.golongan_obat) ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-700'}`}>
+                                            {r.golongan_obat || 'Bebas'}
+                                        </span>
+                                    </td>
                                     <td className="p-2 text-xs">{r.satuan || '—'} / {r.kemasan || '—'} (x{r.konversi_satuan})</td>
                                     <td className="p-2 text-right font-mono text-xs">{rp(r.harga_jual)}</td>
                                     <td className={`p-2 text-right font-mono text-xs font-semibold ${r.stok_aktual <= r.stok_minimum ? 'text-red-600' : ''}`}>
@@ -221,6 +245,20 @@ export default function ObatIndex({ rows, satuans, filters }: Props) {
                         </FormField>
                         <FormField label="Stok Minimum">
                             <input type="number" min={0} className={riltInputClass} value={form.stok_minimum} onChange={(e) => setForm({ ...form, stok_minimum: Number(e.target.value) })} />
+                        </FormField>
+                        <FormField label="Stok Buffer">
+                            <input type="number" min={0} className={riltInputClass} value={form.stok_buffer} onChange={(e) => setForm({ ...form, stok_buffer: Number(e.target.value) })} />
+                        </FormField>
+                        <FormField label="Golongan Obat">
+                            <select className={riltInputClass} value={form.golongan_obat} onChange={(e) => setForm({ ...form, golongan_obat: e.target.value })}>
+                                <option value="Bebas">Bebas</option>
+                                <option value="Bebas Terbatas">Bebas Terbatas</option>
+                                <option value="Keras">Keras</option>
+                                <option value="OOT">OOT</option>
+                                <option value="Prekursor">Prekursor</option>
+                                <option value="Psikotropika">Psikotropika</option>
+                                <option value="Narkotika">Narkotika</option>
+                            </select>
                         </FormField>
                     </div>
                     <div className="flex justify-end gap-2 border-t pt-3">

@@ -149,6 +149,7 @@ class FarmasiMasterRiltController extends Controller
         $status = (string) $request->query('status', '1');
         $kfa = (string) $request->query('kfa', '');
         $stokFilter = (string) $request->query('stok', '');
+        $golongan = (string) $request->query('golongan', '');
 
         $rows = Obat::query()
             ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama', 'like', "%{$search}%")->orWhere('kode_kfa', 'like', "%{$search}%")->orWhere('zat_aktif', 'like', "%{$search}%")))
@@ -157,6 +158,7 @@ class FarmasiMasterRiltController extends Controller
             ->when($kfa === 'unmapped', fn ($q) => $q->where(fn ($sub) => $sub->whereNull('kode_kfa')->orWhere('kode_kfa', '')))
             ->when($stokFilter === 'minus', fn ($q) => $q->where('stok_aktual', '<', 0))
             ->when($stokFilter === 'minimum', fn ($q) => $q->whereColumn('stok_aktual', '<=', 'stok_minimum'))
+            ->when($golongan !== '', fn ($q) => $q->where('golongan_obat', $golongan))
             ->orderBy('nama')
             ->paginate(20)
             ->withQueryString()
@@ -167,10 +169,12 @@ class FarmasiMasterRiltController extends Controller
                 'kemasan' => $o->kemasan,
                 'konversi_satuan' => (int) ($o->konversi_satuan ?: 1),
                 'jenisobat' => $o->jenisobat,
+                'golongan_obat' => $o->golongan_obat ?: 'Bebas',
                 'harga_beli' => (float) ($o->harga_beli ?? 0),
                 'harga_jual' => (float) ($o->harga_jual ?? 0),
                 'stok_aktual' => (int) ($o->stok_aktual ?? 0),
                 'stok_minimum' => (int) ($o->stok_minimum ?? 0),
+                'stok_buffer' => (int) ($o->stok_buffer ?? 0),
                 'kode_kfa' => $o->kode_kfa,
                 'nama_kfa' => $o->nama_kfa,
                 'status' => (int) ($o->status ?? 1),
@@ -179,7 +183,7 @@ class FarmasiMasterRiltController extends Controller
         return Inertia::render('farmasi/ObatIndex', [
             'rows' => $rows,
             'satuans' => SatuanKemasan::orderBy('nama')->pluck('nama'),
-            'filters' => ['search' => $search, 'status' => $status, 'kfa' => $kfa, 'stok' => $stokFilter],
+            'filters' => ['search' => $search, 'status' => $status, 'kfa' => $kfa, 'stok' => $stokFilter, 'golongan' => $golongan],
         ]);
     }
 
@@ -192,9 +196,11 @@ class FarmasiMasterRiltController extends Controller
             'kemasan' => ['nullable', 'string', 'max:50'],
             'konversi_satuan' => ['required', 'integer', 'min:1'],
             'jenisobat' => ['nullable', 'string', 'max:50'],
+            'golongan_obat' => ['nullable', 'in:Bebas,Bebas Terbatas,Keras,OOT,Prekursor,Psikotropika,Narkotika'],
             'harga_beli' => ['required', 'numeric', 'min:0'],
             'harga_jual' => ['required', 'numeric', 'min:0'],
             'stok_minimum' => ['required', 'integer', 'min:0'],
+            'stok_buffer' => ['nullable', 'integer', 'min:0'],
             'kode_kfa' => ['nullable', 'string', 'max:100'],
             'nama_kfa' => ['nullable', 'string', 'max:255'],
             'status' => ['nullable', 'in:0,1'],
@@ -207,9 +213,11 @@ class FarmasiMasterRiltController extends Controller
             'kemasan' => $data['kemasan'] ?? null,
             'konversi_satuan' => (int) $data['konversi_satuan'],
             'jenisobat' => $data['jenisobat'] ?? 'Obat',
+            'golongan_obat' => $data['golongan_obat'] ?? 'Bebas',
             'harga_beli' => $data['harga_beli'],
             'harga_jual' => $data['harga_jual'],
             'stok_minimum' => (int) $data['stok_minimum'],
+            'stok_buffer' => (int) ($data['stok_buffer'] ?? 0),
             'kode_kfa' => $data['kode_kfa'] ?? null,
             'nama_kfa' => $data['nama_kfa'] ?? null,
             'status' => (int) ($data['status'] ?? 1),
@@ -249,9 +257,19 @@ class FarmasiMasterRiltController extends Controller
         }
 
         try {
-            $res = $service->searchKfa($q);
+            $res = $service->search('kfa', [
+                'q' => $q,
+                'source' => 'all',
+                'product_type' => 'farmasi',
+                'page' => 1,
+                'size' => 20,
+            ]);
 
-            return response()->json($res['items'] ?? $res ?? []);
+            if (! ($res['ok'] ?? false)) {
+                return response()->json(['error' => $res['message'] ?? 'Gagal mencari KFA.'], 502);
+            }
+
+            return response()->json($service->extractItems($res['data']));
         } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }

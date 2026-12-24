@@ -28,6 +28,8 @@ trait LogsSimrsActivity
         'ResepFarmasiDetail' => 'Detail Resep Farmasi (Dispensing)',
         'ResepObat' => 'Resep Dokter (ResepObat)',
         'ResepObatDetail' => 'Detail Resep Dokter (ResepObatDetail)',
+        'TelaahResep' => 'Telaah Resep & PIO',
+        'MesoReport' => 'Laporan MESO',
         'Obat' => 'Master Obat',
         'StokObat' => 'Stok Obat',
         'KartuStokObat' => 'Kartu Stok Obat',

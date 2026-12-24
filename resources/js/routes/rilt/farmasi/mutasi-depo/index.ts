@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::request
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:576
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:594
  * @route '/rilt/farmasi/mutasi-depo'
  */
 export const request = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ request.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::request
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:576
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:594
  * @route '/rilt/farmasi/mutasi-depo'
  */
 request.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ request.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::request
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:576
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:594
  * @route '/rilt/farmasi/mutasi-depo'
  */
 request.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ request.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::approve
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:592
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:610
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/approve'
  */
 export const approve = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ approve.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::approve
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:592
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:610
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/approve'
  */
 approve.url = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -83,7 +83,7 @@ approve.url = (args: { mutasi: number | { id: number } } | [mutasi: number | { i
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::approve
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:592
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:610
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/approve'
  */
 approve.post = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -93,7 +93,7 @@ approve.post = (args: { mutasi: number | { id: number } } | [mutasi: number | { 
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::tolak
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:604
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:622
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/tolak'
  */
 export const tolak = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -108,7 +108,7 @@ tolak.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::tolak
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:604
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:622
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/tolak'
  */
 tolak.url = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -141,7 +141,7 @@ tolak.url = (args: { mutasi: number | { id: number } } | [mutasi: number | { id:
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::tolak
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:604
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:622
  * @route '/rilt/farmasi/mutasi-depo/{mutasi}/tolak'
  */
 tolak.post = (args: { mutasi: number | { id: number } } | [mutasi: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

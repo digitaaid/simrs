@@ -411,6 +411,27 @@ export const sidebarMenu: SidebarMenuEntry[] = [
                 permission: ['farmasi', 'apotek'],
             },
             {
+                label: 'Monitoring ED & Stok Min',
+                href: '/rilt/farmasi/monitoring-stok',
+                active: ['/rilt/farmasi/monitoring-stok'],
+                icon: ActivityIcon,
+                permission: ['farmasi', 'apotek'],
+            },
+            {
+                label: 'Farmasi Klinis & MESO',
+                href: '/rilt/farmasi/farmasi-klinis',
+                active: ['/rilt/farmasi/farmasi-klinis'],
+                icon: FileHeartIcon,
+                permission: ['farmasi', 'apotek'],
+            },
+            {
+                label: 'Narkotika & SIPNAP',
+                href: '/rilt/farmasi/narkotika-sipnap',
+                active: ['/rilt/farmasi/narkotika-sipnap'],
+                icon: CheckCircle2Icon,
+                permission: ['farmasi', 'apotek'],
+            },
+            {
                 label: 'Laporan Pengeluaran Obat',
                 href: '/rilt/farmasi/laporan-pengeluaran-obat',
                 active: ['/rilt/farmasi/laporan-pengeluaran-obat'],

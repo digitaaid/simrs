@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:459
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:477
  * @route '/rilt/farmasi/stok-opname'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:459
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:477
  * @route '/rilt/farmasi/stok-opname'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::save
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:459
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:477
  * @route '/rilt/farmasi/stok-opname'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::normalisasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:509
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:527
  * @route '/rilt/farmasi/stok-opname/normalisasi'
  */
 export const normalisasi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ normalisasi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::normalisasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:509
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:527
  * @route '/rilt/farmasi/stok-opname/normalisasi'
  */
 normalisasi.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ normalisasi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Farmasi\FarmasiMasterRiltController::normalisasi
- * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:509
+ * @see app/Http/Controllers/Rilt/Farmasi/FarmasiMasterRiltController.php:527
  * @route '/rilt/farmasi/stok-opname/normalisasi'
  */
 normalisasi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
