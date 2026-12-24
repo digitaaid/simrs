@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::masuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
  * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
  */
 export const masuk = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ masuk.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::masuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
  * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
  */
 masuk.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ masuk.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: nu
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::masuk
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:80
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:86
  * @route '/rilt/absensi-proses/{shiftPegawai}/masuk'
  */
 masuk.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ masuk.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
  * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
  */
 export const pulang = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -74,7 +74,7 @@ pulang.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
  * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
  */
 pulang.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -107,7 +107,7 @@ pulang.url = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pulang
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:88
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:94
  * @route '/rilt/absensi-proses/{shiftPegawai}/pulang'
  */
 pulang.post = (args: { shiftPegawai: number | { id: number } } | [shiftPegawai: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

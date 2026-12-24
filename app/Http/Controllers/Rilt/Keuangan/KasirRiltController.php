@@ -19,11 +19,24 @@ use Inertia\Response;
 
 class KasirRiltController extends Controller
 {
+    private function authorizeKasir(Request $request): void
+    {
+        abort_unless(
+            $request->user()?->hasAnyPermission(['kasir', 'rajal-kasir', 'ranap-kasir', 'igd-kasir', 'keuangan']),
+            403,
+            'Anda tidak memiliki akses ke halaman Pelayanan Kasir.'
+        );
+    }
+
     /**
      * Halaman Pelayanan Kasir Terpadu (Shift & Antrean Kunjungan).
      */
     public function index(Request $request, KasirShiftService $shiftService): Response
     {
+        $this->authorizeKasir($request);
+
+        $tab = (string) $request->query('tab', 'pelayanan');
+        $tab = in_array($tab, ['pelayanan', 'laporan'], true) ? $tab : 'pelayanan';
         $tanggal = (string) $request->query('tanggal', now()->format('Y-m-d'));
         $unit = (string) $request->query('unit', '');
         $status = (string) $request->query('status', '');
@@ -86,37 +99,63 @@ class KasirRiltController extends Controller
                 'kode' => $k->kode,
                 'norm' => $k->norm,
                 'nama' => $k->nama,
-                'tgl_masuk' => $k->tgl_masuk?->format('Y-m-d H:i'),
+                'tgl_masuk' => $this->formatDateTime($k->tgl_masuk),
+                'jeniskunjungan' => (string) $k->jeniskunjungan,
+                'status_kunjungan' => (string) $k->status,
                 'unit' => $k->units?->nama ?? $k->unit,
                 'dokter' => $k->dokters?->nama ?? $k->dokter,
-                'jaminan' => $k->jaminans?->nama ?? $k->jaminan,
+                'jaminan' => $k->jaminans?->nama ?? $k->penjamin ?? $k->jaminan ?? '-',
                 'total_layanan' => (float) $k->layanans->sum('subtotal'),
                 'total_farmasi' => (float) $k->resepfarmasidetails->sum('subtotal'),
                 'verifikasi' => $k->user4 !== null,
                 'kasir_pic' => $k->pic4?->name,
             ]);
 
-        $shifts = KasirShift::with(['laporan', 'user', 'closedBy'])
+        $shifts = KasirShift::with(['laporan', 'user', 'closedBy', 'pembayarans' => fn ($q) => $q->where('status', '!=', 'BATAL')->orderByDesc('tanggal_bayar')])
             ->orderByDesc('waktu_buka')
-            ->limit(15)
-            ->get()
-            ->map(fn (KasirShift $s) => [
+            ->paginate(15, ['*'], 'shift_page')
+            ->withQueryString()
+            ->through(fn (KasirShift $s) => [
                 'id' => $s->id,
+                'user_id' => $s->user_id,
                 'kode_shift' => $s->kode_shift,
                 'status' => $s->status,
                 'waktu_buka' => $s->waktu_buka?->format('Y-m-d H:i'),
                 'waktu_tutup' => $s->waktu_tutup?->format('Y-m-d H:i'),
                 'modal_awal' => (float) $s->modal_awal,
                 'saldo_aktual' => (float) ($s->saldo_aktual ?? 0),
+                'saldo_sistem' => (float) ($s->laporan?->saldo_sistem ?? ($s->status === 'OPEN' ? ($shiftService->hitungRingkasanShift($s)['saldo_sistem'] ?? 0) : 0)),
+                'selisih_kas' => (float) ($s->laporan?->selisih_kas ?? 0),
+                'jumlah_transaksi' => (int) ($s->laporan?->jumlah_transaksi ?? $s->pembayarans->count()),
+                'total_penerimaan' => (float) ($s->laporan?->total_penerimaan ?? $s->pembayarans->sum('jumlah_bayar')),
+                'total_tagihan' => (float) ($s->laporan?->total_tagihan ?? $s->pembayarans->sum('total_tagihan')),
+                'total_tunai' => (float) ($s->laporan?->total_tunai ?? 0),
+                'total_non_tunai' => (float) ($s->laporan?->total_non_tunai ?? 0),
+                'total_bpjs' => (float) ($s->laporan?->total_bpjs ?? 0),
                 'petugas' => $s->user?->name,
+                'closed_by_name' => $s->closedBy?->name,
                 'laporan_id' => $s->laporan?->id,
                 'kode_laporan' => $s->laporan?->kode_laporan,
+                'pembayarans' => $s->pembayarans->map(fn (KeuanganPembayaran $p) => [
+                    'id' => $p->id,
+                    'no_kwitansi' => $p->no_kwitansi,
+                    'tanggal_bayar' => $p->tanggal_bayar?->format('Y-m-d H:i'),
+                    'sumber' => $p->sumber,
+                    'kode_kunjungan' => $p->kode_kunjungan,
+                    'nama_pasien' => $p->nama_pasien,
+                    'metode_bayar' => $p->metode_bayar,
+                    'total_tagihan' => (float) $p->total_tagihan,
+                    'jumlah_bayar' => (float) $p->jumlah_bayar,
+                ])->values(),
             ]);
 
         return Inertia::render('keuangan/PelayananKasir', [
+            'tab' => $tab,
+            'currentUserId' => (int) $request->user()?->id,
             'activeShift' => $activeShift ? [
                 'id' => $activeShift->id,
                 'kode_shift' => $activeShift->kode_shift,
+                'nama_kasir' => $activeShift->user?->name ?? $request->user()?->name,
                 'waktu_buka' => $activeShift->waktu_buka?->format('Y-m-d H:i'),
                 'modal_awal' => (float) $activeShift->modal_awal,
                 'summary' => $activeShiftSummary,
@@ -138,6 +177,8 @@ class KasirRiltController extends Controller
      */
     public function openShift(Request $request, KasirShiftService $service): RedirectResponse
     {
+        $this->authorizeKasir($request);
+
         $data = $request->validate([
             'modal_awal' => ['required', 'numeric', 'min:0'],
             'catatan' => ['nullable', 'string', 'max:500'],
@@ -157,6 +198,8 @@ class KasirRiltController extends Controller
      */
     public function closeShift(Request $request, KasirShiftService $service): RedirectResponse
     {
+        $this->authorizeKasir($request);
+
         $data = $request->validate([
             'saldo_aktual' => ['required', 'numeric', 'min:0'],
             'catatan' => ['nullable', 'string', 'max:500'],
@@ -179,8 +222,11 @@ class KasirRiltController extends Controller
     /**
      * Halaman rincian & verifikasi billing kasir per kunjungan.
      */
-    public function proses(string $kodebooking, KasirShiftService $shiftService): Response
+    public function proses(Request $request, string $kodebooking, KasirShiftService $shiftService): Response
     {
+        $this->authorizeKasir($request);
+
+        $tanggal = (string) $request->query('tanggal', '');
         $kunjungan = Kunjungan::with(['pasien', 'jaminans', 'units', 'dokters', 'pic4'])
             ->where('kode', $kodebooking)
             ->firstOrFail();
@@ -197,8 +243,10 @@ class KasirRiltController extends Controller
         $reseps = $kunjungan->episodeResepDetails()->get()->map(fn ($r) => [
             'id' => $r->id,
             'nama' => $r->nama,
+            'klasifikasi' => $r->klasifikasi ?? null,
             'jumlah' => (float) ($r->jumlah ?? 1),
             'harga' => (float) ($r->harga ?? 0),
+            'diskon' => (float) ($r->diskon ?? 0),
             'subtotal' => (float) ($r->subtotal ?? 0),
         ]);
 
@@ -208,16 +256,24 @@ class KasirRiltController extends Controller
             ->first();
 
         return Inertia::render('keuangan/KasirProses', [
+            'tanggalBack' => $tanggal,
             'kunjungan' => [
                 'id' => $kunjungan->id,
                 'kode' => $kunjungan->kode,
+                'counter' => $kunjungan->counter,
                 'norm' => $kunjungan->norm,
                 'nama' => $kunjungan->nama,
-                'tgl_masuk' => $kunjungan->tgl_masuk?->format('Y-m-d H:i'),
+                'gender' => $kunjungan->gender,
+                'tgl_lahir' => $this->formatDateOnly($kunjungan->tgl_lahir),
+                'tgl_masuk' => $this->formatDateTime($kunjungan->tgl_masuk),
+                'tgl_pulang' => $this->formatDateTime($kunjungan->tgl_pulang),
+                'sep' => $kunjungan->sep,
+                'status' => (string) $kunjungan->status,
                 'unit' => $kunjungan->units?->nama ?? $kunjungan->unit,
                 'dokter' => $kunjungan->dokters?->nama ?? $kunjungan->dokter,
-                'jaminan' => $kunjungan->jaminans?->nama ?? $kunjungan->jaminan,
+                'jaminan' => $kunjungan->jaminans?->nama ?? $kunjungan->penjamin ?? $kunjungan->jaminan ?? '-',
                 'verifikasi' => $kunjungan->user4 !== null,
+                'verifikator' => $kunjungan->pic4?->name,
             ],
             'layanans' => $layanans,
             'reseps' => $reseps,
@@ -239,6 +295,8 @@ class KasirRiltController extends Controller
      */
     public function verifikasi(Request $request, string $kodebooking, KasirShiftService $shiftService, KeuanganService $keuanganService): RedirectResponse
     {
+        $this->authorizeKasir($request);
+
         $kunjungan = Kunjungan::with(['jaminans', 'units', 'antrian'])->where('kode', $kodebooking)->firstOrFail();
 
         $activeShift = $shiftService->getActiveShift();
@@ -302,6 +360,7 @@ class KasirRiltController extends Controller
                     'kembalian' => 0,
                     'sisa_piutang' => $isBpjs ? $grandTotal : 0,
                     'metode_bayar' => $isBpjs ? 'BPJS' : 'TUNAI',
+                    'no_referensi' => $isBpjs ? $kunjungan->sep : null,
                     'status' => $isBpjs && $grandTotal > 0 ? 'PIUTANG' : 'LUNAS',
                     'user_id' => $userId,
                     'kasir_shift_id' => $activeShift->id,
@@ -313,5 +372,29 @@ class KasirRiltController extends Controller
         });
 
         return back()->with('success', "Billing kunjungan {$kunjungan->kode} berhasil diverifikasi.");
+    }
+
+    private function formatDateOnly(mixed $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+        if ($value instanceof \DateTimeInterface) {
+            return $value->format('Y-m-d');
+        }
+
+        return substr((string) $value, 0, 10);
+    }
+
+    private function formatDateTime(mixed $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+        if ($value instanceof \DateTimeInterface) {
+            return $value->format('Y-m-d H:i');
+        }
+
+        return substr(str_replace('T', ' ', (string) $value), 0, 16);
     }
 }

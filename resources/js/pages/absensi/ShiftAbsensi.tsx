@@ -1,14 +1,15 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import React, { useState } from 'react';
 import {
+    Badge,
+    Button,
+    ConfirmDialog,
+    EmptyState,
     FormField,
-    riltButtonPrimaryClass,
-    riltButtonSecondaryClass,
+    Modal,
+    PageCard,
     riltInputClass,
-} from '@/components/ui/FormField';
-import { Modal } from '@/components/ui/Modal';
-import { PageCard } from '@/components/ui/PageCard';
-import { ResponsiveTable } from '@/components/ui/ResponsiveTable';
+} from '@/components/ui';
 import AppLayout from '@/layouts/AppLayout';
 import { showRiltToast } from '@/lib/toast';
 
@@ -26,63 +27,74 @@ interface Props {
 }
 
 export default function ShiftAbsensi({ shifts }: Props) {
-    const [showForm, setShowForm] = useState(false);
+    const [showModal, setShowModal] = useState(false);
     const [showImport, setShowImport] = useState(false);
     const [importFile, setImportFile] = useState<File | null>(null);
-    const [busy, setBusy] = useState(false);
-    const [errors, setErrors] = useState<Record<string, string>>({});
-    const [form, setForm] = useState({
+    const [importError, setImportError] = useState<string | null>(null);
+    const [importing, setImporting] = useState(false);
+    const [deleteTarget, setDeleteTarget] = useState<ShiftRow | null>(null);
+    const [deleteBusy, setDeleteBusy] = useState(false);
+
+    const form = useForm({
         id: null as number | null,
         nama: '',
         slug: '',
-        jam_masuk: '07:30',
-        jam_pulang: '14:30',
+        jam_masuk: '07:00',
+        jam_pulang: '14:00',
     });
 
-    const openCreate = () => {
-        setForm({ id: null, nama: '', slug: '', jam_masuk: '07:30', jam_pulang: '14:30' });
-        setErrors({});
-        setShowForm(true);
+    const openNew = () => {
+        form.clearErrors();
+        form.setData({ id: null, nama: '', slug: '', jam_masuk: '07:00', jam_pulang: '14:00' });
+        setShowModal(true);
     };
 
-    const openEdit = (row: ShiftRow) => {
-        setForm({
-            id: row.id,
-            nama: row.nama,
-            slug: row.slug,
-            jam_masuk: row.jam_masuk,
-            jam_pulang: row.jam_pulang,
+    const openEdit = (s: ShiftRow) => {
+        form.clearErrors();
+        form.setData({
+            id: s.id,
+            nama: s.nama,
+            slug: s.slug,
+            jam_masuk: s.jam_masuk,
+            jam_pulang: s.jam_pulang,
         });
-        setErrors({});
-        setShowForm(true);
+        setShowModal(true);
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        setBusy(true);
-        router.post('/rilt/shift-absensi', form, {
+        form.post('/rilt/shift-absensi', {
             preserveScroll: true,
-            onError: (errs) => setErrors(errs),
             onSuccess: () => {
-                setShowForm(false);
-                showRiltToast('Jadwal shift berhasil disimpan.', 'success');
+                setShowModal(false);
+                showRiltToast('success', 'Jadwal shift berhasil disimpan.');
             },
-            onFinish: () => setBusy(false),
+            onError: () => showRiltToast('error', 'Periksa kembali data jadwal shift.'),
         });
     };
 
-    const handleDelete = (row: ShiftRow) => {
-        if (!confirm(`Hapus jadwal shift ${row.nama}?`)) return;
-        router.delete(`/rilt/shift-absensi/${row.id}`, {
+    const confirmDelete = () => {
+        if (!deleteTarget) return;
+        setDeleteBusy(true);
+        router.delete(`/rilt/shift-absensi/${deleteTarget.id}`, {
             preserveScroll: true,
-            onSuccess: () => showRiltToast('Jadwal shift berhasil dihapus.', 'success'),
+            onSuccess: () => {
+                showRiltToast('success', `Jadwal shift ${deleteTarget.nama} dihapus.`);
+                setDeleteTarget(null);
+            },
+            onError: () => showRiltToast('error', 'Gagal menghapus jadwal shift.'),
+            onFinish: () => setDeleteBusy(false),
         });
     };
 
     const handleImport = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!importFile) return;
-        setBusy(true);
+        if (!importFile) {
+            setImportError('Silakan pilih file Excel (.xlsx).');
+            return;
+        }
+        setImporting(true);
+        setImportError(null);
         router.post(
             '/rilt/shift-absensi/import',
             { file: importFile },
@@ -91,179 +103,217 @@ export default function ShiftAbsensi({ shifts }: Props) {
                 onSuccess: () => {
                     setShowImport(false);
                     setImportFile(null);
-                    showRiltToast('Import shift berhasil.', 'success');
+                    showRiltToast('success', 'Import jadwal shift berhasil.');
                 },
-                onFinish: () => setBusy(false),
+                onError: (errors) => {
+                    setImportError(errors.file || 'Gagal mengimport file Excel.');
+                    showRiltToast('error', 'Import jadwal shift gagal.');
+                },
+                onFinish: () => setImporting(false),
             },
         );
     };
 
     return (
         <AppLayout
-            title="Jadwal Shift Absensi"
+            title="Jadwal Absensi"
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
                 { label: 'Absensi' },
                 { label: 'Jadwal Absensi' },
             ]}
         >
-            <Head title="Jadwal Shift Absensi" />
+            <Head title="Jadwal Absensi" />
+
             <PageCard
-                title={`Master Jadwal Shift (${shifts.length})`}
+                title="Master Jadwal Shift Absensi"
+                badge={<Badge variant="brand">{shifts.length} shift</Badge>}
+                noPadding
                 actions={
-                    <div className="flex flex-wrap gap-2">
-                        <button
-                            type="button"
-                            onClick={() => setShowImport(true)}
-                            className={riltButtonSecondaryClass}
-                        >
+                    <div className="flex flex-wrap gap-1.5">
+                        <Button size="sm" variant="secondary" onClick={() => setShowImport(true)}>
                             Import Excel
-                        </button>
-                        <a href="/rilt/shift-absensi/export" className={riltButtonSecondaryClass}>
+                        </Button>
+                        <a
+                            href="/rilt/shift-absensi/export"
+                            onClick={(e) => {
+                                if (!confirm('Export seluruh jadwal shift absensi ke Excel?')) {
+                                    e.preventDefault();
+                                }
+                            }}
+                            className="inline-flex min-h-7 items-center rounded-lg border border-slate-300 bg-surface px-2.5 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                        >
                             Export Excel
                         </a>
-                        <button type="button" onClick={openCreate} className={riltButtonPrimaryClass}>
+                        <Button size="sm" variant="primary" onClick={openNew}>
                             + Tambah Shift
-                        </button>
+                        </Button>
                     </div>
                 }
             >
-                <ResponsiveTable>
-                    <table className="w-full text-left text-sm">
-                        <thead>
-                            <tr className="border-b bg-slate-50 text-xs uppercase text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                                <th className="p-2">Nama Shift</th>
-                                <th className="p-2">Kode / Slug</th>
-                                <th className="p-2">Jam Masuk</th>
-                                <th className="p-2">Jam Pulang</th>
-                                <th className="p-2">PIC</th>
-                                <th className="p-2 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {shifts.length === 0 ? (
+                {shifts.length === 0 ? (
+                    <EmptyState
+                        title="Belum ada master shift"
+                        description="Tambahkan jadwal shift baru atau import dari Excel (.xlsx)."
+                    />
+                ) : (
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
                                 <tr>
-                                    <td colSpan={6} className="p-6 text-center text-slate-500">
-                                        Belum ada data shift.
-                                    </td>
+                                    <th className="px-3.5 py-2.5">#</th>
+                                    <th className="px-3.5 py-2.5">Nama Shift</th>
+                                    <th className="px-3.5 py-2.5">Slug / Kode</th>
+                                    <th className="px-3.5 py-2.5">Jam Masuk</th>
+                                    <th className="px-3.5 py-2.5">Jam Pulang</th>
+                                    <th className="px-3.5 py-2.5">PIC</th>
+                                    <th className="px-3.5 py-2.5 text-right">Aksi</th>
                                 </tr>
-                            ) : (
-                                shifts.map((row) => (
-                                    <tr key={row.id} className="border-b">
-                                        <td className="p-2 font-medium">{row.nama}</td>
-                                        <td className="p-2 font-mono text-xs">{row.slug}</td>
-                                        <td className="p-2 font-mono text-xs">{row.jam_masuk}</td>
-                                        <td className="p-2 font-mono text-xs">{row.jam_pulang}</td>
-                                        <td className="p-2 text-xs text-slate-500">{row.pic || '—'}</td>
-                                        <td className="p-2 text-right">
-                                            <div className="inline-flex gap-2">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => openEdit(row)}
-                                                    className="rounded border border-blue-200 px-2 py-1 text-xs font-medium text-blue-600 hover:bg-blue-50"
-                                                >
+                            </thead>
+                            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                                {shifts.map((s, idx) => (
+                                    <tr key={s.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                        <td className="px-3.5 py-2.5 font-mono text-slate-400">{idx + 1}</td>
+                                        <td className="px-3.5 py-2.5 font-semibold text-slate-900 dark:text-slate-100">
+                                            {s.nama}
+                                        </td>
+                                        <td className="px-3.5 py-2.5">
+                                            <Badge variant="neutral">{s.slug}</Badge>
+                                        </td>
+                                        <td className="px-3.5 py-2.5 font-mono">{s.jam_masuk}</td>
+                                        <td className="px-3.5 py-2.5 font-mono">{s.jam_pulang}</td>
+                                        <td className="px-3.5 py-2.5 text-slate-500">{s.pic || '—'}</td>
+                                        <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                                            <div className="inline-flex gap-1">
+                                                <Button size="sm" variant="secondary" onClick={() => openEdit(s)}>
                                                     Edit
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleDelete(row)}
-                                                    className="rounded border border-red-200 px-2 py-1 text-xs font-medium text-red-600 hover:bg-red-50"
+                                                </Button>
+                                                <Button
+                                                    size="sm"
+                                                    variant="ghost"
+                                                    onClick={() => setDeleteTarget(s)}
+                                                    className="text-rose-600 hover:bg-rose-50 dark:text-rose-400"
                                                 >
                                                     Hapus
-                                                </button>
+                                                </Button>
                                             </div>
                                         </td>
                                     </tr>
-                                ))
-                            )}
-                        </tbody>
-                    </table>
-                </ResponsiveTable>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
             </PageCard>
 
             <Modal
-                open={showForm}
-                onClose={() => setShowForm(false)}
-                title={form.id ? 'Edit Shift' : 'Tambah Shift'}
+                open={showModal}
+                onClose={() => !form.processing && setShowModal(false)}
+                title={form.data.id ? 'Edit Jadwal Shift' : 'Tambah Jadwal Shift'}
+                size="sm"
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => setShowModal(false)} disabled={form.processing}>
+                            Batal
+                        </Button>
+                        <Button type="submit" form="form-shift" variant="primary" loading={form.processing}>
+                            Simpan Shift
+                        </Button>
+                    </>
+                }
             >
-                <form onSubmit={handleSubmit} className="space-y-3">
-                    <FormField label="Nama Shift *" error={errors.nama}>
+                <form id="form-shift" onSubmit={submit} className="space-y-3">
+                    <FormField label="Nama Shift *" error={form.errors.nama}>
                         <input
                             type="text"
                             className={riltInputClass}
-                            value={form.nama}
-                            onChange={(e) => setForm({ ...form, nama: e.target.value })}
+                            value={form.data.nama}
+                            onChange={(e) => form.setData('nama', e.target.value)}
+                            placeholder="Mis. Pagi"
                             required
                         />
                     </FormField>
-                    <FormField label="Slug / Singkatan *" error={errors.slug}>
+                    <FormField label="Slug / Kode *" error={form.errors.slug}>
                         <input
                             type="text"
-                            className={riltInputClass}
-                            value={form.slug}
-                            onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                            placeholder="Contoh: P, S, M"
+                            className={`${riltInputClass} font-mono`}
+                            value={form.data.slug}
+                            onChange={(e) => form.setData('slug', e.target.value)}
+                            placeholder="Mis. P"
                             required
                         />
                     </FormField>
                     <div className="grid grid-cols-2 gap-3">
-                        <FormField label="Jam Masuk *" error={errors.jam_masuk}>
+                        <FormField label="Jam Masuk *" error={form.errors.jam_masuk}>
                             <input
                                 type="time"
                                 className={riltInputClass}
-                                value={form.jam_masuk}
-                                onChange={(e) => setForm({ ...form, jam_masuk: e.target.value })}
+                                value={form.data.jam_masuk}
+                                onChange={(e) => form.setData('jam_masuk', e.target.value)}
                                 required
                             />
                         </FormField>
-                        <FormField label="Jam Pulang *" error={errors.jam_pulang}>
+                        <FormField label="Jam Pulang *" error={form.errors.jam_pulang}>
                             <input
                                 type="time"
                                 className={riltInputClass}
-                                value={form.jam_pulang}
-                                onChange={(e) => setForm({ ...form, jam_pulang: e.target.value })}
+                                value={form.data.jam_pulang}
+                                onChange={(e) => form.setData('jam_pulang', e.target.value)}
                                 required
                             />
                         </FormField>
-                    </div>
-                    <div className="flex justify-end gap-2 border-t pt-3">
-                        <button
-                            type="button"
-                            onClick={() => setShowForm(false)}
-                            className={riltButtonSecondaryClass}
-                        >
-                            Batal
-                        </button>
-                        <button type="submit" disabled={busy} className={riltButtonPrimaryClass}>
-                            {busy ? 'Menyimpan...' : 'Simpan'}
-                        </button>
                     </div>
                 </form>
             </Modal>
 
-            <Modal open={showImport} onClose={() => setShowImport(false)} title="Import Shift Excel (.xlsx)">
-                <form onSubmit={handleImport} className="space-y-4">
+            <Modal
+                open={showImport}
+                onClose={() => !importing && setShowImport(false)}
+                title="Import Jadwal Shift (.xlsx)"
+                size="sm"
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => setShowImport(false)} disabled={importing}>
+                            Batal
+                        </Button>
+                        <Button type="submit" form="form-import-shift" variant="primary" loading={importing}>
+                            Import
+                        </Button>
+                    </>
+                }
+            >
+                <form id="form-import-shift" onSubmit={handleImport} className="space-y-3">
                     <input
                         type="file"
                         accept=".xlsx"
-                        onChange={(e) => setImportFile(e.target.files?.[0] ?? null)}
-                        className="block w-full text-sm"
+                        onChange={(e) => {
+                            setImportFile(e.target.files?.[0] ?? null);
+                            setImportError(null);
+                        }}
+                        className="block w-full text-xs"
                         required
                     />
-                    <div className="flex justify-end gap-2">
-                        <button
-                            type="button"
-                            onClick={() => setShowImport(false)}
-                            className={riltButtonSecondaryClass}
-                        >
-                            Batal
-                        </button>
-                        <button type="submit" disabled={busy} className={riltButtonPrimaryClass}>
-                            {busy ? 'Mengimport...' : 'Import'}
-                        </button>
-                    </div>
+                    {importError && <p className="text-xs text-rose-600">{importError}</p>}
                 </form>
             </Modal>
+
+            <ConfirmDialog
+                open={Boolean(deleteTarget)}
+                onClose={() => !deleteBusy && setDeleteTarget(null)}
+                onConfirm={confirmDelete}
+                loading={deleteBusy}
+                variant="danger"
+                title="Hapus Jadwal Shift?"
+                confirmLabel="Ya, Hapus"
+                message={
+                    deleteTarget ? (
+                        <p>
+                            Jadwal shift <strong>{deleteTarget.nama}</strong> ({deleteTarget.jam_masuk} -{' '}
+                            {deleteTarget.jam_pulang}) akan dihapus.
+                        </p>
+                    ) : null
+                }
+            />
         </AppLayout>
     );
 }

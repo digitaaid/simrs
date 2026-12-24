@@ -27,9 +27,16 @@ class MasterKeuanganRiltController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $tindakans = Tindakan::query()
-            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama', 'like', "%{$search}%")->orWhere('klasifikasi', 'like', "%{$search}%")->orWhere('kode_icd9', 'like', "%{$search}%")))
-            ->orderBy('nama')
-            ->paginate(20)
+            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub
+                ->where('nama', 'like', "%{$search}%")
+                ->orWhere('klasifikasi', 'like', "%{$search}%")
+                ->orWhere('jenispasien', 'like', "%{$search}%")
+                ->orWhere('kode_icd9', 'like', "%{$search}%")
+                ->orWhere('nama_icd9', 'like', "%{$search}%")
+                ->orWhere('kode_snomed', 'like', "%{$search}%")
+                ->orWhere('pic', 'like', "%{$search}%")))
+            ->latest('updated_at')
+            ->paginate(15)
             ->withQueryString()
             ->through(fn (Tindakan $t) => [
                 'id' => $t->id,
@@ -42,7 +49,10 @@ class MasterKeuanganRiltController extends Controller
                 'harga' => (float) $t->harga,
                 'kode_icd9' => $t->kode_icd9,
                 'nama_icd9' => $t->nama_icd9,
+                'kode_snomed' => $t->kode_snomed,
                 'status' => (int) $t->status,
+                'pic' => $t->pic,
+                'updated_at' => $t->updated_at?->format('Y-m-d H:i'),
             ]);
 
         return Inertia::render('keuangan/TindakanIndex', [
@@ -66,10 +76,13 @@ class MasterKeuanganRiltController extends Controller
             'jasa_dokter' => ['required', 'numeric', 'min:0'],
             'kode_icd9' => ['nullable', 'string', 'max:50'],
             'nama_icd9' => ['nullable', 'string', 'max:255'],
+            'kode_snomed' => ['nullable', 'string', 'max:100'],
+            'harga' => ['nullable', 'numeric', 'min:0'],
             'status' => ['nullable', 'in:0,1'],
         ]);
 
-        $harga = (float) $data['jasa_rs'] + (float) $data['jasa_pelayanan'] + (float) $data['jasa_dokter'];
+        $totalKomponen = (float) $data['jasa_rs'] + (float) $data['jasa_pelayanan'] + (float) $data['jasa_dokter'];
+        $harga = $totalKomponen > 0 ? $totalKomponen : (float) ($data['harga'] ?? 0);
         $tindakan = ! empty($data['id']) ? Tindakan::findOrFail($data['id']) : new Tindakan;
         $tindakan->fill([
             'nama' => trim($data['nama']),
@@ -81,6 +94,7 @@ class MasterKeuanganRiltController extends Controller
             'harga' => $harga,
             'kode_icd9' => $data['kode_icd9'] ?? null,
             'nama_icd9' => $data['nama_icd9'] ?? null,
+            'kode_snomed' => $data['kode_snomed'] ?? null,
             'status' => (int) ($data['status'] ?? 1),
             'user' => (string) $request->user()->id,
             'pic' => $request->user()->name,
@@ -127,6 +141,8 @@ class MasterKeuanganRiltController extends Controller
                 'nama' => $j->nama,
                 'slug' => $j->slug,
                 'status' => (int) ($j->status ?? 1),
+                'pic' => $j->pic,
+                'updated_at' => $j->updated_at?->format('Y-m-d H:i'),
             ]);
 
         return Inertia::render('keuangan/JaminanIndex', [

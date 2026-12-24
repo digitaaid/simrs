@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Rilt\Kepegawaian;
 
 use App\Http\Controllers\Controller;
+use App\Models\Apoteker;
+use App\Models\Dokter;
+use App\Models\Perawat;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,16 +22,21 @@ class PegawaiController extends Controller
 {
     private const SORTABLE = ['name', 'email', 'created_at', 'updated_at'];
 
+    private const PER_PAGE_OPTIONS = [15, 25, 50, 100];
+
     /**
-     * Tampilkan daftar pegawai beserta data profil kepegawaiannya.
+     * Tampilkan daftar pegawai beserta data profil kepegawaian dan tautan ID Practitioner.
      */
     public function index(Request $request): Response
     {
         $search = trim((string) $request->query('search', ''));
+        $filterStatus = (string) $request->query('status', '');
         $sortBy = in_array($request->query('sort'), self::SORTABLE, true) ? (string) $request->query('sort') : 'name';
         $sortDirection = $request->query('direction') === 'desc' ? 'desc' : 'asc';
+        $perPageRaw = (int) $request->query('per_page', 20);
+        $perPage = in_array($perPageRaw, self::PER_PAGE_OPTIONS, true) ? $perPageRaw : 20;
 
-        $pegawais = User::with('pegawai')
+        $paginator = User::with('pegawai')
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
                     $sub->where('name', 'like', "%{$search}%")
@@ -41,31 +49,53 @@ class PegawaiController extends Controller
                         });
                 });
             })
+            ->when($filterStatus !== '', function ($q) use ($filterStatus) {
+                $q->whereHas('pegawai', fn ($p) => $p->where('status', $filterStatus));
+            })
             ->orderBy($sortBy, $sortDirection)
-            ->paginate(20)
-            ->withQueryString()
-            ->through(fn (User $u) => [
+            ->paginate($perPage)
+            ->withQueryString();
+
+        $niks = $paginator->getCollection()
+            ->map(fn (User $u) => trim((string) ($u->pegawai?->nik ?? '')))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        $practitionerMap = $this->resolvePractitionerMap($niks);
+
+        $pegawais = $paginator->through(function (User $u) use ($practitionerMap) {
+            $nik = trim((string) ($u->pegawai?->nik ?? ''));
+            $prac = $nik !== '' ? ($practitionerMap[$nik] ?? null) : null;
+
+            return [
                 'id' => $u->id,
                 'name' => $u->name,
                 'username' => $u->username,
                 'email' => $u->email,
                 'phone' => $u->phone,
                 'nik' => $u->pegawai?->nik,
+                'idpractitioner' => $prac['id'] ?? null,
+                'practitioner_source' => $prac['source'] ?? null,
                 'nohp' => $u->pegawai?->nohp,
                 'departemen' => $u->pegawai?->departemen,
                 'pendidikan' => $u->pegawai?->pendidikan,
                 'sip' => $u->pegawai?->sip,
                 'str' => $u->pegawai?->str,
                 'status' => $u->pegawai ? (string) $u->pegawai->status : '1',
-                'updated_at' => $u->updated_at?->format('Y-m-d H:i:s'),
-            ]);
+                'updated_at' => $u->updated_at?->format('Y-m-d H:i'),
+            ];
+        });
 
         return Inertia::render('kepegawaian/PegawaiIndex', [
             'pegawais' => $pegawais,
             'filters' => [
                 'search' => $search,
+                'status' => $filterStatus,
                 'sort' => $sortBy,
                 'direction' => $sortDirection,
+                'per_page' => $perPage,
             ],
         ]);
     }
@@ -86,6 +116,8 @@ class PegawaiController extends Controller
     public function edit(User $user): Response
     {
         $user->load('pegawai');
+        $nik = trim((string) ($user->pegawai?->nik ?? ''));
+        $prac = $nik !== '' ? ($this->resolvePractitionerMap([$nik])[$nik] ?? null) : null;
 
         return Inertia::render('kepegawaian/PegawaiForm', [
             'pegawai' => [
@@ -94,6 +126,8 @@ class PegawaiController extends Controller
                 'username' => $user->username,
                 'email' => $user->email,
                 'nik' => $user->pegawai?->nik ?? '',
+                'idpractitioner' => $prac['id'] ?? '',
+                'practitioner_source' => $prac['source'] ?? '',
                 'nohp' => $user->pegawai?->nohp ?? $user->phone ?? '',
                 'alamat' => $user->pegawai?->alamat ?? '',
                 'departemen' => $user->pegawai?->departemen ?? '',
@@ -107,6 +141,44 @@ class PegawaiController extends Controller
                 'status' => $user->pegawai ? (string) $user->pegawai->status : '1',
             ],
         ]);
+    }
+
+    /**
+     * Cari ID Practitioner dari master Dokter, Perawat, dan Apoteker berdasarkan NIK.
+     *
+     * @param  array<int, string>  $niks
+     * @return array<string, array{id: string, source: string}>
+     */
+    private function resolvePractitionerMap(array $niks): array
+    {
+        if ($niks === []) {
+            return [];
+        }
+
+        $map = [];
+        $sources = [
+            'Apoteker' => Apoteker::class,
+            'Perawat' => Perawat::class,
+            'Dokter' => Dokter::class,
+        ];
+
+        foreach ($sources as $label => $modelClass) {
+            $rows = $modelClass::query()
+                ->whereIn('nik', $niks)
+                ->whereNotNull('idpractitioner')
+                ->where('idpractitioner', '!=', '')
+                ->get(['nik', 'idpractitioner']);
+
+            foreach ($rows as $row) {
+                $nik = trim((string) $row->nik);
+                $id = trim((string) $row->idpractitioner);
+                if ($nik !== '' && $id !== '') {
+                    $map[$nik] = ['id' => $id, 'source' => $label];
+                }
+            }
+        }
+
+        return $map;
     }
 
     /**

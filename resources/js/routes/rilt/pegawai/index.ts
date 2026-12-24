@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::index
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:25
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:30
  * @route '/rilt/pegawai'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::index
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:25
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:30
  * @route '/rilt/pegawai'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::index
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:25
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:30
  * @route '/rilt/pegawai'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::index
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:25
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:30
  * @route '/rilt/pegawai'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::create
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:76
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:106
  * @route '/rilt/pegawai/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -59,7 +59,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::create
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:76
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:106
  * @route '/rilt/pegawai/create'
  */
 create.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::create
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:76
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:106
  * @route '/rilt/pegawai/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -77,7 +77,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::create
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:76
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:106
  * @route '/rilt/pegawai/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -87,7 +87,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::edit
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:86
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:116
  * @route '/rilt/pegawai/edit/{user}'
  */
 export const edit = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -102,7 +102,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::edit
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:86
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:116
  * @route '/rilt/pegawai/edit/{user}'
  */
 edit.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -135,7 +135,7 @@ edit.url = (args: { user: number | { id: number } } | [user: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::edit
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:86
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:116
  * @route '/rilt/pegawai/edit/{user}'
  */
 edit.get = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -144,7 +144,7 @@ edit.get = (args: { user: number | { id: number } } | [user: number | { id: numb
 })
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::edit
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:86
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:116
  * @route '/rilt/pegawai/edit/{user}'
  */
 edit.head = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -154,7 +154,7 @@ edit.head = (args: { user: number | { id: number } } | [user: number | { id: num
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::save
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:115
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:187
  * @route '/rilt/pegawai'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -169,7 +169,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::save
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:115
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:187
  * @route '/rilt/pegawai'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -178,7 +178,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::save
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:115
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:187
  * @route '/rilt/pegawai'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -188,7 +188,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::destroy
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:192
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:264
  * @route '/rilt/pegawai/{user}'
  */
 export const destroy = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -203,7 +203,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::destroy
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:192
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:264
  * @route '/rilt/pegawai/{user}'
  */
 destroy.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -236,7 +236,7 @@ destroy.url = (args: { user: number | { id: number } } | [user: number | { id: n
 
 /**
 * @see \App\Http\Controllers\Rilt\Kepegawaian\PegawaiController::destroy
- * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:192
+ * @see app/Http/Controllers/Rilt/Kepegawaian/PegawaiController.php:264
  * @route '/rilt/pegawai/{user}'
  */
 destroy.delete = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

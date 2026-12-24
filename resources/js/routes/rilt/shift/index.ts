@@ -3,7 +3,7 @@ import absensi933943 from './absensi'
 import pegawai998d8c from './pegawai'
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
  * @route '/rilt/shift-absensi'
  */
 export const absensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -18,7 +18,7 @@ absensi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
  * @route '/rilt/shift-absensi'
  */
 absensi.url = (options?: RouteQueryOptions) => {
@@ -27,7 +27,7 @@ absensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
  * @route '/rilt/shift-absensi'
  */
 absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -36,7 +36,7 @@ absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:148
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:154
  * @route '/rilt/shift-absensi'
  */
 absensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -46,7 +46,7 @@ absensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
  * @route '/rilt/shift-pegawai'
  */
 export const pegawai = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -61,7 +61,7 @@ pegawai.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
  * @route '/rilt/shift-pegawai'
  */
 pegawai.url = (options?: RouteQueryOptions) => {
@@ -70,7 +70,7 @@ pegawai.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
  * @route '/rilt/shift-pegawai'
  */
 pegawai.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -79,7 +79,7 @@ pegawai.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::pegawai
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:226
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:232
  * @route '/rilt/shift-pegawai'
  */
 pegawai.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

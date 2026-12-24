@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::save
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:128
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:134
  * @route '/rilt/lokasi-absensi'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::save
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:128
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:134
  * @route '/rilt/lokasi-absensi'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::save
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:128
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:134
  * @route '/rilt/lokasi-absensi'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

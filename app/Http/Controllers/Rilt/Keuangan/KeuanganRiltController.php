@@ -83,7 +83,8 @@ class KeuanganRiltController extends Controller
             ->when($sumber === 'rajal', fn ($q) => $q->whereNotIn('jeniskunjungan', [5, 6]))
             ->when($sumber === 'igd', fn ($q) => $q->where('jeniskunjungan', 5))
             ->when($sumber === 'ranap', fn ($q) => $q->where('jeniskunjungan', 6))
-            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama', 'like', "%{$search}%")->orWhere('norm', 'like', "%{$search}%")->orWhere('kode', 'like', "%{$search}%")))
+            ->when($sumber === 'apotek', fn ($q) => $q->whereHas('resepfarmasidetails'))
+            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama', 'like', "%{$search}%")->orWhere('norm', 'like', "%{$search}%")->orWhere('kode', 'like', "%{$search}%")->orWhere('sep', 'like', "%{$search}%")))
             ->orderByDesc('tgl_masuk')
             ->paginate(15, ['*'], 'antrean_page')
             ->withQueryString()
@@ -92,7 +93,9 @@ class KeuanganRiltController extends Controller
                 'kode' => $k->kode,
                 'norm' => $k->norm,
                 'nama' => $k->nama,
-                'tgl_masuk' => $k->tgl_masuk?->format('Y-m-d H:i'),
+                'tgl_masuk' => $k->tgl_masuk instanceof \DateTimeInterface
+                    ? $k->tgl_masuk->format('Y-m-d H:i')
+                    : ($k->tgl_masuk ? substr(str_replace('T', ' ', (string) $k->tgl_masuk), 0, 16) : null),
                 'sumber' => match ((string) $k->jeniskunjungan) {
                     '5' => 'igd',
                     '6' => 'ranap',
@@ -101,8 +104,9 @@ class KeuanganRiltController extends Controller
                 'unit_nama' => $k->units?->nama ?? '-',
                 'jaminan_kode' => $k->jaminan,
                 'jaminan_nama' => $k->jaminans?->nama ?? $k->jaminan ?? 'Umum',
-                'total_layanan' => (float) ($k->layanans_sum_subtotal ?? 0),
-                'total_farmasi' => (float) ($k->resepfarmasidetails_sum_subtotal ?? 0),
+                'sep' => $k->sep,
+                'total_layanan' => (float) $k->episodeLayanans()->sum('subtotal'),
+                'total_farmasi' => (float) $k->episodeResepDetails()->sum('subtotal'),
             ]);
 
         $riwayatQuery = KeuanganPembayaran::whereBetween('tanggal_bayar', [$start, $end])
@@ -130,10 +134,13 @@ class KeuanganRiltController extends Controller
                 'norm' => $p->norm,
                 'nama_pasien' => $p->nama_pasien,
                 'nama_jaminan' => $p->nama_jaminan,
+                'unit_nama' => $p->unit_nama,
                 'total_tagihan' => (float) $p->total_tagihan,
                 'jumlah_bayar' => (float) $p->jumlah_bayar,
                 'sisa_piutang' => (float) $p->sisa_piutang,
                 'metode_bayar' => $p->metode_bayar,
+                'no_referensi' => $p->no_referensi,
+                'catatan' => $p->catatan,
                 'status' => $p->status,
             ]);
 
@@ -276,6 +283,8 @@ class KeuanganRiltController extends Controller
      */
     public function manajemen(Request $request): Response
     {
+        $tab = (string) $request->query('tab', 'jurnal');
+        $tab = in_array($tab, ['jurnal', 'piutang', 'coa'], true) ? $tab : 'jurnal';
         $tglAwal = (string) $request->query('tgl_awal', now()->startOfMonth()->toDateString());
         $tglAkhir = (string) $request->query('tgl_akhir', now()->toDateString());
         $jenis = (string) $request->query('jenis', '');
@@ -298,17 +307,20 @@ class KeuanganRiltController extends Controller
                 'tanggal' => $t->tanggal instanceof Carbon ? $t->tanggal->format('Y-m-d') : (string) $t->tanggal,
                 'jenis' => $t->jenis,
                 'akun_id' => $t->akun_id,
+                'akun_lawan_id' => $t->akun_lawan_id,
                 'akun_nama' => $t->akun ? "{$t->akun->kode} - {$t->akun->nama}" : '-',
+                'akun_lawan_nama' => $t->akunLawan ? "{$t->akunLawan->kode} - {$t->akunLawan->nama}" : null,
                 'kategori' => $t->kategori,
                 'deskripsi' => $t->deskripsi,
                 'pihak_terkait' => $t->pihak_terkait,
                 'metode_bayar' => $t->metode_bayar,
+                'referensi_type' => $t->referensi_type,
                 'nominal' => (float) $t->nominal,
                 'status' => $t->status,
             ]);
 
         $piutangs = KeuanganPembayaran::whereIn('status', ['PIUTANG', 'SEBAGIAN'])
-            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama_pasien', 'like', "%{$search}%")->orWhere('no_kwitansi', 'like', "%{$search}%")->orWhere('nama_jaminan', 'like', "%{$search}%")))
+            ->when($search !== '', fn ($q) => $q->where(fn ($sub) => $sub->where('nama_pasien', 'like', "%{$search}%")->orWhere('no_kwitansi', 'like', "%{$search}%")->orWhere('nama_jaminan', 'like', "%{$search}%")->orWhere('norm', 'like', "%{$search}%")->orWhere('kode_kunjungan', 'like', "%{$search}%")))
             ->orderBy('tanggal_bayar')
             ->paginate(15, ['*'], 'piutang_page')
             ->withQueryString()
@@ -316,8 +328,13 @@ class KeuanganRiltController extends Controller
                 'id' => $p->id,
                 'no_kwitansi' => $p->no_kwitansi,
                 'tanggal_bayar' => $p->tanggal_bayar?->format('Y-m-d'),
+                'umur_hari' => $p->tanggal_bayar ? (int) $p->tanggal_bayar->diffInDays(now()) : 0,
+                'kode_kunjungan' => $p->kode_kunjungan,
+                'norm' => $p->norm,
                 'nama_pasien' => $p->nama_pasien,
                 'nama_jaminan' => $p->nama_jaminan,
+                'no_referensi' => $p->no_referensi,
+                'metode_bayar' => $p->metode_bayar,
                 'total_tagihan' => (float) $p->total_tagihan,
                 'sisa_piutang' => (float) $p->sisa_piutang,
                 'status' => $p->status,
@@ -334,9 +351,11 @@ class KeuanganRiltController extends Controller
         ]);
 
         return Inertia::render('keuangan/ManajemenKeuanganIndex', [
+            'tab' => $tab,
             'transaksis' => $transaksis,
             'piutangs' => $piutangs,
             'akuns' => $akuns,
+            'metodeOptions' => KeuanganPembayaran::metodeOptions(),
             'summary' => [
                 'total_masuk' => $totalMasuk,
                 'total_keluar' => $totalKeluar,
@@ -402,6 +421,10 @@ class KeuanganRiltController extends Controller
      */
     public function batalTx(KeuanganTransaksi $tx): RedirectResponse
     {
+        if (! empty($tx->referensi_type)) {
+            return back()->with('error', "Transaksi {$tx->no_bukti} berasal dari posting otomatis ({$tx->referensi_type}) dan tidak dapat dibatalkan langsung di jurnal.");
+        }
+
         $tx->update(['status' => 'BATAL']);
 
         return back()->with('success', "Transaksi {$tx->no_bukti} dibatalkan.");
@@ -458,6 +481,7 @@ class KeuanganRiltController extends Controller
 
         $summary = [
             'total_slip' => (int) (clone $baseQuery)->count(),
+            'total_jasa_medis' => (float) (clone $baseQuery)->sum('jasa_medis'),
             'total_terima' => (float) (clone $baseQuery)->sum('total_terima'),
             'total_dibayar' => (float) (clone $baseQuery)->where('status', 'DIBAYAR')->sum('total_terima'),
         ];
@@ -762,8 +786,10 @@ class KeuanganRiltController extends Controller
                 'id' => $p->id,
                 'no_kwitansi' => $p->no_kwitansi,
                 'tanggal_bayar' => $p->tanggal_bayar?->format('Y-m-d'),
+                'umur_hari' => $p->tanggal_bayar ? (int) $p->tanggal_bayar->diffInDays(now()) : 0,
                 'nama_pasien' => $p->nama_pasien,
                 'nama_jaminan' => $p->nama_jaminan,
+                'metode_bayar' => $p->metode_bayar,
                 'sisa_piutang' => (float) $p->sisa_piutang,
                 'status' => $p->status,
             ]),

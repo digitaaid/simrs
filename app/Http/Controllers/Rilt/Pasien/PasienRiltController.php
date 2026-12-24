@@ -29,49 +29,106 @@ class PasienRiltController extends Controller
 {
     private const SORTABLE = ['norm', 'nama', 'nik', 'nomorkartu', 'tgl_lahir', 'updated_at'];
 
+    private const PER_PAGE_OPTIONS = [15, 25, 50, 100];
+
     /**
-     * Halaman daftar pasien dengan pencarian, sort, dan pagination.
+     * Halaman daftar pasien dengan pencarian, filter, sort, dan pagination.
      */
     public function index(Request $request): Response
     {
         $search = trim((string) $request->query('search', ''));
         $sortBy = in_array($request->query('sort'), self::SORTABLE, true) ? (string) $request->query('sort') : 'norm';
         $sortDirection = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+        $status = (string) $request->query('status', 'all');
+        $status = in_array($status, ['all', 'aktif', 'nonaktif', 'meninggal'], true) ? $status : 'all';
+        $satusehat = (string) $request->query('satusehat', 'all');
+        $satusehat = in_array($satusehat, ['all', 'synced', 'unsynced'], true) ? $satusehat : 'all';
+        $perPageRaw = (int) $request->query('per_page', 15);
+        $perPage = in_array($perPageRaw, self::PER_PAGE_OPTIONS, true) ? $perPageRaw : 15;
 
-        $pasiens = Pasien::query()
+        $paginator = Pasien::query()
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
                     $sub->where('nama', 'like', "%{$search}%")
                         ->orWhere('nik', 'like', "%{$search}%")
                         ->orWhere('norm', 'like', "%{$search}%")
                         ->orWhere('nomorkartu', 'like', "%{$search}%")
+                        ->orWhere('nohp', 'like', "%{$search}%")
                         ->orWhere('alamat', 'like', "%{$search}%");
                 });
             })
+            ->when($status === 'aktif', fn ($q) => $q->where('status', 1)->where(fn ($sub) => $sub->whereNull('is_meninggal')->orWhere('is_meninggal', false)))
+            ->when($status === 'nonaktif', fn ($q) => $q->where('status', '!=', 1)->where(fn ($sub) => $sub->whereNull('is_meninggal')->orWhere('is_meninggal', false)))
+            ->when($status === 'meninggal', fn ($q) => $q->where('is_meninggal', true))
+            ->when($satusehat === 'synced', fn ($q) => $q->whereNotNull('idpatient')->where('idpatient', '!=', ''))
+            ->when($satusehat === 'unsynced', fn ($q) => $q->where(fn ($sub) => $sub->whereNull('idpatient')->orWhere('idpatient', '')))
             ->orderBy($sortBy, $sortDirection)
-            ->paginate(15)
-            ->withQueryString()
-            ->through(fn (Pasien $p) => [
-                'id' => $p->id,
-                'norm' => $p->norm,
-                'nama' => $p->nama,
-                'nik' => $p->nik,
-                'nomorkartu' => $p->nomorkartu,
-                'idpatient' => $p->idpatient,
-                'gender' => $p->gender,
-                'tgl_lahir' => $p->tgl_lahir?->format('Y-m-d'),
-                'nohp' => $p->nohp,
-                'alamat' => $p->alamat,
-                'status' => (int) $p->status,
-                'is_meninggal' => (bool) $p->is_meninggal,
-            ]);
+            ->paginate($perPage)
+            ->withQueryString();
+
+        $collection = $paginator->getCollection();
+        $provMap = $this->resolveWilayahMap(Provinsi::class, $collection->pluck('provinsi_id')->all());
+        $kabMap = $this->resolveWilayahMap(Kabupaten::class, $collection->pluck('kabupaten_id')->all());
+        $kecMap = $this->resolveWilayahMap(Kecamatan::class, $collection->pluck('kecamatan_id')->all());
+        $desaMap = $this->resolveWilayahMap(Kelurahan::class, $collection->pluck('desa_id')->all());
+
+        $pasiens = $paginator->through(fn (Pasien $p) => [
+            'id' => $p->id,
+            'norm' => $p->norm,
+            'nama' => $p->nama,
+            'nik' => $p->nik,
+            'nomorkartu' => $p->nomorkartu,
+            'jenis_identitas' => $p->jenis_identitas ?? 'NIK',
+            'no_paspor' => $p->no_paspor,
+            'nik_ibu' => $p->nik_ibu,
+            'idpatient' => $p->idpatient,
+            'gender' => $p->gender ?? 'L',
+            'bahasa' => $p->bahasa ?? 'id-ID',
+            'status_pernikahan' => $p->status_pernikahan,
+            'tempat_lahir' => $p->tempat_lahir,
+            'tgl_lahir' => $p->tgl_lahir?->format('Y-m-d'),
+            'multiple_birth' => (int) ($p->multiple_birth ?? 0),
+            'nohp' => $p->nohp,
+            'no_telp_rumah' => $p->no_telp_rumah,
+            'email' => $p->email,
+            'hakkelas' => $p->hakkelas,
+            'jenispeserta' => $p->jenispeserta,
+            'fktp' => $p->fktp,
+            'provinsi_id' => $p->provinsi_id,
+            'kabupaten_id' => $p->kabupaten_id,
+            'kecamatan_id' => $p->kecamatan_id,
+            'desa_id' => $p->desa_id,
+            'provinsi_nama' => $p->provinsi_id ? ($provMap[$p->provinsi_id] ?? null) : null,
+            'kabupaten_nama' => $p->kabupaten_id ? ($kabMap[$p->kabupaten_id] ?? null) : null,
+            'kecamatan_nama' => $p->kecamatan_id ? ($kecMap[$p->kecamatan_id] ?? null) : null,
+            'desa_nama' => $p->desa_id ? ($desaMap[$p->desa_id] ?? null) : null,
+            'alamat' => $p->alamat,
+            'rt' => $p->rt,
+            'rw' => $p->rw,
+            'kode_pos' => $p->kode_pos,
+            'negara' => $p->negara ?? 'ID',
+            'nama_ibu_kandung' => $p->nama_ibu_kandung,
+            'nama_kontak' => $p->nama_kontak,
+            'no_hp_kontak' => $p->no_hp_kontak,
+            'hubungan_kontak' => $p->hubungan_kontak ?? 'C',
+            'status' => (int) ($p->status ?? 1),
+            'is_meninggal' => (bool) $p->is_meninggal,
+            'tgl_meninggal' => $p->tgl_meninggal?->format('Y-m-d\TH:i'),
+            'keterangan' => $p->keterangan,
+            'pic' => $p->pic,
+            'updated_at' => $p->updated_at?->format('Y-m-d H:i'),
+        ]);
 
         return Inertia::render('pasien/PasienIndex', [
             'pasiens' => $pasiens,
+            'provinsis' => Provinsi::orderBy('name')->get(['code', 'name']),
             'filters' => [
                 'search' => $search,
                 'sort' => $sortBy,
                 'direction' => $sortDirection,
+                'status' => $status,
+                'satusehat' => $satusehat,
+                'per_page' => $perPage,
             ],
         ]);
     }
@@ -373,6 +430,38 @@ class PasienRiltController extends Controller
         }
 
         return response()->json([]);
+    }
+
+    /**
+     * Resolve peta kode/nama wilayah ke nama tampilan dalam satu query batch.
+     *
+     * @param  class-string<Provinsi|Kabupaten|Kecamatan|Kelurahan>  $modelClass
+     * @param  array<int, mixed>  $values
+     * @return array<string, string>
+     */
+    private function resolveWilayahMap(string $modelClass, array $values): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map(
+            fn ($v) => trim((string) $v),
+            $values
+        ))));
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $rows = $modelClass::query()
+            ->whereIn('code', $ids)
+            ->orWhereIn('name', $ids)
+            ->get(['code', 'name']);
+
+        $map = [];
+        foreach ($rows as $row) {
+            $map[(string) $row->code] = (string) $row->name;
+            $map[(string) $row->name] = (string) $row->name;
+        }
+
+        return $map;
     }
 
     /**

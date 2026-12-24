@@ -23,6 +23,8 @@ class KunjunganRiltController extends Controller
 {
     private const SORTABLE = ['tgl_masuk', 'kode', 'norm', 'nama', 'status'];
 
+    private const PER_PAGE_OPTIONS = [15, 25, 50, 100];
+
     /**
      * Halaman daftar kunjungan pasien dengan filter tanggal, unit, jenis, dan status.
      */
@@ -35,6 +37,8 @@ class KunjunganRiltController extends Controller
         $unit = (string) $request->query('unit', '');
         $sortBy = in_array($request->query('sort'), self::SORTABLE, true) ? (string) $request->query('sort') : 'tgl_masuk';
         $sortDirection = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+        $perPageRaw = (int) $request->query('per_page', 15);
+        $perPage = in_array($perPageRaw, self::PER_PAGE_OPTIONS, true) ? $perPageRaw : 15;
 
         $kunjungans = Kunjungan::with(['units', 'dokters'])
             ->when($search !== '', function ($q) use ($search) {
@@ -52,21 +56,36 @@ class KunjunganRiltController extends Controller
             ->when($status !== '', fn ($q) => $q->where('status', $status))
             ->when($unit !== '', fn ($q) => $q->where('unit', $unit))
             ->orderBy($sortBy, $sortDirection)
-            ->paginate(15)
+            ->paginate($perPage)
             ->withQueryString()
             ->through(fn (Kunjungan $k) => [
                 'id' => $k->id,
                 'kode' => $k->kode,
                 'counter' => $k->counter,
-                'tgl_masuk' => $k->tgl_masuk?->format('Y-m-d H:i'),
+                'tgl_masuk' => $this->formatDateTime($k->tgl_masuk),
+                'tgl_pulang' => $this->formatDateTime($k->tgl_pulang),
                 'norm' => $k->norm,
                 'nama' => $k->nama,
+                'gender' => $k->gender,
+                'tgl_lahir' => $this->formatDateOnly($k->tgl_lahir),
+                'nomorkartu' => $k->nomorkartu,
+                'kelas' => $k->kelas,
+                'penjamin' => $k->penjamin,
                 'unit_nama' => $k->units?->nama ?? $k->unit,
                 'dokter_nama' => $k->dokters?->nama ?? $k->dokter,
                 'jaminan' => $k->jaminan,
+                'cara_masuk' => $k->cara_masuk,
+                'nomorreferensi' => $k->nomorreferensi,
                 'sep' => $k->sep,
+                'diagnosa_awal' => $k->diagnosa_awal,
+                'diagnosa1' => $k->diagnosa1,
+                'diagnosa2' => $k->diagnosa2,
                 'jeniskunjungan' => (string) $k->jeniskunjungan,
                 'status' => (string) $k->status,
+                'status_pulang' => $k->status_pulang,
+                'alasan_pulang' => $k->alasan_pulang,
+                'keterangan' => $k->keterangan,
+                'catatan' => $k->catatan,
             ]);
 
         return Inertia::render('pasien/KunjunganIndex', [
@@ -79,6 +98,7 @@ class KunjunganRiltController extends Controller
                 'unit' => $unit,
                 'sort' => $sortBy,
                 'direction' => $sortDirection,
+                'per_page' => $perPage,
             ],
             'units' => Unit::orderBy('nama')->get(['kode', 'nama']),
             'jaminans' => Jaminan::pluck('nama', 'kode'),
@@ -267,5 +287,29 @@ class KunjunganRiltController extends Controller
             ]);
 
         return response()->json($items);
+    }
+
+    private function formatDateOnly(mixed $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+        if ($value instanceof \DateTimeInterface) {
+            return $value->format('Y-m-d');
+        }
+
+        return substr((string) $value, 0, 10);
+    }
+
+    private function formatDateTime(mixed $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+        if ($value instanceof \DateTimeInterface) {
+            return $value->format('Y-m-d H:i');
+        }
+
+        return substr(str_replace('T', ' ', (string) $value), 0, 16);
     }
 }

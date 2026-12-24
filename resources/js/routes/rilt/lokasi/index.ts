@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 import absensi933943 from './absensi'
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saya
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:96
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:102
  * @route '/rilt/lokasi-saya'
  */
 export const saya = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -17,7 +17,7 @@ saya.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saya
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:96
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:102
  * @route '/rilt/lokasi-saya'
  */
 saya.url = (options?: RouteQueryOptions) => {
@@ -26,7 +26,7 @@ saya.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saya
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:96
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:102
  * @route '/rilt/lokasi-saya'
  */
 saya.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ saya.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::saya
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:96
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:102
  * @route '/rilt/lokasi-saya'
  */
 saya.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ saya.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:112
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:118
  * @route '/rilt/lokasi-absensi'
  */
 export const absensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -60,7 +60,7 @@ absensi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:112
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:118
  * @route '/rilt/lokasi-absensi'
  */
 absensi.url = (options?: RouteQueryOptions) => {
@@ -69,7 +69,7 @@ absensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:112
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:118
  * @route '/rilt/lokasi-absensi'
  */
 absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -78,7 +78,7 @@ absensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::absensi
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:112
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:118
  * @route '/rilt/lokasi-absensi'
  */
 absensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

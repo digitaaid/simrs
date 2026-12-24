@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::save
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:167
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:173
  * @route '/rilt/shift-absensi'
  */
 export const save = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::save
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:167
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:173
  * @route '/rilt/shift-absensi'
  */
 save.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ save.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::save
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:167
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:173
  * @route '/rilt/shift-absensi'
  */
 save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroy
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:193
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:199
  * @route '/rilt/shift-absensi/{shift}'
  */
 export const destroy = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -50,7 +50,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroy
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:193
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:199
  * @route '/rilt/shift-absensi/{shift}'
  */
 destroy.url = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -83,7 +83,7 @@ destroy.url = (args: { shift: number | { id: number } } | [shift: number | { id:
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::destroy
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:193
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:199
  * @route '/rilt/shift-absensi/{shift}'
  */
 destroy.delete = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -93,7 +93,7 @@ destroy.delete = (args: { shift: number | { id: number } } | [shift: number | { 
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::importMethod
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:204
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:210
  * @route '/rilt/shift-absensi/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -108,7 +108,7 @@ importMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::importMethod
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:204
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:210
  * @route '/rilt/shift-absensi/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
@@ -117,7 +117,7 @@ importMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::importMethod
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:204
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:210
  * @route '/rilt/shift-absensi/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::exportMethod
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:218
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:224
  * @route '/rilt/shift-absensi/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -142,7 +142,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::exportMethod
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:218
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:224
  * @route '/rilt/shift-absensi/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -151,7 +151,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::exportMethod
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:218
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:224
  * @route '/rilt/shift-absensi/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -160,7 +160,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Absensi\AbsensiController::exportMethod
- * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:218
+ * @see app/Http/Controllers/Rilt/Absensi/AbsensiController.php:224
  * @route '/rilt/shift-absensi/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
