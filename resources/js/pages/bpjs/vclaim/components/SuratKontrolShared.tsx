@@ -86,7 +86,7 @@ export const PRB_FIELDS_BY_STATUS: Record<string, PrbFieldDef[]> = {
     ],
     '03': [
         { key: 'Terkontrol', label: 'Terkontrol', type: 'checkbox' },
-        { key: 'Gejala2xMinggu', label: 'Gejala 2x Minggu', type: 'checkbox' },
+        { key: 'Gejala2xMinggu', label: 'Gejala 2x Minggu', type: 'checkbox' }, // gitleaks:allow
         { key: 'BangunMalam', label: 'Bangun Malam', type: 'checkbox' },
         { key: 'KeterbatasanFisik', label: 'Keterbatasan Fisik', type: 'checkbox' },
         { key: 'FungsiParu', label: 'Fungsi Paru', type: 'number', step: '1', min: 0, max: 100 },
@@ -97,13 +97,13 @@ export const PRB_FIELDS_BY_STATUS: Record<string, PrbFieldDef[]> = {
         { key: 'NadiIstirahat', label: 'Nadi Istirahat', type: 'number', step: '1', min: 20, max: 200 },
         { key: 'Aritmia', label: 'Aritmia', type: 'checkbox' },
         { key: 'SesakNapas3Bulan', label: 'Sesak Napas 3 Bulan', type: 'checkbox' },
-        { key: 'NyeriDada3Bulan', label: 'Nyeri Dada 3 Bulan', type: 'checkbox' },
+        { key: 'NyeriDada3Bulan', label: 'Nyeri Dada 3 Bulan', type: 'checkbox' }, // gitleaks:allow
         { key: 'SesakNapasAktivitas', label: 'Sesak Napas Aktivitas', type: 'checkbox' },
         { key: 'NyeriDadaAktivitas', label: 'Nyeri Dada Aktivitas', type: 'checkbox' },
     ],
     '05': [
         { key: 'SkorMMRC', label: 'Skor MMRC', type: 'number', step: '1', min: 0, max: 40 },
-        { key: 'Eksaserbasi1Tahun', label: 'Eksaserbasi 1 Tahun', type: 'checkbox' },
+        { key: 'Eksaserbasi1Tahun', label: 'Eksaserbasi 1 Tahun', type: 'checkbox' }, // gitleaks:allow
         { key: 'MampuAktivitas', label: 'Mampu Aktivitas', type: 'checkbox' },
     ],
     '06': [
@@ -119,7 +119,7 @@ export const PRB_FIELDS_BY_STATUS: Record<string, PrbFieldDef[]> = {
         { key: 'AsamUrat', label: 'Asam Urat', type: 'number', step: '0.1', min: 0.1, max: 20 },
     ],
     '08': [
-        { key: 'Epileptik6Bulan', label: 'Epileptik 6 Bulan', type: 'checkbox' },
+        { key: 'Epileptik6Bulan', label: 'Epileptik 6 Bulan', type: 'checkbox' }, // gitleaks:allow
         { key: 'EfekSampingOAB', label: 'Efek Samping OAB', type: 'checkbox' },
         { key: 'HamilMenyusui', label: 'Hamil / Menyusui', type: 'checkbox' },
     ],
