@@ -47,7 +47,7 @@ pegawai.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:183
  * @route '/cuti-pegawai/{cuti}/approve'
  */
-export const approve = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const approve = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: approve.url(args, options),
     method: 'post',
 })
@@ -62,7 +62,7 @@ approve.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:183
  * @route '/cuti-pegawai/{cuti}/approve'
  */
-approve.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+approve.url = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { cuti: args }
     }
@@ -95,7 +95,7 @@ approve.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: n
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:183
  * @route '/cuti-pegawai/{cuti}/approve'
  */
-approve.post = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+approve.post = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: approve.url(args, options),
     method: 'post',
 })
@@ -105,7 +105,7 @@ approve.post = (args: { cuti: number | { id: number } } | [cuti: number | { id: 
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:188
  * @route '/cuti-pegawai/{cuti}/reject'
  */
-export const reject = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const reject = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reject.url(args, options),
     method: 'post',
 })
@@ -120,7 +120,7 @@ reject.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:188
  * @route '/cuti-pegawai/{cuti}/reject'
  */
-reject.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+reject.url = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { cuti: args }
     }
@@ -153,7 +153,7 @@ reject.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: nu
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:188
  * @route '/cuti-pegawai/{cuti}/reject'
  */
-reject.post = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+reject.post = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reject.url(args, options),
     method: 'post',
 })
@@ -240,7 +240,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:164
  * @route '/cuti-index/{cuti}'
  */
-export const destroy = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -255,7 +255,7 @@ destroy.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:164
  * @route '/cuti-index/{cuti}'
  */
-destroy.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { cuti: args }
     }
@@ -288,7 +288,7 @@ destroy.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: n
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:164
  * @route '/cuti-index/{cuti}'
  */
-destroy.delete = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })

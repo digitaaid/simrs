@@ -1,0 +1,676 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Spesifikasi Web Service Bridging VClaim 2.0 BPJS Kesehatan (Trust Mark)",
+  "source": [
+    "Create Signature.html",
+    "How to Decrypt.html",
+    "PESERTA.html",
+    "REFERENSI.html",
+    "SEP.html",
+    "RUJUKAN.html",
+    "RENCANA KONTROL.html",
+    "PRB.html",
+    "LPK.html",
+    "MONITORING.html",
+    "Pedoman Pengembangan Bridging System VClaim Versi 2.0 (PDF)"
+  ],
+  "authentication_and_security": {
+    "headers": {
+      "X-cons-id": "Consumer ID dari BPJS Kesehatan",
+      "X-timestamp": "Unix timestamp UTC dalam detik: time() - strtotime('1970-01-01 00:00:00')",
+      "X-signature": "Base64(HMAC-SHA256(key=consumerSecret, data=consId + '&' + timestamp))",
+      "user_key": "User key untuk akses webservice VClaim"
+    },
+    "content_type": {
+      "GET": "application/json; charset=utf-8",
+      "POST_PUT_DELETE": "Application/x-www-form-urlencoded"
+    },
+    "response_decryption": {
+      "note": "Field 'response' dari web service VClaim 2.0 dikembalikan dalam bentuk terkompresi dan terenkripsi.",
+      "encryption_key": "consid + conspwd + timestamp_request (concatenate string)",
+      "steps": [
+        "1. Dekripsi AES-256-CBC: key = hex2bin(hash('sha256', key)), iv = substr(key, 0, 16), decrypt base64_decode(response).",
+        "2. Dekompresi LZ-String: LZString::decompressFromEncodedURIComponent(decrypted_string).",
+        "3. Parse hasil string menjadi JSON."
+      ]
+    }
+  },
+  "business_rules_from_manual": {
+    "sep_validation": [
+      "Poli Finger Print wajib validasi sidik jari sebelum terbit SEP: Poli Mata, Jantung, IRM, Hemodialisa.",
+      "Pengajuan SEP Backdate: Rawat Jalan (> 1 hari), Rawat Inap (> 3 hari). Approval backdate dilakukan oleh petugas BPJS KC; approval fingerprint dapat dilakukan oleh RS melalui Sep/aprovalSEP.",
+      "Naik kelas rawat maksimal 1 kelas di atas hak kelas peserta; pembiayaan dan penanggungJawab wajib diisi.",
+      "Rujukan FKTP berlaku maksimal 90 hari.",
+      "Pelayanan IRM ke-3 dalam masa 7 hari sejak IRM pertama memiliki validasi khusus.",
+      "SEP tidak dapat diupdate jika sudah dibuat FPK atau status klaim Verif Layak / Disetujui / Sudah Dirujuk.",
+      "SEP tidak dapat dihapus jika sudah dirujuk ke RS lain, sudah dibuatkan surat kontrol, atau memiliki SEP Internal.",
+      "Update Tanggal Pulang cara pulang meninggal (statusPulang=4) wajib mengisi noSuratMeninggal minimal 5 karakter; SEP KLL wajib mengisi noLPManual minimal 5 karakter."
+    ],
+    "rencana_kontrol_and_spri": [
+      "Surat Kontrol (jnsKontrol=2) menggunakan noSEP asal; SPRI (jnsKontrol=1) menggunakan noKartu peserta.",
+      "Tanggal rencana kontrol tidak boleh <= tanggal pelayanan noSEP dan tidak boleh > 90 hari dari tanggal surat rujukan FKTP.",
+      "Tanggal rencana rawat inap SPRI harus dalam rentang 1 bulan (tidak < 6 bulan / > 1 bulan sesuai checklist UAT).",
+      "Surat Kontrol/SPRI tidak dapat diupdate atau dihapus jika sudah digunakan untuk penerbitan SEP."
+    ],
+    "rujukan": [
+      "Rujukan keluar RS tidak dapat diedit atau dihapus jika sudah dibuatkan SEP di RS tujuan rujukan.",
+      "Perpanjangan Rujukan Khusus (misal HD/Thalasemia) hanya untuk poli HD/tertentu dan masa berlaku habis tidak lebih dari batas toleransi (7 hari)."
+    ]
+  },
+  "modules": {
+    "peserta": {
+      "endpoints": [
+        {
+          "id": "peserta_nokartu",
+          "name": "Pencarian Peserta berdasarkan No. Kartu BPJS",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/Peserta/nokartu/{noKartu}/tglSEP/{tglSEP}",
+          "params": { "noKartu": "Nomor Kartu BPJS (13 digit)", "tglSEP": "Tanggal pelayanan/SEP (yyyy-MM-dd)" },
+          "response_fields": "response.peserta.{cob, hakKelas{kode,keterangan}, informasi{dinsos,noSKTM,prolanisPRB}, jenisPeserta, mr{noMR,noTelepon}, nama, nik, noKartu, pisa, provUmum, sex, statusPeserta{kode,keterangan}, tglCetakKartu, tglLahir, tglTAT, tglTMT, umur}"
+        },
+        {
+          "id": "peserta_nik",
+          "name": "Pencarian Peserta berdasarkan NIK",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/Peserta/nik/{nik}/tglSEP/{tglSEP}",
+          "params": { "nik": "NIK KTP (16 digit)", "tglSEP": "Tanggal pelayanan/SEP (yyyy-MM-dd)" },
+          "response_fields": "Sama dengan peserta_nokartu"
+        }
+      ]
+    },
+    "referensi": {
+      "endpoints": [
+        {
+          "id": "ref_diagnosa",
+          "name": "Diagnosa (ICD-10)",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/diagnosa/{parameter}",
+          "params": { "parameter": "Kode atau Nama Diagnosa" },
+          "response_fields": "response.diagnosa[{kode, nama}]"
+        },
+        {
+          "id": "ref_poli",
+          "name": "Poli",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/poli/{parameter}",
+          "params": { "parameter": "Kode atau Nama Poli" },
+          "response_fields": "response.poli[{kode, nama}]"
+        },
+        {
+          "id": "ref_faskes",
+          "name": "Fasilitas Kesehatan",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/faskes/{parameter1}/{parameter2}",
+          "params": { "parameter1": "Nama atau kode faskes", "parameter2": "Jenis Faskes: 1 (Faskes 1), 2 (Faskes 2/RS)" },
+          "response_fields": "response.faskes[{kode, nama}]"
+        },
+        {
+          "id": "ref_dpjp",
+          "name": "Dokter DPJP",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/dokter/pelayanan/{jnsPelayanan}/tglPelayanan/{tgl}/Spesialis/{kodeSpesialis}",
+          "params": { "jnsPelayanan": "1 (Rawat Inap), 2 (Rawat Jalan)", "tgl": "yyyy-MM-dd", "kodeSpesialis": "Kode Spesialis/Subspesialis" },
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_propinsi",
+          "name": "Propinsi",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/propinsi",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_kabupaten",
+          "name": "Kabupaten",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/kabupaten/propinsi/{kdPropinsi}",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_kecamatan",
+          "name": "Kecamatan",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/kecamatan/kabupaten/{kdKabupaten}",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_diagnosa_prb",
+          "name": "Diagnosa Program PRB",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/diagnosaprb",
+          "response_fields": "response.list[{kode, nama}] (01 Diabetes Mellitus s/d 09 SLE)"
+        },
+        {
+          "id": "ref_obat_prb",
+          "name": "Obat Generik Program PRB",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/obatprb/{namaObat}",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_procedure_lpk",
+          "name": "Procedure / Tindakan (Khusus LPK)",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/procedure/{parameter}",
+          "response_fields": "response.procedure[{kode, nama}]"
+        },
+        {
+          "id": "ref_kelas_rawat_lpk",
+          "name": "Kelas Rawat (Khusus LPK)",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/kelasrawat",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_dokter_lpk",
+          "name": "Dokter (Khusus LPK)",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/dokter/{namaDokter}",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_spesialistik_lpk",
+          "name": "Spesialistik (Khusus LPK)",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/spesialistik",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_ruang_rawat_lpk",
+          "name": "Ruang Rawat (Khusus LPK)",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/ruangrawat",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_cara_keluar_lpk",
+          "name": "Cara Keluar (Khusus LPK)",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/carakeluar",
+          "response_fields": "response.list[{kode, nama}]"
+        },
+        {
+          "id": "ref_pasca_pulang_lpk",
+          "name": "Pasca Pulang (Khusus LPK)",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/referensi/pascapulang",
+          "response_fields": "response.list[{kode, nama}]"
+        }
+      ]
+    },
+    "sep": {
+      "endpoints": [
+        {
+          "id": "sep_insert_11",
+          "name": "Insert SEP v1.1",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/SEP/1.1/insert",
+          "request_wrapper": "request.t_sep",
+          "notes": "Versi lama; gunakan SEP/2.0/insert untuk implementasi VClaim 2.0."
+        },
+        {
+          "id": "sep_insert_20",
+          "name": "Insert SEP 2.0",
+          "badge": "New",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/SEP/2.0/insert",
+          "request_example": {
+            "request": {
+              "t_sep": {
+                "noKartu": "0001105689835",
+                "tglSep": "2021-07-30",
+                "ppkPelayanan": "0301R011",
+                "jnsPelayanan": "1",
+                "klsRawat": {
+                  "klsRawatHak": "2",
+                  "klsRawatNaik": "1",
+                  "pembiayaan": "1",
+                  "penanggungJawab": "Pribadi"
+                },
+                "noMR": "MR9835",
+                "rujukan": {
+                  "asalRujukan": "2",
+                  "tglRujukan": "2021-07-23",
+                  "noRujukan": "RJKMR9835001",
+                  "ppkRujukan": "0301R011"
+                },
+                "catatan": "testinsert RI",
+                "diagAwal": "E10",
+                "poli": { "tujuan": "", "eksekutif": "0" },
+                "cob": { "cob": "0" },
+                "katarak": { "katarak": "0" },
+                "jaminan": {
+                  "lakaLantas": "0",
+                  "noLP": "12345",
+                  "penjamin": {
+                    "tglKejadian": "",
+                    "keterangan": "",
+                    "suplesi": {
+                      "suplesi": "0",
+                      "noSepSuplesi": "",
+                      "lokasiLaka": { "kdPropinsi": "", "kdKabupaten": "", "kdKecamatan": "" }
+                    }
+                  }
+                },
+                "tujuanKunj": "0",
+                "flagProcedure": "",
+                "kdPenunjang": "",
+                "assesmentPel": "",
+                "skdp": { "noSurat": "0301R0110721K000021", "kodeDPJP": "31574" },
+                "dpjpLayan": "",
+                "noTelp": "081111111101",
+                "user": "Coba Ws"
+              }
+            }
+          },
+          "field_notes": {
+            "jnsPelayanan": "1: R.Inap, 2: R.Jalan",
+            "klsRawat.klsRawatHak": "1: Kelas 1, 2: Kelas 2, 3: Kelas 3",
+            "klsRawat.klsRawatNaik": "1: VVIP, 2: VIP, 3: Kelas 1, 4: Kelas 2, 5: Kelas 3, 6: ICCU, 7: ICU, 8: Diatas Kelas 1",
+            "klsRawat.pembiayaan": "1: Pribadi, 2: Pemberi Kerja, 3: Asuransi Kesehatan Tambahan",
+            "rujukan.asalRujukan": "1: Faskes 1, 2: Faskes 2 (RS)",
+            "jaminan.lakaLantas": "0: BKLL, 1: KLL bukan KK, 2: KLL dan KK, 3: KK",
+            "tujuanKunj": "0: Normal, 1: Prosedur, 2: Konsul Dokter",
+            "flagProcedure": "0: Prosedur Tidak Berkelanjutan, 1: Prosedur dan Terapi Berkelanjutan (kosong '' jika tujuanKunj='0')",
+            "kdPenunjang": "1..12 (Radioterapi, Kemoterapi, Rehab Medik, Rehab Psikososial, Transfusi Darah, Pelayanan Gigi, Lab, USG, Farmasi, Lain-Lain, MRI, HEMODIALISA; kosong '' jika tujuanKunj='0')",
+            "assesmentPel": "1..5 (1: Poli spesialis tdk tersedia hari sebelumnya, 2: Jam poli berakhir, 3: Dokter tdk praktek, 4: Atas Instruksi RS, 5: Tujuan Kontrol; diisi jika tujuanKunj='2' atau '0' poli beda & hari beda)",
+            "dpjpLayan": "Tidak diisi jika jnsPelayanan='1' (Ranap)"
+          }
+        },
+        {
+          "id": "sep_update_11",
+          "name": "Update SEP v1.1",
+          "method": "PUT",
+          "path": "{BASE URL}/{Service Name}/SEP/1.1/Update"
+        },
+        {
+          "id": "sep_update_20",
+          "name": "Update SEP 2.0",
+          "badge": "New",
+          "method": "PUT",
+          "path": "{BASE URL}/{Service Name}/SEP/2.0/update",
+          "request_example": {
+            "request": {
+              "t_sep": {
+                "noSep": "0301R0110521V000037",
+                "klsRawat": { "klsRawatHak": "3", "klsRawatNaik": "", "pembiayaan": "", "penanggungJawab": "" },
+                "noMR": "00469120",
+                "catatan": "",
+                "diagAwal": "E10",
+                "poli": { "tujuan": "IGD", "eksekutif": "0" },
+                "cob": { "cob": "0" },
+                "katarak": { "katarak": "0" },
+                "jaminan": {
+                  "lakaLantas": "0",
+                  "penjamin": {
+                    "tglKejadian": "",
+                    "keterangan": "",
+                    "suplesi": {
+                      "suplesi": "0",
+                      "noSepSuplesi": "",
+                      "lokasiLaka": { "kdPropinsi": "", "kdKabupaten": "", "kdKecamatan": "" }
+                    }
+                  }
+                },
+                "dpjpLayan": "46",
+                "noTelp": "08522038363",
+                "user": "Cobaws"
+              }
+            }
+          }
+        },
+        {
+          "id": "sep_delete_11",
+          "name": "Hapus SEP",
+          "method": "DELETE",
+          "path": "{BASE URL}/{Service Name}/SEP/Delete",
+          "request_example": { "request": { "t_sep": { "noSep": "0301R0011017V000007", "user": "Coba Ws" } } }
+        },
+        {
+          "id": "sep_delete_20",
+          "name": "Delete SEP 2.0",
+          "badge": "New",
+          "method": "DELETE",
+          "path": "{BASE URL}/{Service Name}/SEP/2.0/delete",
+          "request_example": { "request": { "t_sep": { "noSep": "0301R0011017V000007", "user": "Coba Ws" } } }
+        },
+        {
+          "id": "sep_cari",
+          "name": "Cari SEP",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/SEP/{noSep}",
+          "params": { "noSep": "Nomor SEP Peserta" }
+        },
+        {
+          "id": "sep_last_by_rujukan",
+          "name": "Cari SEP Terakhir berdasarkan Nomor Rujukan",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/Rujukan/lastsep/norujukan/{noRujukan}"
+        },
+        {
+          "id": "sep_suplesi_jr",
+          "name": "Suplesi Jasa Raharja",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/sep/JasaRaharja/Suplesi/{noKartu}/tglPelayanan/{tglPelayanan}"
+        },
+        {
+          "id": "sep_kll_induk",
+          "name": "Data Induk Kecelakaan",
+          "badge": "New",
+          "method": "GET",
+          "path": "{Base URL}/{Service Name}/sep/KllInduk/List/{noKartu}"
+        },
+        {
+          "id": "sep_pengajuan",
+          "name": "Pengajuan SEP (Backdate / Finger Print)",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/Sep/pengajuanSEP",
+          "request_example": {
+            "request": {
+              "t_sep": {
+                "noKartu": "0001300759569",
+                "tglSep": "2021-03-26",
+                "jnsPelayanan": "1",
+                "jnsPengajuan": "2",
+                "keterangan": "Hari libur",
+                "user": "Coba Ws"
+              }
+            }
+          },
+          "field_notes": { "jnsPelayanan": "1: R.Inap, 2: R.Jalan", "jnsPengajuan": "1: Pengajuan Backdate, 2: Pengajuan Finger Print" }
+        },
+        {
+          "id": "sep_aproval",
+          "name": "Aproval Pengajuan SEP",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/Sep/aprovalSEP",
+          "request_example": {
+            "request": {
+              "t_sep": {
+                "noKartu": "0003814312013",
+                "tglSep": "2017-10-26",
+                "jnsPelayanan": "1",
+                "jnsPengajuan": "1",
+                "keterangan": "Hari libur",
+                "user": "Coba Ws"
+              }
+            }
+          },
+          "notes": "Tanpa jnsPengajuan default = '1' (Backdate). RS hanya dapat approve jnsPengajuan='2' (Finger Print)."
+        },
+        {
+          "id": "sep_list_persetujuan",
+          "name": "List Data Persetujuan SEP",
+          "badge": "New",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/Sep/persetujuanSEP/list/bulan/{bulan}/tahun/{tahun}"
+        },
+        {
+          "id": "sep_updtglplg_10",
+          "name": "Update Tanggal Pulang v1.0",
+          "method": "PUT",
+          "path": "{BASE URL}/{Service Name}/Sep/updtglplg",
+          "request_example": { "request": { "t_sep": { "noSep": "0301R00105160000569", "tglPlg": "2016-06-12 09:00:00", "ppkPelayanan": "0301R001" } } }
+        },
+        {
+          "id": "sep_updtglplg_20",
+          "name": "Update Tanggal Pulang 2.0",
+          "badge": "New",
+          "method": "PUT",
+          "path": "{BASE URL}/{Service Name}/SEP/2.0/updtglplg",
+          "request_example": {
+            "request": {
+              "t_sep": {
+                "noSep": "0301R0110121V000829",
+                "statusPulang": "4",
+                "noSuratMeninggal": "325/K/KMT/X/2021",
+                "tglMeninggal": "2021-02-10",
+                "tglPulang": "2021-02-14",
+                "noLPManual": "",
+                "user": "coba"
+              }
+            }
+          },
+          "field_notes": {
+            "statusPulang": "1: Atas Persetujuan Dokter, 3: Atas Permintaan Sendiri, 4: Meninggal, 5: Lain-lain",
+            "noSuratMeninggal": "Diisi jika statusPulang=4 (min 5 karakter)",
+            "noLPManual": "Diisi jika SEP adalah KLL (min 5 karakter)"
+          }
+        },
+        {
+          "id": "sep_list_updtglplg",
+          "name": "List Data Update Tanggal Pulang",
+          "badge": "New",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/Sep/updtglplg/list/bulan/{bulan}/tahun/{tahun}/{filter}"
+        },
+        {
+          "id": "sep_inacbg",
+          "name": "Integrasi SEP dengan Inacbg 4.1",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/sep/cbg/{noSep}"
+        },
+        {
+          "id": "sep_internal_list",
+          "name": "Data SEP Internal",
+          "badge": "New",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/SEP/Internal/{noSep}"
+        },
+        {
+          "id": "sep_internal_delete",
+          "name": "Hapus SEP Internal",
+          "badge": "New",
+          "method": "DELETE",
+          "path": "{BASE URL}/{Service Name}/SEP/Internal/delete",
+          "request_example": {
+            "request": {
+              "t_sep": {
+                "noSep": "0301R0110421V000385",
+                "noSurat": "0301R0110421N000088",
+                "tglRujukanInternal": "2021-04-11",
+                "kdPoliTuj": "PAR",
+                "user": "Coba Ws"
+              }
+            }
+          }
+        },
+        {
+          "id": "sep_fp_get",
+          "name": "Get Finger Print",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/SEP/FingerPrint/Peserta/{noKartu}/TglPelayanan/{tglPelayanan}"
+        },
+        {
+          "id": "sep_fp_list",
+          "name": "Get List Finger Print",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/SEP/FingerPrint/List/Peserta/TglPelayanan/{tglPelayanan}"
+        },
+        {
+          "id": "sep_random_question",
+          "name": "Get Random Question",
+          "method": "GET",
+          "path": "{BASE URL}/{Service Name}/SEP/FingerPrint/randomquestion/faskesterdaftar/nokapst/{noKartu}/tglsep/{tglSEP}"
+        },
+        {
+          "id": "sep_random_answer",
+          "name": "Post Random Answer",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/SEP/FingerPrint/randomanswer",
+          "request_example": {
+            "request": {
+              "t_sep": {
+                "noKartu": "0002340532179",
+                "tglSep": "2023-03-06",
+                "jenPel": "1",
+                "ppkPelSep": "0301R001",
+                "tglLahir": "",
+                "ppkPst": "09030300",
+                "user": "user"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rujukan": {
+      "endpoints": [
+        { "id": "rujukan_by_nomor_pcare", "name": "Rujukan PCare by No. Rujukan", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/{noRujukan}" },
+        { "id": "rujukan_by_nomor_rs", "name": "Rujukan RS by No. Rujukan", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/RS/{noRujukan}" },
+        { "id": "rujukan_by_noka_1_pcare", "name": "Rujukan PCare by No. Kartu (1 Record)", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/Peserta/{noKartu}" },
+        { "id": "rujukan_by_noka_1_rs", "name": "Rujukan RS by No. Kartu (1 Record)", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/RS/Peserta/{noKartu}" },
+        { "id": "rujukan_by_noka_multi_pcare", "name": "Rujukan PCare by No. Kartu (Multi Record)", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/List/Peserta/{noKartu}" },
+        { "id": "rujukan_by_noka_multi_rs", "name": "Rujukan RS by No. Kartu (Multi Record)", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/RS/List/Peserta/{noKartu}" },
+        {
+          "id": "rujukan_insert_10",
+          "name": "Insert Rujukan",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/Rujukan/insert",
+          "notes": "Untuk tipeRujukan=1 maka response adalah null."
+        },
+        {
+          "id": "rujukan_insert_20",
+          "name": "Insert Rujukan 2.0",
+          "badge": "New",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/Rujukan/2.0/insert",
+          "request_example": {
+            "request": {
+              "t_rujukan": {
+                "noSep": "0301R0010321V000003",
+                "tglRujukan": "2021-03-18",
+                "tglRencanaKunjungan": "2021-03-19",
+                "ppkDirujuk": "03010402",
+                "jnsPelayanan": "1",
+                "catatan": "test",
+                "diagRujukan": "A15",
+                "tipeRujukan": "2",
+                "poliRujukan": "",
+                "user": "Coba Ws"
+              }
+            }
+          },
+          "field_notes": {
+            "jnsPelayanan": "1: Rawat Inap, 2: Rawat Jalan",
+            "tipeRujukan": "0: Penuh, 1: Partial, 2: Balik PRB",
+            "poliRujukan": "Kosong untuk tipeRujukan=2, wajib diisi jika 0 atau 1"
+          }
+        },
+        { "id": "rujukan_update_10", "name": "Update Rujukan", "method": "PUT", "path": "{BASE URL}/{Service Name}/Rujukan/update" },
+        { "id": "rujukan_update_20", "name": "Update Rujukan 2.0", "badge": "New", "method": "PUT", "path": "{BASE URL}/{Service Name}/Rujukan/2.0/Update" },
+        {
+          "id": "rujukan_delete",
+          "name": "Delete Rujukan",
+          "method": "DELETE",
+          "path": "{BASE URL}/{Service Name}/Rujukan/delete",
+          "request_example": { "request": { "t_rujukan": { "noRujukan": "0301R0011117B000015", "user": "Coba Ws" } } }
+        },
+        {
+          "id": "rujukan_khusus_insert",
+          "name": "Insert Rujukan Khusus",
+          "badge": "New",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/Rujukan/Khusus/insert",
+          "request_example": {
+            "noRujukan": "0301U0331019P003283",
+            "diagnosa": [{ "kode": "P;N18" }, { "kode": "S;N18.1" }],
+            "procedure": [{ "kode": "39.95" }],
+            "user": "Coba Ws"
+          }
+        },
+        {
+          "id": "rujukan_khusus_delete",
+          "name": "Delete Rujukan Khusus",
+          "badge": "New",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/Rujukan/Khusus/delete",
+          "request_example": { "request": { "t_rujukan": { "idRujukan": "98865", "noRujukan": "0301U0331019P003283", "user": "Coba Ws" } } }
+        },
+        { "id": "rujukan_khusus_list", "name": "List Rujukan Khusus", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/Khusus/List/Bulan/{bulan}/Tahun/{tahun}" },
+        { "id": "rujukan_list_spesialistik", "name": "List Spesialistik Rujukan", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/ListSpesialistik/PPKRujukan/{ppkRujukan}/TglRujukan/{tglRujukan}" },
+        { "id": "rujukan_list_sarana", "name": "List Sarana Rujukan", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/ListSarana/PPKRujukan/{ppkRujukan}" },
+        { "id": "rujukan_keluar_list", "name": "List Rujukan Keluar RS", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/Keluar/List/tglMulai/{tglMulai}/tglAkhir/{tglAkhir}" },
+        { "id": "rujukan_keluar_detail", "name": "Data Rujukan Keluar RS by No. Rujukan", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/Keluar/{noRujukan}" },
+        { "id": "rujukan_jumlah_sep", "name": "Data Jumlah SEP Rujukan", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/Rujukan/JumlahSEP/{jnsRujukan}/{noRujukan}", "params": { "jnsRujukan": "1: FKTP, 2: FKRTL" } }
+      ]
+    },
+    "rencana_kontrol": {
+      "endpoints": [
+        {
+          "id": "rk_insert",
+          "name": "Insert Rencana Kontrol",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/RencanaKontrol/insert",
+          "request_example": { "request": { "noSEP": "0301R0111018V000006", "kodeDokter": "12345", "poliKontrol": "INT", "tglRencanaKontrol": "2021-03-20", "user": "ws" } }
+        },
+        { "id": "rk_update", "name": "Update Rencana Kontrol", "method": "PUT", "path": "{BASE URL}/{Service Name}/RencanaKontrol/Update" },
+        {
+          "id": "rk_insert_v2",
+          "name": "Insert Rencana Kontrol v2 (dengan Form PRB)",
+          "badge": "New",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/RencanaKontrol/v2/Insert",
+          "notes": "Menambahkan objek formPRB{kdStatusPRB: '01'..'09', data: {...}} sesuai diagnosa PRB pasien."
+        },
+        { "id": "rk_update_v2", "name": "Update Rencana Kontrol v2 (dengan Form PRB)", "badge": "New", "method": "PUT", "path": "{BASE URL}/{Service Name}/RencanaKontrol/v2/Update" },
+        {
+          "id": "rk_delete",
+          "name": "Hapus Rencana Kontrol / SPRI",
+          "badge": "New",
+          "method": "DELETE",
+          "path": "{BASE URL}/{Service Name}/RencanaKontrol/Delete",
+          "request_example": { "request": { "t_suratkontrol": { "noSuratKontrol": "0301R0010320K000004", "user": "xxx" } } }
+        },
+        {
+          "id": "rk_insert_spri",
+          "name": "Insert SPRI",
+          "badge": "New",
+          "method": "POST",
+          "path": "{BASE URL}/{Service Name}/RencanaKontrol/InsertSPRI",
+          "request_example": { "request": { "noKartu": "0001116500714", "kodeDokter": "31537", "poliKontrol": "BED", "tglRencanaKontrol": "2021-04-13", "user": "sss" } }
+        },
+        {
+          "id": "rk_update_spri",
+          "name": "Update SPRI",
+          "badge": "New",
+          "method": "PUT",
+          "path": "{BASE URL}/{Service Name}/RencanaKontrol/UpdateSPRI",
+          "request_example": { "request": { "noSPRI": "0301R0110421K000116", "kodeDokter": "31537", "poliKontrol": "ANA", "tglRencanaKontrol": "2021-04-13", "user": "cobdda" } }
+        },
+        { "id": "rk_cari_sep", "name": "Cari SEP untuk Rencana Kontrol", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/RencanaKontrol/nosep/{noSep}" },
+        { "id": "rk_cari_surat", "name": "Cari Nomor Surat Kontrol / SPRI", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/RencanaKontrol/noSuratKontrol/{noSuratKontrol}" },
+        { "id": "rk_list_by_noka", "name": "Data Nomor Surat Kontrol by No. Kartu", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/RencanaKontrol/ListRencanaKontrol/Bulan/{bulan}/Tahun/{tahun}/Nokartu/{noKartu}/filter/{filter}", "params": { "filter": "1: tanggal entri, 2: tanggal rencana kontrol" } },
+        { "id": "rk_list_by_tgl", "name": "Data Nomor Surat Kontrol by Tanggal", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/RencanaKontrol/ListRencanaKontrol/tglAwal/{tglAwal}/tglAkhir/{tglAkhir}/filter/{filter}" },
+        { "id": "rk_list_spesialistik", "name": "Data Poli / Spesialistik", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/RencanaKontrol/ListSpesialistik/JnsKontrol/{jnsKontrol}/nomor/{nomor}/TglRencanaKontrol/{tgl}", "params": { "jnsKontrol": "1: SPRI, 2: Rencana Kontrol", "nomor": "noKartu jika jnsKontrol=1, noSEP jika jnsKontrol=2" } },
+        { "id": "rk_jadwal_dokter", "name": "Data Dokter / Jadwal Praktek", "badge": "New", "method": "GET", "path": "{BASE URL}/{Service Name}/RencanaKontrol/JadwalPraktekDokter/JnsKontrol/{jnsKontrol}/KdPoli/{kdPoli}/TglRencanaKontrol/{tgl}" }
+      ]
+    },
+    "prb": {
+      "endpoints": [
+        { "id": "prb_insert", "name": "Insert PRB", "method": "POST", "path": "{BASE URL}/{Service Name}/PRB/insert" },
+        { "id": "prb_update", "name": "Update PRB", "method": "PUT", "path": "{BASE URL}/{Service Name}/PRB/Update" },
+        { "id": "prb_delete", "name": "Hapus PRB", "method": "DELETE", "path": "{BASE URL}/{Service Name}/PRB/Delete", "request_example": { "request": { "t_prb": { "noSrb": "91141924", "noSep": "0301R0011117V000008", "user": "123456" } } } },
+        { "id": "prb_by_srb", "name": "Pencarian PRB by No. SRB & No. SEP", "method": "GET", "path": "{Base URL}/{Service Name}/prb/{noSRB}/nosep/{noSep}" },
+        { "id": "prb_by_tgl", "name": "Pencarian PRB by Tanggal SRB", "method": "GET", "path": "{Base URL}/{Service Name}/prb/tglMulai/{tglMulai}/tglAkhir/{tglAkhir}" },
+        { "id": "prb_potensi_rekap", "name": "Rekap Potensi PRB", "badge": "New", "method": "GET", "path": "{Base URL}/{Service Name}/prbpotensi/tahun/{tahun}/bulan/{bulan}" }
+      ]
+    },
+    "lpk": {
+      "endpoints": [
+        { "id": "lpk_insert", "name": "Insert LPK", "method": "POST", "path": "{BASE URL}/{Service Name}/LPK/insert" },
+        { "id": "lpk_update", "name": "Update LPK", "method": "PUT", "path": "{BASE URL}/{Service Name}/LPK/update" },
+        { "id": "lpk_delete", "name": "Delete LPK", "method": "DELETE", "path": "{BASE URL}/{Service Name}/LPK/delete", "request_example": { "request": { "t_lpk": { "noSep": "0301R0011017V000015" } } } },
+        { "id": "lpk_data", "name": "Data LPK", "method": "GET", "path": "{BASE URL}/{Service Name}/LPK/TglMasuk/{tglMasuk}/JnsPelayanan/{jnsPelayanan}", "params": { "jnsPelayanan": "1: Inap, 2: Jalan" } }
+      ]
+    },
+    "monitoring": {
+      "endpoints": [
+        { "id": "mon_kunjungan", "name": "Data Kunjungan", "method": "GET", "path": "{Base URL}/{Service Name}/Monitoring/Kunjungan/Tanggal/{tglSEP}/JnsPelayanan/{jnsPelayanan}" },
+        { "id": "mon_klaim", "name": "Data Klaim", "method": "GET", "path": "{Base URL}/{Service Name}/Monitoring/Klaim/Tanggal/{tglPulang}/JnsPelayanan/{jnsPelayanan}/Status/{statusKlaim}", "params": { "statusKlaim": "1: Proses Verifikasi, 2: Pending Verifikasi, 3: Klaim" } },
+        { "id": "mon_histori", "name": "Data Histori Pelayanan Peserta", "method": "GET", "path": "{Base URL}/{Service Name}/monitoring/HistoriPelayanan/NoKartu/{noKartu}/tglMulai/{tglMulai}/tglAkhir/{tglAkhir}" },
+        { "id": "mon_jasaraharja", "name": "Data Klaim Jaminan Jasa Raharja", "method": "GET", "path": "{Base URL}/{Service Name}/monitoring/JasaRaharja/JnsPelayanan/{jnsPelayanan}/tglMulai/{tglMulai}/tglAkhir/{tglAkhir}" }
+      ]
+    }
+  }
+}

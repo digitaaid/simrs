@@ -44,7 +44,7 @@ suratkontrol_print.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
 
 /**
 * @see \App\Http\Controllers\SuratKontrolController::spri_print
- * @see app/Http/Controllers/SuratKontrolController.php:29
+ * @see app/Http/Controllers/SuratKontrolController.php:51
  * @route '/bpjs/vclaim/spri_print'
  */
 export const spri_print = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -59,7 +59,7 @@ spri_print.definition = {
 
 /**
 * @see \App\Http\Controllers\SuratKontrolController::spri_print
- * @see app/Http/Controllers/SuratKontrolController.php:29
+ * @see app/Http/Controllers/SuratKontrolController.php:51
  * @route '/bpjs/vclaim/spri_print'
  */
 spri_print.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ spri_print.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\SuratKontrolController::spri_print
- * @see app/Http/Controllers/SuratKontrolController.php:29
+ * @see app/Http/Controllers/SuratKontrolController.php:51
  * @route '/bpjs/vclaim/spri_print'
  */
 spri_print.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -77,7 +77,7 @@ spri_print.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\SuratKontrolController::spri_print
- * @see app/Http/Controllers/SuratKontrolController.php:29
+ * @see app/Http/Controllers/SuratKontrolController.php:51
  * @route '/bpjs/vclaim/spri_print'
  */
 spri_print.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

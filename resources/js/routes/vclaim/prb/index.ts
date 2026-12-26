@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::action
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:240
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:327
  * @route '/vclaim/prb/action'
  */
 export const action = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ action.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::action
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:240
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:327
  * @route '/vclaim/prb/action'
  */
 action.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ action.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::action
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:240
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:327
  * @route '/vclaim/prb/action'
  */
 action.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

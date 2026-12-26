@@ -121,7 +121,7 @@ export function RolePermissionModals({
     const submitRole = (e: React.FormEvent) => {
         e.preventDefault();
         router.post(
-            '/rilt/role',
+            '/role',
             { id: roleId, name: roleName, permissions: selectedPermissions },
             {
                 preserveScroll: true,
@@ -135,7 +135,7 @@ export function RolePermissionModals({
 
     const deleteRole = (r: RoleRow) => {
         if (confirm(`Hapus role ${r.name}?`)) {
-            router.delete(`/rilt/role/${r.id}`, { preserveScroll: true });
+            router.delete(`/role/${r.id}`, { preserveScroll: true });
         }
     };
 
@@ -149,7 +149,7 @@ export function RolePermissionModals({
             return;
         }
         router.post(
-            '/rilt/role/import',
+            '/role/import',
             { fileImportRole: fileRole },
             {
                 forceFormData: true,
@@ -182,7 +182,7 @@ export function RolePermissionModals({
     const submitPermission = (e: React.FormEvent) => {
         e.preventDefault();
         router.post(
-            '/rilt/permission',
+            '/permission',
             { id: permissionId, name: permissionName },
             {
                 preserveScroll: true,
@@ -196,7 +196,7 @@ export function RolePermissionModals({
 
     const deletePermission = (p: PermissionRow) => {
         if (confirm(`Hapus permission ${p.name}?`)) {
-            router.delete(`/rilt/permission/${p.id}`, { preserveScroll: true });
+            router.delete(`/permission/${p.id}`, { preserveScroll: true });
         }
     };
 
@@ -210,7 +210,7 @@ export function RolePermissionModals({
             return;
         }
         router.post(
-            '/rilt/permission/import',
+            '/permission/import',
             { fileImportPermission: filePermission },
             {
                 forceFormData: true,
@@ -248,7 +248,7 @@ export function RolePermissionModals({
                                 Tambah Role
                             </button>
                             <a
-                                href="/rilt/role/export"
+                                href="/role/export"
                                 className={riltButtonSecondaryClass}
                                 onClick={(e) => {
                                     if (!confirm('Apakah anda yakin ingin export data Role?')) {
@@ -548,7 +548,7 @@ export function RolePermissionModals({
                                 Tambah Permission
                             </button>
                             <a
-                                href="/rilt/permission/export"
+                                href="/permission/export"
                                 className={riltButtonSecondaryClass}
                                 onClick={(e) => {
                                     if (!confirm('Apakah anda yakin ingin export data Permission?')) {

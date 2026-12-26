@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:369
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:515
  * @route '/bpjs/vclaim/surat-kontrol'
  */
 export const deleteMethod = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -16,7 +16,7 @@ deleteMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:369
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:515
  * @route '/bpjs/vclaim/surat-kontrol'
  */
 deleteMethod.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ deleteMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:369
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:515
  * @route '/bpjs/vclaim/surat-kontrol'
  */
 deleteMethod.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

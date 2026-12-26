@@ -13,6 +13,16 @@ class SepController extends Controller
         $vclaim = new VclaimController;
         $res = $vclaim->sep_nomor($request);
         if ($res->metadata->code == 200) {
+            activity('bpjs-vclaim')
+                ->causedBy(auth()->user())
+                ->event('success')
+                ->withProperties([
+                    'action' => 'sep_print',
+                    'status' => 'berhasil',
+                    'code' => (int) ($res->metadata->code ?? 200),
+                ])
+                ->log('Berhasil mencetak PDF SEP VClaim');
+
             $sep = $res->response;
             $peserta = $sep->peserta;
             $request['nomorkartu'] = $peserta->noKartu;
@@ -30,5 +40,15 @@ class SepController extends Controller
 
             return $pdf->stream($sep->noSep.'.pdf');
         }
+
+        activity('bpjs-vclaim')
+            ->causedBy(auth()->user())
+            ->event('failed')
+            ->withProperties([
+                'action' => 'sep_print',
+                'status' => 'gagal',
+                'code' => (int) ($res->metadata->code ?? 500),
+            ])
+            ->log('Gagal mencetak PDF SEP VClaim');
     }
 }

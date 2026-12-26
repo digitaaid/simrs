@@ -36,10 +36,42 @@ Route::middleware(['can:bpjs-vclaim'])->group(function () {
         ->name('vclaim.sep');
     Route::post('bpjs/vclaim/sep/detail', [VclaimRiltController::class, 'sepDetail'])
         ->name('vclaim.sep.detail');
+    Route::post('bpjs/vclaim/sep/last-by-rujukan', [VclaimRiltController::class, 'sepLastByRujukan'])
+        ->name('vclaim.sep.last-by-rujukan');
+    Route::post('bpjs/vclaim/sep/insert', [VclaimRiltController::class, 'sepInsert'])
+        ->name('vclaim.sep.insert');
+    Route::post('bpjs/vclaim/sep/update', [VclaimRiltController::class, 'sepUpdate'])
+        ->name('vclaim.sep.update');
     Route::post('bpjs/vclaim/sep/update-pulang', [VclaimRiltController::class, 'sepUpdatePulang'])
         ->name('vclaim.sep.update-pulang');
+    Route::post('bpjs/vclaim/sep/update-pulang/list', [VclaimRiltController::class, 'sepListUpdatePulang'])
+        ->name('vclaim.sep.update-pulang.list');
     Route::delete('bpjs/vclaim/sep', [VclaimRiltController::class, 'sepDelete'])
         ->name('vclaim.sep.delete');
+    Route::post('bpjs/vclaim/sep/internal', [VclaimRiltController::class, 'sepInternal'])
+        ->name('vclaim.sep.internal');
+    Route::delete('bpjs/vclaim/sep/internal', [VclaimRiltController::class, 'sepInternalDelete'])
+        ->name('vclaim.sep.internal.delete');
+    Route::post('bpjs/vclaim/sep/inacbg', [VclaimRiltController::class, 'sepInacbg'])
+        ->name('vclaim.sep.inacbg');
+    Route::post('bpjs/vclaim/sep/suplesi-jr', [VclaimRiltController::class, 'sepSuplesiJr'])
+        ->name('vclaim.sep.suplesi-jr');
+    Route::post('bpjs/vclaim/sep/kll-induk', [VclaimRiltController::class, 'sepKllInduk'])
+        ->name('vclaim.sep.kll-induk');
+    Route::post('bpjs/vclaim/sep/persetujuan/list', [VclaimRiltController::class, 'sepListPersetujuan'])
+        ->name('vclaim.sep.persetujuan.list');
+    Route::post('bpjs/vclaim/sep/persetujuan/pengajuan', [VclaimRiltController::class, 'sepPengajuan'])
+        ->name('vclaim.sep.persetujuan.pengajuan');
+    Route::post('bpjs/vclaim/sep/persetujuan/approval', [VclaimRiltController::class, 'sepApproval'])
+        ->name('vclaim.sep.persetujuan.approval');
+    Route::post('bpjs/vclaim/sep/fingerprint/status', [VclaimRiltController::class, 'sepFingerprintStatus'])
+        ->name('vclaim.sep.fingerprint.status');
+    Route::post('bpjs/vclaim/sep/fingerprint/list', [VclaimRiltController::class, 'sepFingerprintList'])
+        ->name('vclaim.sep.fingerprint.list');
+    Route::post('bpjs/vclaim/sep/fingerprint/random-question', [VclaimRiltController::class, 'sepRandomQuestion'])
+        ->name('vclaim.sep.fingerprint.random-question');
+    Route::post('bpjs/vclaim/sep/fingerprint/random-answer', [VclaimRiltController::class, 'sepRandomAnswer'])
+        ->name('vclaim.sep.fingerprint.random-answer');
     Route::get('bpjs/vclaim/pengaturan', [VclaimRiltController::class, 'pengaturan'])
         ->name('pengaturan.vclaim.index');
     Route::post('bpjs/vclaim/pengaturan', [VclaimRiltController::class, 'updatePengaturan'])

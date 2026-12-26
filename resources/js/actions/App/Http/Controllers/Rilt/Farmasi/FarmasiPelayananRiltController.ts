@@ -1400,7 +1400,7 @@ simpanMeso.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:1383
  * @route '/rilt/farmasi/farmasi-klinis/meso/{meso}'
  */
-export const hapusMeso = (args: { meso: number | { id: number } } | [meso: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const hapusMeso = (args: { meso: string | number | { id: string | number } } | [meso: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: hapusMeso.url(args, options),
     method: 'delete',
 })
@@ -1415,7 +1415,7 @@ hapusMeso.definition = {
  * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:1383
  * @route '/rilt/farmasi/farmasi-klinis/meso/{meso}'
  */
-hapusMeso.url = (args: { meso: number | { id: number } } | [meso: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+hapusMeso.url = (args: { meso: string | number | { id: string | number } } | [meso: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { meso: args }
     }
@@ -1448,7 +1448,7 @@ hapusMeso.url = (args: { meso: number | { id: number } } | [meso: number | { id:
  * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:1383
  * @route '/rilt/farmasi/farmasi-klinis/meso/{meso}'
  */
-hapusMeso.delete = (args: { meso: number | { id: number } } | [meso: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+hapusMeso.delete = (args: { meso: string | number | { id: string | number } } | [meso: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: hapusMeso.url(args, options),
     method: 'delete',
 })

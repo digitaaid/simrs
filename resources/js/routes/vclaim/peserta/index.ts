@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::bpjs
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:183
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:247
  * @route '/bpjs/vclaim/peserta-bpjs'
  */
 export const bpjs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ bpjs.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::bpjs
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:183
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:247
  * @route '/bpjs/vclaim/peserta-bpjs'
  */
 bpjs.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ bpjs.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::bpjs
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:183
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:247
  * @route '/bpjs/vclaim/peserta-bpjs'
  */
 bpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ bpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::bpjs
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:183
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:247
  * @route '/bpjs/vclaim/peserta-bpjs'
  */
 bpjs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

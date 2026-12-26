@@ -6,7 +6,9 @@ namespace App\Http\Controllers\Rilt\Bpjs;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\VclaimController;
+use App\Models\JadwalDokter;
 use App\Models\PengaturanVclaim;
+use App\Models\Unit;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,10 +34,22 @@ class VclaimRiltController extends Controller
                 'tanggal' => $tanggal,
                 'jenispelayanan' => $jenispelayanan,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
                 $items = data_get($res, 'response.lpk.list') ?? data_get($res, 'response.list', []);
                 $lpks = $this->toArrayList($items);
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil mengambil data LPK VClaim' : 'Gagal mengambil data LPK VClaim',
+                $ok,
+                [
+                    'action' => 'data_lpk',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tanggal' => $tanggal,
+                    'jenispelayanan' => $jenispelayanan,
+                    'total' => count($lpks),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/LpkIndex', [
@@ -62,9 +76,21 @@ class VclaimRiltController extends Controller
                 'jenispelayanan' => $jenispelayanan,
                 'tanggal' => $tanggal,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
-                $kunjungans = $this->toArrayList(data_get($res, 'response.sep', []));
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
+                $kunjungans = $this->enrichPoliNames($this->toArrayList(data_get($res, 'response.sep', [])));
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat monitoring data kunjungan VClaim' : 'Gagal memuat monitoring data kunjungan VClaim',
+                $ok,
+                [
+                    'action' => 'monitoring_data_kunjungan',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tanggal' => $tanggal,
+                    'jenispelayanan' => $jenispelayanan,
+                    'total' => count($kunjungans),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/MonitoringDataKunjunganIndex', [
@@ -95,9 +121,22 @@ class VclaimRiltController extends Controller
                 'tanggalPulang' => $tanggal,
                 'statusKlaim' => $statusklaim,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
                 $klaims = $this->toArrayList(data_get($res, 'response.klaim', []));
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat monitoring data klaim VClaim' : 'Gagal memuat monitoring data klaim VClaim',
+                $ok,
+                [
+                    'action' => 'monitoring_data_klaim',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tanggal' => $tanggal,
+                    'jenispelayanan' => $jenispelayanan,
+                    'statusklaim' => $statusklaim,
+                    'total' => count($klaims),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/MonitoringDataKlaimIndex', [
@@ -128,9 +167,21 @@ class VclaimRiltController extends Controller
                 'tanggalMulai' => $tanggalMulai,
                 'tanggalAkhir' => $tanggalAkhir,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
                 $histori = $this->toArrayList(data_get($res, 'response.histori', []));
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat monitoring pelayanan peserta VClaim' : 'Gagal memuat monitoring pelayanan peserta VClaim',
+                $ok,
+                [
+                    'action' => 'monitoring_pelayanan_peserta',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tanggal_mulai' => $tanggalMulai,
+                    'tanggal_akhir' => $tanggalAkhir,
+                    'total' => count($histori),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/MonitoringPelayananPesertaIndex', [
@@ -163,10 +214,23 @@ class VclaimRiltController extends Controller
                 'tanggalMulai' => $tanggalmulai,
                 'tanggalAkhir' => $tanggalakhir,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
                 $items = data_get($res, 'response.jaminan') ?? data_get($res, 'response.sep', []);
                 $jaminans = $this->toArrayList($items);
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat monitoring klaim Jasa Raharja VClaim' : 'Gagal memuat monitoring klaim Jasa Raharja VClaim',
+                $ok,
+                [
+                    'action' => 'monitoring_klaim_jasaraharja',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tanggal_mulai' => $tanggalmulai,
+                    'tanggal_akhir' => $tanggalakhir,
+                    'jenispelayanan' => $jenispelayanan,
+                    'total' => count($jaminans),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/MonitoringKlaimJasaRaharjaIndex', [
@@ -198,10 +262,21 @@ class VclaimRiltController extends Controller
                 : ['nomorkartu' => $nomor, 'tanggal' => $tanggal];
 
             [$res, $errorMsg] = $this->callVclaim($endpoint, $params);
-            if ($res && data_get($res, 'metadata.code') == 200) {
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
                 $data = data_get($res, 'response.peserta');
                 $peserta = $data ? json_decode(json_encode($data), true) : null;
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil mencari data peserta BPJS VClaim' : 'Gagal mencari data peserta BPJS VClaim',
+                $ok,
+                [
+                    'action' => $endpoint,
+                    'mode' => $mode === 'nik' ? 'nik' : 'noka',
+                    'tanggal' => $tanggal,
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/PesertaBpjsIndex', [
@@ -225,9 +300,21 @@ class VclaimRiltController extends Controller
                 'tglMulai' => $tglMulai,
                 'tglAkhir' => $tglAkhir,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
                 $prbList = $this->toArrayList(data_get($res, 'response.prb.list', []));
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat daftar PRB VClaim' : 'Gagal memuat daftar PRB VClaim',
+                $ok,
+                [
+                    'action' => 'prb_tanggal',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tgl_mulai' => $tglMulai,
+                    'tgl_akhir' => $tglAkhir,
+                    'total' => count($prbList),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/PrbIndex', [
@@ -248,24 +335,48 @@ class VclaimRiltController extends Controller
                 'noSrb' => trim((string) $request->input('noSrb', '')),
                 'noSep' => trim((string) $request->input('noSep', '')),
             ]);
+            $ok = $err === null && data_get($res, 'metadata.code') == 200;
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil melihat detail PRB VClaim' : 'Gagal melihat detail PRB VClaim',
+                $ok,
+                [
+                    'action' => 'prb_nomor',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                ],
+            );
 
             return response()->json([
-                'ok' => $err === null && data_get($res, 'metadata.code') == 200,
+                'ok' => $ok,
                 'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
                 'detail' => data_get($res, 'response.prb') ? json_decode(json_encode(data_get($res, 'response.prb')), true) : null,
             ]);
         }
 
         if ($action === 'potensi') {
+            $tahun = trim((string) $request->input('tahun', now()->format('Y')));
+            $bulan = trim((string) $request->input('bulan', now()->format('m')));
             [$res, $err] = $this->callVclaim('prb_potensi', [
-                'tahun' => trim((string) $request->input('tahun', now()->format('Y'))),
-                'bulan' => trim((string) $request->input('bulan', now()->format('m'))),
+                'tahun' => $tahun,
+                'bulan' => $bulan,
             ]);
+            $ok = $err === null && data_get($res, 'metadata.code') == 200;
+            $list = $this->toArrayList(data_get($res, 'response.list', []));
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat potensi PRB VClaim' : 'Gagal memuat potensi PRB VClaim',
+                $ok,
+                [
+                    'action' => 'prb_potensi',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tahun' => $tahun,
+                    'bulan' => $bulan,
+                    'total' => count($list),
+                ],
+            );
 
             return response()->json([
-                'ok' => $err === null && data_get($res, 'metadata.code') == 200,
+                'ok' => $ok,
                 'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
-                'list' => $this->toArrayList(data_get($res, 'response.list', [])),
+                'list' => $list,
             ]);
         }
 
@@ -275,9 +386,18 @@ class VclaimRiltController extends Controller
                 'noSep' => trim((string) $request->input('noSep', '')),
                 'user' => auth()->user()->name ?? 'admin',
             ]);
+            $ok = $err === null && data_get($res, 'metadata.code') == 200;
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil menghapus PRB VClaim' : 'Gagal menghapus PRB VClaim',
+                $ok,
+                [
+                    'action' => 'prb_delete',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                ],
+            );
 
             return response()->json([
-                'ok' => $err === null && data_get($res, 'metadata.code') == 200,
+                'ok' => $ok,
                 'message' => $err ?? (string) data_get($res, 'metadata.message', 'PRB dihapus.'),
             ]);
         }
@@ -323,11 +443,24 @@ class VclaimRiltController extends Controller
 
         [$method, $params, $path] = $map[$type];
         [$res, $err] = $this->callVclaim($method, $params);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $items = $this->toArrayList(data_get($res, $path, []));
+
+        $this->logVclaimActivity(
+            $ok ? "Berhasil mencari referensi {$type} VClaim" : "Gagal mencari referensi {$type} VClaim",
+            $ok,
+            [
+                'action' => $method,
+                'type' => $type,
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'total' => count($items),
+            ],
+        );
 
         return response()->json([
-            'ok' => $err === null && data_get($res, 'metadata.code') == 200,
+            'ok' => $ok,
             'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
-            'items' => $this->toArrayList(data_get($res, $path, [])),
+            'items' => $items,
         ]);
     }
 
@@ -350,9 +483,22 @@ class VclaimRiltController extends Controller
                 'tanggalAwal' => $tanggalAwal,
                 'tanggalAkhir' => $tanggalAkhir,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
                 $suratkontrols = $this->toArrayList(data_get($res, 'response.list', []));
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat daftar Surat Kontrol VClaim' : 'Gagal memuat daftar Surat Kontrol VClaim',
+                $ok,
+                [
+                    'action' => 'suratkontrol_tanggal',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'formatfilter' => $formatfilter,
+                    'tanggal_awal' => $tanggalAwal,
+                    'tanggal_akhir' => $tanggalAkhir,
+                    'total' => count($suratkontrols),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/SuratKontrolIndex', [
@@ -379,8 +525,18 @@ class VclaimRiltController extends Controller
             'noSuratKontrol' => $noSuratKontrol,
             'user' => auth()->user()->name ?? 'admin',
         ]);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
 
-        if ($err === null && data_get($res, 'metadata.code') == 200) {
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil menghapus Surat Kontrol VClaim' : 'Gagal menghapus Surat Kontrol VClaim',
+            $ok,
+            [
+                'action' => 'suratkontrol_delete',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+            ],
+        );
+
+        if ($ok) {
             return back()->with('success', "Surat Kontrol {$noSuratKontrol} berhasil dihapus.");
         }
 
@@ -408,23 +564,48 @@ class VclaimRiltController extends Controller
                 'tglMulai' => $tglMulai,
                 'tglAkhir' => $tglAkhir,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
                 $rujukanKeluars = $this->toArrayList(data_get($res, 'response.list', []));
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat daftar rujukan keluar VClaim' : 'Gagal memuat daftar rujukan keluar VClaim',
+                $ok,
+                [
+                    'action' => 'list_rujukan_keluar',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tgl_mulai' => $tglMulai,
+                    'tgl_akhir' => $tglAkhir,
+                    'total' => count($rujukanKeluars),
+                ],
+            );
         } elseif ($query !== '') {
             if ($mode === 'kartu') {
                 $endpoint = $asalFaskes === '1' ? 'rujukan_peserta' : 'rujukan_rs_peserta';
                 [$res, $errorMsg] = $this->callVclaim($endpoint, ['nomorkartu' => $query]);
-                if ($res && data_get($res, 'metadata.code') == 200) {
+                $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+                if ($ok) {
                     $rujukans = $this->toArrayList(data_get($res, 'response.rujukan', []));
                 }
             } else {
                 $endpoint = $asalFaskes === '1' ? 'rujukan_nomor' : 'rujukan_rs_nomor';
                 [$res, $errorMsg] = $this->callVclaim($endpoint, ['nomorrujukan' => $query]);
-                if ($res && data_get($res, 'metadata.code') == 200 && data_get($res, 'response.rujukan')) {
+                $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+                if ($ok && data_get($res, 'response.rujukan')) {
                     $rujukans = [json_decode(json_encode(data_get($res, 'response.rujukan')), true)];
                 }
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil mencari data rujukan VClaim' : 'Gagal mencari data rujukan VClaim',
+                $ok,
+                [
+                    'action' => $endpoint,
+                    'asal_faskes' => $asalFaskes,
+                    'mode' => $mode === 'kartu' ? 'kartu' : 'nomor',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'total' => count($rujukans),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/RujukanIndex', [
@@ -458,16 +639,105 @@ class VclaimRiltController extends Controller
                 'jenispelayanan' => $jenispelayanan,
                 'tanggal' => $tanggal,
             ]);
-            if ($res && data_get($res, 'metadata.code') == 200) {
-                $kunjungans = $this->toArrayList(data_get($res, 'response.sep', []));
+            $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
+            if ($ok) {
+                $kunjungans = $this->enrichPoliNames($this->toArrayList(data_get($res, 'response.sep', [])));
             }
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memuat daftar SEP VClaim' : 'Gagal memuat daftar SEP VClaim',
+                $ok,
+                [
+                    'action' => 'sep_list',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'tanggal' => $tanggal,
+                    'jenispelayanan' => $jenispelayanan,
+                    'total' => count($kunjungans),
+                ],
+            );
         }
 
         return Inertia::render('bpjs/vclaim/SepIndex', [
             'filters' => ['tanggal' => $tanggal, 'jenispelayanan' => $jenispelayanan],
             'kunjungans' => $kunjungans,
             'errorMsg' => $errorMsg,
+            'defaultPpkPelayanan' => (string) (PengaturanVclaim::query()->value('kode') ?? ''),
         ]);
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $items
+     * @return array<int, array<string, mixed>>
+     */
+    private function enrichPoliNames(array $items): array
+    {
+        $codes = collect($items)
+            ->map(fn (array $item): string => strtoupper(trim((string) ($item['poli'] ?? ''))))
+            ->filter(fn (string $code): bool => $code !== '' && $code !== '-')
+            ->unique()
+            ->values();
+
+        if ($codes->isEmpty()) {
+            return $items;
+        }
+
+        $poliMap = [];
+
+        $units = Unit::query()
+            ->select(['kode', 'kodejkn', 'nama'])
+            ->where(function ($query) use ($codes): void {
+                $query->whereIn('kode', $codes)
+                    ->orWhereIn('kodejkn', $codes);
+            })
+            ->get();
+
+        foreach ($units as $unit) {
+            $nama = trim((string) $unit->nama);
+            if ($nama === '') {
+                continue;
+            }
+            $kode = strtoupper(trim((string) $unit->kode));
+            $kodejkn = strtoupper(trim((string) $unit->kodejkn));
+            if ($kode !== '') {
+                $poliMap[$kode] = $nama;
+            }
+            if ($kodejkn !== '') {
+                $poliMap[$kodejkn] = $nama;
+            }
+        }
+
+        $missing = $codes->reject(fn (string $code): bool => isset($poliMap[$code]))->values();
+        if ($missing->isNotEmpty()) {
+            $jadwals = JadwalDokter::query()
+                ->select(['kodepoli', 'kodesubspesialis', 'namapoli', 'namasubspesialis'])
+                ->where(function ($query) use ($missing): void {
+                    $query->whereIn('kodesubspesialis', $missing)
+                        ->orWhereIn('kodepoli', $missing);
+                })
+                ->get();
+
+            foreach ($jadwals as $jadwal) {
+                $kdSub = strtoupper(trim((string) $jadwal->kodesubspesialis));
+                $kdPoli = strtoupper(trim((string) $jadwal->kodepoli));
+                $nmSub = trim((string) $jadwal->namasubspesialis);
+                $nmPoli = trim((string) $jadwal->namapoli);
+
+                if ($kdSub !== '' && ! isset($poliMap[$kdSub]) && ($nmSub !== '' || $nmPoli !== '')) {
+                    $poliMap[$kdSub] = $nmSub !== '' ? $nmSub : $nmPoli;
+                }
+                if ($kdPoli !== '' && ! isset($poliMap[$kdPoli]) && ($nmPoli !== '' || $nmSub !== '')) {
+                    $poliMap[$kdPoli] = $nmPoli !== '' ? $nmPoli : $nmSub;
+                }
+            }
+        }
+
+        return array_map(function (array $item) use ($poliMap): array {
+            $code = strtoupper(trim((string) ($item['poli'] ?? '')));
+            if ($code !== '' && isset($poliMap[$code])) {
+                $item['poliNama'] = $poliMap[$code];
+            }
+
+            return $item;
+        }, $items);
     }
 
     public function sepDetail(Request $request): JsonResponse
@@ -480,12 +750,215 @@ class VclaimRiltController extends Controller
         }
 
         [$res, $err] = $this->callVclaim('sep_nomor', ['noSep' => $noSep]);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil melihat detail SEP VClaim' : 'Gagal melihat detail SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_nomor',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+            ],
+        );
 
         return response()->json([
-            'ok' => $err === null && data_get($res, 'metadata.code') == 200,
+            'ok' => $ok,
             'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
             'detail' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
         ]);
+    }
+
+    public function sepLastByRujukan(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $noRujukan = trim((string) $request->input('noRujukan', ''));
+        if ($noRujukan === '') {
+            return response()->json(['ok' => false, 'message' => 'Nomor rujukan wajib diisi.'], 422);
+        }
+
+        [$res, $err] = $this->callVclaim('sep_last_by_rujukan', ['noRujukan' => $noRujukan]);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil mencari SEP terakhir berdasarkan rujukan VClaim' : 'Gagal mencari SEP terakhir berdasarkan rujukan VClaim',
+            $ok,
+            [
+                'action' => 'sep_last_by_rujukan',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'detail' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ]);
+    }
+
+    public function sepInsert(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noKartu' => 'required|string',
+            'tglSep' => 'required|date',
+            'ppkPelayanan' => 'required|string',
+            'jnsPelayanan' => 'required|in:1,2',
+            'klsRawatHak' => 'required|in:1,2,3',
+            'klsRawatNaik' => 'nullable|string',
+            'pembiayaan' => 'nullable|string',
+            'penanggungJawab' => 'nullable|string',
+            'noMR' => 'required|string',
+            'asalRujukan' => 'required|in:1,2',
+            'tglRujukan' => 'required|date',
+            'noRujukan' => 'required|string',
+            'ppkRujukan' => 'required|string',
+            'catatan' => 'required|string',
+            'diagAwal' => 'required|string',
+            'tujuan' => 'nullable|string',
+            'eksekutif' => 'required|in:0,1',
+            'cob' => 'nullable|in:0,1',
+            'katarak' => 'nullable|in:0,1',
+            'lakaLantas' => 'nullable|in:0,1,2,3',
+            'noLP' => 'nullable|string',
+            'tglKejadian' => 'nullable|string',
+            'keteranganLaka' => 'nullable|string',
+            'suplesi' => 'nullable|in:0,1',
+            'noSepSuplesi' => 'nullable|string',
+            'kdPropinsi' => 'nullable|string',
+            'kdKabupaten' => 'nullable|string',
+            'kdKecamatan' => 'nullable|string',
+            'tujuanKunj' => 'required|in:0,1,2',
+            'flagProcedure' => 'nullable|string',
+            'kdPenunjang' => 'nullable|string',
+            'assesmentPel' => 'nullable|string',
+            'noSurat' => 'nullable|string',
+            'kodeDPJP' => 'nullable|string',
+            'dpjpLayan' => 'nullable|string',
+            'noTelp' => 'required|string',
+        ]);
+
+        $payload = array_merge($validated, [
+            'user' => (string) (auth()->user()->name ?? 'admin'),
+        ]);
+
+        [$res, $err] = $this->callVclaim('sep_insert', $payload);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil insert SEP VClaim 2.0' : 'Gagal insert SEP VClaim 2.0',
+            $ok,
+            [
+                'action' => 'sep_insert',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_sep' => $validated['tglSep'],
+                'jns_pelayanan' => $validated['jnsPelayanan'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ], $ok ? 200 : 422);
+    }
+
+    public function sepUpdate(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noSep' => 'required|string',
+            'klsRawatHak' => 'required|in:1,2,3',
+            'klsRawatNaik' => 'nullable|string',
+            'pembiayaan' => 'nullable|string',
+            'penanggungJawab' => 'nullable|string',
+            'noMR' => 'required|string',
+            'catatan' => 'nullable|string',
+            'diagAwal' => 'required|string',
+            'tujuan' => 'nullable|string',
+            'eksekutif' => 'required|in:0,1',
+            'cob' => 'nullable|in:0,1',
+            'katarak' => 'nullable|in:0,1',
+            'lakaLantas' => 'nullable|in:0,1,2,3',
+            'tglKejadian' => 'nullable|string',
+            'keteranganLaka' => 'nullable|string',
+            'suplesi' => 'nullable|in:0,1',
+            'noSepSuplesi' => 'nullable|string',
+            'kdPropinsi' => 'nullable|string',
+            'kdKabupaten' => 'nullable|string',
+            'kdKecamatan' => 'nullable|string',
+            'dpjpLayan' => 'nullable|string',
+            'noTelp' => 'required|string',
+        ]);
+
+        $payload = [
+            'request' => [
+                't_sep' => [
+                    'noSep' => $validated['noSep'],
+                    'klsRawat' => [
+                        'klsRawatHak' => $validated['klsRawatHak'],
+                        'klsRawatNaik' => (string) ($validated['klsRawatNaik'] ?? ''),
+                        'pembiayaan' => (string) ($validated['pembiayaan'] ?? ''),
+                        'penanggungJawab' => (string) ($validated['penanggungJawab'] ?? ''),
+                    ],
+                    'noMR' => $validated['noMR'],
+                    'catatan' => (string) ($validated['catatan'] ?? ''),
+                    'diagAwal' => $validated['diagAwal'],
+                    'poli' => [
+                        'tujuan' => (string) ($validated['tujuan'] ?? ''),
+                        'eksekutif' => $validated['eksekutif'],
+                    ],
+                    'cob' => [
+                        'cob' => (string) ($validated['cob'] ?? '0'),
+                    ],
+                    'katarak' => [
+                        'katarak' => (string) ($validated['katarak'] ?? '0'),
+                    ],
+                    'jaminan' => [
+                        'lakaLantas' => (string) ($validated['lakaLantas'] ?? '0'),
+                        'penjamin' => [
+                            'tglKejadian' => (string) ($validated['tglKejadian'] ?? ''),
+                            'keterangan' => (string) ($validated['keteranganLaka'] ?? ''),
+                            'suplesi' => [
+                                'suplesi' => (string) ($validated['suplesi'] ?? '0'),
+                                'noSepSuplesi' => (string) ($validated['noSepSuplesi'] ?? ''),
+                                'lokasiLaka' => [
+                                    'kdPropinsi' => (string) ($validated['kdPropinsi'] ?? ''),
+                                    'kdKabupaten' => (string) ($validated['kdKabupaten'] ?? ''),
+                                    'kdKecamatan' => (string) ($validated['kdKecamatan'] ?? ''),
+                                ],
+                            ],
+                        ],
+                    ],
+                    'dpjpLayan' => (string) ($validated['dpjpLayan'] ?? ''),
+                    'noTelp' => $validated['noTelp'],
+                    'user' => (string) (auth()->user()->name ?? 'admin'),
+                ],
+            ],
+        ];
+
+        $vclaim = new VclaimController;
+        $res = $vclaim->sep_update($payload);
+        $code = data_get($res, 'metadata.code');
+        $ok = (string) $code === '200';
+        $message = (string) data_get($res, 'metadata.message', $ok ? 'SEP berhasil diperbarui.' : 'Gagal memperbarui SEP.');
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil update SEP VClaim 2.0' : 'Gagal update SEP VClaim 2.0',
+            $ok,
+            [
+                'action' => 'sep_update',
+                'code' => (int) ($code ?? 500),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $message,
+            'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ], $ok ? 200 : 422);
     }
 
     public function sepUpdatePulang(Request $request): RedirectResponse
@@ -511,11 +984,62 @@ class VclaimRiltController extends Controller
             'user' => auth()->user()->name ?? 'admin',
         ]);
 
-        if ($err === null && data_get($res, 'metadata.code') == 200) {
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil update tanggal pulang SEP VClaim' : 'Gagal update tanggal pulang SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_update_tanggal_pulang',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_pulang' => $validated['tglPulang'],
+                'status_pulang' => $validated['statusPulang'],
+            ],
+        );
+
+        if ($ok) {
             return back()->with('success', 'Tanggal pulang SEP berhasil diperbarui.');
         }
 
         return back()->with('error', $err ?? 'Gagal memperbarui tanggal pulang SEP.');
+    }
+
+    public function sepListUpdatePulang(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'bulan' => 'required|integer|min:1|max:12',
+            'tahun' => 'required|integer|min:2015|max:2100',
+            'filter' => 'nullable|string',
+        ]);
+
+        $bulan = str_pad((string) $validated['bulan'], 2, '0', STR_PAD_LEFT);
+        [$res, $err] = $this->callVclaim('sep_list_updtglplg', [
+            'bulan' => $bulan,
+            'tahun' => (string) $validated['tahun'],
+            'filter' => (string) ($validated['filter'] ?? ''),
+        ]);
+
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $list = $ok ? $this->toArrayList(data_get($res, 'response.list', [])) : [];
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil memuat daftar update tanggal pulang SEP VClaim' : 'Gagal memuat daftar update tanggal pulang SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_list_updtglplg',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'bulan' => $bulan,
+                'tahun' => (string) $validated['tahun'],
+                'total' => count($list),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'items' => $list,
+        ]);
     }
 
     public function sepDelete(Request $request): RedirectResponse
@@ -532,11 +1056,410 @@ class VclaimRiltController extends Controller
             'user' => auth()->user()->name ?? 'admin',
         ]);
 
-        if ($err === null && data_get($res, 'metadata.code') == 200) {
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil menghapus SEP VClaim' : 'Gagal menghapus SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_delete',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+            ],
+        );
+
+        if ($ok) {
             return back()->with('success', "SEP {$noSep} berhasil dihapus.");
         }
 
         return back()->with('error', $err ?? 'Gagal menghapus SEP.');
+    }
+
+    public function sepInternal(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $noSep = trim((string) $request->input('noSep', ''));
+        if ($noSep === '') {
+            return response()->json(['ok' => false, 'message' => 'Nomor SEP wajib diisi.'], 422);
+        }
+
+        [$res, $err] = $this->callVclaim('sep_internal', ['noSep' => $noSep]);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $items = $ok ? $this->toArrayList(data_get($res, 'response.list', [])) : [];
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil memuat daftar SEP Internal VClaim' : 'Gagal memuat daftar SEP Internal VClaim',
+            $ok,
+            [
+                'action' => 'sep_internal',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'total' => count($items),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'items' => $items,
+        ]);
+    }
+
+    public function sepInternalDelete(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noSep' => 'required|string',
+            'noSurat' => 'required|string',
+            'tglRujukanInternal' => 'required|date',
+            'kdPoliTuj' => 'required|string',
+        ]);
+
+        [$res, $err] = $this->callVclaim('sep_internal_delete', [
+            'noSep' => $validated['noSep'],
+            'noSurat' => $validated['noSurat'],
+            'tglRujukanInternal' => $validated['tglRujukanInternal'],
+            'kdPoliTuj' => $validated['kdPoliTuj'],
+            'user' => (string) (auth()->user()->name ?? 'admin'),
+        ]);
+
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil menghapus SEP Internal VClaim' : 'Gagal menghapus SEP Internal VClaim',
+            $ok,
+            [
+                'action' => 'sep_internal_delete',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_rujukan_internal' => $validated['tglRujukanInternal'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+        ], $ok ? 200 : 422);
+    }
+
+    public function sepInacbg(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $noSep = trim((string) $request->input('noSep', ''));
+        if ($noSep === '') {
+            return response()->json(['ok' => false, 'message' => 'Nomor SEP wajib diisi.'], 422);
+        }
+
+        [$res, $err] = $this->callVclaim('sep_inacbg', ['noSep' => $noSep]);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil mengambil data SEP INACBG VClaim' : 'Gagal mengambil data SEP INACBG VClaim',
+            $ok,
+            [
+                'action' => 'sep_inacbg',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ]);
+    }
+
+    public function sepSuplesiJr(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noKartu' => 'required|string',
+            'tglPelayanan' => 'required|date',
+        ]);
+
+        [$res, $err] = $this->callVclaim('sep_suplesi_jr', $validated);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $items = $ok ? $this->toArrayList(data_get($res, 'response.jaminan', [])) : [];
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil memuat suplesi Jasa Raharja SEP VClaim' : 'Gagal memuat suplesi Jasa Raharja SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_suplesi_jr',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_pelayanan' => $validated['tglPelayanan'],
+                'total' => count($items),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'items' => $items,
+        ]);
+    }
+
+    public function sepKllInduk(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noKartu' => 'required|string',
+        ]);
+
+        [$res, $err] = $this->callVclaim('sep_kll_induk', $validated);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $items = $ok ? $this->toArrayList(data_get($res, 'response.list', [])) : [];
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil memuat data induk kecelakaan SEP VClaim' : 'Gagal memuat data induk kecelakaan SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_kll_induk',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'total' => count($items),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'items' => $items,
+        ]);
+    }
+
+    public function sepListPersetujuan(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'bulan' => 'required|integer|min:1|max:12',
+            'tahun' => 'required|integer|min:2015|max:2100',
+        ]);
+
+        $bulan = str_pad((string) $validated['bulan'], 2, '0', STR_PAD_LEFT);
+        [$res, $err] = $this->callVclaim('list_approval_sep', [
+            'bulan' => $bulan,
+            'tahun' => (string) $validated['tahun'],
+        ]);
+
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $items = $ok ? $this->toArrayList(data_get($res, 'response.list', [])) : [];
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil memuat daftar persetujuan SEP VClaim' : 'Gagal memuat daftar persetujuan SEP VClaim',
+            $ok,
+            [
+                'action' => 'list_approval_sep',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'bulan' => $bulan,
+                'tahun' => (string) $validated['tahun'],
+                'total' => count($items),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'items' => $items,
+        ]);
+    }
+
+    public function sepPengajuan(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noKartu' => 'required|string',
+            'tglSep' => 'required|date',
+            'jnsPelayanan' => 'required|in:1,2',
+            'jnsPengajuan' => 'required|in:1,2',
+            'keterangan' => 'required|string',
+        ]);
+
+        [$res, $err] = $this->callVclaim('pengajuan_approval_sep', array_merge($validated, [
+            'user' => (string) (auth()->user()->name ?? 'admin'),
+        ]));
+
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil pengajuan SEP VClaim' : 'Gagal pengajuan SEP VClaim',
+            $ok,
+            [
+                'action' => 'pengajuan_approval_sep',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_sep' => $validated['tglSep'],
+                'jns_pelayanan' => $validated['jnsPelayanan'],
+                'jns_pengajuan' => $validated['jnsPengajuan'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+        ], $ok ? 200 : 422);
+    }
+
+    public function sepApproval(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noKartu' => 'required|string',
+            'tglSep' => 'required|date',
+            'jnsPelayanan' => 'required|in:1,2',
+            'jnsPengajuan' => 'required|in:1,2',
+            'keterangan' => 'required|string',
+        ]);
+
+        [$res, $err] = $this->callVclaim('approval_sep', array_merge($validated, [
+            'user' => (string) (auth()->user()->name ?? 'admin'),
+        ]));
+
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil approval SEP VClaim' : 'Gagal approval SEP VClaim',
+            $ok,
+            [
+                'action' => 'approval_sep',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_sep' => $validated['tglSep'],
+                'jns_pelayanan' => $validated['jnsPelayanan'],
+                'jns_pengajuan' => $validated['jnsPengajuan'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+        ], $ok ? 200 : 422);
+    }
+
+    public function sepFingerprintStatus(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noKartu' => 'required|string',
+            'tglPelayanan' => 'required|date',
+        ]);
+
+        [$res, $err] = $this->callVclaim('sep_fp_get', $validated);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil cek status fingerprint SEP VClaim' : 'Gagal cek status fingerprint SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_fp_get',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_pelayanan' => $validated['tglPelayanan'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ]);
+    }
+
+    public function sepFingerprintList(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'tglPelayanan' => 'required|date',
+        ]);
+
+        [$res, $err] = $this->callVclaim('sep_fp_list', $validated);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+        $items = $ok ? $this->toArrayList(data_get($res, 'response.list', [])) : [];
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil memuat daftar fingerprint SEP VClaim' : 'Gagal memuat daftar fingerprint SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_fp_list',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_pelayanan' => $validated['tglPelayanan'],
+                'total' => count($items),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'items' => $items,
+        ]);
+    }
+
+    public function sepRandomQuestion(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noKartu' => 'required|string',
+            'tglSEP' => 'required|date',
+        ]);
+
+        [$res, $err] = $this->callVclaim('sep_random_question', $validated);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil mengambil random question fingerprint SEP VClaim' : 'Gagal mengambil random question fingerprint SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_random_question',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_sep' => $validated['tglSEP'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ]);
+    }
+
+    public function sepRandomAnswer(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noKartu' => 'required|string',
+            'tglSep' => 'required|date',
+            'jenPel' => 'required|in:1,2',
+            'ppkPelSep' => 'required|string',
+            'tglLahir' => 'nullable|string',
+            'ppkPst' => 'nullable|string',
+        ]);
+
+        [$res, $err] = $this->callVclaim('sep_random_answer', array_merge($validated, [
+            'user' => (string) (auth()->user()->name ?? 'admin'),
+        ]));
+
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil submit random answer fingerprint SEP VClaim' : 'Gagal submit random answer fingerprint SEP VClaim',
+            $ok,
+            [
+                'action' => 'sep_random_answer',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_sep' => $validated['tglSep'],
+                'jen_pel' => $validated['jenPel'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'OK'),
+            'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ], $ok ? 200 : 422);
     }
 
     public function pengaturan(): Response
@@ -594,15 +1517,41 @@ class VclaimRiltController extends Controller
 
         [$res, $err] = $this->callVclaim('ref_kelas_rawat', []);
         $code = (int) data_get($res, 'metadata.code', 500);
+        $ok = $code === 200;
         $message = $err ?? (string) data_get($res, 'metadata.message', 'Terhubung ke VClaim BPJS');
+        $latencyMs = round((microtime(true) - $start) * 1000, 1);
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil test koneksi VClaim BPJS' : 'Gagal test koneksi VClaim BPJS',
+            $ok,
+            [
+                'action' => 'test_koneksi',
+                'code' => $code,
+                'latency_ms' => $latencyMs,
+            ],
+        );
 
         return response()->json([
-            'ok' => $code === 200,
+            'ok' => $ok,
             'code' => $code,
             'message' => $message,
-            'latency_ms' => round((microtime(true) - $start) * 1000, 1),
+            'latency_ms' => $latencyMs,
             'checked_at' => now()->format('Y-m-d H:i:s'),
         ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $properties
+     */
+    private function logVclaimActivity(string $description, bool $ok, array $properties = []): void
+    {
+        activity('bpjs-vclaim')
+            ->causedBy(auth()->user())
+            ->event($ok ? 'success' : 'failed')
+            ->withProperties(array_merge([
+                'status' => $ok ? 'berhasil' : 'gagal',
+            ], $properties))
+            ->log($description);
     }
 
     /**

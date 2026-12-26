@@ -38,7 +38,7 @@ save.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:1383
  * @route '/rilt/farmasi/farmasi-klinis/meso/{meso}'
  */
-export const destroy = (args: { meso: number | { id: number } } | [meso: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { meso: string | number | { id: string | number } } | [meso: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -53,7 +53,7 @@ destroy.definition = {
  * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:1383
  * @route '/rilt/farmasi/farmasi-klinis/meso/{meso}'
  */
-destroy.url = (args: { meso: number | { id: number } } | [meso: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { meso: string | number | { id: string | number } } | [meso: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { meso: args }
     }
@@ -86,7 +86,7 @@ destroy.url = (args: { meso: number | { id: number } } | [meso: number | { id: n
  * @see app/Http/Controllers/Rilt/Farmasi/FarmasiPelayananRiltController.php:1383
  * @route '/rilt/farmasi/farmasi-klinis/meso/{meso}'
  */
-destroy.delete = (args: { meso: number | { id: number } } | [meso: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { meso: string | number | { id: string | number } } | [meso: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })

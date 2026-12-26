@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
  * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
-export const reverse = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const reverse = (args: { jurnal: string | number | { id: string | number } } | [jurnal: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reverse.url(args, options),
     method: 'post',
 })
@@ -19,7 +19,7 @@ reverse.definition = {
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
  * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
-reverse.url = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+reverse.url = (args: { jurnal: string | number | { id: string | number } } | [jurnal: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { jurnal: args }
     }
@@ -52,7 +52,7 @@ reverse.url = (args: { jurnal: number | { id: number } } | [jurnal: number | { i
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
  * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
-reverse.post = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+reverse.post = (args: { jurnal: string | number | { id: string | number } } | [jurnal: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reverse.url(args, options),
     method: 'post',
 })
