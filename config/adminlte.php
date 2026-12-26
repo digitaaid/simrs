@@ -342,6 +342,13 @@ return [
                     'shift' => 'ml-2',
                     'url' => 'home',
                 ],
+                [
+                    'text' => 'Dashboard KPI & Mutu',
+                    'icon' => 'fas fa-chart-pie',
+                    'shift' => 'ml-2',
+                    'url' => 'rilt/dashboard-kpi',
+                    'can' => ['admin', 'rekam-medis', 'keuangan', 'keuangan-dashboard', 'rajal-casemix', 'rajal-pendaftaran', 'ranap-pendaftaran'],
+                ],
             ],
         ],
         // ANTRIAN

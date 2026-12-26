@@ -2,10 +2,16 @@
 
 // Rute RILT: home, antrian/display, dashboard rajal, monitoring-rajal, diagnosa, bank-darah
 
+use App\Http\Controllers\Rilt\DashboardKpiController;
 use App\Http\Controllers\Rilt\PortalRiltController;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Middleware\PermissionMiddleware;
 
 Route::get('rilt/home', [PortalRiltController::class, 'home'])->name('rilt.home');
+
+Route::middleware([PermissionMiddleware::class.':admin|rekam-medis|keuangan|keuangan-dashboard|rajal-casemix|rajal-pendaftaran|ranap-pendaftaran'])
+    ->get('rilt/dashboard-kpi', [DashboardKpiController::class, 'index'])
+    ->name('rilt.dashboard-kpi');
 
 Route::middleware(['can:rajal-pendaftaran'])->group(function () {
     Route::get('rilt/anjunganantrian', [PortalRiltController::class, 'anjungan'])->name('rilt.anjunganantrian');

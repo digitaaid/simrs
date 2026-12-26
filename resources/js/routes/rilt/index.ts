@@ -94,7 +94,7 @@ monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 })
 
 /**
- * @see routes/web.php:322
+ * @see routes/web.php:335
  * @route '/rilt'
  */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -108,7 +108,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:322
+ * @see routes/web.php:335
  * @route '/rilt'
  */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -116,7 +116,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:322
+ * @see routes/web.php:335
  * @route '/rilt'
  */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -124,7 +124,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:322
+ * @see routes/web.php:335
  * @route '/rilt'
  */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -176,7 +176,7 @@ check.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:330
+ * @see routes/web.php:343
  * @route '/rilt/adminlte-components'
  */
 export const adminlteComponents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -190,7 +190,7 @@ adminlteComponents.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:330
+ * @see routes/web.php:343
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.url = (options?: RouteQueryOptions) => {
@@ -198,7 +198,7 @@ adminlteComponents.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:330
+ * @see routes/web.php:343
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -206,7 +206,7 @@ adminlteComponents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/web.php:330
+ * @see routes/web.php:343
  * @route '/rilt/adminlte-components'
  */
 adminlteComponents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -387,6 +387,49 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
+* @see \App\Http\Controllers\Rilt\DashboardKpiController::dashboardKpi
+ * @see app/Http/Controllers/Rilt/DashboardKpiController.php:16
+ * @route '/rilt/dashboard-kpi'
+ */
+export const dashboardKpi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: dashboardKpi.url(options),
+    method: 'get',
+})
+
+dashboardKpi.definition = {
+    methods: ["get","head"],
+    url: '/rilt/dashboard-kpi',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\DashboardKpiController::dashboardKpi
+ * @see app/Http/Controllers/Rilt/DashboardKpiController.php:16
+ * @route '/rilt/dashboard-kpi'
+ */
+dashboardKpi.url = (options?: RouteQueryOptions) => {
+    return dashboardKpi.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\DashboardKpiController::dashboardKpi
+ * @see app/Http/Controllers/Rilt/DashboardKpiController.php:16
+ * @route '/rilt/dashboard-kpi'
+ */
+dashboardKpi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: dashboardKpi.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Rilt\DashboardKpiController::dashboardKpi
+ * @see app/Http/Controllers/Rilt/DashboardKpiController.php:16
+ * @route '/rilt/dashboard-kpi'
+ */
+dashboardKpi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: dashboardKpi.url(options),
+    method: 'head',
+})
+
+/**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::anjunganantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:44
  * @route '/rilt/anjunganantrian'
@@ -559,7 +602,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
- * @see routes/web.php:465
+ * @see routes/web.php:478
  * @route '/rilt/{module}'
  */
 export const fallback = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -573,7 +616,7 @@ fallback.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:465
+ * @see routes/web.php:478
  * @route '/rilt/{module}'
  */
 fallback.url = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -600,7 +643,7 @@ fallback.url = (args: { module: string | number } | [module: string | number ] |
 }
 
 /**
- * @see routes/web.php:465
+ * @see routes/web.php:478
  * @route '/rilt/{module}'
  */
 fallback.get = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -608,7 +651,7 @@ fallback.get = (args: { module: string | number } | [module: string | number ] |
     method: 'get',
 })
 /**
- * @see routes/web.php:465
+ * @see routes/web.php:478
  * @route '/rilt/{module}'
  */
 fallback.head = (args: { module: string | number } | [module: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -673,6 +716,7 @@ farmasi: Object.assign(farmasi, farmasi),
 apotek: Object.assign(apotek, apotek),
 igd: Object.assign(igd, igd),
 home: Object.assign(home, home),
+dashboardKpi: Object.assign(dashboardKpi, dashboardKpi),
 anjunganantrian: Object.assign(anjunganantrian, anjunganantrian),
 displayantrian: Object.assign(displayantrian, displayantrian),
 displayantrianfarmasi: Object.assign(displayantrianfarmasi, displayantrianfarmasi),
