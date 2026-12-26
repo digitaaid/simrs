@@ -323,68 +323,6 @@ penjualanobat.head = (args: { kode: string | number } | [kode: string | number ]
 })
 
 /**
-* @see \App\Http\Controllers\KasirController::notapenjualanobat
- * @see app/Http/Controllers/KasirController.php:213
- * @route '/apoteker/print_nota_penjualanobat/{kode}'
- */
-export const notapenjualanobat = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: notapenjualanobat.url(args, options),
-    method: 'get',
-})
-
-notapenjualanobat.definition = {
-    methods: ["get","head"],
-    url: '/apoteker/print_nota_penjualanobat/{kode}',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\KasirController::notapenjualanobat
- * @see app/Http/Controllers/KasirController.php:213
- * @route '/apoteker/print_nota_penjualanobat/{kode}'
- */
-notapenjualanobat.url = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { kode: args }
-    }
-
-    
-    if (Array.isArray(args)) {
-        args = {
-                    kode: args[0],
-                }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-                        kode: args.kode,
-                }
-
-    return notapenjualanobat.definition.url
-            .replace('{kode}', parsedArgs.kode.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\KasirController::notapenjualanobat
- * @see app/Http/Controllers/KasirController.php:213
- * @route '/apoteker/print_nota_penjualanobat/{kode}'
- */
-notapenjualanobat.get = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: notapenjualanobat.url(args, options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\KasirController::notapenjualanobat
- * @see app/Http/Controllers/KasirController.php:213
- * @route '/apoteker/print_nota_penjualanobat/{kode}'
- */
-notapenjualanobat.head = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: notapenjualanobat.url(args, options),
-    method: 'head',
-})
-
-/**
 * @see \App\Http\Controllers\FarmasiController::etiket
  * @see app/Http/Controllers/FarmasiController.php:157
  * @route '/farmasi/print_etiket'
@@ -467,6 +405,192 @@ gelang.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
  */
 gelang.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: gelang.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\KasirController::notapenjualanobat
+ * @see app/Http/Controllers/KasirController.php:213
+ * @route '/apoteker/print_nota_penjualanobat/{kode}'
+ */
+export const notapenjualanobat = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: notapenjualanobat.url(args, options),
+    method: 'get',
+})
+
+notapenjualanobat.definition = {
+    methods: ["get","head"],
+    url: '/apoteker/print_nota_penjualanobat/{kode}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\KasirController::notapenjualanobat
+ * @see app/Http/Controllers/KasirController.php:213
+ * @route '/apoteker/print_nota_penjualanobat/{kode}'
+ */
+notapenjualanobat.url = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { kode: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    kode: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        kode: args.kode,
+                }
+
+    return notapenjualanobat.definition.url
+            .replace('{kode}', parsedArgs.kode.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\KasirController::notapenjualanobat
+ * @see app/Http/Controllers/KasirController.php:213
+ * @route '/apoteker/print_nota_penjualanobat/{kode}'
+ */
+notapenjualanobat.get = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: notapenjualanobat.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\KasirController::notapenjualanobat
+ * @see app/Http/Controllers/KasirController.php:213
+ * @route '/apoteker/print_nota_penjualanobat/{kode}'
+ */
+notapenjualanobat.head = (args: { kode: string | number } | [kode: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: notapenjualanobat.url(args, options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\KasirController::notarajal
+ * @see app/Http/Controllers/KasirController.php:19
+ * @route '/kasir/print_notarajal/{kodebooking}'
+ */
+export const notarajal = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: notarajal.url(args, options),
+    method: 'get',
+})
+
+notarajal.definition = {
+    methods: ["get","head"],
+    url: '/kasir/print_notarajal/{kodebooking}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\KasirController::notarajal
+ * @see app/Http/Controllers/KasirController.php:19
+ * @route '/kasir/print_notarajal/{kodebooking}'
+ */
+notarajal.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { kodebooking: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    kodebooking: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        kodebooking: args.kodebooking,
+                }
+
+    return notarajal.definition.url
+            .replace('{kodebooking}', parsedArgs.kodebooking.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\KasirController::notarajal
+ * @see app/Http/Controllers/KasirController.php:19
+ * @route '/kasir/print_notarajal/{kodebooking}'
+ */
+notarajal.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: notarajal.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\KasirController::notarajal
+ * @see app/Http/Controllers/KasirController.php:19
+ * @route '/kasir/print_notarajal/{kodebooking}'
+ */
+notarajal.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: notarajal.url(args, options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\KasirController::notarajalf
+ * @see app/Http/Controllers/KasirController.php:24
+ * @route '/kasir/print_notarajalf/{kodebooking}'
+ */
+export const notarajalf = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: notarajalf.url(args, options),
+    method: 'get',
+})
+
+notarajalf.definition = {
+    methods: ["get","head"],
+    url: '/kasir/print_notarajalf/{kodebooking}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\KasirController::notarajalf
+ * @see app/Http/Controllers/KasirController.php:24
+ * @route '/kasir/print_notarajalf/{kodebooking}'
+ */
+notarajalf.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { kodebooking: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    kodebooking: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        kodebooking: args.kodebooking,
+                }
+
+    return notarajalf.definition.url
+            .replace('{kodebooking}', parsedArgs.kodebooking.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\KasirController::notarajalf
+ * @see app/Http/Controllers/KasirController.php:24
+ * @route '/kasir/print_notarajalf/{kodebooking}'
+ */
+notarajalf.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: notarajalf.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\KasirController::notarajalf
+ * @see app/Http/Controllers/KasirController.php:24
+ * @route '/kasir/print_notarajalf/{kodebooking}'
+ */
+notarajalf.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: notarajalf.url(args, options),
     method: 'head',
 })
 
@@ -641,130 +765,6 @@ resumeranap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: resumeranap.url(options),
     method: 'head',
 })
-
-/**
-* @see \App\Http\Controllers\KasirController::notarajal
- * @see app/Http/Controllers/KasirController.php:19
- * @route '/kasir/print_notarajal/{kodebooking}'
- */
-export const notarajal = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: notarajal.url(args, options),
-    method: 'get',
-})
-
-notarajal.definition = {
-    methods: ["get","head"],
-    url: '/kasir/print_notarajal/{kodebooking}',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\KasirController::notarajal
- * @see app/Http/Controllers/KasirController.php:19
- * @route '/kasir/print_notarajal/{kodebooking}'
- */
-notarajal.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { kodebooking: args }
-    }
-
-    
-    if (Array.isArray(args)) {
-        args = {
-                    kodebooking: args[0],
-                }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-                        kodebooking: args.kodebooking,
-                }
-
-    return notarajal.definition.url
-            .replace('{kodebooking}', parsedArgs.kodebooking.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\KasirController::notarajal
- * @see app/Http/Controllers/KasirController.php:19
- * @route '/kasir/print_notarajal/{kodebooking}'
- */
-notarajal.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: notarajal.url(args, options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\KasirController::notarajal
- * @see app/Http/Controllers/KasirController.php:19
- * @route '/kasir/print_notarajal/{kodebooking}'
- */
-notarajal.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: notarajal.url(args, options),
-    method: 'head',
-})
-
-/**
-* @see \App\Http\Controllers\KasirController::notarajalf
- * @see app/Http/Controllers/KasirController.php:24
- * @route '/kasir/print_notarajalf/{kodebooking}'
- */
-export const notarajalf = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: notarajalf.url(args, options),
-    method: 'get',
-})
-
-notarajalf.definition = {
-    methods: ["get","head"],
-    url: '/kasir/print_notarajalf/{kodebooking}',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\KasirController::notarajalf
- * @see app/Http/Controllers/KasirController.php:24
- * @route '/kasir/print_notarajalf/{kodebooking}'
- */
-notarajalf.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { kodebooking: args }
-    }
-
-    
-    if (Array.isArray(args)) {
-        args = {
-                    kodebooking: args[0],
-                }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-                        kodebooking: args.kodebooking,
-                }
-
-    return notarajalf.definition.url
-            .replace('{kodebooking}', parsedArgs.kodebooking.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\KasirController::notarajalf
- * @see app/Http/Controllers/KasirController.php:24
- * @route '/kasir/print_notarajalf/{kodebooking}'
- */
-notarajalf.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: notarajalf.url(args, options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\KasirController::notarajalf
- * @see app/Http/Controllers/KasirController.php:24
- * @route '/kasir/print_notarajalf/{kodebooking}'
- */
-notarajalf.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: notarajalf.url(args, options),
-    method: 'head',
-})
 const print = {
     laporan: Object.assign(laporan, laporan),
 label: Object.assign(label, label),
@@ -774,15 +774,15 @@ resep: Object.assign(resep, resep),
 resepfarmasi: Object.assign(resepfarmasi, resepfarmasi),
 copy_resep: Object.assign(copy_resep, copy_resep),
 penjualanobat: Object.assign(penjualanobat, penjualanobat),
-notapenjualanobat: Object.assign(notapenjualanobat, notapenjualanobat),
 etiket: Object.assign(etiket, etiket),
 gelang: Object.assign(gelang, gelang),
+notapenjualanobat: Object.assign(notapenjualanobat, notapenjualanobat),
+notarajal: Object.assign(notarajal, notarajal),
+notarajalf: Object.assign(notarajalf, notarajalf),
 cpptranap: Object.assign(cpptranap, cpptranap),
 handoverranap: Object.assign(handoverranap, handoverranap),
 dischargeplanningranap: Object.assign(dischargeplanningranap, dischargeplanningranap),
 resumeranap: Object.assign(resumeranap, resumeranap),
-notarajal: Object.assign(notarajal, notarajal),
-notarajalf: Object.assign(notarajalf, notarajalf),
 triase: Object.assign(triase, triase),
 asesmen: Object.assign(asesmen, asesmen),
 berkas: Object.assign(berkas, berkas),

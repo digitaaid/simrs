@@ -155,8 +155,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:data-pasien'])->get('pasien/print_label_pasien', [RiltPasienController::class, 'printLabel'])->name('print.label.pasien');
     Route::middleware(['can:laboratorium'])->get('laboratorium', HasilLaboratoriumIndex::class)->name('laboratorium.index');
     Route::middleware(['can:radiologi'])->get('radiologi', HasilRadiologiIndex::class)->name('radiologi.index');
-    Route::get('penunjang-lainnya', HasilPenunjangIndex::class)->name('penunjang-lainnya.index');
-    Route::get('upload-berkas', FileUploadPasienIndex::class)->name('upload-berkas.index');
+    Route::middleware([PermissionMiddleware::class.':laboratorium|radiologi|rekam-medis|rajal-keperawatan|rajal-pemeriksaan|igd-keperawatan|igd-pemeriksaan|ranap-keperawatan|ranap-pemeriksaan|kemoterapi'])
+        ->get('penunjang-lainnya', HasilPenunjangIndex::class)
+        ->name('penunjang-lainnya.index');
+    Route::middleware([PermissionMiddleware::class.':laboratorium|radiologi|rekam-medis|rajal-pendaftaran|igd-pendaftaran|ranap-pendaftaran|rajal-keperawatan|rajal-pemeriksaan|igd-keperawatan|igd-pemeriksaan|ranap-keperawatan|ranap-pemeriksaan|kemoterapi'])
+        ->get('upload-berkas', FileUploadPasienIndex::class)
+        ->name('upload-berkas.index');
 
     Route::middleware(['can:data-unit'])->get('unit', UnitIndex::class)->name('unit.index');
     Route::middleware(['can:rajal-pendaftaran'])->get('/rilt/monitoring-rajal', [MonitoringRajalRiltController::class, 'index'])->name('rilt.monitoring-rajal.index');
@@ -245,8 +249,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
     Route::middleware(['can:kemoterapi'])->group(function () {
         Route::get('kemoterapi', KemoterapiIndex::class)->name('kemoterapi.index');
+        Route::get('kemoterapi/print/{kode}', [KemoterapiController::class, 'print'])->name('print.kemoterapi');
     });
-    Route::get('kemoterapi/print/{kode}', [KemoterapiController::class, 'print'])->name('print.kemoterapi');
 
     // Laporan Kasir (proses pelayanan-kasir kini ditangani routes/rilt/keuangan.php)
     Route::middleware([PermissionMiddleware::class.':kasir|rajal-kasir|ranap-kasir|igd-kasir|keuangan'])->group(function () {
@@ -269,7 +273,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('rekam-medis/ranap', RekamMedisRanap::class)->name('rekammedis.ranap');
         Route::get('rekam-medis/ranap/edit/{kodebooking}', RekamMedisRanapEdit::class)->name('rekammedis.ranap.edit');
     });
-    Route::get('kamar-bed', KamarBedIndex::class)->name('kamar.bed.index');
+    Route::middleware([PermissionMiddleware::class.':ranap-pendaftaran|ranap-keperawatan|ranap-pemeriksaan|igd-pendaftaran|admin'])
+        ->get('kamar-bed', KamarBedIndex::class)
+        ->name('kamar.bed.index');
 
     Route::middleware(['can:satusehat'])->group(function () {
         Route::get('satusehat/token', TokenIndex::class)->name('satusehat.token');
@@ -278,45 +284,52 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('bpjs/vclaim/suratkontrol_print', [SuratKontrolController::class, 'suratkontrol_print'])->name('vclaim.suratkontrol_print');
         Route::get('bpjs/vclaim/spri_print', [SuratKontrolController::class, 'spri_print'])->name('vclaim.spri_print');
         Route::get('bpjs/vclaim/sep_print', [SepController::class, 'sep_print'])->name('vclaim.sep_print');
+        Route::get('bpjs/vclaim/refspesialis', [PcareController::class, 'refspesialis'])->name('pcare.refspesialis');
     });
-    // Route::middleware(['can:pcare'])->group(function () {
-    Route::get('bpjs/vclaim/refspesialis', [PcareController::class, 'refspesialis'])->name('pcare.refspesialis');
-    // });
+
+    // print (wajib login, verifikasi, dan otorisasi sesuai modul)
+    Route::middleware([PermissionMiddleware::class.':farmasi|apotek|rajal-farmasi|igd-farmasi|ranap-farmasi|rajal-pemeriksaan|igd-pemeriksaan|ranap-pemeriksaan|rekam-medis|rajal-pendaftaran|igd-pendaftaran|ranap-pendaftaran'])->group(function () {
+        Route::get('farmasi/print_resep/{kodebooking}', [FarmasiController::class, 'print_resep'])->name('print.resep');
+        Route::get('farmasi/print_resepfarmasi/{kodebooking}', [FarmasiController::class, 'print_resepfarmasi'])->name('print.resepfarmasi');
+        Route::get('farmasi/print_copy_resep/{kodebooking}', [FarmasiController::class, 'print_copy_resep'])->name('print.copy_resep');
+        Route::get('apoteker/print_penjualan_obat/{kode}', [FarmasiController::class, 'print_penjualan_obat'])->name('print.penjualanobat');
+        Route::get('farmasi/print_etiket', [FarmasiController::class, 'print_etiket'])->name('print.etiket');
+        Route::get('farmasi/print_gelang', [FarmasiController::class, 'print_gelang'])->name('print.gelang');
+    });
+
+    Route::middleware([PermissionMiddleware::class.':kasir|rajal-kasir|ranap-kasir|igd-kasir|keuangan|apotek|farmasi|rekam-medis|rajal-casemix'])->group(function () {
+        Route::get('apoteker/print_nota_penjualanobat/{kode}', [KasirController::class, 'print_nota_penjualanobat'])->name('print.notapenjualanobat');
+        Route::get('kasir/print_notarajal/{kodebooking}', [KasirController::class, 'print_notarajal'])->name('print.notarajal');
+        Route::get('kasir/print_notarajalf/{kodebooking}', [KasirController::class, 'print_notarajalf'])->name('print.notarajalf');
+    });
+
+    Route::middleware([PermissionMiddleware::class.':rekam-medis|rajal-casemix|rajal-keperawatan|rajal-pemeriksaan|rajal-pendaftaran|igd-keperawatan|igd-pemeriksaan|igd-pendaftaran|ranap-keperawatan|ranap-pemeriksaan|ranap-pendaftaran'])->group(function () {
+        Route::get('resumerajal/{kodebooking}', [RekamMedisController::class, 'resumerajal'])->name('resume.rajal');
+        Route::get('resumerajalf/{kodebooking}', [RekamMedisController::class, 'resumerajalf'])->name('resume.rajalf');
+        Route::get('print_cpptranap', [RekamMedisController::class, 'print_cpptranap'])->name('print.cpptranap');
+        Route::get('print_handoverranap', [RekamMedisController::class, 'print_handover_ranap'])->name('print.handoverranap');
+        Route::get('print_dischargeplanningranap', [RekamMedisController::class, 'print_discharge_planning_ranap'])->name('print.dischargeplanningranap');
+        Route::get('print_resumeranap', [RekamMedisController::class, 'print_resumeranap'])->name('print.resumeranap');
+        Route::get('rekammedis/rajal_print/{kodebooking}', [RekamMedisController::class, 'rajal_print'])->name('rekammedis.rajal.print');
+        Route::get('rekammedis/rajal_printf/{kodebooking}', [RekamMedisController::class, 'rajal_printf'])->name('rekammedis.rajal.printf');
+        Route::get('igd/triase/print/{kodebooking}', [RekamMedisController::class, 'print_triase_igd'])->name('print.triase.igd');
+        Route::get('igd/asesmen/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_igd'])->name('print.asesmen.igd');
+        Route::get('igd/asesmen-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_keperawatan_igd'])->name('print.asesmen.keperawatan.igd');
+        Route::get('rajal/asesmen-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_keperawatan_rajal'])->name('print.asesmen.keperawatan.rajal');
+        Route::get('rajal/asesmen-medis/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_medis_rajal'])->name('print.asesmen.medis.rajal');
+        Route::get('rajal/berkas/print/{kodebooking}', [RekamMedisController::class, 'print_berkas_rajal'])->name('print.berkas.rajal');
+        Route::get('igd/observasi/print/{kodebooking}', [RekamMedisController::class, 'print_observasi_igd'])->name('print.observasi.igd');
+        Route::get('igd/discharge-planning/print/{kodebooking}', [RekamMedisController::class, 'print_discharge_planning_igd'])->name('print.discharge.planning.igd');
+        Route::get('igd/resume-medis/print/{kodebooking}', [RekamMedisController::class, 'print_resume_medis_igd'])->name('print.resume.medis.igd');
+        Route::get('igd/berkas/print/{kodebooking}', [RekamMedisController::class, 'print_berkas_igd'])->name('print.berkas.igd');
+        Route::get('ranap/spri/print/{id}', [RekamMedisController::class, 'print_spri_ranap'])->name('print.spri.ranap');
+        Route::get('ranap/asesmen/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_ranap'])->name('print.asesmen.ranap');
+        Route::get('ranap/implementasi-evaluasi/print/{kodebooking}', [RekamMedisController::class, 'print_implementasi_evaluasi_ranap'])->name('print.implementasi.evaluasi.ranap');
+        Route::get('ranap/grafik/print/{kodebooking}', [RekamMedisController::class, 'print_grafik_ranap'])->name('print.grafik.ranap');
+        Route::get('ranap/perintah-lisan/print/{kodebooking}', [RekamMedisController::class, 'print_perintah_lisan_ranap'])->name('print.perintah.lisan.ranap');
+        Route::get('ranap/resume-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_resume_keperawatan_ranap'])->name('print.resume.keperawatan.ranap');
+    });
 });
-// print
-Route::get('farmasi/print_resep/{kodebooking}', [FarmasiController::class, 'print_resep'])->name('print.resep');
-Route::get('farmasi/print_resepfarmasi/{kodebooking}', [FarmasiController::class, 'print_resepfarmasi'])->name('print.resepfarmasi');
-Route::get('farmasi/print_copy_resep/{kodebooking}', [FarmasiController::class, 'print_copy_resep'])->name('print.copy_resep');
-Route::get('apoteker/print_penjualan_obat/{kode}', [FarmasiController::class, 'print_penjualan_obat'])->name('print.penjualanobat');
-Route::get('apoteker/print_nota_penjualanobat/{kode}', [KasirController::class, 'print_nota_penjualanobat'])->name('print.notapenjualanobat');
-Route::get('farmasi/print_etiket', [FarmasiController::class, 'print_etiket'])->name('print.etiket');
-Route::get('farmasi/print_gelang', [FarmasiController::class, 'print_gelang'])->name('print.gelang');
-Route::get('resumerajal/{kodebooking}', [RekamMedisController::class, 'resumerajal'])->name('resume.rajal');
-Route::get('resumerajalf/{kodebooking}', [RekamMedisController::class, 'resumerajalf'])->name('resume.rajalf');
-Route::get('print_cpptranap', [RekamMedisController::class, 'print_cpptranap'])->name('print.cpptranap');
-Route::get('print_handoverranap', [RekamMedisController::class, 'print_handover_ranap'])->name('print.handoverranap');
-Route::get('print_dischargeplanningranap', [RekamMedisController::class, 'print_discharge_planning_ranap'])->name('print.dischargeplanningranap');
-Route::get('print_resumeranap', [RekamMedisController::class, 'print_resumeranap'])->name('print.resumeranap');
-Route::get('rekammedis/rajal_print/{kodebooking}', [RekamMedisController::class, 'rajal_print'])->name('rekammedis.rajal.print');
-Route::get('rekammedis/rajal_printf/{kodebooking}', [RekamMedisController::class, 'rajal_printf'])->name('rekammedis.rajal.printf');
-Route::get('kasir/print_notarajal/{kodebooking}', [KasirController::class, 'print_notarajal'])->name('print.notarajal');
-Route::get('kasir/print_notarajalf/{kodebooking}', [KasirController::class, 'print_notarajalf'])->name('print.notarajalf');
-Route::get('igd/triase/print/{kodebooking}', [RekamMedisController::class, 'print_triase_igd'])->name('print.triase.igd');
-Route::get('igd/asesmen/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_igd'])->name('print.asesmen.igd');
-Route::get('igd/asesmen-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_keperawatan_igd'])->name('print.asesmen.keperawatan.igd');
-Route::get('rajal/asesmen-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_keperawatan_rajal'])->name('print.asesmen.keperawatan.rajal');
-Route::get('rajal/asesmen-medis/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_medis_rajal'])->name('print.asesmen.medis.rajal');
-Route::get('rajal/berkas/print/{kodebooking}', [RekamMedisController::class, 'print_berkas_rajal'])->name('print.berkas.rajal');
-Route::get('igd/observasi/print/{kodebooking}', [RekamMedisController::class, 'print_observasi_igd'])->name('print.observasi.igd');
-Route::get('igd/discharge-planning/print/{kodebooking}', [RekamMedisController::class, 'print_discharge_planning_igd'])->name('print.discharge.planning.igd');
-Route::get('igd/resume-medis/print/{kodebooking}', [RekamMedisController::class, 'print_resume_medis_igd'])->name('print.resume.medis.igd');
-Route::get('igd/berkas/print/{kodebooking}', [RekamMedisController::class, 'print_berkas_igd'])->name('print.berkas.igd');
-Route::get('ranap/spri/print/{id}', [RekamMedisController::class, 'print_spri_ranap'])->name('print.spri.ranap');
-Route::get('ranap/asesmen/print/{kodebooking}', [RekamMedisController::class, 'print_asesmen_ranap'])->name('print.asesmen.ranap');
-Route::get('ranap/implementasi-evaluasi/print/{kodebooking}', [RekamMedisController::class, 'print_implementasi_evaluasi_ranap'])->name('print.implementasi.evaluasi.ranap');
-Route::get('ranap/grafik/print/{kodebooking}', [RekamMedisController::class, 'print_grafik_ranap'])->name('print.grafik.ranap');
-Route::get('ranap/perintah-lisan/print/{kodebooking}', [RekamMedisController::class, 'print_perintah_lisan_ranap'])->name('print.perintah.lisan.ranap');
-Route::get('ranap/resume-keperawatan/print/{kodebooking}', [RekamMedisController::class, 'print_resume_keperawatan_ranap'])->name('print.resume.keperawatan.ranap');
 
 // RILT (React + Inertia + Laravel + Tailwind) base route
 Route::get('/rilt', function () {
