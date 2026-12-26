@@ -483,6 +483,37 @@ class VclaimController extends ApiController
         return $this->response_decrypt($response, $signature);
     }
 
+    public function suratkontrol_insert_v2(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'noSEP' => 'required',
+            'tglRencanaKontrol' => 'required|date',
+            'kodeDokter' => 'required',
+            'poliKontrol' => 'required',
+            'user' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+        $url = $this->api()->base_url.'RencanaKontrol/v2/Insert';
+        $signature = $this->signature();
+        $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+        $payload = [
+            'noSEP' => $request->noSEP,
+            'tglRencanaKontrol' => $request->tglRencanaKontrol,
+            'poliKontrol' => $request->poliKontrol,
+            'kodeDokter' => $request->kodeDokter,
+            'user' => $request->user,
+        ];
+        if (! empty($request->formPRB)) {
+            $payload['formPRB'] = $request->formPRB;
+        }
+        $data = ['request' => $payload];
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
     public function suratkontrol_update(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -510,6 +541,39 @@ class VclaimController extends ApiController
                 'formPRB' => $request->formPRB ?? null,
             ],
         ];
+        $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function suratkontrol_update_v2(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'noSuratKontrol' => 'required',
+            'noSEP' => 'required',
+            'kodeDokter' => 'required',
+            'poliKontrol' => 'required',
+            'tglRencanaKontrol' => 'required|date',
+            'user' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+        $url = $this->api()->base_url.'RencanaKontrol/v2/Update';
+        $signature = $this->signature();
+        $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+        $payload = [
+            'noSuratKontrol' => $request->noSuratKontrol,
+            'noSEP' => $request->noSEP,
+            'kodeDokter' => $request->kodeDokter,
+            'poliKontrol' => $request->poliKontrol,
+            'tglRencanaKontrol' => $request->tglRencanaKontrol,
+            'user' => $request->user,
+        ];
+        if (! empty($request->formPRB)) {
+            $payload['formPRB'] = $request->formPRB;
+        }
+        $data = ['request' => $payload];
         $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
 
         return $this->response_decrypt($response, $signature);
@@ -636,7 +700,10 @@ class VclaimController extends ApiController
         if ($validator->fails()) {
             return $this->sendError($validator->errors()->first(), 400);
         }
-        $url = $this->api()->base_url.'RencanaKontrol/JadwalPraktekDokter/JnsKontrol/2/KdPoli/'.$request->kodePoli.'/TglRencanaKontrol/'.$request->tglRencanaKontrol;
+        $jenisKontrol = in_array((string) ($request->jenisKontrol ?? '2'), ['1', '2'], true)
+            ? (string) ($request->jenisKontrol ?? '2')
+            : '2';
+        $url = $this->api()->base_url.'RencanaKontrol/JadwalPraktekDokter/JnsKontrol/'.$jenisKontrol.'/KdPoli/'.$request->kodePoli.'/TglRencanaKontrol/'.$request->tglRencanaKontrol;
         $signature = $this->signature();
         $response = Http::withHeaders($signature)->timeout(15)->get($url);
 
@@ -733,6 +800,21 @@ class VclaimController extends ApiController
         return $this->response_decrypt($response, $signature);
     }
 
+    public function rujukan_peserta_single(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'nomorkartu' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+        $url = $this->api()->base_url.'Rujukan/Peserta/'.$request->nomorkartu;
+        $signature = $this->signature();
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
     public function rujukan_rs_nomor(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -757,6 +839,21 @@ class VclaimController extends ApiController
             return $this->sendError($validator->errors()->first(), 400);
         }
         $url = $this->api()->base_url.'Rujukan/RS/List/Peserta/'.$request->nomorkartu;
+        $signature = $this->signature();
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_rs_peserta_single(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'nomorkartu' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+        $url = $this->api()->base_url.'Rujukan/RS/Peserta/'.$request->nomorkartu;
         $signature = $this->signature();
         $response = Http::withHeaders($signature)->timeout(15)->get($url);
 
@@ -790,6 +887,238 @@ class VclaimController extends ApiController
             return $this->sendError($validator->errors()->first(), 400);
         }
         $url = $this->api()->base_url.'Rujukan/Keluar/List/tglMulai/'.$request->tglMulai.'/tglAkhir/'.$request->tglAkhir;
+        $signature = $this->signature();
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_keluar_detail(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'noRujukan' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+        $url = $this->api()->base_url.'Rujukan/Keluar/'.$request->noRujukan;
+        $signature = $this->signature();
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_insert(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'noSep' => 'required',
+            'tglRujukan' => 'required|date',
+            'tglRencanaKunjungan' => 'required|date',
+            'ppkDirujuk' => 'required',
+            'jnsPelayanan' => 'required|in:1,2',
+            'catatan' => 'nullable|string',
+            'diagRujukan' => 'required',
+            'tipeRujukan' => 'required|in:0,1,2',
+            'poliRujukan' => 'nullable|string',
+            'user' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+
+        $url = $this->api()->base_url.'Rujukan/2.0/insert';
+        $signature = $this->signature();
+        $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+        $data = [
+            'request' => [
+                't_rujukan' => [
+                    'noSep' => (string) $request->noSep,
+                    'tglRujukan' => (string) $request->tglRujukan,
+                    'tglRencanaKunjungan' => (string) $request->tglRencanaKunjungan,
+                    'ppkDirujuk' => (string) $request->ppkDirujuk,
+                    'jnsPelayanan' => (string) $request->jnsPelayanan,
+                    'catatan' => (string) ($request->catatan ?? ''),
+                    'diagRujukan' => (string) $request->diagRujukan,
+                    'tipeRujukan' => (string) $request->tipeRujukan,
+                    'poliRujukan' => (string) $request->tipeRujukan === '2' ? '' : (string) ($request->poliRujukan ?? ''),
+                    'user' => (string) $request->user,
+                ],
+            ],
+        ];
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_update(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'noRujukan' => 'required',
+            'tglRujukan' => 'required|date',
+            'tglRencanaKunjungan' => 'required|date',
+            'ppkDirujuk' => 'required',
+            'jnsPelayanan' => 'required|in:1,2',
+            'catatan' => 'nullable|string',
+            'diagRujukan' => 'required',
+            'tipeRujukan' => 'required|in:0,1,2',
+            'poliRujukan' => 'nullable|string',
+            'user' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+
+        $url = $this->api()->base_url.'Rujukan/2.0/Update';
+        $signature = $this->signature();
+        $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+        $data = [
+            'request' => [
+                't_rujukan' => [
+                    'noRujukan' => (string) $request->noRujukan,
+                    'tglRujukan' => (string) $request->tglRujukan,
+                    'tglRencanaKunjungan' => (string) $request->tglRencanaKunjungan,
+                    'ppkDirujuk' => (string) $request->ppkDirujuk,
+                    'jnsPelayanan' => (string) $request->jnsPelayanan,
+                    'catatan' => (string) ($request->catatan ?? ''),
+                    'diagRujukan' => (string) $request->diagRujukan,
+                    'tipeRujukan' => (string) $request->tipeRujukan,
+                    'poliRujukan' => (string) $request->tipeRujukan === '2' ? '' : (string) ($request->poliRujukan ?? ''),
+                    'user' => (string) $request->user,
+                ],
+            ],
+        ];
+        $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_delete(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'noRujukan' => 'required',
+            'user' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+
+        $url = $this->api()->base_url.'Rujukan/delete';
+        $signature = $this->signature();
+        $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+        $data = [
+            'request' => [
+                't_rujukan' => [
+                    'noRujukan' => (string) $request->noRujukan,
+                    'user' => (string) $request->user,
+                ],
+            ],
+        ];
+        $response = Http::withHeaders($signature)->timeout(15)->delete($url, $data);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_khusus_list(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'bulan' => 'required|integer|min:1|max:12',
+            'tahun' => 'required|integer|min:2000|max:2100',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+
+        $bulan = str_pad((string) $request->bulan, 2, '0', STR_PAD_LEFT);
+        $url = $this->api()->base_url.'Rujukan/Khusus/List/Bulan/'.$bulan.'/Tahun/'.$request->tahun;
+        $signature = $this->signature();
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_khusus_insert(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'noRujukan' => 'required|string',
+            'diagnosa' => 'required|array|min:1',
+            'diagnosa.*.kode' => 'required|string',
+            'procedure' => 'nullable|array',
+            'procedure.*.kode' => 'required_with:procedure|string',
+            'user' => 'required|string',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+
+        $url = $this->api()->base_url.'Rujukan/Khusus/insert';
+        $signature = $this->signature();
+        $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+        $data = [
+            'noRujukan' => (string) $request->noRujukan,
+            'diagnosa' => array_values(array_map(fn ($d) => ['kode' => (string) ($d['kode'] ?? '')], (array) $request->diagnosa)),
+            'procedure' => array_values(array_map(fn ($p) => ['kode' => (string) ($p['kode'] ?? '')], (array) ($request->procedure ?? []))),
+            'user' => (string) $request->user,
+        ];
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_khusus_delete(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'idRujukan' => 'required',
+            'noRujukan' => 'required|string',
+            'user' => 'required|string',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+
+        $url = $this->api()->base_url.'Rujukan/Khusus/delete';
+        $signature = $this->signature();
+        $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+        $data = [
+            'request' => [
+                't_rujukan' => [
+                    'idRujukan' => (string) $request->idRujukan,
+                    'noRujukan' => (string) $request->noRujukan,
+                    'user' => (string) $request->user,
+                ],
+            ],
+        ];
+        $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_list_spesialistik(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'ppkRujukan' => 'required|string',
+            'tglRujukan' => 'required|date',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+
+        $url = $this->api()->base_url.'Rujukan/ListSpesialistik/PPKRujukan/'.$request->ppkRujukan.'/TglRujukan/'.$request->tglRujukan;
+        $signature = $this->signature();
+        $response = Http::withHeaders($signature)->timeout(15)->get($url);
+
+        return $this->response_decrypt($response, $signature);
+    }
+
+    public function rujukan_list_sarana(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'ppkRujukan' => 'required|string',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors()->first(), 400);
+        }
+
+        $url = $this->api()->base_url.'Rujukan/ListSarana/PPKRujukan/'.$request->ppkRujukan;
         $signature = $this->signature();
         $response = Http::withHeaders($signature)->timeout(15)->get($url);
 

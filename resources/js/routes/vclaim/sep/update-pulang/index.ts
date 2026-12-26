@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1006
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1742
  * @route '/bpjs/vclaim/sep/update-pulang/list'
  */
 export const list = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ list.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1006
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1742
  * @route '/bpjs/vclaim/sep/update-pulang/list'
  */
 list.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ list.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1006
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1742
  * @route '/bpjs/vclaim/sep/update-pulang/list'
  */
 list.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

@@ -28,10 +28,50 @@ Route::middleware(['can:bpjs-vclaim'])->group(function () {
         ->name('vclaim.referensi.search');
     Route::get('bpjs/vclaim/surat-kontrol', [VclaimRiltController::class, 'suratKontrol'])
         ->name('vclaim.suratkontrol');
+    Route::post('bpjs/vclaim/surat-kontrol/detail', [VclaimRiltController::class, 'suratKontrolDetail'])
+        ->name('vclaim.suratkontrol.detail');
+    Route::post('bpjs/vclaim/surat-kontrol/cari-sep', [VclaimRiltController::class, 'suratKontrolCariSep'])
+        ->name('vclaim.suratkontrol.cari-sep');
+    Route::post('bpjs/vclaim/surat-kontrol/by-noka', [VclaimRiltController::class, 'suratKontrolByNoka'])
+        ->name('vclaim.suratkontrol.by-noka');
+    Route::post('bpjs/vclaim/surat-kontrol/poli', [VclaimRiltController::class, 'suratKontrolPoli'])
+        ->name('vclaim.suratkontrol.poli');
+    Route::post('bpjs/vclaim/surat-kontrol/dokter', [VclaimRiltController::class, 'suratKontrolDokter'])
+        ->name('vclaim.suratkontrol.dokter');
+    Route::post('bpjs/vclaim/surat-kontrol/insert', [VclaimRiltController::class, 'suratKontrolInsert'])
+        ->name('vclaim.suratkontrol.insert');
+    Route::post('bpjs/vclaim/surat-kontrol/update', [VclaimRiltController::class, 'suratKontrolUpdate'])
+        ->name('vclaim.suratkontrol.update');
+    Route::post('bpjs/vclaim/surat-kontrol/spri/insert', [VclaimRiltController::class, 'spriInsert'])
+        ->name('vclaim.suratkontrol.spri.insert');
+    Route::post('bpjs/vclaim/surat-kontrol/spri/update', [VclaimRiltController::class, 'spriUpdate'])
+        ->name('vclaim.suratkontrol.spri.update');
     Route::delete('bpjs/vclaim/surat-kontrol', [VclaimRiltController::class, 'suratKontrolDelete'])
         ->name('vclaim.suratkontrol.delete');
     Route::get('bpjs/vclaim/rujukan', [VclaimRiltController::class, 'rujukan'])
         ->name('vclaim.rujukan');
+    Route::post('bpjs/vclaim/rujukan/insert', [VclaimRiltController::class, 'rujukanInsert'])
+        ->name('vclaim.rujukan.insert');
+    Route::post('bpjs/vclaim/rujukan/update', [VclaimRiltController::class, 'rujukanUpdate'])
+        ->name('vclaim.rujukan.update');
+    Route::delete('bpjs/vclaim/rujukan', [VclaimRiltController::class, 'rujukanDelete'])
+        ->name('vclaim.rujukan.delete');
+    Route::post('bpjs/vclaim/rujukan/keluar/detail', [VclaimRiltController::class, 'rujukanKeluarDetail'])
+        ->name('vclaim.rujukan.keluar.detail');
+    Route::get('bpjs/vclaim/rujukan/keluar/{noRujukan}/print', [VclaimRiltController::class, 'rujukanKeluarPrint'])
+        ->name('vclaim.rujukan.keluar.print');
+    Route::post('bpjs/vclaim/rujukan/jumlah-sep', [VclaimRiltController::class, 'rujukanJumlahSep'])
+        ->name('vclaim.rujukan.jumlah-sep');
+    Route::post('bpjs/vclaim/rujukan/khusus/list', [VclaimRiltController::class, 'rujukanKhususList'])
+        ->name('vclaim.rujukan.khusus.list');
+    Route::post('bpjs/vclaim/rujukan/khusus/insert', [VclaimRiltController::class, 'rujukanKhususInsert'])
+        ->name('vclaim.rujukan.khusus.insert');
+    Route::delete('bpjs/vclaim/rujukan/khusus', [VclaimRiltController::class, 'rujukanKhususDelete'])
+        ->name('vclaim.rujukan.khusus.delete');
+    Route::post('bpjs/vclaim/rujukan/spesialistik', [VclaimRiltController::class, 'rujukanListSpesialistik'])
+        ->name('vclaim.rujukan.spesialistik');
+    Route::post('bpjs/vclaim/rujukan/sarana', [VclaimRiltController::class, 'rujukanListSarana'])
+        ->name('vclaim.rujukan.sarana');
     Route::get('bpjs/vclaim/sep', [VclaimRiltController::class, 'sep'])
         ->name('vclaim.sep');
     Route::post('bpjs/vclaim/sep/detail', [VclaimRiltController::class, 'sepDetail'])

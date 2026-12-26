@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::status
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1340
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2076
  * @route '/bpjs/vclaim/sep/fingerprint/status'
  */
 export const status = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ status.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::status
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1340
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2076
  * @route '/bpjs/vclaim/sep/fingerprint/status'
  */
 status.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ status.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::status
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1340
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2076
  * @route '/bpjs/vclaim/sep/fingerprint/status'
  */
 status.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ status.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1369
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2105
  * @route '/bpjs/vclaim/sep/fingerprint/list'
  */
 export const list = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ list.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1369
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2105
  * @route '/bpjs/vclaim/sep/fingerprint/list'
  */
 list.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ list.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1369
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2105
  * @route '/bpjs/vclaim/sep/fingerprint/list'
  */
 list.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -69,7 +69,7 @@ list.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::randomQuestion
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1399
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2135
  * @route '/bpjs/vclaim/sep/fingerprint/random-question'
  */
 export const randomQuestion = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -84,7 +84,7 @@ randomQuestion.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::randomQuestion
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1399
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2135
  * @route '/bpjs/vclaim/sep/fingerprint/random-question'
  */
 randomQuestion.url = (options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ randomQuestion.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::randomQuestion
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1399
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2135
  * @route '/bpjs/vclaim/sep/fingerprint/random-question'
  */
 randomQuestion.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -103,7 +103,7 @@ randomQuestion.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::randomAnswer
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1428
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2164
  * @route '/bpjs/vclaim/sep/fingerprint/random-answer'
  */
 export const randomAnswer = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -118,7 +118,7 @@ randomAnswer.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::randomAnswer
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1428
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2164
  * @route '/bpjs/vclaim/sep/fingerprint/random-answer'
  */
 randomAnswer.url = (options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ randomAnswer.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::randomAnswer
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1428
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2164
  * @route '/bpjs/vclaim/sep/fingerprint/random-answer'
  */
 randomAnswer.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
