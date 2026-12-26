@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Spatie\Permission\Models\Permission;
@@ -15,12 +16,21 @@ use Tests\TestCase;
 
 class VclaimActivityLogTest extends TestCase
 {
+    use DatabaseTransactions;
+
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->assertSame('sqlite', DB::connection()->getDriverName());
-        $this->assertSame(':memory:', DB::connection()->getDatabaseName());
+        if (DB::connection()->getDriverName() === 'sqlite' && DB::connection()->getDatabaseName() === ':memory:') {
+            $this->ensureSqliteTestTables();
+        }
+
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+    }
+
+    private function ensureSqliteTestTables(): void
+    {
 
         if (! Schema::hasTable('users')) {
             Schema::create('users', function (Blueprint $table): void {
@@ -109,8 +119,6 @@ class VclaimActivityLogTest extends TestCase
                 $table->timestamps();
             });
         }
-
-        app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
 
     private function makeAuthorizedUser(): User

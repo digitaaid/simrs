@@ -28,8 +28,16 @@ class RiltRujukanVclaimTest extends TestCase
     {
         parent::setUp();
 
-        $this->assertSame('sqlite', DB::connection()->getDriverName());
-        $this->assertSame(':memory:', DB::connection()->getDatabaseName());
+        if (DB::connection()->getDriverName() === 'sqlite' && DB::connection()->getDatabaseName() === ':memory:') {
+            $this->ensureSqliteTestTables();
+        }
+
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+        $this->freezeTime();
+    }
+
+    private function ensureSqliteTestTables(): void
+    {
 
         if (! Schema::hasTable('users')) {
             Schema::create('users', function (Blueprint $table): void {
@@ -118,9 +126,6 @@ class RiltRujukanVclaimTest extends TestCase
                 $table->timestamps();
             });
         }
-
-        app(PermissionRegistrar::class)->forgetCachedPermissions();
-        $this->freezeTime();
     }
 
     private function makeVclaimUser(array $permissions = ['bpjs-vclaim']): User
