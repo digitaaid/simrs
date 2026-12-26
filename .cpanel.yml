@@ -1,10 +1,12 @@
 ---
 deployment:
   tasks:
+    - export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
     - export APPPATH=$HOME/repositories/simrs
     - export DEPLOYPATH=$HOME/public_html/
     - mkdir -p $DEPLOYPATH
-    - cd $APPPATH && composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --ignore-platform-req=php
+    - cd $APPPATH && composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-scripts --ignore-platform-req=php
+    - cd $APPPATH && php artisan package:discover --ansi
     - cd $APPPATH && if command -v rsync >/dev/null 2>&1; then rsync -av --exclude='index.php' --exclude='storage' public/ $DEPLOYPATH; else tar -cf - -C public --exclude='./index.php' --exclude='./storage' . | tar -xf - -C $DEPLOYPATH; fi
     - cd $APPPATH && php artisan migrate --force
     - cd $APPPATH && php artisan optimize:clear
