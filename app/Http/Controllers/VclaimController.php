@@ -12,6 +12,8 @@ use LZCompressor\LZString;
 
 class VclaimController extends ApiController
 {
+    private ?string $lastDecryptKey = null;
+
     // API VCLAIM
     public function api()
     {
@@ -37,7 +39,7 @@ class VclaimController extends ApiController
         $data['x-cons-id'] = $cons_id;
         $data['x-timestamp'] = $tStamp;
         $data['x-signature'] = $encodedSignature;
-        $data['decrypt_key'] = $cons_id.$secretKey.$tStamp;
+        $this->lastDecryptKey = $cons_id.$secretKey.$tStamp;
 
         return $data;
     }
@@ -64,7 +66,8 @@ class VclaimController extends ApiController
         $message = $body->metaData->message ?? 'Terjadi kesalahan';
         if ($code == 200 || $code == 1) {
             $encrypted = $body->response ?? null;
-            $data = $encrypted ? json_decode($this->stringDecrypt($signature['decrypt_key'], $encrypted)) : null;
+            $decryptKey = $this->lastDecryptKey ?? ($signature['decrypt_key'] ?? '');
+            $data = $encrypted ? json_decode($this->stringDecrypt($decryptKey, $encrypted)) : null;
             if ($code == 1) {
                 $code = 200;
             }
@@ -475,7 +478,6 @@ class VclaimController extends ApiController
                 'poliKontrol' => $request->poliKontrol,
                 'kodeDokter' => $request->kodeDokter,
                 'user' => $request->user,
-                'formPRB' => $request->formPRB ?? null,
             ],
         ];
         $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
@@ -538,7 +540,6 @@ class VclaimController extends ApiController
                 'poliKontrol' => $request->poliKontrol,
                 'tglRencanaKontrol' => $request->tglRencanaKontrol,
                 'user' => $request->user,
-                'formPRB' => $request->formPRB ?? null,
             ],
         ];
         $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
@@ -1619,6 +1620,175 @@ class VclaimController extends ApiController
         $response = Http::withHeaders($signature)->timeout(15)->get($url);
 
         return $this->response_decrypt($response, $signature);
+    }
+
+    public function lpk_insert(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'noSep' => 'required|string',
+                'tglMasuk' => 'required|date',
+                'tglKeluar' => 'required|date',
+                'jaminan' => 'required|string',
+                'poli' => 'nullable|string',
+                'ruangRawat' => 'required|string',
+                'kelasRawat' => 'required|string',
+                'spesialistik' => 'required|string',
+                'caraKeluar' => 'required|string',
+                'kondisiPulang' => 'required|string',
+                'diagnosa' => 'required|array|min:1',
+                'procedure' => 'nullable|array',
+                'tindakLanjut' => 'required|string',
+                'kodePPK' => 'nullable|string',
+                'tglKontrol' => 'nullable|string',
+                'poliKontrol' => 'nullable|string',
+                'DPJP' => 'required|string',
+                'user' => 'required|string',
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url.'LPK/insert';
+            $signature = $this->signature();
+            $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+            $data = [
+                'request' => [
+                    't_lpk' => [
+                        'noSep' => (string) $request->noSep,
+                        'tglMasuk' => (string) $request->tglMasuk,
+                        'tglKeluar' => (string) $request->tglKeluar,
+                        'jaminan' => (string) $request->jaminan,
+                        'poli' => [
+                            'poli' => (string) ($request->poli ?? ''),
+                        ],
+                        'perawatan' => [
+                            'ruangRawat' => (string) $request->ruangRawat,
+                            'kelasRawat' => (string) $request->kelasRawat,
+                            'spesialistik' => (string) $request->spesialistik,
+                            'caraKeluar' => (string) $request->caraKeluar,
+                            'kondisiPulang' => (string) $request->kondisiPulang,
+                        ],
+                        'diagnosa' => array_values((array) $request->diagnosa),
+                        'procedure' => array_values((array) ($request->procedure ?? [])),
+                        'rencanaTL' => [
+                            'tindakLanjut' => (string) $request->tindakLanjut,
+                            'dirujukKe' => [
+                                'kodePPK' => (string) ($request->kodePPK ?? ''),
+                            ],
+                            'kontrolKembali' => [
+                                'tglKontrol' => (string) ($request->tglKontrol ?? ''),
+                                'poli' => (string) ($request->poliKontrol ?? ''),
+                            ],
+                        ],
+                        'DPJP' => (string) $request->DPJP,
+                        'user' => (string) $request->user,
+                    ],
+                ],
+            ];
+            $response = Http::withHeaders($signature)->timeout(15)->post($url, $data);
+
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
+    }
+
+    public function lpk_update(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'noSep' => 'required|string',
+                'tglMasuk' => 'required|date',
+                'tglKeluar' => 'required|date',
+                'jaminan' => 'required|string',
+                'poli' => 'nullable|string',
+                'ruangRawat' => 'required|string',
+                'kelasRawat' => 'required|string',
+                'spesialistik' => 'required|string',
+                'caraKeluar' => 'required|string',
+                'kondisiPulang' => 'required|string',
+                'diagnosa' => 'required|array|min:1',
+                'procedure' => 'nullable|array',
+                'tindakLanjut' => 'required|string',
+                'kodePPK' => 'nullable|string',
+                'tglKontrol' => 'nullable|string',
+                'poliKontrol' => 'nullable|string',
+                'DPJP' => 'required|string',
+                'user' => 'required|string',
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url.'LPK/update';
+            $signature = $this->signature();
+            $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+            $data = [
+                'request' => [
+                    't_lpk' => [
+                        'noSep' => (string) $request->noSep,
+                        'tglMasuk' => (string) $request->tglMasuk,
+                        'tglKeluar' => (string) $request->tglKeluar,
+                        'jaminan' => (string) $request->jaminan,
+                        'poli' => [
+                            'poli' => (string) ($request->poli ?? ''),
+                        ],
+                        'perawatan' => [
+                            'ruangRawat' => (string) $request->ruangRawat,
+                            'kelasRawat' => (string) $request->kelasRawat,
+                            'spesialistik' => (string) $request->spesialistik,
+                            'caraKeluar' => (string) $request->caraKeluar,
+                            'kondisiPulang' => (string) $request->kondisiPulang,
+                        ],
+                        'diagnosa' => array_values((array) $request->diagnosa),
+                        'procedure' => array_values((array) ($request->procedure ?? [])),
+                        'rencanaTL' => [
+                            'tindakLanjut' => (string) $request->tindakLanjut,
+                            'dirujukKe' => [
+                                'kodePPK' => (string) ($request->kodePPK ?? ''),
+                            ],
+                            'kontrolKembali' => [
+                                'tglKontrol' => (string) ($request->tglKontrol ?? ''),
+                                'poli' => (string) ($request->poliKontrol ?? ''),
+                            ],
+                        ],
+                        'DPJP' => (string) $request->DPJP,
+                        'user' => (string) $request->user,
+                    ],
+                ],
+            ];
+            $response = Http::withHeaders($signature)->timeout(15)->put($url, $data);
+
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
+    }
+
+    public function lpk_delete(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'noSep' => 'required|string',
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError($validator->errors()->first(), 400);
+            }
+            $url = $this->api()->base_url.'LPK/delete';
+            $signature = $this->signature();
+            $signature['Content-Type'] = 'application/x-www-form-urlencoded';
+            $data = [
+                'request' => [
+                    't_lpk' => [
+                        'noSep' => (string) $request->noSep,
+                    ],
+                ],
+            ];
+            $response = Http::withHeaders($signature)->timeout(15)->delete($url, $data);
+
+            return $this->response_decrypt($response, $signature);
+        } catch (\Throwable $th) {
+            return $this->sendError($th->getMessage(), 500);
+        }
     }
 
     // PRB (Program Rujuk Balik)

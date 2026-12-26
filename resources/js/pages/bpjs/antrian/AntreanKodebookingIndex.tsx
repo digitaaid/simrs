@@ -9,10 +9,16 @@ import {
     SearchXIcon,
     UsersIcon,
 } from '@/components/layout/Icons';
+import { BatalAntreanModal } from '@/components/bpjs/BatalAntreanModal';
 import { Badge, type BadgeVariant } from '@/components/ui/Badge';
 import { formatTanggalIndonesia, formatTanggalWaktuIndonesia } from '@/components/ui/DateInput';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { riltButtonPrimaryClass, riltButtonSecondaryClass, riltInputClass } from '@/components/ui/FormField';
+import {
+    riltButtonDangerClass,
+    riltButtonPrimaryClass,
+    riltButtonSecondaryClass,
+    riltInputClass,
+} from '@/components/ui/FormField';
 import { PageCard } from '@/components/ui/PageCard';
 import AppLayout from '@/layouts/AppLayout';
 import { showRiltToast } from '@/lib/toast';
@@ -160,6 +166,7 @@ export default function AntreanKodebookingIndex({ kodebooking, antrian, taskid, 
     const [kode, setKode] = useState(kodebooking);
     const [copiedField, setCopiedField] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+    const [batalOpen, setBatalOpen] = useState(false);
 
     const copyText = (field: string, text: string) => {
         if (!text || text === '-') return;
@@ -312,6 +319,22 @@ export default function AntreanKodebookingIndex({ kodebooking, antrian, taskid, 
                                             >
                                                 {copiedField === 'header-kodebooking' ? 'Tersalin!' : 'Salin'}
                                             </button>
+                                            <Link
+                                                href={`/bpjs/antrian/listtaskid?kodebooking=${encodeURIComponent(asText(antrian.kodebooking))}`}
+                                                className={riltButtonSecondaryClass}
+                                            >
+                                                Kelola Task ID
+                                            </Link>
+                                            {!statusText.toLowerCase().includes('batal') &&
+                                                !statusText.toLowerCase().includes('selesai') && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setBatalOpen(true)}
+                                                        className={riltButtonDangerClass}
+                                                    >
+                                                        Batal Antrean
+                                                    </button>
+                                                )}
                                         </div>
                                         <div className="mt-1.5 flex flex-wrap items-center gap-2">
                                             <Badge variant={getStatusVariant(statusText)}>{statusText}</Badge>
@@ -518,6 +541,13 @@ export default function AntreanKodebookingIndex({ kodebooking, antrian, taskid, 
                                 </dl>
                             </details>
                         )}
+
+                        <BatalAntreanModal
+                            open={batalOpen}
+                            kodebooking={asText(antrian.kodebooking)}
+                            onClose={() => setBatalOpen(false)}
+                            onSuccess={() => router.reload({ only: ['antrian', 'taskid', 'errorMsg'] })}
+                        />
                     </>
                 )}
             </div>

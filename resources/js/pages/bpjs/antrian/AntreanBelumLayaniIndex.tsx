@@ -6,6 +6,7 @@ import {
     type DokterRefItem,
     type PoliRefItem,
 } from '@/components/bpjs/AntrianBpjsTable';
+import { BatalAntreanModal } from '@/components/bpjs/BatalAntreanModal';
 import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
@@ -25,6 +26,7 @@ export default function AntreanBelumLayaniIndex({
     errorMsg,
 }: Props) {
     const [loading, setLoading] = useState(false);
+    const [batalItem, setBatalItem] = useState<AntrianBpjsItem | null>(null);
 
     const reload = () => {
         router.reload({
@@ -81,8 +83,17 @@ export default function AntreanBelumLayaniIndex({
                     dokters={dokters}
                     showTanggal
                     emptyMessage="Tidak ada antrean yang belum dilayani."
+                    onBatal={(item) => setBatalItem(item)}
                 />
             </PageCard>
+
+            <BatalAntreanModal
+                open={batalItem !== null}
+                kodebooking={String(batalItem?.kodebooking ?? '')}
+                labelPasien={batalItem?.nama?.trim() || undefined}
+                onClose={() => setBatalItem(null)}
+                onSuccess={reload}
+            />
         </AppLayout>
     );
 }

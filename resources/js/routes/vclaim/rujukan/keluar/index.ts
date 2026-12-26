@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::detail
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1099
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1372
  * @route '/bpjs/vclaim/rujukan/keluar/detail'
  */
 export const detail = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ detail.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::detail
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1099
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1372
  * @route '/bpjs/vclaim/rujukan/keluar/detail'
  */
 detail.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ detail.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::detail
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1099
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1372
  * @route '/bpjs/vclaim/rujukan/keluar/detail'
  */
 detail.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ detail.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::print
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1130
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1403
  * @route '/bpjs/vclaim/rujukan/keluar/{noRujukan}/print'
  */
 export const print = (args: { noRujukan: string | number } | [noRujukan: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -50,7 +50,7 @@ print.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::print
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1130
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1403
  * @route '/bpjs/vclaim/rujukan/keluar/{noRujukan}/print'
  */
 print.url = (args: { noRujukan: string | number } | [noRujukan: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -78,7 +78,7 @@ print.url = (args: { noRujukan: string | number } | [noRujukan: string | number 
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::print
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1130
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1403
  * @route '/bpjs/vclaim/rujukan/keluar/{noRujukan}/print'
  */
 print.get = (args: { noRujukan: string | number } | [noRujukan: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -87,7 +87,7 @@ print.get = (args: { noRujukan: string | number } | [noRujukan: string | number 
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::print
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1130
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1403
  * @route '/bpjs/vclaim/rujukan/keluar/{noRujukan}/print'
  */
 print.head = (args: { noRujukan: string | number } | [noRujukan: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

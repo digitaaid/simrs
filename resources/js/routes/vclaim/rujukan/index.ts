@@ -3,7 +3,7 @@ import keluar from './keluar'
 import khusus from './khusus'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:972
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1245
  * @route '/bpjs/vclaim/rujukan/insert'
  */
 export const insert = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -18,7 +18,7 @@ insert.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:972
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1245
  * @route '/bpjs/vclaim/rujukan/insert'
  */
 insert.url = (options?: RouteQueryOptions) => {
@@ -27,7 +27,7 @@ insert.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:972
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1245
  * @route '/bpjs/vclaim/rujukan/insert'
  */
 insert.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -37,7 +37,7 @@ insert.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1021
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1294
  * @route '/bpjs/vclaim/rujukan/update'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -52,7 +52,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1021
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1294
  * @route '/bpjs/vclaim/rujukan/update'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -61,7 +61,7 @@ update.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1021
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1294
  * @route '/bpjs/vclaim/rujukan/update'
  */
 update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -71,7 +71,7 @@ update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1070
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1343
  * @route '/bpjs/vclaim/rujukan'
  */
 export const deleteMethod = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -86,7 +86,7 @@ deleteMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1070
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1343
  * @route '/bpjs/vclaim/rujukan'
  */
 deleteMethod.url = (options?: RouteQueryOptions) => {
@@ -95,7 +95,7 @@ deleteMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1070
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1343
  * @route '/bpjs/vclaim/rujukan'
  */
 deleteMethod.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -105,7 +105,7 @@ deleteMethod.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> =
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::jumlahSep
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1163
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1436
  * @route '/bpjs/vclaim/rujukan/jumlah-sep'
  */
 export const jumlahSep = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -120,7 +120,7 @@ jumlahSep.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::jumlahSep
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1163
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1436
  * @route '/bpjs/vclaim/rujukan/jumlah-sep'
  */
 jumlahSep.url = (options?: RouteQueryOptions) => {
@@ -129,7 +129,7 @@ jumlahSep.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::jumlahSep
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1163
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1436
  * @route '/bpjs/vclaim/rujukan/jumlah-sep'
  */
 jumlahSep.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -139,7 +139,7 @@ jumlahSep.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::spesialistik
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1297
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1570
  * @route '/bpjs/vclaim/rujukan/spesialistik'
  */
 export const spesialistik = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -154,7 +154,7 @@ spesialistik.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::spesialistik
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1297
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1570
  * @route '/bpjs/vclaim/rujukan/spesialistik'
  */
 spesialistik.url = (options?: RouteQueryOptions) => {
@@ -163,7 +163,7 @@ spesialistik.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::spesialistik
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1297
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1570
  * @route '/bpjs/vclaim/rujukan/spesialistik'
  */
 spesialistik.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -173,7 +173,7 @@ spesialistik.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::sarana
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1330
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1603
  * @route '/bpjs/vclaim/rujukan/sarana'
  */
 export const sarana = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -188,7 +188,7 @@ sarana.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::sarana
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1330
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1603
  * @route '/bpjs/vclaim/rujukan/sarana'
  */
 sarana.url = (options?: RouteQueryOptions) => {
@@ -197,7 +197,7 @@ sarana.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::sarana
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1330
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1603
  * @route '/bpjs/vclaim/rujukan/sarana'
  */
 sarana.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

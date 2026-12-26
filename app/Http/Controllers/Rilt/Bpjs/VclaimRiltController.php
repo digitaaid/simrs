@@ -60,6 +60,152 @@ class VclaimRiltController extends Controller
         ]);
     }
 
+    public function lpkInsert(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noSep' => 'required|string',
+            'tglMasuk' => 'required|date',
+            'tglKeluar' => 'required|date',
+            'jaminan' => 'required|string',
+            'poli' => 'nullable|string',
+            'ruangRawat' => 'required|string',
+            'kelasRawat' => 'required|string',
+            'spesialistik' => 'required|string',
+            'caraKeluar' => 'required|string',
+            'kondisiPulang' => 'required|string',
+            'diagnosa' => 'required|array|min:1',
+            'diagnosa.*.kode' => 'required|string',
+            'diagnosa.*.level' => 'required|in:1,2',
+            'procedure' => 'nullable|array',
+            'procedure.*.kode' => 'required_with:procedure|string',
+            'tindakLanjut' => 'required|in:1,2,3,4',
+            'kodePPK' => 'nullable|string',
+            'tglKontrol' => 'nullable|string',
+            'poliKontrol' => 'nullable|string',
+            'DPJP' => 'required|string',
+        ]);
+
+        $payload = array_merge($validated, [
+            'diagnosa' => array_values(array_map(fn (array $row): array => [
+                'kode' => trim($row['kode']),
+                'level' => (string) $row['level'],
+            ], $validated['diagnosa'])),
+            'procedure' => array_values(array_map(fn (array $row): array => [
+                'kode' => trim($row['kode']),
+            ], $validated['procedure'] ?? [])),
+            'user' => (string) (auth()->user()?->name ?? 'admin'),
+        ]);
+
+        [$res, $err] = $this->callVclaim('lpk_insert', $payload);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil membuat LPK VClaim' : 'Gagal membuat LPK VClaim',
+            $ok,
+            [
+                'action' => 'lpk_insert',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_masuk' => $validated['tglMasuk'],
+                'tgl_keluar' => $validated['tglKeluar'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'LPK berhasil dibuat.'),
+            'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ], $ok ? 200 : 422);
+    }
+
+    public function lpkUpdate(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noSep' => 'required|string',
+            'tglMasuk' => 'required|date',
+            'tglKeluar' => 'required|date',
+            'jaminan' => 'required|string',
+            'poli' => 'nullable|string',
+            'ruangRawat' => 'required|string',
+            'kelasRawat' => 'required|string',
+            'spesialistik' => 'required|string',
+            'caraKeluar' => 'required|string',
+            'kondisiPulang' => 'required|string',
+            'diagnosa' => 'required|array|min:1',
+            'diagnosa.*.kode' => 'required|string',
+            'diagnosa.*.level' => 'required|in:1,2',
+            'procedure' => 'nullable|array',
+            'procedure.*.kode' => 'required_with:procedure|string',
+            'tindakLanjut' => 'required|in:1,2,3,4',
+            'kodePPK' => 'nullable|string',
+            'tglKontrol' => 'nullable|string',
+            'poliKontrol' => 'nullable|string',
+            'DPJP' => 'required|string',
+        ]);
+
+        $payload = array_merge($validated, [
+            'diagnosa' => array_values(array_map(fn (array $row): array => [
+                'kode' => trim($row['kode']),
+                'level' => (string) $row['level'],
+            ], $validated['diagnosa'])),
+            'procedure' => array_values(array_map(fn (array $row): array => [
+                'kode' => trim($row['kode']),
+            ], $validated['procedure'] ?? [])),
+            'user' => (string) (auth()->user()?->name ?? 'admin'),
+        ]);
+
+        [$res, $err] = $this->callVclaim('lpk_update', $payload);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil memperbarui LPK VClaim' : 'Gagal memperbarui LPK VClaim',
+            $ok,
+            [
+                'action' => 'lpk_update',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+                'tgl_masuk' => $validated['tglMasuk'],
+                'tgl_keluar' => $validated['tglKeluar'],
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'LPK berhasil diperbarui.'),
+            'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+        ], $ok ? 200 : 422);
+    }
+
+    public function lpkDelete(Request $request): JsonResponse
+    {
+        $this->authorize('bpjs-vclaim');
+
+        $validated = $request->validate([
+            'noSep' => 'required|string',
+        ]);
+
+        [$res, $err] = $this->callVclaim('lpk_delete', [
+            'noSep' => trim($validated['noSep']),
+        ]);
+        $ok = $err === null && data_get($res, 'metadata.code') == 200;
+
+        $this->logVclaimActivity(
+            $ok ? 'Berhasil menghapus LPK VClaim' : 'Gagal menghapus LPK VClaim',
+            $ok,
+            [
+                'action' => 'lpk_delete',
+                'code' => (int) data_get($res, 'metadata.code', 500),
+            ],
+        );
+
+        return response()->json([
+            'ok' => $ok,
+            'message' => $err ?? (string) data_get($res, 'metadata.message', 'LPK berhasil dihapus.'),
+        ], $ok ? 200 : 422);
+    }
+
     public function monitoringDataKunjungan(Request $request): Response
     {
         $this->authorize('bpjs-vclaim');
@@ -332,9 +478,15 @@ class VclaimRiltController extends Controller
         $action = (string) $request->input('action', '');
 
         if ($action === 'detail') {
+            $noSrb = trim((string) $request->input('noSrb', ''));
+            $noSep = trim((string) $request->input('noSep', ''));
+            if ($noSrb === '' || $noSep === '') {
+                return response()->json(['ok' => false, 'message' => 'No. SRB dan No. SEP wajib diisi.'], 422);
+            }
+
             [$res, $err] = $this->callVclaim('prb_nomor', [
-                'noSrb' => trim((string) $request->input('noSrb', '')),
-                'noSep' => trim((string) $request->input('noSep', '')),
+                'noSrb' => $noSrb,
+                'noSep' => $noSep,
             ]);
             $ok = $err === null && data_get($res, 'metadata.code') == 200;
             $this->logVclaimActivity(
@@ -353,9 +505,116 @@ class VclaimRiltController extends Controller
             ]);
         }
 
+        if ($action === 'insert') {
+            $validated = $request->validate([
+                'noSep' => 'required|string',
+                'noKartu' => 'required|string',
+                'alamat' => 'required|string',
+                'email' => 'required|email',
+                'programPRB' => 'required|string',
+                'kodeDPJP' => 'required|string',
+                'keterangan' => 'required|string',
+                'saran' => 'required|string',
+                'obat' => 'required|array|min:1',
+                'obat.*.kdObat' => 'required|string',
+                'obat.*.signa1' => 'required|string',
+                'obat.*.signa2' => 'required|string',
+                'obat.*.jmlObat' => 'required|string',
+            ]);
+
+            $obat = array_values(array_map(fn (array $row): array => [
+                'kdObat' => trim($row['kdObat']),
+                'signa1' => trim($row['signa1']),
+                'signa2' => trim($row['signa2']),
+                'jmlObat' => trim($row['jmlObat']),
+            ], $validated['obat']));
+
+            [$res, $err] = $this->callVclaim('prb_insert', [
+                'noSep' => trim($validated['noSep']),
+                'noKartu' => trim($validated['noKartu']),
+                'alamat' => trim($validated['alamat']),
+                'email' => trim($validated['email']),
+                'programPRB' => trim($validated['programPRB']),
+                'kodeDPJP' => trim($validated['kodeDPJP']),
+                'keterangan' => trim($validated['keterangan']),
+                'saran' => trim($validated['saran']),
+                'user' => (string) (auth()->user()->name ?? 'admin'),
+                'obat' => $obat,
+            ]);
+            $ok = $err === null && data_get($res, 'metadata.code') == 200;
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil membuat SRB PRB VClaim' : 'Gagal membuat SRB PRB VClaim',
+                $ok,
+                [
+                    'action' => 'prb_insert',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'program_prb' => trim($validated['programPRB']),
+                    'jumlah_obat' => count($obat),
+                ],
+            );
+
+            return response()->json([
+                'ok' => $ok,
+                'message' => $err ?? (string) data_get($res, 'metadata.message', 'PRB berhasil disimpan.'),
+                'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+            ]);
+        }
+
+        if ($action === 'update') {
+            $validated = $request->validate([
+                'noSrb' => 'required|string',
+                'noSep' => 'required|string',
+                'alamat' => 'required|string',
+                'email' => 'required|email',
+                'kodeDPJP' => 'required|string',
+                'keterangan' => 'required|string',
+                'saran' => 'required|string',
+                'obat' => 'required|array|min:1',
+                'obat.*.kdObat' => 'required|string',
+                'obat.*.signa1' => 'required|string',
+                'obat.*.signa2' => 'required|string',
+                'obat.*.jmlObat' => 'required|string',
+            ]);
+
+            $obat = array_values(array_map(fn (array $row): array => [
+                'kdObat' => trim($row['kdObat']),
+                'signa1' => trim($row['signa1']),
+                'signa2' => trim($row['signa2']),
+                'jmlObat' => trim($row['jmlObat']),
+            ], $validated['obat']));
+
+            [$res, $err] = $this->callVclaim('prb_update', [
+                'noSrb' => trim($validated['noSrb']),
+                'noSep' => trim($validated['noSep']),
+                'alamat' => trim($validated['alamat']),
+                'email' => trim($validated['email']),
+                'kodeDPJP' => trim($validated['kodeDPJP']),
+                'keterangan' => trim($validated['keterangan']),
+                'saran' => trim($validated['saran']),
+                'user' => (string) (auth()->user()->name ?? 'admin'),
+                'obat' => $obat,
+            ]);
+            $ok = $err === null && data_get($res, 'metadata.code') == 200;
+            $this->logVclaimActivity(
+                $ok ? 'Berhasil memperbarui SRB PRB VClaim' : 'Gagal memperbarui SRB PRB VClaim',
+                $ok,
+                [
+                    'action' => 'prb_update',
+                    'code' => (int) data_get($res, 'metadata.code', 500),
+                    'jumlah_obat' => count($obat),
+                ],
+            );
+
+            return response()->json([
+                'ok' => $ok,
+                'message' => $err ?? (string) data_get($res, 'metadata.message', 'PRB berhasil diperbarui.'),
+                'data' => data_get($res, 'response') ? json_decode(json_encode(data_get($res, 'response')), true) : null,
+            ]);
+        }
+
         if ($action === 'potensi') {
             $tahun = trim((string) $request->input('tahun', now()->format('Y')));
-            $bulan = trim((string) $request->input('bulan', now()->format('m')));
+            $bulan = str_pad(trim((string) $request->input('bulan', now()->format('m'))), 2, '0', STR_PAD_LEFT);
             [$res, $err] = $this->callVclaim('prb_potensi', [
                 'tahun' => $tahun,
                 'bulan' => $bulan,
@@ -382,10 +641,16 @@ class VclaimRiltController extends Controller
         }
 
         if ($action === 'delete') {
+            $noSrb = trim((string) $request->input('noSrb', ''));
+            $noSep = trim((string) $request->input('noSep', ''));
+            if ($noSrb === '' || $noSep === '') {
+                return response()->json(['ok' => false, 'message' => 'No. SRB dan No. SEP wajib diisi.'], 422);
+            }
+
             [$res, $err] = $this->callVclaim('prb_delete', [
-                'noSrb' => trim((string) $request->input('noSrb', '')),
-                'noSep' => trim((string) $request->input('noSep', '')),
-                'user' => auth()->user()->name ?? 'admin',
+                'noSrb' => $noSrb,
+                'noSep' => $noSep,
+                'user' => (string) (auth()->user()->name ?? 'admin'),
             ]);
             $ok = $err === null && data_get($res, 'metadata.code') == 200;
             $this->logVclaimActivity(
@@ -434,8 +699,16 @@ class VclaimRiltController extends Controller
                 'kodespesialis' => $q,
             ], 'response.list'],
             'provinsi' => ['ref_provinsi', [], 'response.list'],
-            'kabupaten' => ['ref_kabupaten', ['kodepropinsi' => $q], 'response.list'],
+            'kabupaten' => ['ref_kabupaten', ['kodeprovinsi' => $q], 'response.list'],
             'kecamatan' => ['ref_kecamatan', ['kodekabupaten' => $q], 'response.list'],
+            'diagnosaprb' => ['ref_diagnosa_prb', [], 'response.list'],
+            'obatprb' => ['ref_obat_prb', ['obat' => $q], 'response.list'],
+            'kelasrawat' => ['ref_kelas_rawat', [], 'response.list'],
+            'dokter_lpk' => ['ref_dokter', ['dokter' => $q], 'response.list'],
+            'spesialistik' => ['ref_spesialistik', [], 'response.list'],
+            'ruangrawat' => ['ref_ruang_rawat', [], 'response.list'],
+            'carakeluar' => ['ref_cara_keluar', [], 'response.list'],
+            'pascapulang' => ['ref_pasca_pulang', [], 'response.list'],
         ];
 
         if (! isset($map[$type])) {
@@ -481,8 +754,8 @@ class VclaimRiltController extends Controller
         if ($request->has('tanggalAwal')) {
             [$res, $errorMsg] = $this->callVclaim('suratkontrol_tanggal', [
                 'formatfilter' => $formatfilter,
-                'tanggalAwal' => $tanggalAwal,
-                'tanggalAkhir' => $tanggalAkhir,
+                'tglawal' => $tanggalAwal,
+                'tglakhir' => $tanggalAkhir,
             ]);
             $ok = $errorMsg === null && $res && data_get($res, 'metadata.code') == 200;
             if ($ok) {
@@ -1705,9 +1978,9 @@ class VclaimRiltController extends Controller
             'noSep' => 'required|string',
             'statusPulang' => 'required|in:1,3,4,5',
             'tglPulang' => 'required|date',
-            'noSuratMeninggal' => 'nullable|string',
+            'noSuratMeninggal' => 'required_if:statusPulang,4|nullable|string|min:5',
             'tglMeninggal' => 'nullable|date',
-            'noLPManual' => 'nullable|string',
+            'noLPManual' => 'nullable|string|min:5',
         ]);
 
         [$res, $err] = $this->callVclaim('sep_update_tanggal_pulang', [

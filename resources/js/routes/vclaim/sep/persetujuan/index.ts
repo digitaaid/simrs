@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1967
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2240
  * @route '/bpjs/vclaim/sep/persetujuan/list'
  */
 export const list = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ list.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1967
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2240
  * @route '/bpjs/vclaim/sep/persetujuan/list'
  */
 list.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ list.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1967
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2240
  * @route '/bpjs/vclaim/sep/persetujuan/list'
  */
 list.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ list.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::pengajuan
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2004
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2277
  * @route '/bpjs/vclaim/sep/persetujuan/pengajuan'
  */
 export const pengajuan = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ pengajuan.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::pengajuan
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2004
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2277
  * @route '/bpjs/vclaim/sep/persetujuan/pengajuan'
  */
 pengajuan.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ pengajuan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::pengajuan
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2004
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2277
  * @route '/bpjs/vclaim/sep/persetujuan/pengajuan'
  */
 pengajuan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -69,7 +69,7 @@ pengajuan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::approval
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2040
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2313
  * @route '/bpjs/vclaim/sep/persetujuan/approval'
  */
 export const approval = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -84,7 +84,7 @@ approval.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::approval
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2040
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2313
  * @route '/bpjs/vclaim/sep/persetujuan/approval'
  */
 approval.url = (options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ approval.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::approval
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2040
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2313
  * @route '/bpjs/vclaim/sep/persetujuan/approval'
  */
 approval.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

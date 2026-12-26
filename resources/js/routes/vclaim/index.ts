@@ -1,4 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../wayfinder'
+import lpkD36d36 from './lpk'
 import monitoring from './monitoring'
 import peserta from './peserta'
 import prbCe4e09 from './prb'
@@ -180,7 +181,7 @@ lpk.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::prb
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:290
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:436
  * @route '/vclaim/prb'
  */
 export const prb = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -195,7 +196,7 @@ prb.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::prb
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:290
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:436
  * @route '/vclaim/prb'
  */
 prb.url = (options?: RouteQueryOptions) => {
@@ -204,7 +205,7 @@ prb.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::prb
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:290
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:436
  * @route '/vclaim/prb'
  */
 prb.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -213,7 +214,7 @@ prb.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::prb
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:290
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:436
  * @route '/vclaim/prb'
  */
 prb.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -223,7 +224,7 @@ prb.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::referensi
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:409
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:674
  * @route '/bpjs/vclaim/referensi'
  */
 export const referensi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -238,7 +239,7 @@ referensi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::referensi
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:409
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:674
  * @route '/bpjs/vclaim/referensi'
  */
 referensi.url = (options?: RouteQueryOptions) => {
@@ -247,7 +248,7 @@ referensi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::referensi
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:409
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:674
  * @route '/bpjs/vclaim/referensi'
  */
 referensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -256,7 +257,7 @@ referensi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::referensi
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:409
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:674
  * @route '/bpjs/vclaim/referensi'
  */
 referensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -266,7 +267,7 @@ referensi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::suratkontrol
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:468
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:741
  * @route '/bpjs/vclaim/surat-kontrol'
  */
 export const suratkontrol = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -281,7 +282,7 @@ suratkontrol.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::suratkontrol
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:468
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:741
  * @route '/bpjs/vclaim/surat-kontrol'
  */
 suratkontrol.url = (options?: RouteQueryOptions) => {
@@ -290,7 +291,7 @@ suratkontrol.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::suratkontrol
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:468
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:741
  * @route '/bpjs/vclaim/surat-kontrol'
  */
 suratkontrol.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -299,7 +300,7 @@ suratkontrol.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::suratkontrol
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:468
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:741
  * @route '/bpjs/vclaim/surat-kontrol'
  */
 suratkontrol.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -309,7 +310,7 @@ suratkontrol.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::rujukan
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:886
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1159
  * @route '/bpjs/vclaim/rujukan'
  */
 export const rujukan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -324,7 +325,7 @@ rujukan.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::rujukan
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:886
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1159
  * @route '/bpjs/vclaim/rujukan'
  */
 rujukan.url = (options?: RouteQueryOptions) => {
@@ -333,7 +334,7 @@ rujukan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::rujukan
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:886
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1159
  * @route '/bpjs/vclaim/rujukan'
  */
 rujukan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -342,7 +343,7 @@ rujukan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::rujukan
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:886
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1159
  * @route '/bpjs/vclaim/rujukan'
  */
 rujukan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -352,7 +353,7 @@ rujukan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::sep
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1361
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1634
  * @route '/bpjs/vclaim/sep'
  */
 export const sep = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -367,7 +368,7 @@ sep.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::sep
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1361
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1634
  * @route '/bpjs/vclaim/sep'
  */
 sep.url = (options?: RouteQueryOptions) => {
@@ -376,7 +377,7 @@ sep.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::sep
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1361
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1634
  * @route '/bpjs/vclaim/sep'
  */
 sep.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -385,7 +386,7 @@ sep.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::sep
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1361
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1634
  * @route '/bpjs/vclaim/sep'
  */
 sep.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -396,7 +397,7 @@ const vclaim = {
     suratkontrol_print: Object.assign(suratkontrol_print, suratkontrol_print),
 spri_print: Object.assign(spri_print, spri_print),
 sep_print: Object.assign(sep_print, sep_print),
-lpk: Object.assign(lpk, lpk),
+lpk: Object.assign(lpk, lpkD36d36),
 monitoring: Object.assign(monitoring, monitoring),
 peserta: Object.assign(peserta, peserta),
 prb: Object.assign(prb, prbCe4e09),

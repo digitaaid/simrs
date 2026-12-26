@@ -61,6 +61,7 @@ const HARI_OPTIONS: ComboboxOption[] = [
     { value: '5', label: '5 - Jumat' },
     { value: '6', label: '6 - Sabtu' },
     { value: '7', label: '7 - Minggu' },
+    { value: '8', label: '8 - Hari Libur Nasional' },
 ];
 
 export default function AntreanDokterIndex({

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1195
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1468
  * @route '/bpjs/vclaim/rujukan/khusus/list'
  */
 export const list = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ list.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1195
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1468
  * @route '/bpjs/vclaim/rujukan/khusus/list'
  */
 list.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ list.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::list
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1195
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1468
  * @route '/bpjs/vclaim/rujukan/khusus/list'
  */
 list.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ list.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1230
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1503
  * @route '/bpjs/vclaim/rujukan/khusus/insert'
  */
 export const insert = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ insert.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1230
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1503
  * @route '/bpjs/vclaim/rujukan/khusus/insert'
  */
 insert.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ insert.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1230
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1503
  * @route '/bpjs/vclaim/rujukan/khusus/insert'
  */
 insert.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -69,7 +69,7 @@ insert.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1266
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1539
  * @route '/bpjs/vclaim/rujukan/khusus'
  */
 export const deleteMethod = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -84,7 +84,7 @@ deleteMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1266
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1539
  * @route '/bpjs/vclaim/rujukan/khusus'
  */
 deleteMethod.url = (options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ deleteMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1266
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1539
  * @route '/bpjs/vclaim/rujukan/khusus'
  */
 deleteMethod.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

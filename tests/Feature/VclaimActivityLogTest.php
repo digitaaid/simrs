@@ -222,4 +222,38 @@ class VclaimActivityLogTest extends TestCase
         $this->assertStringNotContainsString($fakeNoka, $log->description);
         $this->assertStringNotContainsString($fakeNoka, json_encode($log->properties));
     }
+
+    public function test_referensi_search_supports_all_vclaim_reference_types_and_kabupaten_uses_kodeprovinsi(): void
+    {
+        $user = $this->makeAuthorizedUser();
+
+        $types = [
+            'diagnosa' => 'A00',
+            'poliklinik' => 'INT',
+            'faskes' => 'RS',
+            'dokter' => 'INT',
+            'provinsi' => '',
+            'kabupaten' => '32',
+            'kecamatan' => '3201',
+            'diagnosaprb' => '',
+            'obatprb' => 'metformin',
+            'procedure' => '01',
+            'kelasrawat' => '',
+            'dokter_lpk' => 'andi',
+            'spesialistik' => '',
+            'ruangrawat' => '',
+            'carakeluar' => '',
+            'pascapulang' => '',
+        ];
+
+        foreach ($types as $type => $q) {
+            $response = $this->actingAs($user)
+                ->postJson(route('vclaim.referensi.search'), ['type' => $type, 'q' => $q])
+                ->assertOk();
+
+            if ($type === 'kabupaten') {
+                $this->assertStringNotContainsString('kodeprovinsi', (string) $response->json('message'));
+            }
+        }
+    }
 }

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:814
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1087
  * @route '/bpjs/vclaim/surat-kontrol/spri/insert'
  */
 export const insert = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ insert.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:814
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1087
  * @route '/bpjs/vclaim/surat-kontrol/spri/insert'
  */
 insert.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ insert.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::insert
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:814
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1087
  * @route '/bpjs/vclaim/surat-kontrol/spri/insert'
  */
 insert.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ insert.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:850
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1123
  * @route '/bpjs/vclaim/surat-kontrol/spri/update'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -50,7 +50,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:850
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1123
  * @route '/bpjs/vclaim/surat-kontrol/spri/update'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -59,7 +59,7 @@ update.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:850
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:1123
  * @route '/bpjs/vclaim/surat-kontrol/spri/update'
  */
 update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

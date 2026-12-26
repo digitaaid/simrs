@@ -8,6 +8,12 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['can:bpjs-vclaim'])->group(function () {
     Route::get('lpk', [VclaimRiltController::class, 'lpk'])
         ->name('vclaim.lpk');
+    Route::post('lpk/insert', [VclaimRiltController::class, 'lpkInsert'])
+        ->name('vclaim.lpk.insert');
+    Route::post('lpk/update', [VclaimRiltController::class, 'lpkUpdate'])
+        ->name('vclaim.lpk.update');
+    Route::delete('lpk', [VclaimRiltController::class, 'lpkDelete'])
+        ->name('vclaim.lpk.delete');
     Route::get('bpjs/vclaim/monitoring-data-kunjungan', [VclaimRiltController::class, 'monitoringDataKunjungan'])
         ->name('vclaim.monitoring.datakunjungan');
     Route::get('bpjs/vclaim/monitoring-data-klaim', [VclaimRiltController::class, 'monitoringDataKlaim'])

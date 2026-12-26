@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::index
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:502
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:503
  * @route '/bpjs/antrian/pengaturan'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::index
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:502
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:503
  * @route '/bpjs/antrian/pengaturan'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::index
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:502
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:503
  * @route '/bpjs/antrian/pengaturan'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::index
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:502
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:503
  * @route '/bpjs/antrian/pengaturan'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:533
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:534
  * @route '/bpjs/antrian/pengaturan'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:533
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:534
  * @route '/bpjs/antrian/pengaturan'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -68,7 +68,7 @@ update.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::update
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:533
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:534
  * @route '/bpjs/antrian/pengaturan'
  */
 update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -78,7 +78,7 @@ update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:633
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:634
  * @route '/bpjs/antrian/pengaturan/test-koneksi'
  */
 export const testKoneksi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -93,7 +93,7 @@ testKoneksi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:633
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:634
  * @route '/bpjs/antrian/pengaturan/test-koneksi'
  */
 testKoneksi.url = (options?: RouteQueryOptions) => {
@@ -102,7 +102,7 @@ testKoneksi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:633
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:634
  * @route '/bpjs/antrian/pengaturan/test-koneksi'
  */
 testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -112,7 +112,7 @@ testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::logKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:656
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:657
  * @route '/bpjs/antrian/pengaturan/log-kredensial'
  */
 export const logKredensial = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ logKredensial.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::logKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:656
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:657
  * @route '/bpjs/antrian/pengaturan/log-kredensial'
  */
 logKredensial.url = (options?: RouteQueryOptions) => {
@@ -136,7 +136,7 @@ logKredensial.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::logKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:656
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:657
  * @route '/bpjs/antrian/pengaturan/log-kredensial'
  */
 logKredensial.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -146,7 +146,7 @@ logKredensial.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::revealKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:574
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:575
  * @route '/bpjs/antrian/pengaturan/reveal-kredensial'
  */
 export const revealKredensial = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -161,7 +161,7 @@ revealKredensial.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::revealKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:574
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:575
  * @route '/bpjs/antrian/pengaturan/reveal-kredensial'
  */
 revealKredensial.url = (options?: RouteQueryOptions) => {
@@ -170,7 +170,7 @@ revealKredensial.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::revealKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:574
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:575
  * @route '/bpjs/antrian/pengaturan/reveal-kredensial'
  */
 revealKredensial.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
