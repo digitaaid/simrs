@@ -47,7 +47,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
  * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
-export const reverseJurnal = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const reverseJurnal = (args: { jurnal: string | number | { id: string | number } } | [jurnal: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reverseJurnal.url(args, options),
     method: 'post',
 })
@@ -62,7 +62,7 @@ reverseJurnal.definition = {
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
  * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
-reverseJurnal.url = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+reverseJurnal.url = (args: { jurnal: string | number | { id: string | number } } | [jurnal: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { jurnal: args }
     }
@@ -95,7 +95,7 @@ reverseJurnal.url = (args: { jurnal: number | { id: number } } | [jurnal: number
  * @see app/Http/Controllers/Rilt/Keuangan/AkuntansiRiltController.php:294
  * @route '/keuangan/akuntansi/jurnal/{jurnal}/reverse'
  */
-reverseJurnal.post = (args: { jurnal: number | { id: number } } | [jurnal: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+reverseJurnal.post = (args: { jurnal: string | number | { id: string | number } } | [jurnal: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reverseJurnal.url(args, options),
     method: 'post',
 })

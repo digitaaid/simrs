@@ -1,0 +1,39 @@
+import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2115
+ * @route '/bpjs/vclaim/sep/internal'
+ */
+export const deleteMethod = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: deleteMethod.url(options),
+    method: 'delete',
+})
+
+deleteMethod.definition = {
+    methods: ["delete"],
+    url: '/bpjs/vclaim/sep/internal',
+} satisfies RouteDefinition<["delete"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2115
+ * @route '/bpjs/vclaim/sep/internal'
+ */
+deleteMethod.url = (options?: RouteQueryOptions) => {
+    return deleteMethod.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::deleteMethod
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:2115
+ * @route '/bpjs/vclaim/sep/internal'
+ */
+deleteMethod.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: deleteMethod.url(options),
+    method: 'delete',
+})
+const internal = {
+    delete: Object.assign(deleteMethod, deleteMethod),
+}
+
+export default internal

@@ -29,12 +29,18 @@ Route::middleware(['can:bpjs-antrian'])->group(function () {
         ->name('antrian.refdokter');
     Route::get('bpjs/antrian/refjadwaldokter', [AntrianRiltController::class, 'refJadwalDokter'])
         ->name('antrian.refjadwaldokter');
+    Route::post('bpjs/antrian/refjadwaldokter/update', [AntrianRiltController::class, 'updateJadwalDokter'])
+        ->name('antrian.refjadwaldokter.update');
     Route::get('bpjs/antrian/refpoliklinik-fingerprint', [AntrianRiltController::class, 'refPoliklinikFingerprint'])
         ->name('antrian.refpoliklinik.fingerprint');
     Route::get('bpjs/antrian/refpeserta-fingerprint', [AntrianRiltController::class, 'refPesertaFingerprint'])
         ->name('antrian.refpeserta.fingerprint');
     Route::get('bpjs/antrian/listtaskid', [AntrianRiltController::class, 'listTaskid'])
         ->name('antrian.listtaskid');
+    Route::post('bpjs/antrian/listtaskid/kirim', [AntrianRiltController::class, 'kirimTaskid'])
+        ->name('antrian.listtaskid.kirim');
+    Route::post('bpjs/antrian/batal', [AntrianRiltController::class, 'batalAntrean'])
+        ->name('antrian.batal');
     Route::get('bpjs/antrian/dashboardtanggal', [AntrianRiltController::class, 'dashboardTanggal'])
         ->name('antrian.dashboardtanggal');
     Route::get('bpjs/antrian/dashboardbulan', [AntrianRiltController::class, 'dashboardBulan'])

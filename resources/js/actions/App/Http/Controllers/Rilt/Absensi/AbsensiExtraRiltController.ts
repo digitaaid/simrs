@@ -47,7 +47,7 @@ lemburPegawai.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:90
  * @route '/lembur-pegawai/{lembur}/approve'
  */
-export const approveLembur = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const approveLembur = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: approveLembur.url(args, options),
     method: 'post',
 })
@@ -62,7 +62,7 @@ approveLembur.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:90
  * @route '/lembur-pegawai/{lembur}/approve'
  */
-approveLembur.url = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+approveLembur.url = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lembur: args }
     }
@@ -95,7 +95,7 @@ approveLembur.url = (args: { lembur: number | { id: number } } | [lembur: number
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:90
  * @route '/lembur-pegawai/{lembur}/approve'
  */
-approveLembur.post = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+approveLembur.post = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: approveLembur.url(args, options),
     method: 'post',
 })
@@ -105,7 +105,7 @@ approveLembur.post = (args: { lembur: number | { id: number } } | [lembur: numbe
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:95
  * @route '/lembur-pegawai/{lembur}/reject'
  */
-export const rejectLembur = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const rejectLembur = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: rejectLembur.url(args, options),
     method: 'post',
 })
@@ -120,7 +120,7 @@ rejectLembur.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:95
  * @route '/lembur-pegawai/{lembur}/reject'
  */
-rejectLembur.url = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+rejectLembur.url = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lembur: args }
     }
@@ -153,7 +153,7 @@ rejectLembur.url = (args: { lembur: number | { id: number } } | [lembur: number 
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:95
  * @route '/lembur-pegawai/{lembur}/reject'
  */
-rejectLembur.post = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+rejectLembur.post = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: rejectLembur.url(args, options),
     method: 'post',
 })
@@ -206,7 +206,7 @@ cutiPegawai.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:183
  * @route '/cuti-pegawai/{cuti}/approve'
  */
-export const approveCuti = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const approveCuti = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: approveCuti.url(args, options),
     method: 'post',
 })
@@ -221,7 +221,7 @@ approveCuti.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:183
  * @route '/cuti-pegawai/{cuti}/approve'
  */
-approveCuti.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+approveCuti.url = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { cuti: args }
     }
@@ -254,7 +254,7 @@ approveCuti.url = (args: { cuti: number | { id: number } } | [cuti: number | { i
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:183
  * @route '/cuti-pegawai/{cuti}/approve'
  */
-approveCuti.post = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+approveCuti.post = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: approveCuti.url(args, options),
     method: 'post',
 })
@@ -264,7 +264,7 @@ approveCuti.post = (args: { cuti: number | { id: number } } | [cuti: number | { 
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:188
  * @route '/cuti-pegawai/{cuti}/reject'
  */
-export const rejectCuti = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const rejectCuti = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: rejectCuti.url(args, options),
     method: 'post',
 })
@@ -279,7 +279,7 @@ rejectCuti.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:188
  * @route '/cuti-pegawai/{cuti}/reject'
  */
-rejectCuti.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+rejectCuti.url = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { cuti: args }
     }
@@ -312,7 +312,7 @@ rejectCuti.url = (args: { cuti: number | { id: number } } | [cuti: number | { id
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:188
  * @route '/cuti-pegawai/{cuti}/reject'
  */
-rejectCuti.post = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+rejectCuti.post = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: rejectCuti.url(args, options),
     method: 'post',
 })
@@ -399,7 +399,7 @@ storeLembur.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:71
  * @route '/lembur-index/{lembur}'
  */
-export const destroyLembur = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroyLembur = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyLembur.url(args, options),
     method: 'delete',
 })
@@ -414,7 +414,7 @@ destroyLembur.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:71
  * @route '/lembur-index/{lembur}'
  */
-destroyLembur.url = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroyLembur.url = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lembur: args }
     }
@@ -447,7 +447,7 @@ destroyLembur.url = (args: { lembur: number | { id: number } } | [lembur: number
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:71
  * @route '/lembur-index/{lembur}'
  */
-destroyLembur.delete = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroyLembur.delete = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyLembur.url(args, options),
     method: 'delete',
 })
@@ -534,7 +534,7 @@ storeCuti.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:164
  * @route '/cuti-index/{cuti}'
  */
-export const destroyCuti = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroyCuti = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyCuti.url(args, options),
     method: 'delete',
 })
@@ -549,7 +549,7 @@ destroyCuti.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:164
  * @route '/cuti-index/{cuti}'
  */
-destroyCuti.url = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroyCuti.url = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { cuti: args }
     }
@@ -582,7 +582,7 @@ destroyCuti.url = (args: { cuti: number | { id: number } } | [cuti: number | { i
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:164
  * @route '/cuti-index/{cuti}'
  */
-destroyCuti.delete = (args: { cuti: number | { id: number } } | [cuti: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroyCuti.delete = (args: { cuti: string | number | { id: string | number } } | [cuti: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyCuti.url(args, options),
     method: 'delete',
 })

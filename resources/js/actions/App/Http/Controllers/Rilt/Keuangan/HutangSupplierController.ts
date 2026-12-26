@@ -81,7 +81,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:210
  * @route '/keuangan/hutang-supplier/{hutang}/bayar'
  */
-export const bayar = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const bayar = (args: { hutang: string | number | { id: string | number } } | [hutang: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: bayar.url(args, options),
     method: 'post',
 })
@@ -96,7 +96,7 @@ bayar.definition = {
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:210
  * @route '/keuangan/hutang-supplier/{hutang}/bayar'
  */
-bayar.url = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+bayar.url = (args: { hutang: string | number | { id: string | number } } | [hutang: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { hutang: args }
     }
@@ -129,7 +129,7 @@ bayar.url = (args: { hutang: number | { id: number } } | [hutang: number | { id:
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:210
  * @route '/keuangan/hutang-supplier/{hutang}/bayar'
  */
-bayar.post = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+bayar.post = (args: { hutang: string | number | { id: string | number } } | [hutang: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: bayar.url(args, options),
     method: 'post',
 })
@@ -139,7 +139,7 @@ bayar.post = (args: { hutang: number | { id: number } } | [hutang: number | { id
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:317
  * @route '/keuangan/hutang-supplier/{hutang}/batal'
  */
-export const batal = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const batal = (args: { hutang: string | number | { id: string | number } } | [hutang: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batal.url(args, options),
     method: 'post',
 })
@@ -154,7 +154,7 @@ batal.definition = {
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:317
  * @route '/keuangan/hutang-supplier/{hutang}/batal'
  */
-batal.url = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+batal.url = (args: { hutang: string | number | { id: string | number } } | [hutang: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { hutang: args }
     }
@@ -187,7 +187,7 @@ batal.url = (args: { hutang: number | { id: number } } | [hutang: number | { id:
  * @see app/Http/Controllers/Rilt/Keuangan/HutangSupplierController.php:317
  * @route '/keuangan/hutang-supplier/{hutang}/batal'
  */
-batal.post = (args: { hutang: number | { id: number } } | [hutang: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+batal.post = (args: { hutang: string | number | { id: string | number } } | [hutang: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: batal.url(args, options),
     method: 'post',
 })

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::search
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:297
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:683
  * @route '/bpjs/vclaim/referensi/search'
  */
 export const search = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ search.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::search
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:297
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:683
  * @route '/bpjs/vclaim/referensi/search'
  */
 search.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ search.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\VclaimRiltController::search
- * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:297
+ * @see app/Http/Controllers/Rilt/Bpjs/VclaimRiltController.php:683
  * @route '/bpjs/vclaim/referensi/search'
  */
 search.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

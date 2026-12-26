@@ -47,7 +47,7 @@ pegawai.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:90
  * @route '/lembur-pegawai/{lembur}/approve'
  */
-export const approve = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const approve = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: approve.url(args, options),
     method: 'post',
 })
@@ -62,7 +62,7 @@ approve.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:90
  * @route '/lembur-pegawai/{lembur}/approve'
  */
-approve.url = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+approve.url = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lembur: args }
     }
@@ -95,7 +95,7 @@ approve.url = (args: { lembur: number | { id: number } } | [lembur: number | { i
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:90
  * @route '/lembur-pegawai/{lembur}/approve'
  */
-approve.post = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+approve.post = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: approve.url(args, options),
     method: 'post',
 })
@@ -105,7 +105,7 @@ approve.post = (args: { lembur: number | { id: number } } | [lembur: number | { 
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:95
  * @route '/lembur-pegawai/{lembur}/reject'
  */
-export const reject = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const reject = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reject.url(args, options),
     method: 'post',
 })
@@ -120,7 +120,7 @@ reject.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:95
  * @route '/lembur-pegawai/{lembur}/reject'
  */
-reject.url = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+reject.url = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lembur: args }
     }
@@ -153,7 +153,7 @@ reject.url = (args: { lembur: number | { id: number } } | [lembur: number | { id
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:95
  * @route '/lembur-pegawai/{lembur}/reject'
  */
-reject.post = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+reject.post = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: reject.url(args, options),
     method: 'post',
 })
@@ -240,7 +240,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:71
  * @route '/lembur-index/{lembur}'
  */
-export const destroy = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -255,7 +255,7 @@ destroy.definition = {
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:71
  * @route '/lembur-index/{lembur}'
  */
-destroy.url = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lembur: args }
     }
@@ -288,7 +288,7 @@ destroy.url = (args: { lembur: number | { id: number } } | [lembur: number | { i
  * @see app/Http/Controllers/Rilt/Absensi/AbsensiExtraRiltController.php:71
  * @route '/lembur-index/{lembur}'
  */
-destroy.delete = (args: { lembur: number | { id: number } } | [lembur: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { lembur: string | number | { id: string | number } } | [lembur: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })

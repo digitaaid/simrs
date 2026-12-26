@@ -107,7 +107,7 @@ class PengetesanDatabaseService
             $antrian = Antrian::query()->create([
                 'kodebooking' => 'TSTBK' . $suffix,
                 'tanggalperiksa' => now()->format('Y-m-d'),
-                'jenispasien' => 'NON JKN',
+                'jenispasien' => 'NON-JKN',
                 'nomorkartu' => '0000000000000',
                 'nik' => '0000000000000000',
                 'norm' => $pasien->norm,

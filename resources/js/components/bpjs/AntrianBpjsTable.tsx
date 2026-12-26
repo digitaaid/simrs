@@ -2,7 +2,11 @@ import { Link } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import { SearchIcon, XIcon } from '@/components/layout/Icons';
 import { Badge, type BadgeVariant } from '@/components/ui/Badge';
-import { riltButtonSecondaryClass, riltInputClass } from '@/components/ui/FormField';
+import {
+    riltButtonDangerClass,
+    riltButtonSecondaryClass,
+    riltInputClass,
+} from '@/components/ui/FormField';
 
 export type AntrianBpjsItem = {
     kodebooking?: string;
@@ -43,6 +47,7 @@ type Props = {
     showTanggal?: boolean;
     showSumber?: boolean;
     emptyMessage?: string;
+    onBatal?: (item: AntrianBpjsItem) => void;
 };
 
 function getStatusVariant(status?: string): BadgeVariant {
@@ -76,6 +81,7 @@ export function AntrianBpjsTable({
     showTanggal = false,
     showSumber = false,
     emptyMessage = 'Tidak ada data antrean.',
+    onBatal,
 }: Props) {
     const [search, setSearch] = useState('');
     const [statusFilter, setStatusFilter] = useState<string>('');
@@ -377,12 +383,26 @@ export function AntrianBpjsTable({
                                         </Badge>
                                     </td>
                                     <td className="px-3 py-2.5 text-center whitespace-nowrap">
-                                        <Link
-                                            href={`/rilt/bpjs/antrian/antreankodebooking/${encodeURIComponent(kode)}`}
-                                            className={riltButtonSecondaryClass}
-                                        >
-                                            Detail
-                                        </Link>
+                                        <div className="flex items-center justify-center gap-1.5">
+                                            <Link
+                                                href={`/rilt/bpjs/antrian/antreankodebooking/${encodeURIComponent(kode)}`}
+                                                className={riltButtonSecondaryClass}
+                                            >
+                                                Detail
+                                            </Link>
+                                            {onBatal &&
+                                                kode &&
+                                                !String(item.status ?? '').toLowerCase().includes('batal') &&
+                                                !String(item.status ?? '').toLowerCase().includes('selesai') && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => onBatal(item)}
+                                                        className={riltButtonDangerClass}
+                                                    >
+                                                        Batal
+                                                    </button>
+                                                )}
+                                        </div>
                                     </td>
                                 </tr>
                             );

@@ -4,22 +4,59 @@ import { PageCard } from '@/components/ui/PageCard';
 import { riltButtonPrimaryClass, riltInputClass } from '@/components/ui/FormField';
 import AppLayout from '@/layouts/AppLayout';
 
-type RefType = 'diagnosa' | 'procedure' | 'poliklinik' | 'faskes' | 'dokter' | 'provinsi' | 'kabupaten' | 'kecamatan';
+type RefType =
+    | 'diagnosa'
+    | 'poliklinik'
+    | 'faskes'
+    | 'dokter'
+    | 'provinsi'
+    | 'kabupaten'
+    | 'kecamatan'
+    | 'diagnosaprb'
+    | 'obatprb'
+    | 'procedure'
+    | 'kelasrawat'
+    | 'dokter_lpk'
+    | 'spesialistik'
+    | 'ruangrawat'
+    | 'carakeluar'
+    | 'pascapulang';
+
+type RefGroup = 'Umum' | 'PRB' | 'Khusus LPK';
 
 type Props = {
     today: string;
 };
 
-const REF_TABS: { key: RefType; label: string; placeholder: string; minAutoSearchLength?: number }[] = [
-    { key: 'diagnosa', label: 'Diagnosa ICD-10', placeholder: 'Kode/nama diagnosa (min 3 huruf)...', minAutoSearchLength: 3 },
-    { key: 'procedure', label: 'Prosedur ICD-9', placeholder: 'Kode/nama prosedur (min 3 huruf)...', minAutoSearchLength: 3 },
-    { key: 'poliklinik', label: 'Poliklinik', placeholder: 'Kode/nama poli (min 3 huruf)...', minAutoSearchLength: 3 },
-    { key: 'faskes', label: 'Faskes', placeholder: 'Nama faskes (min 3 huruf)...', minAutoSearchLength: 3 },
-    { key: 'dokter', label: 'Dokter DPJP', placeholder: 'Kode spesialis (mis. INT, ANA)...', minAutoSearchLength: 2 },
-    { key: 'provinsi', label: 'Provinsi', placeholder: 'Otomatis memuat semua provinsi' },
-    { key: 'kabupaten', label: 'Kabupaten', placeholder: 'Kode provinsi (mis. 32)...', minAutoSearchLength: 2 },
-    { key: 'kecamatan', label: 'Kecamatan', placeholder: 'Kode kabupaten...', minAutoSearchLength: 2 },
+type RefTab = {
+    key: RefType;
+    label: string;
+    group: RefGroup;
+    placeholder: string;
+    minAutoSearchLength?: number;
+    autoLoad?: boolean;
+};
+
+const REF_TABS: RefTab[] = [
+    { key: 'diagnosa', label: 'Diagnosa ICD-10', group: 'Umum', placeholder: 'Kode/nama diagnosa (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'poliklinik', label: 'Poliklinik', group: 'Umum', placeholder: 'Kode/nama poli (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'faskes', label: 'Faskes', group: 'Umum', placeholder: 'Nama/kode faskes (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'dokter', label: 'Dokter DPJP', group: 'Umum', placeholder: 'Kode spesialis (mis. INT, ANA)...', minAutoSearchLength: 2 },
+    { key: 'provinsi', label: 'Provinsi', group: 'Umum', placeholder: 'Otomatis memuat semua provinsi', autoLoad: true },
+    { key: 'kabupaten', label: 'Kabupaten', group: 'Umum', placeholder: 'Kode provinsi (mis. 32)...', minAutoSearchLength: 2 },
+    { key: 'kecamatan', label: 'Kecamatan', group: 'Umum', placeholder: 'Kode kabupaten...', minAutoSearchLength: 2 },
+    { key: 'diagnosaprb', label: 'Diagnosa PRB', group: 'PRB', placeholder: 'Otomatis memuat diagnosa PRB (01–09)', autoLoad: true },
+    { key: 'obatprb', label: 'Obat PRB', group: 'PRB', placeholder: 'Nama obat generik PRB (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'procedure', label: 'Prosedur ICD-9', group: 'Khusus LPK', placeholder: 'Kode/nama prosedur (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'kelasrawat', label: 'Kelas Rawat', group: 'Khusus LPK', placeholder: 'Otomatis memuat kelas rawat', autoLoad: true },
+    { key: 'dokter_lpk', label: 'Dokter LPK', group: 'Khusus LPK', placeholder: 'Nama dokter (min 3 huruf)...', minAutoSearchLength: 3 },
+    { key: 'spesialistik', label: 'Spesialistik', group: 'Khusus LPK', placeholder: 'Otomatis memuat spesialistik', autoLoad: true },
+    { key: 'ruangrawat', label: 'Ruang Rawat', group: 'Khusus LPK', placeholder: 'Otomatis memuat ruang rawat', autoLoad: true },
+    { key: 'carakeluar', label: 'Cara Keluar', group: 'Khusus LPK', placeholder: 'Otomatis memuat cara keluar', autoLoad: true },
+    { key: 'pascapulang', label: 'Pasca Pulang', group: 'Khusus LPK', placeholder: 'Otomatis memuat pasca pulang', autoLoad: true },
 ];
+
+const REF_GROUPS: RefGroup[] = ['Umum', 'PRB', 'Khusus LPK'];
 
 function csrfHeaders(): Record<string, string> {
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
@@ -90,8 +127,8 @@ export default function ReferensiIndex({ today }: Props) {
             clearTimeout(debounceRef.current);
         }
 
-        if (type === 'provinsi') {
-            void performSearch('provinsi', '');
+        if (currentTab.autoLoad) {
+            void performSearch(type, '');
             return;
         }
 
@@ -118,7 +155,7 @@ export default function ReferensiIndex({ today }: Props) {
                 clearTimeout(debounceRef.current);
             }
         };
-    }, [q, type, currentTab.minAutoSearchLength, performSearch]);
+    }, [q, type, currentTab.minAutoSearchLength, currentTab.autoLoad, performSearch]);
 
     useEffect(() => {
         return () => {
@@ -140,7 +177,7 @@ export default function ReferensiIndex({ today }: Props) {
     return (
         <AppLayout
             title="Referensi VClaim BPJS"
-            subtitle="Pencarian kode referensi Diagnosa, Prosedur, Poli, Faskes, DPJP, dan Wilayah"
+            subtitle="Pencarian kode referensi Umum, PRB, dan Khusus LPK sesuai spesifikasi VClaim 2.0"
             breadcrumbs={[
                 { label: 'RILT', href: '/rilt' },
                 { label: 'VClaim BPJS' },
@@ -150,29 +187,37 @@ export default function ReferensiIndex({ today }: Props) {
             <Head title="Referensi VClaim BPJS" />
 
             <PageCard title="Referensi VClaim BPJS" subtitle="Pilih kategori referensi lalu cari">
-                <div className="mb-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3 dark:border-slate-700">
-                    {REF_TABS.map((tab) => (
-                        <button
-                            key={tab.key}
-                            type="button"
-                            onClick={() => {
-                                if (debounceRef.current) {
-                                    clearTimeout(debounceRef.current);
-                                }
-                                abortControllerRef.current?.abort();
-                                setLoading(false);
-                                setType(tab.key);
-                                setItems([]);
-                                setMsg(null);
-                            }}
-                            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                                type === tab.key
-                                    ? 'bg-teal-600 text-white'
-                                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
-                            }`}
-                        >
-                            {tab.label}
-                        </button>
+                <div className="mb-4 space-y-2 border-b border-slate-200 pb-3 dark:border-slate-700">
+                    {REF_GROUPS.map((group) => (
+                        <div key={group} className="flex flex-wrap items-center gap-2">
+                            <span className="w-24 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                                {group}
+                            </span>
+                            {REF_TABS.filter((tab) => tab.group === group).map((tab) => (
+                                <button
+                                    key={tab.key}
+                                    type="button"
+                                    onClick={() => {
+                                        if (debounceRef.current) {
+                                            clearTimeout(debounceRef.current);
+                                        }
+                                        abortControllerRef.current?.abort();
+                                        setLoading(false);
+                                        setQ('');
+                                        setType(tab.key);
+                                        setItems([]);
+                                        setMsg(null);
+                                    }}
+                                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                                        type === tab.key
+                                            ? 'bg-teal-600 text-white'
+                                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                                    }`}
+                                >
+                                    {tab.label}
+                                </button>
+                            ))}
+                        </div>
                     ))}
                 </div>
 
@@ -183,11 +228,12 @@ export default function ReferensiIndex({ today }: Props) {
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-200 lg:col-span-2">
                         Kata Kunci / Kode
                         <input
-                            className={`${riltInputClass} mt-1`}
+                            className={`${riltInputClass} mt-1 disabled:cursor-not-allowed disabled:opacity-60`}
                             value={q}
                             placeholder={currentTab.placeholder}
                             onChange={(e) => setQ(e.target.value)}
-                            required={type !== 'provinsi'}
+                            disabled={Boolean(currentTab.autoLoad)}
+                            required={!currentTab.autoLoad}
                         />
                     </label>
 

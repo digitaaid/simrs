@@ -37,4 +37,8 @@ return [
         'password' => env('TERMINOLOGI_PASSWORD'),
     ],
 
+    'bpjs' => [
+        'antrian_realtime' => (bool) env('ANTRIAN_REALTIME', false),
+    ],
+
 ];

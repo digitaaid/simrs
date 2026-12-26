@@ -129,6 +129,40 @@ refJadwalDokter.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 })
 
 /**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::updateJadwalDokter
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:797
+ * @route '/bpjs/antrian/refjadwaldokter/update'
+ */
+export const updateJadwalDokter = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: updateJadwalDokter.url(options),
+    method: 'post',
+})
+
+updateJadwalDokter.definition = {
+    methods: ["post"],
+    url: '/bpjs/antrian/refjadwaldokter/update',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::updateJadwalDokter
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:797
+ * @route '/bpjs/antrian/refjadwaldokter/update'
+ */
+updateJadwalDokter.url = (options?: RouteQueryOptions) => {
+    return updateJadwalDokter.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::updateJadwalDokter
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:797
+ * @route '/bpjs/antrian/refjadwaldokter/update'
+ */
+updateJadwalDokter.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: updateJadwalDokter.url(options),
+    method: 'post',
+})
+
+/**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::refPoliklinikFingerprint
  * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:104
  * @route '/bpjs/antrian/refpoliklinik-fingerprint'
@@ -216,7 +250,7 @@ refPesertaFingerprint.head = (options?: RouteQueryOptions): RouteDefinition<'hea
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::listTaskid
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:166
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:162
  * @route '/bpjs/antrian/listtaskid'
  */
 export const listTaskid = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -231,7 +265,7 @@ listTaskid.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::listTaskid
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:166
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:162
  * @route '/bpjs/antrian/listtaskid'
  */
 listTaskid.url = (options?: RouteQueryOptions) => {
@@ -240,7 +274,7 @@ listTaskid.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::listTaskid
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:166
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:162
  * @route '/bpjs/antrian/listtaskid'
  */
 listTaskid.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -249,7 +283,7 @@ listTaskid.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::listTaskid
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:166
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:162
  * @route '/bpjs/antrian/listtaskid'
  */
 listTaskid.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -258,8 +292,76 @@ listTaskid.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::kirimTaskid
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:860
+ * @route '/bpjs/antrian/listtaskid/kirim'
+ */
+export const kirimTaskid = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: kirimTaskid.url(options),
+    method: 'post',
+})
+
+kirimTaskid.definition = {
+    methods: ["post"],
+    url: '/bpjs/antrian/listtaskid/kirim',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::kirimTaskid
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:860
+ * @route '/bpjs/antrian/listtaskid/kirim'
+ */
+kirimTaskid.url = (options?: RouteQueryOptions) => {
+    return kirimTaskid.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::kirimTaskid
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:860
+ * @route '/bpjs/antrian/listtaskid/kirim'
+ */
+kirimTaskid.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: kirimTaskid.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::batalAntrean
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:951
+ * @route '/bpjs/antrian/batal'
+ */
+export const batalAntrean = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: batalAntrean.url(options),
+    method: 'post',
+})
+
+batalAntrean.definition = {
+    methods: ["post"],
+    url: '/bpjs/antrian/batal',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::batalAntrean
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:951
+ * @route '/bpjs/antrian/batal'
+ */
+batalAntrean.url = (options?: RouteQueryOptions) => {
+    return batalAntrean.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::batalAntrean
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:951
+ * @route '/bpjs/antrian/batal'
+ */
+batalAntrean.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: batalAntrean.url(options),
+    method: 'post',
+})
+
+/**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::dashboardTanggal
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:220
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:215
  * @route '/bpjs/antrian/dashboardtanggal'
  */
 export const dashboardTanggal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -274,7 +376,7 @@ dashboardTanggal.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::dashboardTanggal
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:220
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:215
  * @route '/bpjs/antrian/dashboardtanggal'
  */
 dashboardTanggal.url = (options?: RouteQueryOptions) => {
@@ -283,7 +385,7 @@ dashboardTanggal.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::dashboardTanggal
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:220
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:215
  * @route '/bpjs/antrian/dashboardtanggal'
  */
 dashboardTanggal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -292,7 +394,7 @@ dashboardTanggal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::dashboardTanggal
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:220
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:215
  * @route '/bpjs/antrian/dashboardtanggal'
  */
 dashboardTanggal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -302,7 +404,7 @@ dashboardTanggal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::dashboardBulan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:255
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:250
  * @route '/bpjs/antrian/dashboardbulan'
  */
 export const dashboardBulan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -317,7 +419,7 @@ dashboardBulan.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::dashboardBulan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:255
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:250
  * @route '/bpjs/antrian/dashboardbulan'
  */
 dashboardBulan.url = (options?: RouteQueryOptions) => {
@@ -326,7 +428,7 @@ dashboardBulan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::dashboardBulan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:255
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:250
  * @route '/bpjs/antrian/dashboardbulan'
  */
 dashboardBulan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -335,7 +437,7 @@ dashboardBulan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::dashboardBulan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:255
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:250
  * @route '/bpjs/antrian/dashboardbulan'
  */
 dashboardBulan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -345,7 +447,7 @@ dashboardBulan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::antreanTanggal
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:292
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:287
  * @route '/bpjs/antrian/antreantanggal'
  */
 export const antreanTanggal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -360,7 +462,7 @@ antreanTanggal.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::antreanTanggal
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:292
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:287
  * @route '/bpjs/antrian/antreantanggal'
  */
 antreanTanggal.url = (options?: RouteQueryOptions) => {
@@ -369,7 +471,7 @@ antreanTanggal.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::antreanTanggal
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:292
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:287
  * @route '/bpjs/antrian/antreantanggal'
  */
 antreanTanggal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -378,7 +480,7 @@ antreanTanggal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::antreanTanggal
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:292
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:287
  * @route '/bpjs/antrian/antreantanggal'
  */
 antreanTanggal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -388,7 +490,7 @@ antreanTanggal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::antreanKodebooking
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:325
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:320
  * @route '/bpjs/antrian/antreankodebooking/{kodebooking?}'
  */
 export const antreanKodebooking = (args?: { kodebooking?: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -403,7 +505,7 @@ antreanKodebooking.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::antreanKodebooking
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:325
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:320
  * @route '/bpjs/antrian/antreankodebooking/{kodebooking?}'
  */
 antreanKodebooking.url = (args?: { kodebooking?: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -435,7 +537,7 @@ antreanKodebooking.url = (args?: { kodebooking?: string | number } | [kodebookin
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::antreanKodebooking
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:325
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:320
  * @route '/bpjs/antrian/antreankodebooking/{kodebooking?}'
  */
 antreanKodebooking.get = (args?: { kodebooking?: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -444,7 +546,7 @@ antreanKodebooking.get = (args?: { kodebooking?: string | number } | [kodebookin
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::antreanKodebooking
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:325
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:320
  * @route '/bpjs/antrian/antreankodebooking/{kodebooking?}'
  */
 antreanKodebooking.head = (args?: { kodebooking?: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -574,7 +676,7 @@ detailKodebooking.post = (options?: RouteQueryOptions): RouteDefinition<'post'> 
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::pengaturan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:502
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:503
  * @route '/bpjs/antrian/pengaturan'
  */
 export const pengaturan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -589,7 +691,7 @@ pengaturan.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::pengaturan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:502
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:503
  * @route '/bpjs/antrian/pengaturan'
  */
 pengaturan.url = (options?: RouteQueryOptions) => {
@@ -598,7 +700,7 @@ pengaturan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::pengaturan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:502
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:503
  * @route '/bpjs/antrian/pengaturan'
  */
 pengaturan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -607,7 +709,7 @@ pengaturan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::pengaturan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:502
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:503
  * @route '/bpjs/antrian/pengaturan'
  */
 pengaturan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -617,7 +719,7 @@ pengaturan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::updatePengaturan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:533
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:534
  * @route '/bpjs/antrian/pengaturan'
  */
 export const updatePengaturan = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -632,7 +734,7 @@ updatePengaturan.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::updatePengaturan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:533
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:534
  * @route '/bpjs/antrian/pengaturan'
  */
 updatePengaturan.url = (options?: RouteQueryOptions) => {
@@ -641,7 +743,7 @@ updatePengaturan.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::updatePengaturan
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:533
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:534
  * @route '/bpjs/antrian/pengaturan'
  */
 updatePengaturan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -651,7 +753,7 @@ updatePengaturan.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:633
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:634
  * @route '/bpjs/antrian/pengaturan/test-koneksi'
  */
 export const testKoneksi = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -666,7 +768,7 @@ testKoneksi.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:633
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:634
  * @route '/bpjs/antrian/pengaturan/test-koneksi'
  */
 testKoneksi.url = (options?: RouteQueryOptions) => {
@@ -675,7 +777,7 @@ testKoneksi.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::testKoneksi
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:633
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:634
  * @route '/bpjs/antrian/pengaturan/test-koneksi'
  */
 testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -685,7 +787,7 @@ testKoneksi.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::logAksesKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:656
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:657
  * @route '/bpjs/antrian/pengaturan/log-kredensial'
  */
 export const logAksesKredensial = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -700,7 +802,7 @@ logAksesKredensial.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::logAksesKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:656
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:657
  * @route '/bpjs/antrian/pengaturan/log-kredensial'
  */
 logAksesKredensial.url = (options?: RouteQueryOptions) => {
@@ -709,7 +811,7 @@ logAksesKredensial.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::logAksesKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:656
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:657
  * @route '/bpjs/antrian/pengaturan/log-kredensial'
  */
 logAksesKredensial.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -719,7 +821,7 @@ logAksesKredensial.post = (options?: RouteQueryOptions): RouteDefinition<'post'>
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::revealKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:574
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:575
  * @route '/bpjs/antrian/pengaturan/reveal-kredensial'
  */
 export const revealKredensial = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -734,7 +836,7 @@ revealKredensial.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::revealKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:574
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:575
  * @route '/bpjs/antrian/pengaturan/reveal-kredensial'
  */
 revealKredensial.url = (options?: RouteQueryOptions) => {
@@ -743,13 +845,13 @@ revealKredensial.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\Bpjs\AntrianRiltController::revealKredensial
- * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:574
+ * @see app/Http/Controllers/Rilt/Bpjs/AntrianRiltController.php:575
  * @route '/bpjs/antrian/pengaturan/reveal-kredensial'
  */
 revealKredensial.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: revealKredensial.url(options),
     method: 'post',
 })
-const AntrianRiltController = { refPoliklinik, refDokter, refJadwalDokter, refPoliklinikFingerprint, refPesertaFingerprint, listTaskid, dashboardTanggal, dashboardBulan, antreanTanggal, antreanKodebooking, antreanBelumLayani, antreanDokter, detailKodebooking, pengaturan, updatePengaturan, testKoneksi, logAksesKredensial, revealKredensial }
+const AntrianRiltController = { refPoliklinik, refDokter, refJadwalDokter, updateJadwalDokter, refPoliklinikFingerprint, refPesertaFingerprint, listTaskid, kirimTaskid, batalAntrean, dashboardTanggal, dashboardBulan, antreanTanggal, antreanKodebooking, antreanBelumLayani, antreanDokter, detailKodebooking, pengaturan, updatePengaturan, testKoneksi, logAksesKredensial, revealKredensial }
 
 export default AntrianRiltController
