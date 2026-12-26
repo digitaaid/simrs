@@ -1,6 +1,7 @@
 ---
 deployment:
   tasks:
+    - export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
     - export APPPATH=$HOME/repositories/simrs
     - export DEPLOYPATH=$HOME/public_html/
     - mkdir -p $DEPLOYPATH
