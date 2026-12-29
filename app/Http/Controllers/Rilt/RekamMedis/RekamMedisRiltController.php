@@ -1567,6 +1567,19 @@ class RekamMedisRiltController extends Controller
             ]));
         }
 
+        if (! empty($diagnosaClean)) {
+            $hasNewDiagnosa = false;
+            foreach ($diagnosaClean as $diag) {
+                $record = DataDiagnosa::updateOrCreate(['nama' => $diag]);
+                if ($record->wasRecentlyCreated) {
+                    $hasNewDiagnosa = true;
+                }
+            }
+            if ($hasNewDiagnosa) {
+                Cache::forget('modal_dokter_rajal:diagnosas');
+            }
+        }
+
         if ($kunjungan) {
             if ($kunjungan->pasien && ! empty($data['ss_patient_id'])) {
                 $kunjungan->pasien->update(['idpatient' => trim($data['ss_patient_id'])]);

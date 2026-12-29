@@ -4,7 +4,7 @@ import berkas from './berkas'
 import hasil from './hasil'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::show
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3128
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3141
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang'
  */
 export const show = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -19,7 +19,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::show
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3128
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3141
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang'
  */
 show.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -47,7 +47,7 @@ show.url = (args: { kodebooking: string | number } | [kodebooking: string | numb
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::show
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3128
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3141
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang'
  */
 show.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -56,7 +56,7 @@ show.get = (args: { kodebooking: string | number } | [kodebooking: string | numb
 })
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::show
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3128
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3141
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang'
  */
 show.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

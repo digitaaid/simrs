@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { riltButtonSecondaryClass, riltInputClass } from '@/components/ui/FormField';
+import { riltInputClass } from '@/components/ui/FormField';
 
 interface Icd9SearchFieldProps {
     kodebooking: string;
@@ -101,13 +101,6 @@ export function Icd9SearchField({ kodebooking, values, onChange }: Icd9SearchFie
                     className="shrink-0 rounded bg-blue-600 px-3 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-60"
                 >
                     {searching ? '...' : 'Cari'}
-                </button>
-                <button
-                    type="button"
-                    onClick={() => addItem(query)}
-                    className={riltButtonSecondaryClass}
-                >
-                    Tambah Manual
                 </button>
             </div>
             {error && (
