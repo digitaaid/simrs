@@ -139,6 +139,11 @@
                             </td>
                         </tr>
                         <tr>
+                            <td style="white-space:nowrap;">Catatan Diagnosa</td>
+                            <td>:</td>
+                            <td>{!! $kunjungan->asesmenrajal?->diagnosa_dokter ? nl2br(e($kunjungan->asesmenrajal->diagnosa_dokter)) : '-' !!}</td>
+                        </tr>
+                        <tr>
                             <td class="text-nowarp">ICD-10 Primer</td>
                             <td>:</td>
                             <td><b>{{ $kunjungan->asesmenrajal->icd1 ?? '-' }}</b></td>

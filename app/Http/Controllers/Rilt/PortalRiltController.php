@@ -64,11 +64,11 @@ class PortalRiltController extends Controller
             'jadwals' => $jadwals,
             'urls' => [
                 'reload' => route('rilt.anjunganantrian'),
-                'mandiri' => route('anjunganantrian.mandiri'),
-                'bpjs' => route('anjunganantrian.bpjs'),
-                'umum' => route('anjunganantrian.umum', ['jenispasien' => 'NON-JKN']),
-                'checkin' => route('anjunganantrian.checkin'),
-                'test' => route('anjunganantrian.test'),
+                'mandiri' => route('rilt.anjunganantrian.mandiri'),
+                'bpjs' => route('rilt.anjunganantrian.bpjs'),
+                'umum' => route('rilt.anjunganantrian.umum', ['jenispasien' => 'NON-JKN']),
+                'checkin' => route('rilt.anjunganantrian.checkin'),
+                'test' => route('rilt.anjunganantrian.test'),
             ],
         ]);
     }

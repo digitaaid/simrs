@@ -97,32 +97,6 @@ export function DiagnosaSearchField({
                 </button>
             </div>
 
-            {values.length > 0 && (
-                <div className="mt-1.5 flex flex-col gap-1.5">
-                    {values.map((item, idx) => (
-                        <div
-                            key={`${item}-${idx}`}
-                            className="flex items-center justify-between gap-2 rounded border border-emerald-200 bg-emerald-50/70 px-2 py-1 text-[11px]"
-                        >
-                            <span>
-                                <span className="mr-1.5 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                                    Diagnosa
-                                </span>
-                                <strong className="text-slate-800">{item}</strong>
-                            </span>
-                            <button
-                                type="button"
-                                onClick={() => onChange(values.filter((_, i) => i !== idx))}
-                                className="rounded border border-red-200 bg-white px-1.5 py-0.5 text-[10px] text-red-600 hover:bg-red-50"
-                                title="Hapus Diagnosa"
-                            >
-                                ×
-                            </button>
-                        </div>
-                    ))}
-                </div>
-            )}
-
             {error && (
                 <div className="mt-1.5 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
                     {error}
@@ -131,7 +105,7 @@ export function DiagnosaSearchField({
 
             {hasSearched && query.trim().length >= 3 && results.length === 0 && (
                 <div className="mt-1.5 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
-                    Diagnosa tidak ditemukan pada daftar master.
+                    Diagnosa tidak ditemukan pada daftar master. Silahkan klik Tambah.
                 </div>
             )}
 
@@ -155,6 +129,32 @@ export function DiagnosaSearchField({
                             ))}
                         </tbody>
                     </table>
+                </div>
+            )}
+
+            {values.length > 0 && (
+                <div className="mt-1.5 flex flex-col gap-1.5">
+                    {values.map((item, idx) => (
+                        <div
+                            key={`${item}-${idx}`}
+                            className="flex items-center justify-between gap-2 rounded border border-emerald-200 bg-emerald-50/70 px-2 py-1 text-[11px]"
+                        >
+                            <span>
+                                <span className="mr-1.5 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                    Diagnosa
+                                </span>
+                                <strong className="text-slate-800">{item}</strong>
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => onChange(values.filter((_, i) => i !== idx))}
+                                className="rounded border border-red-200 bg-white px-1.5 py-0.5 text-[10px] text-red-600 hover:bg-red-50"
+                                title="Hapus Diagnosa"
+                            >
+                                ×
+                            </button>
+                        </div>
+                    ))}
                 </div>
             )}
         </div>

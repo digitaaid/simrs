@@ -111,6 +111,39 @@ export function Icd10SearchField({
                 </button>
             </div>
 
+            {error && (
+                <div className="mt-1.5 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
+                    {error}
+                </div>
+            )}
+
+            {results.length > 0 && (
+                <div className="mt-1.5 max-h-44 overflow-y-auto rounded border border-slate-200 bg-white">
+                    <table className="w-full text-left text-[11px]">
+                        <thead className="bg-slate-50 text-slate-600">
+                            <tr className="border-b">
+                                <th className="w-24 p-1.5">Kode</th>
+                                <th className="p-1.5">Nama Diagnosa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {results.map((row, idx) => (
+                                <tr
+                                    key={`${row.kode}-${idx}`}
+                                    onClick={() => handlePick(row.nama || row.kode)}
+                                    className="cursor-pointer border-b hover:bg-blue-50"
+                                >
+                                    <td className="p-1.5 font-mono font-semibold text-blue-700">
+                                        {row.kode}
+                                    </td>
+                                    <td className="p-1.5">{row.nama}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+
             {mode === 'single' && value && (
                 <div className="mt-1.5 flex items-center justify-between gap-2 rounded border border-emerald-200 bg-emerald-50/70 px-2 py-1 text-[11px]">
                     <span>
@@ -151,39 +184,6 @@ export function Icd10SearchField({
                             </button>
                         </div>
                     ))}
-                </div>
-            )}
-
-            {error && (
-                <div className="mt-1.5 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
-                    {error}
-                </div>
-            )}
-
-            {results.length > 0 && (
-                <div className="mt-1.5 max-h-44 overflow-y-auto rounded border border-slate-200 bg-white">
-                    <table className="w-full text-left text-[11px]">
-                        <thead className="bg-slate-50 text-slate-600">
-                            <tr className="border-b">
-                                <th className="w-24 p-1.5">Kode</th>
-                                <th className="p-1.5">Nama Diagnosa</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {results.map((row, idx) => (
-                                <tr
-                                    key={`${row.kode}-${idx}`}
-                                    onClick={() => handlePick(row.nama || row.kode)}
-                                    className="cursor-pointer border-b hover:bg-blue-50"
-                                >
-                                    <td className="p-1.5 font-mono font-semibold text-blue-700">
-                                        {row.kode}
-                                    </td>
-                                    <td className="p-1.5">{row.nama}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
                 </div>
             )}
         </div>
