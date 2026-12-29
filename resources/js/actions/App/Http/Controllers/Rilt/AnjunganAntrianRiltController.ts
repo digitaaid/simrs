@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::bpjs
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:29
- * @route '/rilt/anjunganantrian/bpjs'
+ * @route '/anjunganantrian/bpjs'
  */
 export const bpjs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: bpjs.url(options),
@@ -11,13 +11,13 @@ export const bpjs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 bpjs.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian/bpjs',
+    url: '/anjunganantrian/bpjs',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::bpjs
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:29
- * @route '/rilt/anjunganantrian/bpjs'
+ * @route '/anjunganantrian/bpjs'
  */
 bpjs.url = (options?: RouteQueryOptions) => {
     return bpjs.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ bpjs.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::bpjs
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:29
- * @route '/rilt/anjunganantrian/bpjs'
+ * @route '/anjunganantrian/bpjs'
  */
 bpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: bpjs.url(options),
@@ -35,7 +35,7 @@ bpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::bpjs
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:29
- * @route '/rilt/anjunganantrian/bpjs'
+ * @route '/anjunganantrian/bpjs'
  */
 bpjs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: bpjs.url(options),
@@ -45,7 +45,7 @@ bpjs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::umum
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:54
- * @route '/rilt/anjunganantrian/umum'
+ * @route '/anjunganantrian/umum'
  */
 export const umum = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: umum.url(options),
@@ -54,13 +54,13 @@ export const umum = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 umum.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian/umum',
+    url: '/anjunganantrian/umum',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::umum
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:54
- * @route '/rilt/anjunganantrian/umum'
+ * @route '/anjunganantrian/umum'
  */
 umum.url = (options?: RouteQueryOptions) => {
     return umum.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ umum.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::umum
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:54
- * @route '/rilt/anjunganantrian/umum'
+ * @route '/anjunganantrian/umum'
  */
 umum.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: umum.url(options),
@@ -78,7 +78,7 @@ umum.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::umum
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:54
- * @route '/rilt/anjunganantrian/umum'
+ * @route '/anjunganantrian/umum'
  */
 umum.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: umum.url(options),
@@ -88,7 +88,7 @@ umum.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::create
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:79
- * @route '/rilt/anjunganantrian/create'
+ * @route '/anjunganantrian/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
@@ -97,13 +97,13 @@ export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 
 create.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian/create',
+    url: '/anjunganantrian/create',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::create
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:79
- * @route '/rilt/anjunganantrian/create'
+ * @route '/anjunganantrian/create'
  */
 create.url = (options?: RouteQueryOptions) => {
     return create.definition.url + queryParams(options)
@@ -112,7 +112,7 @@ create.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::create
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:79
- * @route '/rilt/anjunganantrian/create'
+ * @route '/anjunganantrian/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
@@ -121,7 +121,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::create
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:79
- * @route '/rilt/anjunganantrian/create'
+ * @route '/anjunganantrian/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: create.url(options),
@@ -131,7 +131,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::ambilAntrian
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:108
- * @route '/rilt/anjunganantrian/ambil'
+ * @route '/anjunganantrian/ambil'
  */
 export const ambilAntrian = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: ambilAntrian.url(options),
@@ -140,13 +140,13 @@ export const ambilAntrian = (options?: RouteQueryOptions): RouteDefinition<'post
 
 ambilAntrian.definition = {
     methods: ["post"],
-    url: '/rilt/anjunganantrian/ambil',
+    url: '/anjunganantrian/ambil',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::ambilAntrian
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:108
- * @route '/rilt/anjunganantrian/ambil'
+ * @route '/anjunganantrian/ambil'
  */
 ambilAntrian.url = (options?: RouteQueryOptions) => {
     return ambilAntrian.definition.url + queryParams(options)
@@ -155,7 +155,7 @@ ambilAntrian.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::ambilAntrian
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:108
- * @route '/rilt/anjunganantrian/ambil'
+ * @route '/anjunganantrian/ambil'
  */
 ambilAntrian.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: ambilAntrian.url(options),
@@ -165,7 +165,7 @@ ambilAntrian.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::mandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:178
- * @route '/rilt/anjunganantrian/mandiri'
+ * @route '/anjunganantrian/mandiri'
  */
 export const mandiri = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: mandiri.url(options),
@@ -174,13 +174,13 @@ export const mandiri = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 mandiri.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian/mandiri',
+    url: '/anjunganantrian/mandiri',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::mandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:178
- * @route '/rilt/anjunganantrian/mandiri'
+ * @route '/anjunganantrian/mandiri'
  */
 mandiri.url = (options?: RouteQueryOptions) => {
     return mandiri.definition.url + queryParams(options)
@@ -189,7 +189,7 @@ mandiri.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::mandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:178
- * @route '/rilt/anjunganantrian/mandiri'
+ * @route '/anjunganantrian/mandiri'
  */
 mandiri.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: mandiri.url(options),
@@ -198,7 +198,7 @@ mandiri.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::mandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:178
- * @route '/rilt/anjunganantrian/mandiri'
+ * @route '/anjunganantrian/mandiri'
  */
 mandiri.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: mandiri.url(options),
@@ -208,7 +208,7 @@ mandiri.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::cariPasienMandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:203
- * @route '/rilt/anjunganantrian/mandiri/cari'
+ * @route '/anjunganantrian/mandiri/cari'
  */
 export const cariPasienMandiri = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cariPasienMandiri.url(options),
@@ -217,13 +217,13 @@ export const cariPasienMandiri = (options?: RouteQueryOptions): RouteDefinition<
 
 cariPasienMandiri.definition = {
     methods: ["post"],
-    url: '/rilt/anjunganantrian/mandiri/cari',
+    url: '/anjunganantrian/mandiri/cari',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::cariPasienMandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:203
- * @route '/rilt/anjunganantrian/mandiri/cari'
+ * @route '/anjunganantrian/mandiri/cari'
  */
 cariPasienMandiri.url = (options?: RouteQueryOptions) => {
     return cariPasienMandiri.definition.url + queryParams(options)
@@ -232,7 +232,7 @@ cariPasienMandiri.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::cariPasienMandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:203
- * @route '/rilt/anjunganantrian/mandiri/cari'
+ * @route '/anjunganantrian/mandiri/cari'
  */
 cariPasienMandiri.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cariPasienMandiri.url(options),
@@ -242,7 +242,7 @@ cariPasienMandiri.post = (options?: RouteQueryOptions): RouteDefinition<'post'> 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::jadwalByPoli
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:335
- * @route '/rilt/anjunganantrian/mandiri/jadwal'
+ * @route '/anjunganantrian/mandiri/jadwal'
  */
 export const jadwalByPoli = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: jadwalByPoli.url(options),
@@ -251,13 +251,13 @@ export const jadwalByPoli = (options?: RouteQueryOptions): RouteDefinition<'get'
 
 jadwalByPoli.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian/mandiri/jadwal',
+    url: '/anjunganantrian/mandiri/jadwal',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::jadwalByPoli
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:335
- * @route '/rilt/anjunganantrian/mandiri/jadwal'
+ * @route '/anjunganantrian/mandiri/jadwal'
  */
 jadwalByPoli.url = (options?: RouteQueryOptions) => {
     return jadwalByPoli.definition.url + queryParams(options)
@@ -266,7 +266,7 @@ jadwalByPoli.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::jadwalByPoli
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:335
- * @route '/rilt/anjunganantrian/mandiri/jadwal'
+ * @route '/anjunganantrian/mandiri/jadwal'
  */
 jadwalByPoli.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: jadwalByPoli.url(options),
@@ -275,7 +275,7 @@ jadwalByPoli.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::jadwalByPoli
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:335
- * @route '/rilt/anjunganantrian/mandiri/jadwal'
+ * @route '/anjunganantrian/mandiri/jadwal'
  */
 jadwalByPoli.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: jadwalByPoli.url(options),
@@ -285,7 +285,7 @@ jadwalByPoli.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::daftarMandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:353
- * @route '/rilt/anjunganantrian/mandiri/daftar'
+ * @route '/anjunganantrian/mandiri/daftar'
  */
 export const daftarMandiri = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: daftarMandiri.url(options),
@@ -294,13 +294,13 @@ export const daftarMandiri = (options?: RouteQueryOptions): RouteDefinition<'pos
 
 daftarMandiri.definition = {
     methods: ["post"],
-    url: '/rilt/anjunganantrian/mandiri/daftar',
+    url: '/anjunganantrian/mandiri/daftar',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::daftarMandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:353
- * @route '/rilt/anjunganantrian/mandiri/daftar'
+ * @route '/anjunganantrian/mandiri/daftar'
  */
 daftarMandiri.url = (options?: RouteQueryOptions) => {
     return daftarMandiri.definition.url + queryParams(options)
@@ -309,7 +309,7 @@ daftarMandiri.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::daftarMandiri
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:353
- * @route '/rilt/anjunganantrian/mandiri/daftar'
+ * @route '/anjunganantrian/mandiri/daftar'
  */
 daftarMandiri.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: daftarMandiri.url(options),
@@ -319,7 +319,7 @@ daftarMandiri.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::checkin
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:601
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 export const checkin = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: checkin.url(options),
@@ -328,13 +328,13 @@ export const checkin = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 checkin.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian/checkin',
+    url: '/anjunganantrian/checkin',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::checkin
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:601
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 checkin.url = (options?: RouteQueryOptions) => {
     return checkin.definition.url + queryParams(options)
@@ -343,7 +343,7 @@ checkin.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::checkin
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:601
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 checkin.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: checkin.url(options),
@@ -352,7 +352,7 @@ checkin.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::checkin
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:601
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 checkin.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: checkin.url(options),
@@ -362,7 +362,7 @@ checkin.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::prosesCheckin
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:632
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 export const prosesCheckin = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: prosesCheckin.url(options),
@@ -371,13 +371,13 @@ export const prosesCheckin = (options?: RouteQueryOptions): RouteDefinition<'pos
 
 prosesCheckin.definition = {
     methods: ["post"],
-    url: '/rilt/anjunganantrian/checkin',
+    url: '/anjunganantrian/checkin',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::prosesCheckin
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:632
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 prosesCheckin.url = (options?: RouteQueryOptions) => {
     return prosesCheckin.definition.url + queryParams(options)
@@ -386,7 +386,7 @@ prosesCheckin.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::prosesCheckin
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:632
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 prosesCheckin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: prosesCheckin.url(options),
@@ -396,7 +396,7 @@ prosesCheckin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::printKarcis
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:655
- * @route '/rilt/anjunganantrian/print/{kodebooking}'
+ * @route '/anjunganantrian/print/{kodebooking}'
  */
 export const printKarcis = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: printKarcis.url(args, options),
@@ -405,13 +405,13 @@ export const printKarcis = (args: { kodebooking: string | number } | [kodebookin
 
 printKarcis.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian/print/{kodebooking}',
+    url: '/anjunganantrian/print/{kodebooking}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::printKarcis
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:655
- * @route '/rilt/anjunganantrian/print/{kodebooking}'
+ * @route '/anjunganantrian/print/{kodebooking}'
  */
 printKarcis.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -439,7 +439,7 @@ printKarcis.url = (args: { kodebooking: string | number } | [kodebooking: string
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::printKarcis
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:655
- * @route '/rilt/anjunganantrian/print/{kodebooking}'
+ * @route '/anjunganantrian/print/{kodebooking}'
  */
 printKarcis.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: printKarcis.url(args, options),
@@ -448,7 +448,7 @@ printKarcis.get = (args: { kodebooking: string | number } | [kodebooking: string
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::printKarcis
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:655
- * @route '/rilt/anjunganantrian/print/{kodebooking}'
+ * @route '/anjunganantrian/print/{kodebooking}'
  */
 printKarcis.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: printKarcis.url(args, options),
@@ -458,7 +458,7 @@ printKarcis.head = (args: { kodebooking: string | number } | [kodebooking: strin
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::testPrint
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:674
- * @route '/rilt/anjunganantrian/test'
+ * @route '/anjunganantrian/test'
  */
 export const testPrint = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: testPrint.url(options),
@@ -467,13 +467,13 @@ export const testPrint = (options?: RouteQueryOptions): RouteDefinition<'get'> =
 
 testPrint.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian/test',
+    url: '/anjunganantrian/test',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::testPrint
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:674
- * @route '/rilt/anjunganantrian/test'
+ * @route '/anjunganantrian/test'
  */
 testPrint.url = (options?: RouteQueryOptions) => {
     return testPrint.definition.url + queryParams(options)
@@ -482,7 +482,7 @@ testPrint.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::testPrint
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:674
- * @route '/rilt/anjunganantrian/test'
+ * @route '/anjunganantrian/test'
  */
 testPrint.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: testPrint.url(options),
@@ -491,7 +491,7 @@ testPrint.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::testPrint
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:674
- * @route '/rilt/anjunganantrian/test'
+ * @route '/anjunganantrian/test'
  */
 testPrint.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: testPrint.url(options),

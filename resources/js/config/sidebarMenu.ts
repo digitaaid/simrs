@@ -99,31 +99,31 @@ export const sidebarMenu: SidebarMenuEntry[] = [
         items: [
             {
                 label: 'Anjungan Antrian',
-                href: '/rilt/anjunganantrian',
+                href: '/anjunganantrian',
                 icon: MonitorIcon,
                 permission: 'rajal-pendaftaran',
             },
             {
                 label: 'Display Antrian',
-                href: '/rilt/displayantrian',
+                href: '/displayantrian',
                 icon: MonitorIcon,
                 permission: 'rajal-pendaftaran',
             },
             {
                 label: 'Display Antrian Farmasi',
-                href: '/rilt/displayantrianfarmasi',
+                href: '/displayantrianfarmasi',
                 icon: MonitorIcon,
                 permission: 'rajal-pendaftaran',
             },
             {
                 label: 'Dashboard Rawat Jalan',
-                href: '/rilt/dashboard',
+                href: '/dashboard',
                 icon: ActivityIcon,
                 permission: 'rajal-pendaftaran',
             },
             {
                 label: 'Monitoring Antrian Bulan',
-                href: '/rilt/monitoring-rajal',
+                href: '/monitoring-rajal',
                 icon: LayoutDashboardIcon,
                 permission: 'rajal-pendaftaran',
             },

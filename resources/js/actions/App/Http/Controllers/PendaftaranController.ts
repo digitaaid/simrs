@@ -64,7 +64,7 @@ antrianonline.head = (args: { kodebooking: string | number } | [kodebooking: str
 /**
 * @see \App\Http\Controllers\PendaftaranController::printkarcis
  * @see app/Http/Controllers/PendaftaranController.php:9
- * @route '/anjunganantrian/print/{kodebooking}'
+ * @route '/livewire/anjunganantrian/print/{kodebooking}'
  */
 export const printkarcis = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: printkarcis.url(args, options),
@@ -73,13 +73,13 @@ export const printkarcis = (args: { kodebooking: string | number } | [kodebookin
 
 printkarcis.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/print/{kodebooking}',
+    url: '/livewire/anjunganantrian/print/{kodebooking}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\PendaftaranController::printkarcis
  * @see app/Http/Controllers/PendaftaranController.php:9
- * @route '/anjunganantrian/print/{kodebooking}'
+ * @route '/livewire/anjunganantrian/print/{kodebooking}'
  */
 printkarcis.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -107,7 +107,7 @@ printkarcis.url = (args: { kodebooking: string | number } | [kodebooking: string
 /**
 * @see \App\Http\Controllers\PendaftaranController::printkarcis
  * @see app/Http/Controllers/PendaftaranController.php:9
- * @route '/anjunganantrian/print/{kodebooking}'
+ * @route '/livewire/anjunganantrian/print/{kodebooking}'
  */
 printkarcis.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: printkarcis.url(args, options),
@@ -116,7 +116,7 @@ printkarcis.get = (args: { kodebooking: string | number } | [kodebooking: string
 /**
 * @see \App\Http\Controllers\PendaftaranController::printkarcis
  * @see app/Http/Controllers/PendaftaranController.php:9
- * @route '/anjunganantrian/print/{kodebooking}'
+ * @route '/livewire/anjunganantrian/print/{kodebooking}'
  */
 printkarcis.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: printkarcis.url(args, options),

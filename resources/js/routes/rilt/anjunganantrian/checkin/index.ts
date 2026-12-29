@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::proses
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:632
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 export const proses = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: proses.url(options),
@@ -11,13 +11,13 @@ export const proses = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
 proses.definition = {
     methods: ["post"],
-    url: '/rilt/anjunganantrian/checkin',
+    url: '/anjunganantrian/checkin',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::proses
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:632
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 proses.url = (options?: RouteQueryOptions) => {
     return proses.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ proses.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\AnjunganAntrianRiltController::proses
  * @see app/Http/Controllers/Rilt/AnjunganAntrianRiltController.php:632
- * @route '/rilt/anjunganantrian/checkin'
+ * @route '/anjunganantrian/checkin'
  */
 proses.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: proses.url(options),

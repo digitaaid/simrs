@@ -1,0 +1,1 @@
+import{t}from"./TenagaMedisManager-Dnshg3ON.js";import{t as e}from"./rilt-oUB3WVOb.js";var n=e();function r(e){return n.jsx(t,{...e,config:{title:`Data Dokter`,singular:`Dokter`,baseUrl:`/dokter`,hasKodeJkn:!0,licenseField:`sip`,licenseLabel:`SIP`,supportsExcel:!0}})}export{r as default};

@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianMandiri::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianMandiri.php:7
- * @route '/anjunganantrian/mandiri'
+ * @route '/livewire/anjunganantrian/mandiri'
  */
 const AnjunganAntrianMandiri = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: AnjunganAntrianMandiri.url(options),
@@ -11,13 +11,13 @@ const AnjunganAntrianMandiri = (options?: RouteQueryOptions): RouteDefinition<'g
 
 AnjunganAntrianMandiri.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/mandiri',
+    url: '/livewire/anjunganantrian/mandiri',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianMandiri::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianMandiri.php:7
- * @route '/anjunganantrian/mandiri'
+ * @route '/livewire/anjunganantrian/mandiri'
  */
 AnjunganAntrianMandiri.url = (options?: RouteQueryOptions) => {
     return AnjunganAntrianMandiri.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ AnjunganAntrianMandiri.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianMandiri::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianMandiri.php:7
- * @route '/anjunganantrian/mandiri'
+ * @route '/livewire/anjunganantrian/mandiri'
  */
 AnjunganAntrianMandiri.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: AnjunganAntrianMandiri.url(options),
@@ -35,7 +35,7 @@ AnjunganAntrianMandiri.get = (options?: RouteQueryOptions): RouteDefinition<'get
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianMandiri::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianMandiri.php:7
- * @route '/anjunganantrian/mandiri'
+ * @route '/livewire/anjunganantrian/mandiri'
  */
 AnjunganAntrianMandiri.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: AnjunganAntrianMandiri.url(options),

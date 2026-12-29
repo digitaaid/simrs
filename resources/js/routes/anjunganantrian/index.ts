@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrian.php:7
- * @route '/anjunganantrian'
+ * @route '/livewire/anjunganantrian'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -11,13 +11,13 @@ export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 index.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian',
+    url: '/livewire/anjunganantrian',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrian.php:7
- * @route '/anjunganantrian'
+ * @route '/livewire/anjunganantrian'
  */
 index.url = (options?: RouteQueryOptions) => {
     return index.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ index.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrian.php:7
- * @route '/anjunganantrian'
+ * @route '/livewire/anjunganantrian'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrian.php:7
- * @route '/anjunganantrian'
+ * @route '/livewire/anjunganantrian'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianMandiri::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianMandiri.php:7
- * @route '/anjunganantrian/mandiri'
+ * @route '/livewire/anjunganantrian/mandiri'
  */
 export const mandiri = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: mandiri.url(options),
@@ -54,13 +54,13 @@ export const mandiri = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 mandiri.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/mandiri',
+    url: '/livewire/anjunganantrian/mandiri',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianMandiri::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianMandiri.php:7
- * @route '/anjunganantrian/mandiri'
+ * @route '/livewire/anjunganantrian/mandiri'
  */
 mandiri.url = (options?: RouteQueryOptions) => {
     return mandiri.definition.url + queryParams(options)
@@ -69,7 +69,7 @@ mandiri.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianMandiri::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianMandiri.php:7
- * @route '/anjunganantrian/mandiri'
+ * @route '/livewire/anjunganantrian/mandiri'
  */
 mandiri.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: mandiri.url(options),
@@ -78,7 +78,7 @@ mandiri.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianMandiri::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianMandiri.php:7
- * @route '/anjunganantrian/mandiri'
+ * @route '/livewire/anjunganantrian/mandiri'
  */
 mandiri.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: mandiri.url(options),
@@ -88,7 +88,7 @@ mandiri.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianUmum::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianUmum.php:7
- * @route '/anjunganantrian/umum'
+ * @route '/livewire/anjunganantrian/umum'
  */
 export const umum = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: umum.url(options),
@@ -97,13 +97,13 @@ export const umum = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 umum.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/umum',
+    url: '/livewire/anjunganantrian/umum',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianUmum::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianUmum.php:7
- * @route '/anjunganantrian/umum'
+ * @route '/livewire/anjunganantrian/umum'
  */
 umum.url = (options?: RouteQueryOptions) => {
     return umum.definition.url + queryParams(options)
@@ -112,7 +112,7 @@ umum.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianUmum::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianUmum.php:7
- * @route '/anjunganantrian/umum'
+ * @route '/livewire/anjunganantrian/umum'
  */
 umum.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: umum.url(options),
@@ -121,7 +121,7 @@ umum.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianUmum::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianUmum.php:7
- * @route '/anjunganantrian/umum'
+ * @route '/livewire/anjunganantrian/umum'
  */
 umum.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: umum.url(options),
@@ -131,7 +131,7 @@ umum.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianBpjs::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianBpjs.php:7
- * @route '/anjunganantrian/bpjs'
+ * @route '/livewire/anjunganantrian/bpjs'
  */
 export const bpjs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: bpjs.url(options),
@@ -140,13 +140,13 @@ export const bpjs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 bpjs.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/bpjs',
+    url: '/livewire/anjunganantrian/bpjs',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianBpjs::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianBpjs.php:7
- * @route '/anjunganantrian/bpjs'
+ * @route '/livewire/anjunganantrian/bpjs'
  */
 bpjs.url = (options?: RouteQueryOptions) => {
     return bpjs.definition.url + queryParams(options)
@@ -155,7 +155,7 @@ bpjs.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianBpjs::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianBpjs.php:7
- * @route '/anjunganantrian/bpjs'
+ * @route '/livewire/anjunganantrian/bpjs'
  */
 bpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: bpjs.url(options),
@@ -164,7 +164,7 @@ bpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianBpjs::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianBpjs.php:7
- * @route '/anjunganantrian/bpjs'
+ * @route '/livewire/anjunganantrian/bpjs'
  */
 bpjs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: bpjs.url(options),
@@ -174,7 +174,7 @@ bpjs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianCreate::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianCreate.php:7
- * @route '/anjunganantrian/create'
+ * @route '/livewire/anjunganantrian/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
@@ -183,13 +183,13 @@ export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 
 create.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/create',
+    url: '/livewire/anjunganantrian/create',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianCreate::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianCreate.php:7
- * @route '/anjunganantrian/create'
+ * @route '/livewire/anjunganantrian/create'
  */
 create.url = (options?: RouteQueryOptions) => {
     return create.definition.url + queryParams(options)
@@ -198,7 +198,7 @@ create.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianCreate::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianCreate.php:7
- * @route '/anjunganantrian/create'
+ * @route '/livewire/anjunganantrian/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
@@ -207,7 +207,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianCreate::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianCreate.php:7
- * @route '/anjunganantrian/create'
+ * @route '/livewire/anjunganantrian/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: create.url(options),
@@ -217,7 +217,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrian.php:7
- * @route '/anjunganantrian/checkin'
+ * @route '/livewire/anjunganantrian/checkin'
  */
 export const checkin = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: checkin.url(options),
@@ -226,13 +226,13 @@ export const checkin = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 
 checkin.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/checkin',
+    url: '/livewire/anjunganantrian/checkin',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrian.php:7
- * @route '/anjunganantrian/checkin'
+ * @route '/livewire/anjunganantrian/checkin'
  */
 checkin.url = (options?: RouteQueryOptions) => {
     return checkin.definition.url + queryParams(options)
@@ -241,7 +241,7 @@ checkin.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrian.php:7
- * @route '/anjunganantrian/checkin'
+ * @route '/livewire/anjunganantrian/checkin'
  */
 checkin.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: checkin.url(options),
@@ -250,7 +250,7 @@ checkin.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrian.php:7
- * @route '/anjunganantrian/checkin'
+ * @route '/livewire/anjunganantrian/checkin'
  */
 checkin.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: checkin.url(options),
@@ -260,7 +260,7 @@ checkin.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\PendaftaranController::print
  * @see app/Http/Controllers/PendaftaranController.php:9
- * @route '/anjunganantrian/print/{kodebooking}'
+ * @route '/livewire/anjunganantrian/print/{kodebooking}'
  */
 export const print = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: print.url(args, options),
@@ -269,13 +269,13 @@ export const print = (args: { kodebooking: string | number } | [kodebooking: str
 
 print.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/print/{kodebooking}',
+    url: '/livewire/anjunganantrian/print/{kodebooking}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\PendaftaranController::print
  * @see app/Http/Controllers/PendaftaranController.php:9
- * @route '/anjunganantrian/print/{kodebooking}'
+ * @route '/livewire/anjunganantrian/print/{kodebooking}'
  */
 print.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -303,7 +303,7 @@ print.url = (args: { kodebooking: string | number } | [kodebooking: string | num
 /**
 * @see \App\Http\Controllers\PendaftaranController::print
  * @see app/Http/Controllers/PendaftaranController.php:9
- * @route '/anjunganantrian/print/{kodebooking}'
+ * @route '/livewire/anjunganantrian/print/{kodebooking}'
  */
 print.get = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: print.url(args, options),
@@ -312,7 +312,7 @@ print.get = (args: { kodebooking: string | number } | [kodebooking: string | num
 /**
 * @see \App\Http\Controllers\PendaftaranController::print
  * @see app/Http/Controllers/PendaftaranController.php:9
- * @route '/anjunganantrian/print/{kodebooking}'
+ * @route '/livewire/anjunganantrian/print/{kodebooking}'
  */
 print.head = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: print.url(args, options),
@@ -322,7 +322,7 @@ print.head = (args: { kodebooking: string | number } | [kodebooking: string | nu
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::test
  * @see app/Livewire/Antrian/AnjunganAntrian.php:14
- * @route '/anjunganantrian/test'
+ * @route '/livewire/anjunganantrian/test'
  */
 export const test = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: test.url(options),
@@ -331,13 +331,13 @@ export const test = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 test.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/test',
+    url: '/livewire/anjunganantrian/test',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::test
  * @see app/Livewire/Antrian/AnjunganAntrian.php:14
- * @route '/anjunganantrian/test'
+ * @route '/livewire/anjunganantrian/test'
  */
 test.url = (options?: RouteQueryOptions) => {
     return test.definition.url + queryParams(options)
@@ -346,7 +346,7 @@ test.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::test
  * @see app/Livewire/Antrian/AnjunganAntrian.php:14
- * @route '/anjunganantrian/test'
+ * @route '/livewire/anjunganantrian/test'
  */
 test.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: test.url(options),
@@ -355,7 +355,7 @@ test.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrian::test
  * @see app/Livewire/Antrian/AnjunganAntrian.php:14
- * @route '/anjunganantrian/test'
+ * @route '/livewire/anjunganantrian/test'
  */
 test.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: test.url(options),
