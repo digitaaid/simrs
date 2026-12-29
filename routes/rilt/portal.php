@@ -2,6 +2,7 @@
 
 // Rute RILT: home, antrian/display, dashboard rajal, monitoring-rajal, diagnosa, bank-darah
 
+use App\Http\Controllers\Rilt\AnjunganAntrianRiltController;
 use App\Http\Controllers\Rilt\DashboardKpiController;
 use App\Http\Controllers\Rilt\PortalRiltController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,20 @@ Route::middleware([PermissionMiddleware::class.':admin|rekam-medis|keuangan|keua
 
 Route::middleware(['can:rajal-pendaftaran'])->group(function () {
     Route::get('rilt/anjunganantrian', [PortalRiltController::class, 'anjungan'])->name('rilt.anjunganantrian');
+    Route::prefix('rilt/anjunganantrian')->name('rilt.anjunganantrian.')->group(function () {
+        Route::get('bpjs', [AnjunganAntrianRiltController::class, 'bpjs'])->name('bpjs');
+        Route::get('umum', [AnjunganAntrianRiltController::class, 'umum'])->name('umum');
+        Route::get('create', [AnjunganAntrianRiltController::class, 'create'])->name('create');
+        Route::post('ambil', [AnjunganAntrianRiltController::class, 'ambilAntrian'])->name('ambil');
+        Route::get('mandiri', [AnjunganAntrianRiltController::class, 'mandiri'])->name('mandiri');
+        Route::post('mandiri/cari', [AnjunganAntrianRiltController::class, 'cariPasienMandiri'])->name('mandiri.cari');
+        Route::get('mandiri/jadwal', [AnjunganAntrianRiltController::class, 'jadwalByPoli'])->name('mandiri.jadwal');
+        Route::post('mandiri/daftar', [AnjunganAntrianRiltController::class, 'daftarMandiri'])->name('mandiri.daftar');
+        Route::get('checkin', [AnjunganAntrianRiltController::class, 'checkin'])->name('checkin');
+        Route::post('checkin', [AnjunganAntrianRiltController::class, 'prosesCheckin'])->name('checkin.proses');
+        Route::get('print/{kodebooking}', [AnjunganAntrianRiltController::class, 'printKarcis'])->name('print');
+        Route::get('test', [AnjunganAntrianRiltController::class, 'testPrint'])->name('test');
+    });
     Route::get('rilt/displayantrian', [PortalRiltController::class, 'displayAntrian'])->name('rilt.displayantrian');
     Route::get('rilt/displayantrianfarmasi', [PortalRiltController::class, 'displayAntrianFarmasi'])->name('rilt.displayantrianfarmasi');
     Route::get('rilt/dashboard', [PortalRiltController::class, 'dashboard'])->name('rilt.dashboard');

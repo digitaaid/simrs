@@ -50,6 +50,7 @@ import kemoterapi from './kemoterapi'
 import farmasi from './farmasi'
 import apotek from './apotek'
 import igd from './igd'
+import anjunganantrian4eae01 from './anjunganantrian'
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
@@ -717,7 +718,7 @@ apotek: Object.assign(apotek, apotek),
 igd: Object.assign(igd, igd),
 home: Object.assign(home, home),
 dashboardKpi: Object.assign(dashboardKpi, dashboardKpi),
-anjunganantrian: Object.assign(anjunganantrian, anjunganantrian),
+anjunganantrian: Object.assign(anjunganantrian, anjunganantrian4eae01),
 displayantrian: Object.assign(displayantrian, displayantrian),
 displayantrianfarmasi: Object.assign(displayantrianfarmasi, displayantrianfarmasi),
 dashboard: Object.assign(dashboard, dashboard),

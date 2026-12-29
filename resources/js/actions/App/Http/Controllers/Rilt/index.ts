@@ -20,6 +20,7 @@ import Penunjang from './Penunjang'
 import Farmasi from './Farmasi'
 import Igd from './Igd'
 import DashboardKpiController from './DashboardKpiController'
+import AnjunganAntrianRiltController from './AnjunganAntrianRiltController'
 const Rilt = {
     Absensi: Object.assign(Absensi, Absensi),
 Pasien: Object.assign(Pasien, Pasien),
@@ -43,6 +44,7 @@ Penunjang: Object.assign(Penunjang, Penunjang),
 Farmasi: Object.assign(Farmasi, Farmasi),
 Igd: Object.assign(Igd, Igd),
 DashboardKpiController: Object.assign(DashboardKpiController, DashboardKpiController),
+AnjunganAntrianRiltController: Object.assign(AnjunganAntrianRiltController, AnjunganAntrianRiltController),
 }
 
 export default Rilt
