@@ -43,13 +43,33 @@ class PortalRiltController extends Controller
      */
     public function anjungan(): Response
     {
-        $jadwals = JadwalDokter::where('hari', now()->dayOfWeek)
-            ->orderBy('namapoli')
-            ->get(['id', 'namapoli', 'namadokter', 'jampraktek', 'kapasitas', 'kuota_jkn', 'kuota_nonjkn']);
+        $klinik = Pengaturan::current();
+        $jadwals = Schema::hasTable('jadwal_dokters')
+            ? JadwalDokter::where('hari', now()->dayOfWeek)
+                ->orderBy('namapoli')
+                ->get(['id', 'namapoli', 'namadokter', 'jampraktek', 'kapasitas', 'kuota_jkn', 'kuota_nonjkn'])
+            : collect();
 
         return Inertia::render('portal/AnjunganAntrian', [
+            'clinicTitle' => $klinik->namaSingkat(),
+            'tagline' => $klinik->taglineText(),
+            'logoUrl' => asset(Pengaturan::resolveLogoWebPath()),
+            'qrImageUrl' => asset((string) config('adminlte.anjungan_qr', 'bpjs/qrantrian.png')),
+            'infoImageUrl' => Pengaturan::resolveImageUrl(
+                $klinik->anjungan_img_info ?: (string) config('adminlte.anjungan_img_info', 'img/image-placeholder.jpg'),
+                'img/image-placeholder.jpg',
+            ),
+            'theme' => $klinik->anjunganTheme(),
             'tanggal' => now()->translatedFormat('l, d F Y'),
             'jadwals' => $jadwals,
+            'urls' => [
+                'reload' => route('rilt.anjunganantrian'),
+                'mandiri' => route('anjunganantrian.mandiri'),
+                'bpjs' => route('anjunganantrian.bpjs'),
+                'umum' => route('anjunganantrian.umum', ['jenispasien' => 'NON-JKN']),
+                'checkin' => route('anjunganantrian.checkin'),
+                'test' => route('anjunganantrian.test'),
+            ],
         ]);
     }
 

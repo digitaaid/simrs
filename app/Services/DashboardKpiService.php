@@ -159,8 +159,23 @@ class DashboardKpiService
             }
         }
 
+        $hasTglMeninggal = Schema::hasColumn('kunjungans', 'tgl_meninggal');
+        $hasStatusPulang = Schema::hasColumn('kunjungans', 'status_pulang');
+        $hasAlasanPulang = Schema::hasColumn('kunjungans', 'alasan_pulang');
+
+        $keluarColumns = ['tgl_masuk', 'tgl_pulang'];
+        if ($hasTglMeninggal) {
+            $keluarColumns[] = 'tgl_meninggal';
+        }
+        if ($hasStatusPulang) {
+            $keluarColumns[] = 'status_pulang';
+        }
+        if ($hasAlasanPulang) {
+            $keluarColumns[] = 'alasan_pulang';
+        }
+
         $keluarRows = Kunjungan::query()
-            ->select(['tgl_masuk', 'tgl_pulang', 'tgl_meninggal', 'status_pulang'])
+            ->select($keluarColumns)
             ->whereNotNull('bed_id')
             ->whereNotNull('tgl_pulang')
             ->whereBetween('tgl_pulang', [$start, $end])
@@ -177,8 +192,9 @@ class DashboardKpiService
             $lama = max(1, (int) $masuk->copy()->startOfDay()->diffInDays($pulang->copy()->startOfDay()));
             $lamaDirawat += $lama;
 
-            $isMeninggal = ! empty($row->tgl_meninggal)
-                || str_contains(strtolower((string) $row->status_pulang), 'meninggal');
+            $isMeninggal = ($hasTglMeninggal && ! empty($row->tgl_meninggal))
+                || ($hasStatusPulang && str_contains(strtolower((string) $row->status_pulang), 'meninggal'))
+                || ($hasAlasanPulang && str_contains(strtolower((string) $row->alasan_pulang), 'meninggal'));
 
             if ($isMeninggal) {
                 $pasienMeninggal++;
