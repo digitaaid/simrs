@@ -4,6 +4,7 @@ import { PageCard } from '@/components/ui/PageCard';
 import { ResponsiveTable } from '@/components/ui/ResponsiveTable';
 import { showRiltToast } from '@/lib/toast';
 import { Icd9SearchField } from './Icd9SearchField';
+import { DiagnosaSearchField } from './DiagnosaSearchField';
 import { Icd10SearchField } from './Icd10SearchField';
 import { RegisterPatientSatuSehatForm } from './RegisterPatientSatuSehatForm';
 import { TerminologiSearchField } from './TerminologiSearchField';
@@ -60,16 +61,6 @@ export function AsesmenRekamMedisRajalCard({
 }: AsesmenRekamMedisRajalCardProps) {
     const [syncingIhs, setSyncingIhs] = useState(false);
     const [showRegisterForm, setShowRegisterForm] = useState(false);
-    const [newDiagnosa, setNewDiagnosa] = useState('');
-
-    const handleAddDiagnosa = () => {
-        const val = newDiagnosa.trim();
-        if (!val) {
-            return;
-        }
-        setData('diagnosa', [...formData.diagnosa, val]);
-        setNewDiagnosa('');
-    };
 
     // Auto-calculate BMI matching Livewire behavior
     useEffect(() => {
@@ -914,67 +905,12 @@ export function AsesmenRekamMedisRajalCard({
                     </h4>
                     <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-2">
                         <div className="md:col-span-2">
-                            <label className="mb-1 block font-semibold">Diagnosa</label>
-                            <div className="space-y-2">
-                                {formData.diagnosa.map((diag, idx) => (
-                                    <div key={`diagnosa-${idx}`} className="flex items-center gap-2">
-                                        <input
-                                            type="text"
-                                            list="rm-rajal-diagnosalist"
-                                            value={diag}
-                                            onChange={(e) => {
-                                                const next = [...formData.diagnosa];
-                                                next[idx] = e.target.value;
-                                                setData('diagnosa', next);
-                                            }}
-                                            placeholder="Diagnosa"
-                                            className={riltInputClass}
-                                        />
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                setData(
-                                                    'diagnosa',
-                                                    formData.diagnosa.filter((_, i) => i !== idx),
-                                                )
-                                            }
-                                            className="w-20 shrink-0 rounded bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700"
-                                        >
-                                            Hapus
-                                        </button>
-                                    </div>
-                                ))}
-                                <div className="flex items-center gap-2">
-                                    <input
-                                        type="text"
-                                        list="rm-rajal-diagnosalist"
-                                        value={newDiagnosa}
-                                        onChange={(e) => setNewDiagnosa(e.target.value)}
-                                        onKeyDown={(e) => {
-                                            if (e.key === 'Enter') {
-                                                e.preventDefault();
-                                                handleAddDiagnosa();
-                                            }
-                                        }}
-                                        placeholder="Diagnosa"
-                                        className={riltInputClass}
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={handleAddDiagnosa}
-                                        className="w-20 shrink-0 rounded bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
-                                    >
-                                        Tambah
-                                    </button>
-                                </div>
-                            </div>
-                            {diagnosaOptions.length > 0 && (
-                                <datalist id="rm-rajal-diagnosalist">
-                                    {diagnosaOptions.map((item, idx) => (
-                                        <option key={`diag-opt-${idx}`} value={item} />
-                                    ))}
-                                </datalist>
-                            )}
+                            <DiagnosaSearchField
+                                label="Diagnosa"
+                                options={diagnosaOptions}
+                                values={formData.diagnosa}
+                                onChange={(next) => setData('diagnosa', next)}
+                            />
                         </div>
                         <div className="md:col-span-2">
                             <label className="mb-1 block font-semibold">Catatan Diagnosa</label>

@@ -76,4 +76,28 @@ class PortalDisplayAntrianTest extends TestCase
                 ->where('displayUrl', route('displaynomorfarmasi'))
                 ->where('updateUrl', route('updatenomorantrean')));
     }
+
+    public function test_rilt_anjungan_antrian_renders_expected_inertia_props(): void
+    {
+        $this->withoutMiddleware(Authorize::class)
+            ->actingAs($this->makeUser(3))
+            ->get(route('rilt.anjunganantrian'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('portal/AnjunganAntrian')
+                ->has('clinicTitle')
+                ->has('tagline')
+                ->has('logoUrl')
+                ->has('qrImageUrl')
+                ->has('infoImageUrl')
+                ->has('theme.primary')
+                ->has('theme.accent')
+                ->has('tanggal')
+                ->has('jadwals')
+                ->where('urls.mandiri', route('anjunganantrian.mandiri'))
+                ->where('urls.bpjs', route('anjunganantrian.bpjs'))
+                ->where('urls.umum', route('anjunganantrian.umum', ['jenispasien' => 'NON-JKN']))
+                ->where('urls.checkin', route('anjunganantrian.checkin'))
+                ->where('urls.test', route('anjunganantrian.test')));
+    }
 }
