@@ -252,6 +252,7 @@ export interface AsesmenData {
     keluhan_utama_snomed_term: string;
     keluhan_penyerta_snomed_code: string;
     keluhan_penyerta_snomed_term: string;
+    keluhan_penyerta_snomed_items: Array<{ code: string; term: string }>;
     riwayat_perjalanan_penyakit: string;
     riwayat_alergi: string;
     alergi_makanan: boolean;
@@ -372,6 +373,7 @@ export interface AsesmenFormData {
     keluhan_utama_snomed_term: string;
     keluhan_penyerta_snomed_code: string;
     keluhan_penyerta_snomed_term: string;
+    keluhan_penyerta_snomed_items: Array<{ code: string; term: string }>;
     riwayat_perjalanan_penyakit: string;
     riwayat_alergi: string;
     alergi_makanan: boolean;

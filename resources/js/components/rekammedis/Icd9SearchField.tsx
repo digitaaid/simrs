@@ -139,10 +139,10 @@ export function Icd9SearchField({ kodebooking, values, onChange }: Icd9SearchFie
                     {values.map((item, idx) => (
                         <div
                             key={`${item}-${idx}`}
-                            className="flex items-center justify-between gap-2 rounded border border-sky-200 bg-sky-50/70 px-2 py-1 text-[11px]"
+                            className="flex items-center justify-between gap-2 rounded border border-emerald-200 bg-emerald-50/70 px-2 py-1 text-[11px]"
                         >
                             <span>
-                                <span className="mr-1.5 rounded bg-sky-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                <span className="mr-1.5 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
                                     ICD-9
                                 </span>
                                 <strong className="text-slate-800">{item}</strong>

@@ -76,6 +76,8 @@ class ModalDokterRajal extends Component
 
     public $keluhan_penyerta_snomed_term;
 
+    public array $keluhan_penyerta_snomed_items = [];
+
     public $riwayat_pengobatan;
 
     public $riwayat_penyakit;
@@ -503,6 +505,8 @@ class ModalDokterRajal extends Component
             }
             $this->riwayat_alergi = ! empty($alergiRingkasan) ? implode('; ', $alergiRingkasan) : 'Tidak Ada Alergi';
 
+            $this->syncKeluhanPenyertaSnomedFields();
+
             $payload = [
                 'sumber_data' => $this->sumber_data,
                 'pernah_berobat' => $this->pernah_berobat,
@@ -511,6 +515,7 @@ class ModalDokterRajal extends Component
                 'keluhan_utama_snomed_term' => $this->keluhan_utama_snomed_term,
                 'keluhan_penyerta_snomed_code' => $this->keluhan_penyerta_snomed_code,
                 'keluhan_penyerta_snomed_term' => $this->keluhan_penyerta_snomed_term,
+                'keluhan_penyerta_snomed_items' => ! empty($this->keluhan_penyerta_snomed_items) ? array_values($this->keluhan_penyerta_snomed_items) : null,
                 'riwayat_perjalanan_penyakit' => filled($this->riwayat_perjalanan_penyakit) ? trim((string) $this->riwayat_perjalanan_penyakit) : null,
                 'ada_riwayat_pengobatan' => $this->ada_riwayat_pengobatan,
                 'riwayat_pengobatan_status' => $this->ada_riwayat_pengobatan ? $this->riwayat_pengobatan_status : null,
@@ -947,6 +952,30 @@ class ModalDokterRajal extends Component
         $this->keluhan_utama_snomed_term = $pick('keluhan_utama_snomed_term');
         $this->keluhan_penyerta_snomed_code = $pick('keluhan_penyerta_snomed_code');
         $this->keluhan_penyerta_snomed_term = $pick('keluhan_penyerta_snomed_term');
+
+        $rawPenyertaItems = is_array($primary?->keluhan_penyerta_snomed_items) && ! empty($primary->keluhan_penyerta_snomed_items)
+            ? $primary->keluhan_penyerta_snomed_items
+            : (is_array($fallback?->keluhan_penyerta_snomed_items) ? $fallback->keluhan_penyerta_snomed_items : []);
+
+        $penyertaItems = collect($rawPenyertaItems)
+            ->map(fn ($item) => [
+                'code' => trim((string) ($item['code'] ?? '')),
+                'term' => trim((string) ($item['term'] ?? '')),
+            ])
+            ->filter(fn ($item) => $item['code'] !== '')
+            ->unique('code')
+            ->values()
+            ->all();
+
+        if (empty($penyertaItems) && filled($this->keluhan_penyerta_snomed_code)) {
+            $penyertaItems[] = [
+                'code' => trim((string) $this->keluhan_penyerta_snomed_code),
+                'term' => trim((string) ($this->keluhan_penyerta_snomed_term ?: $this->keluhan_penyerta_snomed_code)),
+            ];
+        }
+
+        $this->keluhan_penyerta_snomed_items = $penyertaItems;
+        $this->syncKeluhanPenyertaSnomedFields();
         $this->riwayat_perjalanan_penyakit = $pick('riwayat_perjalanan_penyakit');
 
         $this->ada_riwayat_pengobatan = $pickBool('ada_riwayat_pengobatan');
@@ -1595,6 +1624,24 @@ class ModalDokterRajal extends Component
         $cfg = $this->snomedTargetConfig($target);
         $selectedTerm = trim($termId) !== '' ? trim($termId) : trim($term);
 
+        if ($target === 'penyerta') {
+            $exists = collect($this->keluhan_penyerta_snomed_items)
+                ->contains(fn ($item) => (string) ($item['code'] ?? '') === $code);
+
+            if (! $exists) {
+                $this->keluhan_penyerta_snomed_items[] = [
+                    'code' => $code,
+                    'term' => $selectedTerm !== '' ? $selectedTerm : $code,
+                ];
+            }
+
+            $this->syncKeluhanPenyertaSnomedFields();
+            $this->{$cfg['error']} = null;
+            $this->resetValidation([$cfg['code'], $cfg['term'], 'keluhan_penyerta_snomed_items']);
+
+            return;
+        }
+
         $this->{$cfg['code']} = $code;
         $this->{$cfg['term']} = $selectedTerm;
 
@@ -1608,11 +1655,61 @@ class ModalDokterRajal extends Component
         $this->resetValidation([$cfg['code'], $cfg['term']]);
     }
 
-    public function hapusSnomed(string $target = 'utama'): void
+    public function hapusSnomed(string $target = 'utama', ?string $code = null): void
     {
+        if ($target === 'penyerta') {
+            if ($code !== null && $code !== '') {
+                $this->keluhan_penyerta_snomed_items = collect($this->keluhan_penyerta_snomed_items)
+                    ->reject(fn ($item) => (string) ($item['code'] ?? '') === $code)
+                    ->values()
+                    ->all();
+            } else {
+                $this->keluhan_penyerta_snomed_items = [];
+            }
+
+            $this->syncKeluhanPenyertaSnomedFields();
+
+            return;
+        }
+
         $cfg = $this->snomedTargetConfig($target);
         $this->{$cfg['code']} = null;
         $this->{$cfg['term']} = null;
+    }
+
+    public function tutupHasilSnomed(string $target = 'penyerta'): void
+    {
+        $cfg = $this->snomedTargetConfig($target);
+        $this->{$cfg['results']} = [];
+        $this->{$cfg['query']} = '';
+        $this->{$cfg['error']} = null;
+    }
+
+    protected function syncKeluhanPenyertaSnomedFields(): void
+    {
+        $items = collect($this->keluhan_penyerta_snomed_items)
+            ->map(fn ($item) => [
+                'code' => trim((string) ($item['code'] ?? '')),
+                'term' => trim((string) ($item['term'] ?? '')),
+            ])
+            ->filter(fn ($item) => $item['code'] !== '')
+            ->unique('code')
+            ->values()
+            ->all();
+
+        $this->keluhan_penyerta_snomed_items = $items;
+
+        if (empty($items)) {
+            $this->keluhan_penyerta_snomed_code = null;
+            $this->keluhan_penyerta_snomed_term = null;
+
+            return;
+        }
+
+        $this->keluhan_penyerta_snomed_code = $items[0]['code'];
+        $this->keluhan_penyerta_snomed_term = collect($items)
+            ->map(fn ($item) => $item['term'] !== '' ? $item['term'] : $item['code'])
+            ->implode(', ');
     }
 
     protected function searchKfaProducts(string $query): array

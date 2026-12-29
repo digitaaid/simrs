@@ -428,17 +428,18 @@ export function AsesmenRekamMedisRajalCard({
                             <TerminologiSearchField
                                 kodebooking={kodebooking}
                                 type="snomed"
+                                mode="multi"
+                                multiBadgeLabel="Penyerta"
                                 label="Keluhan Penyerta (SNOMED CT)"
                                 placeholder="Ketik min. 3 huruf keluhan penyerta (misal: mual, pusing)..."
-                                selectedCode={formData.keluhan_penyerta_snomed_code}
-                                selectedTerm={formData.keluhan_penyerta_snomed_term}
-                                onSelect={(code, term) => {
-                                    setData('keluhan_penyerta_snomed_code', code);
-                                    setData('keluhan_penyerta_snomed_term', term);
-                                }}
-                                onClear={() => {
-                                    setData('keluhan_penyerta_snomed_code', '');
-                                    setData('keluhan_penyerta_snomed_term', '');
+                                selectedItems={formData.keluhan_penyerta_snomed_items}
+                                onSelectMulti={(items) => {
+                                    setData('keluhan_penyerta_snomed_items', items);
+                                    setData('keluhan_penyerta_snomed_code', items[0]?.code ?? '');
+                                    setData(
+                                        'keluhan_penyerta_snomed_term',
+                                        items.map((item) => item.term || item.code).join(', '),
+                                    );
                                 }}
                             />
                         </div>

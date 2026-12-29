@@ -139,6 +139,7 @@ export default function RekamMedisRajalEdit({
         keluhan_utama_snomed_term: asesmen.keluhan_utama_snomed_term,
         keluhan_penyerta_snomed_code: asesmen.keluhan_penyerta_snomed_code,
         keluhan_penyerta_snomed_term: asesmen.keluhan_penyerta_snomed_term,
+        keluhan_penyerta_snomed_items: asesmen.keluhan_penyerta_snomed_items || [],
         riwayat_perjalanan_penyakit: asesmen.riwayat_perjalanan_penyakit,
         riwayat_alergi: asesmen.riwayat_alergi,
         alergi_makanan: asesmen.alergi_makanan,

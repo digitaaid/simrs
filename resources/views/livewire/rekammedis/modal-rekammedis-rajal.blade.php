@@ -503,25 +503,44 @@
                                     </span>
                                 </button>
                             </x-slot>
-                            @if ($keluhan_penyerta_snomed_code)
+                            @if (!empty($keluhan_penyerta_snomed_items))
                                 <x-slot name="bottomSlot">
-                                    <div
-                                        class="mt-2 p-2 border rounded bg-light d-flex justify-content-between align-items-center">
-                                        <div class="small">
-                                            <span class="badge badge-success mr-1">Terpilih</span>
-                                            <code>{{ $keluhan_penyerta_snomed_code }}</code> -
-                                            <strong>{{ $keluhan_penyerta_snomed_term }}</strong>
+                                    <div class="mt-2 p-2 border rounded bg-light">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="badge badge-success">Terpilih ({{ count($keluhan_penyerta_snomed_items) }})</span>
+                                            @if (count($keluhan_penyerta_snomed_items) > 1)
+                                                <button type="button" class="btn btn-xs btn-outline-danger"
+                                                    wire:click="hapusSnomed('penyerta')" title="Hapus semua keluhan penyerta">
+                                                    <i class="fas fa-trash-alt mr-1"></i> Hapus Semua
+                                                </button>
+                                            @endif
                                         </div>
-                                        <button type="button" class="btn btn-xs btn-outline-danger ml-2"
-                                            wire:click="hapusSnomed('penyerta')" title="Hapus pilihan SNOMED CT">
-                                            <i class="fas fa-times"></i>
-                                        </button>
+                                        <div class="d-flex flex-column" style="gap: 4px;">
+                                            @foreach ($keluhan_penyerta_snomed_items as $penyertaIndex => $penyertaItem)
+                                                @php
+                                                    $itemCode = (string) ($penyertaItem['code'] ?? '');
+                                                    $itemTerm = (string) ($penyertaItem['term'] ?? '');
+                                                @endphp
+                                                <div wire:key="rm-penyerta-selected-{{ $itemCode !== '' ? $itemCode : $penyertaIndex }}"
+                                                    class="d-flex justify-content-between align-items-center bg-white border rounded px-2 py-1">
+                                                    <div class="small">
+                                                        <code>{{ $itemCode }}</code> -
+                                                        <strong>{{ $itemTerm ?: $itemCode }}</strong>
+                                                    </div>
+                                                    <button type="button" class="btn btn-xs btn-outline-danger ml-2"
+                                                        wire:click="hapusSnomed('penyerta', {{ \Illuminate\Support\Js::from($itemCode) }})"
+                                                        title="Hapus pilihan SNOMED CT">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                            @endforeach
+                                        </div>
                                     </div>
                                 </x-slot>
                             @elseif (!$errors->has('keluhan_penyerta_snomed_code'))
                                 <x-slot name="bottomSlot">
                                     <small class="form-text text-muted">Belum ada kode SNOMED CT
-                                        dipilih.</small>
+                                        dipilih (bisa memilih lebih dari 1).</small>
                                 </x-slot>
                             @endif
                         </x-adminlte-input>
@@ -533,7 +552,17 @@
                         @endif
 
                         @if (!empty($snomedPenyertaResults))
-                            <div class="table-responsive mt-2 mb-3 border rounded"
+                            @php
+                                $selectedPenyertaCodes = collect($keluhan_penyerta_snomed_items)->pluck('code')->all();
+                            @endphp
+                            <div class="d-flex justify-content-between align-items-center mt-2 mb-1">
+                                <small class="text-muted">Klik baris untuk menambahkan keluhan penyerta (bisa lebih dari 1).</small>
+                                <button type="button" class="btn btn-xs btn-outline-secondary"
+                                    wire:click="tutupHasilSnomed('penyerta')">
+                                    <i class="fas fa-times"></i> Tutup
+                                </button>
+                            </div>
+                            <div class="table-responsive mb-3 border rounded"
                                 style="max-height: 180px; overflow-y: auto;">
                                 <table class="table table-xs table-sm table-hover mb-0 small">
                                     <thead class="thead-light">
@@ -549,10 +578,16 @@
                                                 $snomedCode = (string) ($row['concept_id'] ?? '');
                                                 $snomedTerm = (string) ($row['term'] ?? '');
                                                 $snomedTermId = (string) ($row['term_id'] ?? '');
+                                                $isSelectedPenyerta = $snomedCode !== '' && in_array($snomedCode, $selectedPenyertaCodes, true);
                                             @endphp
-                                            <tr
+                                            <tr class="{{ $isSelectedPenyerta ? 'table-success' : '' }}"
                                                 @if ($snomedCode !== '') style="cursor: pointer;" wire:click="pilihSnomed({{ \Illuminate\Support\Js::from($snomedCode) }}, {{ \Illuminate\Support\Js::from($snomedTerm) }}, {{ \Illuminate\Support\Js::from($snomedTermId) }}, 'penyerta')" @endif>
-                                                <td><code>{{ $snomedCode ?: '-' }}</code></td>
+                                                <td>
+                                                    <code>{{ $snomedCode ?: '-' }}</code>
+                                                    @if ($isSelectedPenyerta)
+                                                        <br><span class="badge badge-success">Terpilih</span>
+                                                    @endif
+                                                </td>
                                                 <td>
                                                     <strong>{{ $snomedTermId !== '' ? $snomedTermId : ($snomedTerm ?: '-') }}</strong>
                                                     @if ($snomedTermId !== '' && $snomedTerm !== '')
