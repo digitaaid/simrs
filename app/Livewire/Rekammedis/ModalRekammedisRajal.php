@@ -534,6 +534,8 @@ class ModalRekammedisRajal extends BaseModalDokterRajal
             fn ($item) => trim((string) $item) !== ''
         ));
 
+        $this->syncKeluhanPenyertaSnomedFields();
+
         $asesmen->update([
             'sumber_data' => $this->sumber_data ?: $asesmen->sumber_data,
             'keluhan_utama' => filled($this->keluhan_utama) ? $this->keluhan_utama : $asesmen->keluhan_utama,
@@ -541,6 +543,7 @@ class ModalRekammedisRajal extends BaseModalDokterRajal
             'keluhan_utama_snomed_term' => $this->keluhan_utama_snomed_term ?: null,
             'keluhan_penyerta_snomed_code' => $this->keluhan_penyerta_snomed_code ?: null,
             'keluhan_penyerta_snomed_term' => $this->keluhan_penyerta_snomed_term ?: null,
+            'keluhan_penyerta_snomed_items' => ! empty($this->keluhan_penyerta_snomed_items) ? array_values($this->keluhan_penyerta_snomed_items) : null,
             'riwayat_perjalanan_penyakit' => filled($this->riwayat_perjalanan_penyakit) ? trim((string) $this->riwayat_perjalanan_penyakit) : $asesmen->riwayat_perjalanan_penyakit,
             'riwayat_penyakit' => filled($this->riwayat_penyakit) ? $this->riwayat_penyakit : $asesmen->riwayat_penyakit,
             'riwayat_penyakit_jenis' => $this->ada_riwayat_penyakit ? $this->riwayat_penyakit_jenis : $asesmen->riwayat_penyakit_jenis,

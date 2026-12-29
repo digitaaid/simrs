@@ -8,30 +8,43 @@ interface TerminologiItem {
     tag: string;
 }
 
+export interface TerminologiSelectedItem {
+    code: string;
+    term: string;
+}
+
 interface TerminologiSearchFieldProps {
     kodebooking: string;
     type?: 'snomed' | 'kfa';
     domain?: string;
+    mode?: 'single' | 'multi';
     label: string;
     placeholder?: string;
     hint?: string;
-    selectedCode: string;
-    selectedTerm: string;
-    onSelect: (code: string, term: string) => void;
-    onClear: () => void;
+    selectedCode?: string;
+    selectedTerm?: string;
+    selectedItems?: TerminologiSelectedItem[];
+    multiBadgeLabel?: string;
+    onSelect?: (code: string, term: string) => void;
+    onClear?: () => void;
+    onSelectMulti?: (items: TerminologiSelectedItem[]) => void;
 }
 
 export function TerminologiSearchField({
     kodebooking,
     type = 'snomed',
     domain = 'all',
+    mode = 'single',
     label,
     placeholder,
     hint,
-    selectedCode,
-    selectedTerm,
+    selectedCode = '',
+    selectedTerm = '',
+    selectedItems = [],
+    multiBadgeLabel = 'Terpilih',
     onSelect,
     onClear,
+    onSelectMulti,
 }: TerminologiSearchFieldProps) {
     const [query, setQuery] = useState('');
     const [results, setResults] = useState<TerminologiItem[]>([]);
@@ -82,7 +95,34 @@ export function TerminologiSearchField({
 
     const handlePick = (item: TerminologiItem) => {
         const display = item.term_id?.trim() || item.term?.trim() || item.code;
-        onSelect(item.code, display);
+        if (mode === 'multi') {
+            const exists = selectedItems.some((existing) => existing.code === item.code);
+            if (!exists && onSelectMulti) {
+                onSelectMulti([...selectedItems, { code: item.code, term: display }]);
+            }
+        } else {
+            onSelect?.(item.code, display);
+        }
+        setQuery('');
+        setResults([]);
+        setError(null);
+    };
+
+    const handleRemoveItem = (code: string) => {
+        if (onSelectMulti) {
+            onSelectMulti(selectedItems.filter((item) => item.code !== code));
+        }
+    };
+
+    const handleClearAll = () => {
+        if (mode === 'multi') {
+            onSelectMulti?.([]);
+            return;
+        }
+        onClear?.();
+    };
+
+    const handleCloseResults = () => {
         setQuery('');
         setResults([]);
         setError(null);
@@ -120,7 +160,114 @@ export function TerminologiSearchField({
                 </button>
             </div>
 
-            {selectedCode ? (
+            {error && (
+                <div className="mt-1.5 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
+                    {error}
+                </div>
+            )}
+
+            {results.length > 0 && (
+                <div className="mt-1.5">
+                    {mode === 'multi' && (
+                        <div className="mb-1 flex items-center justify-between text-[11px] text-slate-500">
+                            <span>Klik baris untuk menambahkan (bisa lebih dari 1).</span>
+                            <button
+                                type="button"
+                                onClick={handleCloseResults}
+                                className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] text-slate-600 hover:bg-slate-50"
+                            >
+                                Tutup
+                            </button>
+                        </div>
+                    )}
+                    <div className="max-h-44 overflow-y-auto rounded border border-slate-200 bg-white">
+                        <table className="w-full text-left text-[11px]">
+                            <thead className="bg-slate-50 text-slate-600">
+                                <tr className="border-b">
+                                    <th className="p-1.5">{type === 'kfa' ? 'Kode KFA' : 'Concept ID'}</th>
+                                    <th className="p-1.5">Term (ID / EN)</th>
+                                    <th className="p-1.5">Tag</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {results.map((row, idx) => {
+                                    const isSelected =
+                                        mode === 'multi' &&
+                                        row.code !== '' &&
+                                        selectedItems.some((item) => item.code === row.code);
+                                    return (
+                                        <tr
+                                            key={`${row.code}-${idx}`}
+                                            onClick={() => handlePick(row)}
+                                            className={`cursor-pointer border-b ${
+                                                isSelected
+                                                    ? 'bg-emerald-50 hover:bg-emerald-100/70'
+                                                    : 'hover:bg-blue-50'
+                                            }`}
+                                        >
+                                            <td className="p-1.5 font-mono font-semibold text-blue-700">
+                                                <div>{row.code || '-'}</div>
+                                                {isSelected && (
+                                                    <span className="mt-0.5 inline-block rounded bg-emerald-600 px-1 py-0.5 text-[9px] font-semibold text-white">
+                                                        Terpilih
+                                                    </span>
+                                                )}
+                                            </td>
+                                            <td className="p-1.5">
+                                                <div className="font-semibold text-slate-800">
+                                                    {row.term_id || row.term || '-'}
+                                                </div>
+                                                {row.term_id && row.term && row.term_id !== row.term && (
+                                                    <div className="text-slate-500">{row.term}</div>
+                                                )}
+                                            </td>
+                                            <td className="p-1.5">
+                                                <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-medium text-sky-700">
+                                                    {row.tag || '-'}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            )}
+
+            {mode === 'multi' ? (
+                selectedItems.length > 0 ? (
+                    <div className="mt-1.5 flex flex-col gap-1.5">
+                        {selectedItems.map((item) => (
+                            <div
+                                key={item.code}
+                                className="flex items-center justify-between gap-2 rounded border border-emerald-200 bg-emerald-50/70 px-2 py-1 text-[11px]"
+                            >
+                                <span>
+                                    <span className="mr-1.5 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                        {multiBadgeLabel}
+                                    </span>
+                                    <code className="font-mono font-semibold text-slate-800">{item.code}</code> —{' '}
+                                    <strong className="text-slate-800">{item.term || item.code}</strong>
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => handleRemoveItem(item.code)}
+                                    className="rounded border border-red-200 bg-white px-1.5 py-0.5 text-[10px] text-red-600 hover:bg-red-50"
+                                    title="Hapus pilihan"
+                                >
+                                    ×
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div className="mt-1 text-[11px] text-slate-500">
+                        {hint ||
+                            `Belum ada kode ${type === 'kfa' ? 'KFA' : 'SNOMED CT'} dipilih (bisa memilih lebih dari 1).`}
+                    </div>
+                )
+            ) : selectedCode ? (
                 <div className="mt-1.5 flex items-center justify-between gap-2 rounded border border-emerald-200 bg-emerald-50/70 px-2 py-1.5 text-[11px]">
                     <div>
                         <span className="mr-1.5 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
@@ -131,7 +278,7 @@ export function TerminologiSearchField({
                     </div>
                     <button
                         type="button"
-                        onClick={onClear}
+                        onClick={handleClearAll}
                         className="rounded border border-red-200 bg-white px-1.5 py-0.5 text-[10px] text-red-600 hover:bg-red-50"
                         title="Hapus pilihan"
                     >
@@ -141,52 +288,6 @@ export function TerminologiSearchField({
             ) : (
                 <div className="mt-1 text-[11px] text-slate-500">
                     {hint || `Belum ada kode ${type === 'kfa' ? 'KFA' : 'SNOMED CT'} dipilih.`}
-                </div>
-            )}
-
-            {error && (
-                <div className="mt-1.5 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
-                    {error}
-                </div>
-            )}
-
-            {results.length > 0 && (
-                <div className="mt-1.5 max-h-44 overflow-y-auto rounded border border-slate-200 bg-white">
-                    <table className="w-full text-left text-[11px]">
-                        <thead className="bg-slate-50 text-slate-600">
-                            <tr className="border-b">
-                                <th className="p-1.5">{type === 'kfa' ? 'Kode KFA' : 'Concept ID'}</th>
-                                <th className="p-1.5">Term (ID / EN)</th>
-                                <th className="p-1.5">Tag</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {results.map((row, idx) => (
-                                <tr
-                                    key={`${row.code}-${idx}`}
-                                    onClick={() => handlePick(row)}
-                                    className="cursor-pointer border-b hover:bg-blue-50"
-                                >
-                                    <td className="p-1.5 font-mono font-semibold text-blue-700">
-                                        {row.code || '-'}
-                                    </td>
-                                    <td className="p-1.5">
-                                        <div className="font-semibold text-slate-800">
-                                            {row.term_id || row.term || '-'}
-                                        </div>
-                                        {row.term_id && row.term && row.term_id !== row.term && (
-                                            <div className="text-slate-500">{row.term}</div>
-                                        )}
-                                    </td>
-                                    <td className="p-1.5">
-                                        <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-medium text-sky-700">
-                                            {row.tag || '-'}
-                                        </span>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
                 </div>
             )}
         </div>

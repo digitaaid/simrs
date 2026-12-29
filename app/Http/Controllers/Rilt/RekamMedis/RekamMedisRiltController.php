@@ -1213,6 +1213,28 @@ class RekamMedisRiltController extends Controller
                 'keluhan_utama_snomed_term' => (string) ($asesmen?->keluhan_utama_snomed_term ?? ''),
                 'keluhan_penyerta_snomed_code' => (string) ($asesmen?->keluhan_penyerta_snomed_code ?? ''),
                 'keluhan_penyerta_snomed_term' => (string) ($asesmen?->keluhan_penyerta_snomed_term ?? ''),
+                'keluhan_penyerta_snomed_items' => (function () use ($asesmen): array {
+                    $items = is_array($asesmen?->keluhan_penyerta_snomed_items)
+                        ? collect($asesmen->keluhan_penyerta_snomed_items)
+                            ->map(fn ($item) => [
+                                'code' => trim((string) ($item['code'] ?? '')),
+                                'term' => trim((string) ($item['term'] ?? '')),
+                            ])
+                            ->filter(fn ($item) => $item['code'] !== '')
+                            ->unique('code')
+                            ->values()
+                            ->all()
+                        : [];
+
+                    if (empty($items) && filled($asesmen?->keluhan_penyerta_snomed_code)) {
+                        $items[] = [
+                            'code' => trim((string) $asesmen->keluhan_penyerta_snomed_code),
+                            'term' => trim((string) ($asesmen->keluhan_penyerta_snomed_term ?: $asesmen->keluhan_penyerta_snomed_code)),
+                        ];
+                    }
+
+                    return $items;
+                })(),
                 'riwayat_perjalanan_penyakit' => (string) ($asesmen?->riwayat_perjalanan_penyakit ?? ''),
                 'riwayat_alergi' => (string) ($asesmen?->riwayat_alergi ?? ''),
                 'alergi_makanan' => (bool) ($asesmen?->alergi_makanan ?? false),
@@ -1349,7 +1371,10 @@ class RekamMedisRiltController extends Controller
             'keluhan_utama_snomed_code' => ['nullable', 'string', 'max:100'],
             'keluhan_utama_snomed_term' => ['nullable', 'string', 'max:255'],
             'keluhan_penyerta_snomed_code' => ['nullable', 'string', 'max:100'],
-            'keluhan_penyerta_snomed_term' => ['nullable', 'string', 'max:255'],
+            'keluhan_penyerta_snomed_term' => ['nullable', 'string'],
+            'keluhan_penyerta_snomed_items' => ['nullable', 'array'],
+            'keluhan_penyerta_snomed_items.*.code' => ['nullable', 'string', 'max:100'],
+            'keluhan_penyerta_snomed_items.*.term' => ['nullable', 'string', 'max:255'],
             'riwayat_perjalanan_penyakit' => ['nullable', 'string'],
             'riwayat_alergi' => ['nullable', 'string'],
             'alergi_makanan' => ['nullable', 'boolean'],
@@ -1439,6 +1464,31 @@ class RekamMedisRiltController extends Controller
         $icd2Clean = array_values(array_filter(array_map(fn ($v) => trim((string) $v), $data['icd2'] ?? []), fn ($v) => $v !== ''));
         $icd9Clean = array_values(array_filter(array_map(fn ($v) => trim((string) $v), $data['icd9'] ?? []), fn ($v) => $v !== ''));
 
+        $penyertaItemsClean = collect($data['keluhan_penyerta_snomed_items'] ?? [])
+            ->map(fn ($item) => [
+                'code' => trim((string) ($item['code'] ?? '')),
+                'term' => trim((string) ($item['term'] ?? '')),
+            ])
+            ->filter(fn ($item) => $item['code'] !== '')
+            ->unique('code')
+            ->values()
+            ->all();
+
+        if (empty($penyertaItemsClean) && filled($data['keluhan_penyerta_snomed_code'] ?? null)) {
+            $penyertaCode = trim((string) $data['keluhan_penyerta_snomed_code']);
+            $penyertaItemsClean[] = [
+                'code' => $penyertaCode,
+                'term' => trim((string) ($data['keluhan_penyerta_snomed_term'] ?: $penyertaCode)),
+            ];
+        }
+
+        $penyertaCodeSynced = ! empty($penyertaItemsClean) ? $penyertaItemsClean[0]['code'] : null;
+        $penyertaTermSynced = ! empty($penyertaItemsClean)
+            ? collect($penyertaItemsClean)
+                ->map(fn ($item) => $item['term'] !== '' ? $item['term'] : $item['code'])
+                ->implode(', ')
+            : null;
+
         $user = $request->user();
         $existing = AsesmenRajal::where('kodebooking', $antrian->kodebooking)
             ->where('antrian_id', (string) $antrian->id)
@@ -1450,8 +1500,9 @@ class RekamMedisRiltController extends Controller
             'keluhan_utama' => $data['keluhan_utama'] ?? null,
             'keluhan_utama_snomed_code' => $data['keluhan_utama_snomed_code'] ?: null,
             'keluhan_utama_snomed_term' => $data['keluhan_utama_snomed_term'] ?: null,
-            'keluhan_penyerta_snomed_code' => $data['keluhan_penyerta_snomed_code'] ?: null,
-            'keluhan_penyerta_snomed_term' => $data['keluhan_penyerta_snomed_term'] ?: null,
+            'keluhan_penyerta_snomed_code' => $penyertaCodeSynced,
+            'keluhan_penyerta_snomed_term' => $penyertaTermSynced,
+            'keluhan_penyerta_snomed_items' => ! empty($penyertaItemsClean) ? $penyertaItemsClean : null,
             'riwayat_perjalanan_penyakit' => $data['riwayat_perjalanan_penyakit'] ?? null,
             'riwayat_alergi' => $data['riwayat_alergi'] ?? null,
             'alergi_makanan' => (bool) ($data['alergi_makanan'] ?? false),
@@ -1534,8 +1585,12 @@ class RekamMedisRiltController extends Controller
         $isAuditor = AsesmenRajal::isAuditorEdit($user, $existing, 'dokter');
         if ($isAuditor) {
             $changed = [];
+            $stringifyAuditValue = static fn (mixed $val): string => is_array($val)
+                ? (json_encode($val, JSON_UNESCAPED_UNICODE) ?: '')
+                : (string) ($val ?? '');
+
             foreach ($payload as $k => $v) {
-                if (! $existing || (string) ($existing->{$k} ?? '') !== (string) ($v ?? '')) {
+                if (! $existing || $stringifyAuditValue($existing->{$k} ?? null) !== $stringifyAuditValue($v)) {
                     $changed[] = $k;
                 }
             }
