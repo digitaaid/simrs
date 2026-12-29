@@ -138,11 +138,13 @@
                                 @endif
                             </td>
                         </tr>
-                        <tr>
-                            <td style="white-space:nowrap;">Catatan Diagnosa</td>
-                            <td>:</td>
-                            <td>{!! $kunjungan->asesmenrajal?->diagnosa_dokter ? nl2br(e($kunjungan->asesmenrajal->diagnosa_dokter)) : '-' !!}</td>
-                        </tr>
+                        @if ($kunjungan->asesmenrajal?->diagnosa_dokter)
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td>{!! nl2br(e($kunjungan->asesmenrajal->diagnosa_dokter)) !!}</td>
+                            </tr>
+                        @endif
                         <tr>
                             <td class="text-nowarp">ICD-10 Primer</td>
                             <td>:</td>
