@@ -167,9 +167,16 @@ class FileUploadPasienRiltController extends Controller
 
         if ($request->hasFile('file')) {
             $uploaded = $request->file('file');
-            $ext = strtolower($uploaded->getClientOriginalExtension() ?: 'file');
+            $allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'doc', 'docx'];
+            $detectedExt = strtolower((string) ($uploaded->guessExtension() ?: $uploaded->getClientOriginalExtension()));
+            if ($detectedExt === 'jpeg') {
+                $detectedExt = 'jpg';
+            }
+            $ext = in_array($detectedExt, $allowedExtensions, true)
+                ? $detectedExt
+                : strtolower((string) $uploaded->getClientOriginalExtension());
             $safeName = Str::slug(pathinfo($validated['nama'], PATHINFO_FILENAME)) ?: 'berkas';
-            $filename = now()->format('YmdHis').'_'.Str::random(6).'_'.$safeName.'.'.$ext;
+            $filename = now()->format('YmdHis').'_'.Str::random(12).'_'.$safeName.'.'.$ext;
             $storedPath = $uploaded->storeAs('file-upload-pasien', $filename, 'public');
 
             if ($item && $fileUrl !== '' && ! Str::startsWith($fileUrl, ['http://', 'https://'])) {

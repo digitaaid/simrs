@@ -11,6 +11,7 @@ use App\Http\Middleware\IpAllowlistMiddleware;
 use App\Http\Middleware\MonitorSensitiveAccessMiddleware;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
+use App\Http\Middleware\SecurityHeadersMiddleware;
 use App\Http\Middleware\TrackPagePerformance;
 use App\Http\Middleware\TrimStrings;
 use App\Http\Middleware\TrustProxies;
@@ -51,6 +52,7 @@ class Kernel extends HttpKernel
         ValidatePostSize::class,
         TrimStrings::class,
         ConvertEmptyStringsToNull::class,
+        SecurityHeadersMiddleware::class,
     ];
 
     /**
