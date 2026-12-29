@@ -21,6 +21,8 @@ class RiltUserRolePermissionTest extends TestCase
     {
         parent::setUp();
 
+        $this->withoutVite();
+
         if (config('database.default') !== 'sqlite') {
             return;
         }
