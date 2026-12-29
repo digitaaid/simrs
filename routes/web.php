@@ -119,12 +119,12 @@ Route::middleware(ProtectAgainstSpam::class)->group(function () {
 });
 Route::get('/', [HomeController::class, 'landingpage'])->name('landingpage');
 // display antrian
-Route::get('anjunganantrian', AnjunganAntrian::class)->name('anjunganantrian.index');
-Route::get('displayantrian', [AntrianController::class, 'displayAntrian'])->name('displayantrian');
+Route::get('livewire/anjunganantrian', AnjunganAntrian::class)->name('anjunganantrian.index');
+Route::get('livewire/displayantrian', [AntrianController::class, 'displayAntrian'])->name('displayantrian');
 Route::get('updatenomorantrean', [AntrianController::class, 'updatenomorantrean'])->name('updatenomorantrean');
 Route::get('displaynomor', [AntrianController::class, 'displaynomor'])->name('displaynomor');
 Route::get('getdisplayantrian', [AntrianController::class, 'getdisplayantrian'])->name('getdisplayantrian');
-Route::get('displayantrianfarmasi', [AntrianController::class, 'displayantrianfarmasi'])->name('displayantrianfarmasi');
+Route::get('livewire/displayantrianfarmasi', [AntrianController::class, 'displayantrianfarmasi'])->name('displayantrianfarmasi');
 Route::get('displaynomorfarmasi', [AntrianController::class, 'displaynomorfarmasi'])->name('displaynomorfarmasi');
 Route::get('displayranap', DisplayRanap::class)->name('displayranap');
 // daftar online
@@ -144,7 +144,7 @@ Route::middleware(['auth'])->group(function () {
 // login
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('home', HomeIndex::class)->name('home');
-    Route::get('dashboard', DashboardPendaftaran::class)->name('dashboard');
+    Route::get('livewire/dashboard', DashboardPendaftaran::class)->name('dashboard');
     // admin
     Route::middleware(['can:admin', 'ip.allowlist:admin'])->group(function () {
         Route::get('pengaturan-spatie', LaravelSettingsIndex::class)->name('pengaturan.spatie.index');
@@ -177,13 +177,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['can:data-wilayah-indonesia'])->get('wilayah-indonesia', WilayahIndonesia::class)->name('wilayah.indonesia');
 
     Route::middleware(['can:rajal-pendaftaran'])->group(function () {
-        Route::get('anjunganantrian/mandiri', AnjunganAntrianMandiri::class)->name('anjunganantrian.mandiri');
-        Route::get('anjunganantrian/umum', AnjunganAntrianUmum::class)->name('anjunganantrian.umum');
-        Route::get('anjunganantrian/bpjs', AnjunganAntrianBpjs::class)->name('anjunganantrian.bpjs');
-        Route::get('anjunganantrian/create', AnjunganAntrianCreate::class)->name('anjunganantrian.create');
-        Route::get('anjunganantrian/checkin/', AnjunganAntrian::class)->name('anjunganantrian.checkin');
-        Route::get('anjunganantrian/print/{kodebooking}', [PendaftaranController::class, 'printkarcis'])->name('anjunganantrian.print');
-        Route::get('anjunganantrian/test/', [AnjunganAntrian::class, 'test'])->name('anjunganantrian.test');
+        Route::get('livewire/anjunganantrian/mandiri', AnjunganAntrianMandiri::class)->name('anjunganantrian.mandiri');
+        Route::get('livewire/anjunganantrian/umum', AnjunganAntrianUmum::class)->name('anjunganantrian.umum');
+        Route::get('livewire/anjunganantrian/bpjs', AnjunganAntrianBpjs::class)->name('anjunganantrian.bpjs');
+        Route::get('livewire/anjunganantrian/create', AnjunganAntrianCreate::class)->name('anjunganantrian.create');
+        Route::get('livewire/anjunganantrian/checkin/', AnjunganAntrian::class)->name('anjunganantrian.checkin');
+        Route::get('livewire/anjunganantrian/print/{kodebooking}', [PendaftaranController::class, 'printkarcis'])->name('anjunganantrian.print');
+        Route::get('livewire/anjunganantrian/test/', [AnjunganAntrian::class, 'test'])->name('anjunganantrian.test');
     });
 
     Route::middleware(['can:rajal-pendaftaran'])->get('rajal/pendaftaran', PendaftaranRajal::class)->name('pendaftaran.rajal.index');
@@ -200,7 +200,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware(['can:rajal-casemix'])->get('rajal/casemix', CasemixRajal::class)->name('casemix.rajal');
 
-    Route::middleware(['can:rajal-pendaftaran'])->get('rajal/monitoring', MonitoringRajal::class)->name('monitoring.rajal');
+    Route::middleware(['can:rajal-pendaftaran'])->get('livewire/monitoring-rajal', MonitoringRajal::class)->name('monitoring.rajal');
     Route::middleware(['can:data-jadwaldokter'])->get('rajal/pendaftaran/jadwaldokter', JadwalDokterIndex::class)->name('pendaftaran.rajal.jadwaldokter');
 
     Route::middleware(['can:igd-pendaftaran'])->get('igd/pendaftaran', PendaftaranIgd::class)->name('pendaftaran.igd');

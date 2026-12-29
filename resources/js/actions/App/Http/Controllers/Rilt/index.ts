@@ -1,5 +1,6 @@
 import Absensi from './Absensi'
 import Pasien from './Pasien'
+import MonitoringRajalRiltController from './MonitoringRajalRiltController'
 import PortalRiltController from './PortalRiltController'
 import PendaftaranRajalController from './PendaftaranRajalController'
 import PendaftaranRajalProsesController from './PendaftaranRajalProsesController'
@@ -24,6 +25,7 @@ import AnjunganAntrianRiltController from './AnjunganAntrianRiltController'
 const Rilt = {
     Absensi: Object.assign(Absensi, Absensi),
 Pasien: Object.assign(Pasien, Pasien),
+MonitoringRajalRiltController: Object.assign(MonitoringRajalRiltController, MonitoringRajalRiltController),
 PortalRiltController: Object.assign(PortalRiltController, PortalRiltController),
 PendaftaranRajalController: Object.assign(PendaftaranRajalController, PendaftaranRajalController),
 PendaftaranRajalProsesController: Object.assign(PendaftaranRajalProsesController, PendaftaranRajalProsesController),

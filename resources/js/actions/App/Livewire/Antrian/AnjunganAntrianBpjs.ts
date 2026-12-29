@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianBpjs::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianBpjs.php:7
- * @route '/anjunganantrian/bpjs'
+ * @route '/livewire/anjunganantrian/bpjs'
  */
 const AnjunganAntrianBpjs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: AnjunganAntrianBpjs.url(options),
@@ -11,13 +11,13 @@ const AnjunganAntrianBpjs = (options?: RouteQueryOptions): RouteDefinition<'get'
 
 AnjunganAntrianBpjs.definition = {
     methods: ["get","head"],
-    url: '/anjunganantrian/bpjs',
+    url: '/livewire/anjunganantrian/bpjs',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianBpjs::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianBpjs.php:7
- * @route '/anjunganantrian/bpjs'
+ * @route '/livewire/anjunganantrian/bpjs'
  */
 AnjunganAntrianBpjs.url = (options?: RouteQueryOptions) => {
     return AnjunganAntrianBpjs.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ AnjunganAntrianBpjs.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianBpjs::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianBpjs.php:7
- * @route '/anjunganantrian/bpjs'
+ * @route '/livewire/anjunganantrian/bpjs'
  */
 AnjunganAntrianBpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: AnjunganAntrianBpjs.url(options),
@@ -35,7 +35,7 @@ AnjunganAntrianBpjs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> 
 /**
 * @see \App\Livewire\Antrian\AnjunganAntrianBpjs::__invoke
  * @see app/Livewire/Antrian/AnjunganAntrianBpjs.php:7
- * @route '/anjunganantrian/bpjs'
+ * @route '/livewire/anjunganantrian/bpjs'
  */
 AnjunganAntrianBpjs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: AnjunganAntrianBpjs.url(options),

@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Livewire\Pendaftaran\MonitoringRajal::__invoke
  * @see app/Livewire/Pendaftaran/MonitoringRajal.php:7
- * @route '/rajal/monitoring'
+ * @route '/livewire/monitoring-rajal'
  */
 const MonitoringRajal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: MonitoringRajal.url(options),
@@ -11,13 +11,13 @@ const MonitoringRajal = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
 
 MonitoringRajal.definition = {
     methods: ["get","head"],
-    url: '/rajal/monitoring',
+    url: '/livewire/monitoring-rajal',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Pendaftaran\MonitoringRajal::__invoke
  * @see app/Livewire/Pendaftaran/MonitoringRajal.php:7
- * @route '/rajal/monitoring'
+ * @route '/livewire/monitoring-rajal'
  */
 MonitoringRajal.url = (options?: RouteQueryOptions) => {
     return MonitoringRajal.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ MonitoringRajal.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Pendaftaran\MonitoringRajal::__invoke
  * @see app/Livewire/Pendaftaran/MonitoringRajal.php:7
- * @route '/rajal/monitoring'
+ * @route '/livewire/monitoring-rajal'
  */
 MonitoringRajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: MonitoringRajal.url(options),
@@ -35,7 +35,7 @@ MonitoringRajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 /**
 * @see \App\Livewire\Pendaftaran\MonitoringRajal::__invoke
  * @see app/Livewire/Pendaftaran/MonitoringRajal.php:7
- * @route '/rajal/monitoring'
+ * @route '/livewire/monitoring-rajal'
  */
 MonitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: MonitoringRajal.url(options),

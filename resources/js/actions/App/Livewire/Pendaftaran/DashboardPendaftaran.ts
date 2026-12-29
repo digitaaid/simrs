@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../
 /**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
- * @route '/dashboard'
+ * @route '/livewire/dashboard'
  */
 const DashboardPendaftaran = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: DashboardPendaftaran.url(options),
@@ -11,13 +11,13 @@ const DashboardPendaftaran = (options?: RouteQueryOptions): RouteDefinition<'get
 
 DashboardPendaftaran.definition = {
     methods: ["get","head"],
-    url: '/dashboard',
+    url: '/livewire/dashboard',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
- * @route '/dashboard'
+ * @route '/livewire/dashboard'
  */
 DashboardPendaftaran.url = (options?: RouteQueryOptions) => {
     return DashboardPendaftaran.definition.url + queryParams(options)
@@ -26,7 +26,7 @@ DashboardPendaftaran.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
- * @route '/dashboard'
+ * @route '/livewire/dashboard'
  */
 DashboardPendaftaran.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: DashboardPendaftaran.url(options),
@@ -35,7 +35,7 @@ DashboardPendaftaran.get = (options?: RouteQueryOptions): RouteDefinition<'get'>
 /**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
- * @route '/dashboard'
+ * @route '/livewire/dashboard'
  */
 DashboardPendaftaran.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: DashboardPendaftaran.url(options),

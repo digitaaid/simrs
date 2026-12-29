@@ -177,24 +177,84 @@ class PortalRiltController extends Controller
     }
 
     /**
-     * Halaman Monitoring Antrian Bulan (`rilt/monitoring-rajal`).
+     * Halaman Monitoring Antrian Bulan (`monitoring-rajal`).
      */
     public function monitoringRajal(Request $request): Response
     {
-        $tglAwal = (string) $request->query('tgl_awal', now()->startOfMonth()->format('Y-m-d'));
-        $tglAkhir = (string) $request->query('tgl_akhir', now()->format('Y-m-d'));
+        $defaultAwal = now()->startOfMonth()->format('Y-m-d');
+        $defaultAkhir = now()->format('Y-m-d');
 
-        $rows = Antrian::whereBetween('tanggalperiksa', [$tglAwal, $tglAkhir])
-            ->orderBy('tanggalperiksa')
+        $tglAwal = trim((string) $request->query('tgl_awal', $defaultAwal));
+        $tglAkhir = trim((string) $request->query('tgl_akhir', $defaultAkhir));
+
+        if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $tglAwal)) {
+            $tglAwal = $defaultAwal;
+        }
+        if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $tglAkhir)) {
+            $tglAkhir = $defaultAkhir;
+        }
+        if ($tglAwal > $tglAkhir) {
+            [$tglAwal, $tglAkhir] = [$tglAkhir, $tglAwal];
+        }
+
+        $search = trim((string) $request->query('search', ''));
+        $jenispasien = strtoupper(trim((string) $request->query('jenispasien', '')));
+        if (! in_array($jenispasien, ['', 'JKN', 'NON JKN'], true)) {
+            $jenispasien = '';
+        }
+
+        $status = strtolower(trim((string) $request->query('status', '')));
+        if (! in_array($status, ['', 'belum', 'proses', 'farmasi', 'selesai', 'batal'], true)) {
+            $status = '';
+        }
+
+        $baseQuery = Antrian::query()
+            ->whereBetween('tanggalperiksa', [$tglAwal, $tglAkhir])
+            ->when($search !== '', fn ($q) => $q->filterSearchKeyword($search))
+            ->when($jenispasien !== '', fn ($q) => $q->where('jenispasien', $jenispasien));
+
+        $agg = (clone $baseQuery)
+            ->selectRaw('COUNT(*) as total')
+            ->selectRaw('SUM(CASE WHEN taskid = 0 THEN 1 ELSE 0 END) as belum')
+            ->selectRaw('SUM(CASE WHEN taskid IN (1,2,3,4) THEN 1 ELSE 0 END) as proses')
+            ->selectRaw('SUM(CASE WHEN taskid IN (5,6) THEN 1 ELSE 0 END) as farmasi')
+            ->selectRaw('SUM(CASE WHEN taskid = 7 THEN 1 ELSE 0 END) as selesai')
+            ->selectRaw('SUM(CASE WHEN taskid = 99 THEN 1 ELSE 0 END) as batal')
+            ->selectRaw("SUM(CASE WHEN jenispasien = 'JKN' THEN 1 ELSE 0 END) as jkn")
+            ->selectRaw("SUM(CASE WHEN jenispasien != 'JKN' THEN 1 ELSE 0 END) as non_jkn")
+            ->first();
+
+        $summary = [
+            'total' => (int) ($agg->total ?? 0),
+            'belum' => (int) ($agg->belum ?? 0),
+            'proses' => (int) ($agg->proses ?? 0),
+            'farmasi' => (int) ($agg->farmasi ?? 0),
+            'selesai' => (int) ($agg->selesai ?? 0),
+            'batal' => (int) ($agg->batal ?? 0),
+            'jkn' => (int) ($agg->jkn ?? 0),
+            'non_jkn' => (int) ($agg->non_jkn ?? 0),
+        ];
+
+        $rows = (clone $baseQuery)
+            ->when($status === 'belum', fn ($q) => $q->where('taskid', 0))
+            ->when($status === 'proses', fn ($q) => $q->whereIn('taskid', [1, 2, 3, 4]))
+            ->when($status === 'farmasi', fn ($q) => $q->whereIn('taskid', [5, 6]))
+            ->when($status === 'selesai', fn ($q) => $q->where('taskid', 7))
+            ->when($status === 'batal', fn ($q) => $q->where('taskid', 99))
+            ->orderByDesc('tanggalperiksa')
+            ->orderBy('nomorantrean')
             ->paginate(30)
             ->withQueryString()
             ->through(fn (Antrian $a) => [
                 'id' => $a->id,
-                'tanggalperiksa' => $a->tanggalperiksa,
+                'tanggalperiksa' => (string) ($a->tanggalperiksa instanceof Carbon ? $a->tanggalperiksa->toDateString() : $a->tanggalperiksa),
                 'kodebooking' => $a->kodebooking,
+                'nomorantrean' => $a->nomorantrean,
                 'nama' => $a->nama,
                 'norm' => $a->norm,
                 'nomorkartu' => $a->nomorkartu,
+                'namapoli' => $a->namapoli,
+                'namadokter' => $a->namadokter,
                 'method' => $a->method,
                 'taskid' => (int) $a->taskid,
                 'jenispasien' => $a->jenispasien,
@@ -202,7 +262,14 @@ class PortalRiltController extends Controller
 
         return Inertia::render('portal/MonitoringRajal', [
             'rows' => $rows,
-            'filters' => ['tgl_awal' => $tglAwal, 'tgl_akhir' => $tglAkhir],
+            'summary' => $summary,
+            'filters' => [
+                'tgl_awal' => $tglAwal,
+                'tgl_akhir' => $tglAkhir,
+                'search' => $search,
+                'jenispasien' => $jenispasien,
+                'status' => $status,
+            ],
         ]);
     }
 

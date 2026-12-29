@@ -52,49 +52,6 @@ import apotek from './apotek'
 import igd from './igd'
 import anjunganantrian4eae01 from './anjunganantrian'
 /**
-* @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
- * @route '/rilt/monitoring-rajal'
- */
-export const monitoringRajal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: monitoringRajal.url(options),
-    method: 'get',
-})
-
-monitoringRajal.definition = {
-    methods: ["get","head"],
-    url: '/rilt/monitoring-rajal',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
- * @route '/rilt/monitoring-rajal'
- */
-monitoringRajal.url = (options?: RouteQueryOptions) => {
-    return monitoringRajal.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
- * @route '/rilt/monitoring-rajal'
- */
-monitoringRajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: monitoringRajal.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
- * @route '/rilt/monitoring-rajal'
- */
-monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: monitoringRajal.url(options),
-    method: 'head',
-})
-
-/**
  * @see routes/web.php:335
  * @route '/rilt'
  */
@@ -303,7 +260,7 @@ casemix.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::bankDarah
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:255
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:322
  * @route '/rilt/bank-darah'
  */
 export const bankDarah = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -318,7 +275,7 @@ bankDarah.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::bankDarah
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:255
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:322
  * @route '/rilt/bank-darah'
  */
 bankDarah.url = (options?: RouteQueryOptions) => {
@@ -327,7 +284,7 @@ bankDarah.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::bankDarah
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:255
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:322
  * @route '/rilt/bank-darah'
  */
 bankDarah.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -336,7 +293,7 @@ bankDarah.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::bankDarah
- * @see app/Http/Controllers/Rilt/PortalRiltController.php:255
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:322
  * @route '/rilt/bank-darah'
  */
 bankDarah.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -433,7 +390,7 @@ dashboardKpi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::anjunganantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:44
- * @route '/rilt/anjunganantrian'
+ * @route '/anjunganantrian'
  */
 export const anjunganantrian = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: anjunganantrian.url(options),
@@ -442,13 +399,13 @@ export const anjunganantrian = (options?: RouteQueryOptions): RouteDefinition<'g
 
 anjunganantrian.definition = {
     methods: ["get","head"],
-    url: '/rilt/anjunganantrian',
+    url: '/anjunganantrian',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::anjunganantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:44
- * @route '/rilt/anjunganantrian'
+ * @route '/anjunganantrian'
  */
 anjunganantrian.url = (options?: RouteQueryOptions) => {
     return anjunganantrian.definition.url + queryParams(options)
@@ -457,7 +414,7 @@ anjunganantrian.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::anjunganantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:44
- * @route '/rilt/anjunganantrian'
+ * @route '/anjunganantrian'
  */
 anjunganantrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: anjunganantrian.url(options),
@@ -466,7 +423,7 @@ anjunganantrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::anjunganantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:44
- * @route '/rilt/anjunganantrian'
+ * @route '/anjunganantrian'
  */
 anjunganantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: anjunganantrian.url(options),
@@ -476,7 +433,7 @@ anjunganantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:79
- * @route '/rilt/displayantrian'
+ * @route '/displayantrian'
  */
 export const displayantrian = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrian.url(options),
@@ -485,13 +442,13 @@ export const displayantrian = (options?: RouteQueryOptions): RouteDefinition<'ge
 
 displayantrian.definition = {
     methods: ["get","head"],
-    url: '/rilt/displayantrian',
+    url: '/displayantrian',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:79
- * @route '/rilt/displayantrian'
+ * @route '/displayantrian'
  */
 displayantrian.url = (options?: RouteQueryOptions) => {
     return displayantrian.definition.url + queryParams(options)
@@ -500,7 +457,7 @@ displayantrian.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:79
- * @route '/rilt/displayantrian'
+ * @route '/displayantrian'
  */
 displayantrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrian.url(options),
@@ -509,7 +466,7 @@ displayantrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrian
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:79
- * @route '/rilt/displayantrian'
+ * @route '/displayantrian'
  */
 displayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: displayantrian.url(options),
@@ -519,7 +476,7 @@ displayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrianfarmasi
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:89
- * @route '/rilt/displayantrianfarmasi'
+ * @route '/displayantrianfarmasi'
  */
 export const displayantrianfarmasi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrianfarmasi.url(options),
@@ -528,13 +485,13 @@ export const displayantrianfarmasi = (options?: RouteQueryOptions): RouteDefinit
 
 displayantrianfarmasi.definition = {
     methods: ["get","head"],
-    url: '/rilt/displayantrianfarmasi',
+    url: '/displayantrianfarmasi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrianfarmasi
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:89
- * @route '/rilt/displayantrianfarmasi'
+ * @route '/displayantrianfarmasi'
  */
 displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
     return displayantrianfarmasi.definition.url + queryParams(options)
@@ -543,7 +500,7 @@ displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrianfarmasi
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:89
- * @route '/rilt/displayantrianfarmasi'
+ * @route '/displayantrianfarmasi'
  */
 displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrianfarmasi.url(options),
@@ -552,7 +509,7 @@ displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::displayantrianfarmasi
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:89
- * @route '/rilt/displayantrianfarmasi'
+ * @route '/displayantrianfarmasi'
  */
 displayantrianfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: displayantrianfarmasi.url(options),
@@ -562,7 +519,7 @@ displayantrianfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'hea
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::dashboard
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:121
- * @route '/rilt/dashboard'
+ * @route '/dashboard'
  */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: dashboard.url(options),
@@ -571,13 +528,13 @@ export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> =
 
 dashboard.definition = {
     methods: ["get","head"],
-    url: '/rilt/dashboard',
+    url: '/dashboard',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::dashboard
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:121
- * @route '/rilt/dashboard'
+ * @route '/dashboard'
  */
 dashboard.url = (options?: RouteQueryOptions) => {
     return dashboard.definition.url + queryParams(options)
@@ -586,7 +543,7 @@ dashboard.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::dashboard
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:121
- * @route '/rilt/dashboard'
+ * @route '/dashboard'
  */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: dashboard.url(options),
@@ -595,10 +552,53 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\Rilt\PortalRiltController::dashboard
  * @see app/Http/Controllers/Rilt/PortalRiltController.php:121
- * @route '/rilt/dashboard'
+ * @route '/dashboard'
  */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: dashboard.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
+ * @route '/monitoring-rajal'
+ */
+export const monitoringRajal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: monitoringRajal.url(options),
+    method: 'get',
+})
+
+monitoringRajal.definition = {
+    methods: ["get","head"],
+    url: '/monitoring-rajal',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
+ * @route '/monitoring-rajal'
+ */
+monitoringRajal.url = (options?: RouteQueryOptions) => {
+    return monitoringRajal.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
+ * @route '/monitoring-rajal'
+ */
+monitoringRajal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: monitoringRajal.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Rilt\PortalRiltController::monitoringRajal
+ * @see app/Http/Controllers/Rilt/PortalRiltController.php:182
+ * @route '/monitoring-rajal'
+ */
+monitoringRajal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: monitoringRajal.url(options),
     method: 'head',
 })
 

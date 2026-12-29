@@ -317,7 +317,7 @@ status_antrian_farmasi.post = (options?: RouteQueryOptions): RouteDefinition<'po
 /**
 * @see \App\Http\Controllers\AntrianController::displayAntrian
  * @see app/Http/Controllers/AntrianController.php:20
- * @route '/displayantrian'
+ * @route '/livewire/displayantrian'
  */
 export const displayAntrian = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayAntrian.url(options),
@@ -326,13 +326,13 @@ export const displayAntrian = (options?: RouteQueryOptions): RouteDefinition<'ge
 
 displayAntrian.definition = {
     methods: ["get","head"],
-    url: '/displayantrian',
+    url: '/livewire/displayantrian',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayAntrian
  * @see app/Http/Controllers/AntrianController.php:20
- * @route '/displayantrian'
+ * @route '/livewire/displayantrian'
  */
 displayAntrian.url = (options?: RouteQueryOptions) => {
     return displayAntrian.definition.url + queryParams(options)
@@ -341,7 +341,7 @@ displayAntrian.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\AntrianController::displayAntrian
  * @see app/Http/Controllers/AntrianController.php:20
- * @route '/displayantrian'
+ * @route '/livewire/displayantrian'
  */
 displayAntrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayAntrian.url(options),
@@ -350,7 +350,7 @@ displayAntrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\AntrianController::displayAntrian
  * @see app/Http/Controllers/AntrianController.php:20
- * @route '/displayantrian'
+ * @route '/livewire/displayantrian'
  */
 displayAntrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: displayAntrian.url(options),
@@ -489,7 +489,7 @@ getdisplayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
  * @see app/Http/Controllers/AntrianController.php:67
- * @route '/displayantrianfarmasi'
+ * @route '/livewire/displayantrianfarmasi'
  */
 export const displayantrianfarmasi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrianfarmasi.url(options),
@@ -498,13 +498,13 @@ export const displayantrianfarmasi = (options?: RouteQueryOptions): RouteDefinit
 
 displayantrianfarmasi.definition = {
     methods: ["get","head"],
-    url: '/displayantrianfarmasi',
+    url: '/livewire/displayantrianfarmasi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
  * @see app/Http/Controllers/AntrianController.php:67
- * @route '/displayantrianfarmasi'
+ * @route '/livewire/displayantrianfarmasi'
  */
 displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
     return displayantrianfarmasi.definition.url + queryParams(options)
@@ -513,7 +513,7 @@ displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
  * @see app/Http/Controllers/AntrianController.php:67
- * @route '/displayantrianfarmasi'
+ * @route '/livewire/displayantrianfarmasi'
  */
 displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrianfarmasi.url(options),
@@ -522,7 +522,7 @@ displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
  * @see app/Http/Controllers/AntrianController.php:67
- * @route '/displayantrianfarmasi'
+ * @route '/livewire/displayantrianfarmasi'
  */
 displayantrianfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: displayantrianfarmasi.url(options),

@@ -548,7 +548,7 @@ landingpage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrian
  * @see app/Http/Controllers/AntrianController.php:20
- * @route '/displayantrian'
+ * @route '/livewire/displayantrian'
  */
 export const displayantrian = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrian.url(options),
@@ -557,13 +557,13 @@ export const displayantrian = (options?: RouteQueryOptions): RouteDefinition<'ge
 
 displayantrian.definition = {
     methods: ["get","head"],
-    url: '/displayantrian',
+    url: '/livewire/displayantrian',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrian
  * @see app/Http/Controllers/AntrianController.php:20
- * @route '/displayantrian'
+ * @route '/livewire/displayantrian'
  */
 displayantrian.url = (options?: RouteQueryOptions) => {
     return displayantrian.definition.url + queryParams(options)
@@ -572,7 +572,7 @@ displayantrian.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrian
  * @see app/Http/Controllers/AntrianController.php:20
- * @route '/displayantrian'
+ * @route '/livewire/displayantrian'
  */
 displayantrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrian.url(options),
@@ -581,7 +581,7 @@ displayantrian.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrian
  * @see app/Http/Controllers/AntrianController.php:20
- * @route '/displayantrian'
+ * @route '/livewire/displayantrian'
  */
 displayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: displayantrian.url(options),
@@ -720,7 +720,7 @@ getdisplayantrian.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
  * @see app/Http/Controllers/AntrianController.php:67
- * @route '/displayantrianfarmasi'
+ * @route '/livewire/displayantrianfarmasi'
  */
 export const displayantrianfarmasi = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrianfarmasi.url(options),
@@ -729,13 +729,13 @@ export const displayantrianfarmasi = (options?: RouteQueryOptions): RouteDefinit
 
 displayantrianfarmasi.definition = {
     methods: ["get","head"],
-    url: '/displayantrianfarmasi',
+    url: '/livewire/displayantrianfarmasi',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
  * @see app/Http/Controllers/AntrianController.php:67
- * @route '/displayantrianfarmasi'
+ * @route '/livewire/displayantrianfarmasi'
  */
 displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
     return displayantrianfarmasi.definition.url + queryParams(options)
@@ -744,7 +744,7 @@ displayantrianfarmasi.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
  * @see app/Http/Controllers/AntrianController.php:67
- * @route '/displayantrianfarmasi'
+ * @route '/livewire/displayantrianfarmasi'
  */
 displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: displayantrianfarmasi.url(options),
@@ -753,7 +753,7 @@ displayantrianfarmasi.get = (options?: RouteQueryOptions): RouteDefinition<'get'
 /**
 * @see \App\Http\Controllers\AntrianController::displayantrianfarmasi
  * @see app/Http/Controllers/AntrianController.php:67
- * @route '/displayantrianfarmasi'
+ * @route '/livewire/displayantrianfarmasi'
  */
 displayantrianfarmasi.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: displayantrianfarmasi.url(options),
@@ -997,7 +997,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 /**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
- * @route '/dashboard'
+ * @route '/livewire/dashboard'
  */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: dashboard.url(options),
@@ -1006,13 +1006,13 @@ export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> =
 
 dashboard.definition = {
     methods: ["get","head"],
-    url: '/dashboard',
+    url: '/livewire/dashboard',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
- * @route '/dashboard'
+ * @route '/livewire/dashboard'
  */
 dashboard.url = (options?: RouteQueryOptions) => {
     return dashboard.definition.url + queryParams(options)
@@ -1021,7 +1021,7 @@ dashboard.url = (options?: RouteQueryOptions) => {
 /**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
- * @route '/dashboard'
+ * @route '/livewire/dashboard'
  */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: dashboard.url(options),
@@ -1030,7 +1030,7 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 /**
 * @see \App\Livewire\Pendaftaran\DashboardPendaftaran::__invoke
  * @see app/Livewire/Pendaftaran/DashboardPendaftaran.php:7
- * @route '/dashboard'
+ * @route '/livewire/dashboard'
  */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: dashboard.url(options),

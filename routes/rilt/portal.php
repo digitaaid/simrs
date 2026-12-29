@@ -15,8 +15,8 @@ Route::middleware([PermissionMiddleware::class.':admin|rekam-medis|keuangan|keua
     ->name('rilt.dashboard-kpi');
 
 Route::middleware(['can:rajal-pendaftaran'])->group(function () {
-    Route::get('rilt/anjunganantrian', [PortalRiltController::class, 'anjungan'])->name('rilt.anjunganantrian');
-    Route::prefix('rilt/anjunganantrian')->name('rilt.anjunganantrian.')->group(function () {
+    Route::get('anjunganantrian', [PortalRiltController::class, 'anjungan'])->name('rilt.anjunganantrian');
+    Route::prefix('anjunganantrian')->name('rilt.anjunganantrian.')->group(function () {
         Route::get('bpjs', [AnjunganAntrianRiltController::class, 'bpjs'])->name('bpjs');
         Route::get('umum', [AnjunganAntrianRiltController::class, 'umum'])->name('umum');
         Route::get('create', [AnjunganAntrianRiltController::class, 'create'])->name('create');
@@ -30,10 +30,10 @@ Route::middleware(['can:rajal-pendaftaran'])->group(function () {
         Route::get('print/{kodebooking}', [AnjunganAntrianRiltController::class, 'printKarcis'])->name('print');
         Route::get('test', [AnjunganAntrianRiltController::class, 'testPrint'])->name('test');
     });
-    Route::get('rilt/displayantrian', [PortalRiltController::class, 'displayAntrian'])->name('rilt.displayantrian');
-    Route::get('rilt/displayantrianfarmasi', [PortalRiltController::class, 'displayAntrianFarmasi'])->name('rilt.displayantrianfarmasi');
-    Route::get('rilt/dashboard', [PortalRiltController::class, 'dashboard'])->name('rilt.dashboard');
-    Route::get('rilt/monitoring-rajal', [PortalRiltController::class, 'monitoringRajal'])->name('rilt.monitoring-rajal');
+    Route::get('displayantrian', [PortalRiltController::class, 'displayAntrian'])->name('rilt.displayantrian');
+    Route::get('displayantrianfarmasi', [PortalRiltController::class, 'displayAntrianFarmasi'])->name('rilt.displayantrianfarmasi');
+    Route::get('dashboard', [PortalRiltController::class, 'dashboard'])->name('rilt.dashboard');
+    Route::get('monitoring-rajal', [PortalRiltController::class, 'monitoringRajal'])->name('rilt.monitoring-rajal');
 });
 
 Route::middleware(['can:data-diagnosa'])->prefix('rilt/diagnosa')->name('rilt.diagnosa.')->group(function () {
