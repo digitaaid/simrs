@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::store
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3178
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3189
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang/berkas'
  */
 export const store = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::store
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3178
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3189
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang/berkas'
  */
 store.url = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -44,7 +44,7 @@ store.url = (args: { kodebooking: string | number } | [kodebooking: string | num
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::store
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3178
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3189
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang/berkas'
  */
 store.post = (args: { kodebooking: string | number } | [kodebooking: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -54,7 +54,7 @@ store.post = (args: { kodebooking: string | number } | [kodebooking: string | nu
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::destroy
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3226
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3237
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang/berkas/{berkas}'
  */
 export const destroy = (args: { kodebooking: string | number, berkas: string | number } | [kodebooking: string | number, berkas: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -69,7 +69,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::destroy
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3226
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3237
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang/berkas/{berkas}'
  */
 destroy.url = (args: { kodebooking: string | number, berkas: string | number } | [kodebooking: string | number, berkas: string | number ], options?: RouteQueryOptions) => {
@@ -95,7 +95,7 @@ destroy.url = (args: { kodebooking: string | number, berkas: string | number } |
 
 /**
 * @see \App\Http\Controllers\Rilt\RekamMedis\RekamMedisRiltController::destroy
- * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3226
+ * @see app/Http/Controllers/Rilt/RekamMedis/RekamMedisRiltController.php:3237
  * @route '/rekam-medis/rajal/{kodebooking}/penunjang/berkas/{berkas}'
  */
 destroy.delete = (args: { kodebooking: string | number, berkas: string | number } | [kodebooking: string | number, berkas: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

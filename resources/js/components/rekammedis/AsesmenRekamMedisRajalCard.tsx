@@ -24,6 +24,7 @@ interface AsesmenRekamMedisRajalCardProps {
     reseps: ResepItem[];
     resepInfo: ResepInfo | null;
     provinsis: WilayahOption[];
+    diagnosaOptions?: string[];
     regPatient: RegPatientDefaults;
     printAsesmenUrl: string;
     formData: AsesmenFormData;
@@ -45,6 +46,7 @@ export function AsesmenRekamMedisRajalCard({
     reseps,
     resepInfo,
     provinsis,
+    diagnosaOptions = [],
     regPatient,
     printAsesmenUrl,
     formData,
@@ -58,6 +60,16 @@ export function AsesmenRekamMedisRajalCard({
 }: AsesmenRekamMedisRajalCardProps) {
     const [syncingIhs, setSyncingIhs] = useState(false);
     const [showRegisterForm, setShowRegisterForm] = useState(false);
+    const [newDiagnosa, setNewDiagnosa] = useState('');
+
+    const handleAddDiagnosa = () => {
+        const val = newDiagnosa.trim();
+        if (!val) {
+            return;
+        }
+        setData('diagnosa', [...formData.diagnosa, val]);
+        setNewDiagnosa('');
+    };
 
     // Auto-calculate BMI matching Livewire behavior
     useEffect(() => {
@@ -902,28 +914,96 @@ export function AsesmenRekamMedisRajalCard({
                     </h4>
                     <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-2">
                         <div className="md:col-span-2">
-                            <label className="mb-1 block font-semibold">Diagnosa Dokter</label>
+                            <label className="mb-1 block font-semibold">Diagnosa</label>
+                            <div className="space-y-2">
+                                {formData.diagnosa.map((diag, idx) => (
+                                    <div key={`diagnosa-${idx}`} className="flex items-center gap-2">
+                                        <input
+                                            type="text"
+                                            list="rm-rajal-diagnosalist"
+                                            value={diag}
+                                            onChange={(e) => {
+                                                const next = [...formData.diagnosa];
+                                                next[idx] = e.target.value;
+                                                setData('diagnosa', next);
+                                            }}
+                                            placeholder="Diagnosa"
+                                            className={riltInputClass}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setData(
+                                                    'diagnosa',
+                                                    formData.diagnosa.filter((_, i) => i !== idx),
+                                                )
+                                            }
+                                            className="w-20 shrink-0 rounded bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700"
+                                        >
+                                            Hapus
+                                        </button>
+                                    </div>
+                                ))}
+                                <div className="flex items-center gap-2">
+                                    <input
+                                        type="text"
+                                        list="rm-rajal-diagnosalist"
+                                        value={newDiagnosa}
+                                        onChange={(e) => setNewDiagnosa(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') {
+                                                e.preventDefault();
+                                                handleAddDiagnosa();
+                                            }
+                                        }}
+                                        placeholder="Diagnosa"
+                                        className={riltInputClass}
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={handleAddDiagnosa}
+                                        className="w-20 shrink-0 rounded bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
+                                    >
+                                        Tambah
+                                    </button>
+                                </div>
+                            </div>
+                            {diagnosaOptions.length > 0 && (
+                                <datalist id="rm-rajal-diagnosalist">
+                                    {diagnosaOptions.map((item, idx) => (
+                                        <option key={`diag-opt-${idx}`} value={item} />
+                                    ))}
+                                </datalist>
+                            )}
+                        </div>
+                        <div className="md:col-span-2">
+                            <label className="mb-1 block font-semibold">Catatan Diagnosa</label>
                             <textarea
                                 rows={2}
                                 value={formData.diagnosa_dokter}
                                 onChange={(e) => setData('diagnosa_dokter', e.target.value)}
+                                placeholder="Catatan tambahan terkait diagnosa..."
                                 className={riltInputClass}
                             />
                         </div>
-                        <Icd10SearchField
-                            kodebooking={kodebooking}
-                            label="ICD-10 Primer (Pencarian VClaim BPJS)"
-                            mode="single"
-                            value={formData.icd1}
-                            onChangeSingle={(next) => setData('icd1', next)}
-                        />
-                        <Icd10SearchField
-                            kodebooking={kodebooking}
-                            label="ICD-10 Sekunder (Pencarian VClaim BPJS)"
-                            mode="multi"
-                            values={formData.icd2}
-                            onChangeMulti={(next) => setData('icd2', next)}
-                        />
+                        <div className="md:col-span-2">
+                            <Icd10SearchField
+                                kodebooking={kodebooking}
+                                label="ICD-10 Primer"
+                                mode="single"
+                                value={formData.icd1}
+                                onChangeSingle={(next) => setData('icd1', next)}
+                            />
+                        </div>
+                        <div className="md:col-span-2">
+                            <Icd10SearchField
+                                kodebooking={kodebooking}
+                                label="ICD-10 Sekunder"
+                                mode="multi"
+                                values={formData.icd2}
+                                onChangeMulti={(next) => setData('icd2', next)}
+                            />
+                        </div>
                         <div className="md:col-span-2">
                             <Icd9SearchField
                                 kodebooking={kodebooking}

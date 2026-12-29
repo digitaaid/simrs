@@ -51,6 +51,7 @@ interface Props {
     asesmen: AsesmenData;
     encounter: EncounterData;
     provinsis: WilayahOption[];
+    diagnosaOptions?: string[];
     regPatient: RegPatientDefaults;
     urls: {
         back: string;
@@ -108,6 +109,7 @@ export default function RekamMedisRajalEdit({
     asesmen,
     encounter,
     provinsis,
+    diagnosaOptions = [],
     regPatient,
     urls,
 }: Props) {
@@ -179,6 +181,7 @@ export default function RekamMedisRajalEdit({
         bmi: asesmen.bmi,
         tingkat_kesadaran: asesmen.tingkat_kesadaran,
         pemeriksaan_fisik_dokter: asesmen.pemeriksaan_fisik_dokter,
+        diagnosa: asesmen.diagnosa ?? [],
         diagnosa_dokter: asesmen.diagnosa_dokter,
         icd1: asesmen.icd1,
         icd2: asesmen.icd2,
@@ -880,6 +883,7 @@ export default function RekamMedisRajalEdit({
                             reseps={reseps}
                             resepInfo={resepInfo}
                             provinsis={provinsis}
+                            diagnosaOptions={diagnosaOptions}
                             regPatient={regPatient}
                             printAsesmenUrl={urls.print_asesmen_medis}
                             formData={form.data}

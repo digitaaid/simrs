@@ -22,6 +22,8 @@ class VclaimActivityLogTest extends TestCase
     {
         parent::setUp();
 
+        $this->withoutVite();
+
         if (DB::connection()->getDriverName() === 'sqlite' && DB::connection()->getDatabaseName() === ':memory:') {
             $this->ensureSqliteTestTables();
         }

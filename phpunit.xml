@@ -8,6 +8,16 @@
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
         </testsuite>
+        <testsuite name="Critical">
+            <file>tests/Feature/RouteSecurityTest.php</file>
+            <file>tests/Feature/RouteSecurityAuditTest.php</file>
+            <file>tests/Feature/SecuritySelfAssessmentTest.php</file>
+            <file>tests/Feature/RiltUserRolePermissionTest.php</file>
+            <file>tests/Feature/VclaimActivityLogTest.php</file>
+            <file>tests/Feature/LogAktifitasExportTest.php</file>
+            <file>tests/Feature/CentralizedJsonLoggingTest.php</file>
+            <file>tests/Feature/PengaturanAntrianKredensialLogTest.php</file>
+        </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
         </testsuite>

@@ -7,9 +7,14 @@ use App\Http\Controllers\Rilt\Penunjang\FileUploadPasienRiltController;
 use App\Http\Controllers\Rilt\Penunjang\HasilPenunjangRiltController;
 use App\Http\Controllers\Rilt\Penunjang\KemoterapiRiltController;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+
+$penunjangPermissions = PermissionMiddleware::class.':laboratorium|radiologi|rekam-medis|rajal-keperawatan|rajal-pemeriksaan|igd-keperawatan|igd-pemeriksaan|ranap-keperawatan|ranap-pemeriksaan|kemoterapi';
+$uploadBerkasPermissions = PermissionMiddleware::class.':laboratorium|radiologi|rekam-medis|rajal-pendaftaran|igd-pendaftaran|ranap-pendaftaran|rajal-keperawatan|rajal-pemeriksaan|igd-keperawatan|igd-pemeriksaan|ranap-keperawatan|ranap-pemeriksaan|kemoterapi';
 
 // Shared API pencarian pasien untuk Hasil Penunjang
-Route::get('rilt/penunjang/api/pasien', [HasilPenunjangRiltController::class, 'cariPasien'])
+Route::middleware([$penunjangPermissions])
+    ->get('rilt/penunjang/api/pasien', [HasilPenunjangRiltController::class, 'cariPasien'])
     ->name('rilt.penunjang.api.pasien');
 
 $registerHasilRoutes = static function (string $type): void {
@@ -34,12 +39,14 @@ Route::middleware(['can:radiologi'])
     ->group(fn () => $registerHasilRoutes('radiologi'));
 
 // Penunjang Lainnya
-Route::prefix('rilt/penunjang-lainnya')
+Route::middleware([$penunjangPermissions])
+    ->prefix('rilt/penunjang-lainnya')
     ->name('rilt.penunjang-lainnya.')
     ->group(fn () => $registerHasilRoutes('penunjang-lainnya'));
 
 // Upload Berkas Pasien
-Route::prefix('rilt/upload-berkas')
+Route::middleware([$uploadBerkasPermissions])
+    ->prefix('rilt/upload-berkas')
     ->name('rilt.upload-berkas.')
     ->group(function () {
         Route::get('/', [FileUploadPasienRiltController::class, 'index'])->name('index');

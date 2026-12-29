@@ -124,7 +124,7 @@ class PenunjangRiltTest extends TestCase
     public function test_upload_berkas_rilt_store_and_destroy(): void
     {
         Storage::fake('public');
-        $user = $this->createUserWithPermissions();
+        $user = $this->createUserWithPermissions(['rekam-medis']);
 
         $this->actingAs($user)->post('/rilt/upload-berkas', [
             'norm' => '001122',

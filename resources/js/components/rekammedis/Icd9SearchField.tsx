@@ -78,7 +78,7 @@ export function Icd9SearchField({ kodebooking, values, onChange }: Icd9SearchFie
     return (
         <div>
             <label className="mb-1 block text-xs font-semibold">
-                Prosedur ICD-9 (Pencarian VClaim BPJS)
+                ICD-9 CM
             </label>
             <div className="flex gap-1">
                 <input
@@ -142,22 +142,27 @@ export function Icd9SearchField({ kodebooking, values, onChange }: Icd9SearchFie
                 </div>
             )}
             {values.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-1.5 flex flex-col gap-1.5">
                     {values.map((item, idx) => (
-                        <span
+                        <div
                             key={`${item}-${idx}`}
-                            className="inline-flex items-center gap-1 rounded bg-blue-100 px-2 py-0.5 text-[11px] font-medium text-blue-800"
+                            className="flex items-center justify-between gap-2 rounded border border-sky-200 bg-sky-50/70 px-2 py-1 text-[11px]"
                         >
-                            {item}
+                            <span>
+                                <span className="mr-1.5 rounded bg-sky-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                    ICD-9
+                                </span>
+                                <strong className="text-slate-800">{item}</strong>
+                            </span>
                             <button
                                 type="button"
                                 onClick={() => removeItem(idx)}
-                                className="text-red-600 hover:text-red-800"
+                                className="rounded border border-red-200 bg-white px-1.5 py-0.5 text-[10px] text-red-600 hover:bg-red-50"
                                 title="Hapus ICD-9"
                             >
                                 ×
                             </button>
-                        </span>
+                        </div>
                     ))}
                 </div>
             )}

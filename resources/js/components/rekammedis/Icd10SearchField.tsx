@@ -137,21 +137,26 @@ export function Icd10SearchField({
             )}
 
             {mode === 'multi' && values.length > 0 && (
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <div className="mt-1.5 flex flex-col gap-1.5">
                     {values.map((item, idx) => (
-                        <span
+                        <div
                             key={`${item}-${idx}`}
-                            className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-800"
+                            className="flex items-center justify-between gap-2 rounded border border-emerald-200 bg-emerald-50/70 px-2 py-1 text-[11px]"
                         >
-                            {item}
+                            <span>
+                                <span className="mr-1.5 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                    Sekunder
+                                </span>
+                                <strong className="text-slate-800">{item}</strong>
+                            </span>
                             <button
                                 type="button"
                                 onClick={() => onChangeMulti?.(values.filter((_, i) => i !== idx))}
-                                className="text-red-600 hover:text-red-800"
+                                className="rounded border border-red-200 bg-white px-1.5 py-0.5 text-[10px] text-red-600 hover:bg-red-50"
                             >
                                 ×
                             </button>
-                        </span>
+                        </div>
                     ))}
                 </div>
             )}

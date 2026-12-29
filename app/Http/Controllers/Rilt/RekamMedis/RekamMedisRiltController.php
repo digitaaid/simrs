@@ -13,6 +13,7 @@ use App\Models\Antrian;
 use App\Models\AsesmenIgd;
 use App\Models\AsesmenRajal;
 use App\Models\Bed;
+use App\Models\DataDiagnosa;
 use App\Models\Dokter;
 use App\Models\FileUploadPasien;
 use App\Models\HasilLaboratorium;
@@ -1254,6 +1255,7 @@ class RekamMedisRiltController extends Controller
                 'bmi' => (string) ($asesmen?->bmi ?? ''),
                 'tingkat_kesadaran' => (string) ($asesmen?->tingkat_kesadaran ?? ''),
                 'pemeriksaan_fisik_dokter' => (string) ($asesmen?->pemeriksaan_fisik_dokter ?? ''),
+                'diagnosa' => $splitSemi($asesmen?->diagnosa),
                 'diagnosa_dokter' => (string) ($asesmen?->diagnosa_dokter ?? ''),
                 'icd1' => (string) ($asesmen?->icd1 ?? ''),
                 'icd2' => $splitSemi($asesmen?->icd2),
@@ -1305,6 +1307,11 @@ class RekamMedisRiltController extends Controller
                 'period_end' => $tglPulang ? Carbon::parse($tglPulang)->format('Y-m-d\TH:i') : '',
             ],
             'provinsis' => $provinsis,
+            'diagnosaOptions' => Cache::remember(
+                'modal_dokter_rajal:diagnosas',
+                300,
+                fn () => DataDiagnosa::pluck('nama')->values()->all(),
+            ),
             'regPatient' => [
                 'nik' => $regNik,
                 'nama' => (string) ($pasien?->nama ?? $antrian->nama ?? ''),
@@ -1385,6 +1392,8 @@ class RekamMedisRiltController extends Controller
             'bmi' => ['nullable', 'string', 'max:20'],
             'tingkat_kesadaran' => ['nullable', 'string', 'max:100'],
             'pemeriksaan_fisik_dokter' => ['nullable', 'string'],
+            'diagnosa' => ['nullable', 'array'],
+            'diagnosa.*' => ['nullable', 'string'],
             'diagnosa_dokter' => ['nullable', 'string'],
             'icd1' => ['nullable', 'string', 'max:255'],
             'icd2' => ['nullable', 'array'],
@@ -1426,6 +1435,7 @@ class RekamMedisRiltController extends Controller
             'ss_period_end' => ['nullable', 'date'],
         ]);
 
+        $diagnosaClean = array_values(array_filter(array_map(fn ($v) => trim((string) $v), $data['diagnosa'] ?? []), fn ($v) => $v !== ''));
         $icd2Clean = array_values(array_filter(array_map(fn ($v) => trim((string) $v), $data['icd2'] ?? []), fn ($v) => $v !== ''));
         $icd9Clean = array_values(array_filter(array_map(fn ($v) => trim((string) $v), $data['icd9'] ?? []), fn ($v) => $v !== ''));
 
@@ -1484,6 +1494,7 @@ class RekamMedisRiltController extends Controller
             'bmi' => $data['bmi'] ?? null,
             'tingkat_kesadaran' => $data['tingkat_kesadaran'] ?? null,
             'pemeriksaan_fisik_dokter' => $data['pemeriksaan_fisik_dokter'] ?? null,
+            'diagnosa' => array_key_exists('diagnosa', $data) ? (! empty($diagnosaClean) ? implode(';', $diagnosaClean) : null) : $existing?->diagnosa,
             'diagnosa_dokter' => $data['diagnosa_dokter'] ?? null,
             'icd1' => isset($data['icd1']) && trim($data['icd1']) !== '' ? trim($data['icd1']) : null,
             'icd2' => ! empty($icd2Clean) ? implode(';', $icd2Clean) : null,

@@ -294,6 +294,7 @@ export interface AsesmenData {
     bmi: string;
     tingkat_kesadaran: string;
     pemeriksaan_fisik_dokter: string;
+    diagnosa: string[];
     diagnosa_dokter: string;
     icd1: string;
     icd2: string[];
@@ -413,6 +414,7 @@ export interface AsesmenFormData {
     bmi: string;
     tingkat_kesadaran: string;
     pemeriksaan_fisik_dokter: string;
+    diagnosa: string[];
     diagnosa_dokter: string;
     icd1: string;
     icd2: string[];

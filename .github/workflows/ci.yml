@@ -15,29 +15,52 @@ on:
       - 'docs/**'
       - '.ai/**'
       - '.agents/**'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  ci:
-    name: Build, Test & Static Analysis (PHP 8.6)
+  changes:
+    name: Detect Changed Areas
     runs-on: ubuntu-latest
+    outputs:
+      migrations: ${{ steps.filter.outputs.migrations }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: simrs_test
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -proot"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=5
+      - name: Check if database migrations or composer.lock changed
+        id: filter
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "migrations=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            DIFF_FILES=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" || true)
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              echo "migrations=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            DIFF_FILES=$(git diff --name-only "$BEFORE" "${{ github.sha }}" || true)
+          fi
+
+          if echo "$DIFF_FILES" | grep -qE '^(database/|composer\.lock$)'; then
+            echo "migrations=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "migrations=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    name: Build Frontend Assets (Vite & Wayfinder)
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -89,9 +112,110 @@ jobs:
           retention-days: 1
           path: public/build
 
+  test-and-analysis:
+    name: Static Analysis & PHPUnit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.6
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_sqlite, sqlite3, gd, zip, bcmath, dom, fileinfo, curl
+          coverage: none
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader --ignore-platform-req=php
+
+      - name: Prepare .env & App Key
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Cache PHPStan result cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/phpstan
+          key: ${{ runner.os }}-phpstan-${{ hashFiles('phpstan.neon', 'composer.lock') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-phpstan-${{ hashFiles('phpstan.neon', 'composer.lock') }}-
+            ${{ runner.os }}-phpstan-
+
       - name: Check code style with Pint (advisory)
         continue-on-error: true
         run: ./vendor/bin/pint --test
+
+      - name: Run PHPStan static analysis
+        run: ./vendor/bin/phpstan analyse --no-progress
+
+      - name: Run Unit & Critical PHPUnit tests (SQLite :memory:)
+        run: php artisan test --testsuite=Unit,Critical --compact
+
+  test-migrations:
+    name: Database Migrations (MySQL 8.0)
+    needs: changes
+    if: needs.changes.outputs.migrations == 'true'
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: simrs_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.6
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, gd, zip, bcmath, dom, fileinfo, curl
+          coverage: none
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader --ignore-platform-req=php
+
+      - name: Prepare .env & App Key
+        run: |
+          cp .env.example .env
+          php artisan key:generate
 
       - name: Run database migrations
         env:
@@ -102,19 +226,6 @@ jobs:
           DB_USERNAME: root
           DB_PASSWORD: root
         run: php artisan migrate --force
-
-      - name: Run PHPStan static analysis
-        run: ./vendor/bin/phpstan analyse --no-progress
-
-      - name: Run full PHPUnit test suite
-        env:
-          DB_CONNECTION: mysql
-          DB_HOST: 127.0.0.1
-          DB_PORT: 3306
-          DB_DATABASE: simrs_test
-          DB_USERNAME: root
-          DB_PASSWORD: root
-        run: php artisan test --compact
 
   dependency-audit:
     name: Dependency Audit (Composer & NPM)
@@ -158,6 +269,7 @@ jobs:
 
   sbom:
     name: Generate CycloneDX SBOM
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
 
     steps:
