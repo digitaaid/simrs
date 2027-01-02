@@ -76,7 +76,7 @@ export default function KasirProses({
         ? `/pelayanan-kasir?tanggal=${encodeURIComponent(tanggalBack)}`
         : '/pelayanan-kasir';
 
-    const notaUrl = `/print/notarajalf/${encodeURIComponent(kunjungan.kode)}`;
+    const notaUrl = `/kasir/print_notarajalf/${encodeURIComponent(kunjungan.kode)}`;
 
     const handleVerifikasi = () => {
         setBusy(true);
