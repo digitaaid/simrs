@@ -444,7 +444,7 @@ export default function PelayananKasir({
                                                         <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                                                             <div className="inline-flex gap-1">
                                                                 <a
-                                                                    href={`/print/notarajalf/${encodeURIComponent(k.kode)}`}
+                                                                    href={`/kasir/print_notarajalf/${encodeURIComponent(k.kode)}`}
                                                                     target="_blank"
                                                                     rel="noreferrer"
                                                                     className="inline-flex min-h-7 items-center rounded-lg border border-slate-200 px-2 py-0.5 text-[11px] font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
@@ -542,7 +542,7 @@ export default function PelayananKasir({
                                                             )}
                                                             {s.laporan_id && (
                                                                 <a
-                                                                    href={`/kasir/print/laporan/${s.laporan_id}`}
+                                                                    href={`/pelayanan-kasir/laporan/print/${s.laporan_id}`}
                                                                     target="_blank"
                                                                     rel="noreferrer"
                                                                     className="inline-flex min-h-7 items-center rounded-lg border border-slate-200 px-2 py-0.5 text-[11px] font-medium hover:bg-slate-100 dark:border-slate-700"
@@ -674,7 +674,7 @@ export default function PelayananKasir({
                     <>
                         {detailShift?.laporan_id && (
                             <a
-                                href={`/kasir/print/laporan/${detailShift.laporan_id}`}
+                                href={`/pelayanan-kasir/laporan/print/${detailShift.laporan_id}`}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="inline-flex min-h-8 items-center rounded-lg bg-brand px-3 py-1 text-xs font-medium text-white hover:bg-brand-hover"
